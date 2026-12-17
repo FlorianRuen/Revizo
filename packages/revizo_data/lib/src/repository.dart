@@ -1,0 +1,243 @@
+import 'package:drift/drift.dart';
+import 'package:revizo_core/revizo_core.dart';
+
+import 'database.dart';
+import 'garage.dart';
+
+/// Another car already has this plate.
+final class DuplicatePlateException implements Exception {
+  const DuplicatePlateException(this.plate);
+  final Plate plate;
+
+  @override
+  String toString() => 'DuplicatePlateException: $plate';
+}
+
+/// Reads and writes the garage. Rules come from revizo_core.
+class GarageRepository {
+  GarageRepository(this._db);
+
+  final RevizoDatabase _db;
+
+  /// The whole garage, again after every change.
+  Stream<Garage> watchGarage() => _db
+      .customSelect(
+        'SELECT 1',
+        readsFrom: {
+          _db.vehicles,
+          _db.maintenanceEntries,
+          _db.maintenanceOperations,
+          _db.partReferences,
+        },
+      )
+      .watch()
+      .asyncMap((_) => loadGarage());
+
+  Future<Garage> loadGarage() => _db.transaction(() async {
+    final vehicles = await (_db.select(
+      _db.vehicles,
+    )..orderBy([(table) => OrderingTerm.asc(table.id)])).get();
+    final entries = await _db.select(_db.maintenanceEntries).get();
+    final operations =
+        await (_db.select(_db.maintenanceOperations)..orderBy([
+              (table) => OrderingTerm.asc(table.entryId),
+              (table) => OrderingTerm.asc(table.position),
+            ]))
+            .get();
+    final parts = await _db.select(_db.partReferences).get();
+    final byEntry = <String, List<CatalogueItem>>{};
+    for (final row in operations) {
+      byEntry
+          .putIfAbsent(row.entryId, () => [])
+          .add(CatalogueItem.fromKey(row.item));
+    }
+    return Garage(
+      vehicles: [for (final row in vehicles) _vehicle(row)],
+      entries: [
+        for (final row in entries) _entry(row, byEntry[row.id] ?? const []),
+      ],
+      parts: [for (final row in parts) _part(row)],
+    );
+  });
+
+  /// Adds or updates [vehicle]. Throws [DuplicatePlateException] when
+  /// another car has the same plate.
+  Future<void> saveVehicle(Vehicle vehicle) => _db.transaction(() async {
+    final same =
+        await (_db.select(_db.vehicles)..where(
+              (table) =>
+                  table.plateKey.equals(vehicle.plate.comparable) &
+                  table.id.equals(vehicle.id).not(),
+            ))
+            .getSingleOrNull();
+    if (same != null) throw DuplicatePlateException(vehicle.plate);
+    await _db.into(_db.vehicles).insertOnConflictUpdate(_vehicleRow(vehicle));
+  });
+
+  /// Deletes a car, its maintenance and its part references.
+  Future<void> deleteVehicle(String id) =>
+      (_db.delete(_db.vehicles)..where((table) => table.id.equals(id))).go();
+
+  /// Adds or updates [entry], and raises its car's mileage when the entry's
+  /// is higher (ADR 0003).
+  Future<void> saveEntry(MaintenanceEntry entry) => _db.transaction(() async {
+    await _db
+        .into(_db.maintenanceEntries)
+        .insertOnConflictUpdate(_entryRow(entry));
+    await (_db.delete(
+      _db.maintenanceOperations,
+    )..where((table) => table.entryId.equals(entry.id))).go();
+    final operations = <CatalogueItem>{...entry.operations};
+    for (final (position, item) in operations.indexed) {
+      await _db
+          .into(_db.maintenanceOperations)
+          .insert(
+            MaintenanceOperationsCompanion.insert(
+              entryId: entry.id,
+              position: position,
+              item: item.key,
+            ),
+          );
+    }
+    final vehicle = await (_db.select(
+      _db.vehicles,
+    )..where((table) => table.id.equals(entry.vehicleId))).getSingle();
+    final raised = Mileage.raised(vehicle.mileage, entry.mileage);
+    if (raised != vehicle.mileage) {
+      await (_db.update(_db.vehicles)
+            ..where((table) => table.id.equals(vehicle.id)))
+          .write(VehiclesCompanion(mileage: Value(raised)));
+    }
+  });
+
+  /// Deletes an entry. Parts fitted then stay, without the link; the car's
+  /// mileage does not change.
+  Future<void> deleteEntry(String id) => (_db.delete(
+    _db.maintenanceEntries,
+  )..where((table) => table.id.equals(id))).go();
+
+  Future<void> savePart(PartReference part) =>
+      _db.into(_db.partReferences).insertOnConflictUpdate(_partRow(part));
+
+  Future<void> deletePart(String id) => (_db.delete(
+    _db.partReferences,
+  )..where((table) => table.id.equals(id))).go();
+
+  /// Replaces everything with [garage], in one transaction (ADR 0007).
+  Future<void> replaceAll(Garage garage) => _db.transaction(() async {
+    await _eraseTables();
+    await _db.batch((batch) {
+      batch.insertAll(_db.vehicles, [
+        for (final vehicle in garage.vehicles) _vehicleRow(vehicle),
+      ]);
+      batch.insertAll(_db.maintenanceEntries, [
+        for (final entry in garage.entries) _entryRow(entry),
+      ]);
+      batch.insertAll(_db.maintenanceOperations, [
+        for (final entry in garage.entries)
+          for (final (position, item) in {...entry.operations}.indexed)
+            MaintenanceOperationsCompanion.insert(
+              entryId: entry.id,
+              position: position,
+              item: item.key,
+            ),
+      ]);
+      batch.insertAll(_db.partReferences, [
+        for (final part in garage.parts) _partRow(part),
+      ]);
+    });
+  });
+
+  /// Deletes every car, entry and part.
+  Future<void> eraseEverything() => _db.transaction(_eraseTables);
+
+  Future<void> _eraseTables() async {
+    await _db.delete(_db.partReferences).go();
+    await _db.delete(_db.maintenanceOperations).go();
+    await _db.delete(_db.maintenanceEntries).go();
+    await _db.delete(_db.vehicles).go();
+  }
+
+  static Vehicle _vehicle(VehicleRow row) => Vehicle(
+    id: row.id,
+    plate: Plate.stored(row.plate, PlateFormat.fromKey(row.plateFormat)),
+    mileage: row.mileage,
+    nickname: row.nickname,
+    make: row.make,
+    model: row.model,
+    version: row.version,
+    fuel: Fuel.fromKey(row.fuel),
+    firstRegistration: row.firstRegistration == null
+        ? null
+        : CalendarDate.parse(row.firstRegistration!),
+    vin: row.vin,
+  );
+
+  static VehiclesCompanion _vehicleRow(Vehicle vehicle) =>
+      VehiclesCompanion.insert(
+        id: vehicle.id,
+        plate: vehicle.plate.value,
+        plateKey: vehicle.plate.comparable,
+        plateFormat: vehicle.plate.format.key,
+        nickname: Value(vehicle.nickname.trim()),
+        make: Value(vehicle.make.trim()),
+        model: Value(vehicle.model.trim()),
+        version: Value(vehicle.version.trim()),
+        fuel: Value(vehicle.fuel?.key),
+        firstRegistration: Value(vehicle.firstRegistration?.toString()),
+        vin: Value(vehicle.vin),
+        mileage: vehicle.mileage,
+      );
+
+  static MaintenanceEntry _entry(
+    MaintenanceRow row,
+    List<CatalogueItem> operations,
+  ) => MaintenanceEntry(
+    id: row.id,
+    vehicleId: row.vehicleId,
+    date: CalendarDate.parse(row.date),
+    mileage: row.mileage,
+    operations: operations,
+    description: row.description,
+    cost: row.costCents == null ? null : Money(row.costCents!, Currency.eur),
+    performer: Performer.fromKey(row.performer),
+    garageName: row.garageName,
+    notes: row.notes,
+  );
+
+  static MaintenanceEntriesCompanion _entryRow(MaintenanceEntry entry) =>
+      MaintenanceEntriesCompanion.insert(
+        id: entry.id,
+        vehicleId: entry.vehicleId,
+        date: entry.date.toString(),
+        mileage: entry.mileage,
+        description: Value(entry.description.trim()),
+        costCents: Value(entry.cost?.minor),
+        performer: entry.performer.key,
+        garageName: Value(
+          entry.performer == Performer.garage ? entry.garageName.trim() : '',
+        ),
+        notes: Value(entry.notes.trim()),
+      );
+
+  static PartReference _part(PartRow row) => PartReference(
+    id: row.id,
+    vehicleId: row.vehicleId,
+    type: CatalogueItem.fromKey(row.type),
+    reference: row.reference,
+    brand: row.brand,
+    notes: row.notes,
+    maintenanceId: row.maintenanceId,
+  );
+
+  static PartReferencesCompanion _partRow(PartReference part) =>
+      PartReferencesCompanion.insert(
+        id: part.id,
+        vehicleId: part.vehicleId,
+        type: part.type.key,
+        brand: Value(part.brand.trim()),
+        reference: part.reference.trim(),
+        notes: Value(part.notes.trim()),
+        maintenanceId: Value(part.maintenanceId),
+      );
+}

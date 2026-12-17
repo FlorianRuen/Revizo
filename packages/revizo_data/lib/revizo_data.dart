@@ -2,4 +2,7 @@
 /// backups. Pure Dart: the app opens the connection.
 library;
 
-export 'package:revizo_core/revizo_core.dart' show CalendarDate;
+export 'src/backup.dart';
+export 'src/database.dart' show RevizoDatabase;
+export 'src/garage.dart';
+export 'src/repository.dart';

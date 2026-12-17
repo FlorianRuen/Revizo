@@ -1,0 +1,111 @@
+import 'dart:convert';
+
+import 'package:revizo_core/revizo_core.dart';
+import 'package:revizo_data/revizo_data.dart';
+import 'package:test/test.dart';
+
+import 'helpers.dart';
+
+void main() {
+  final garage = Garage(
+    vehicles: [clio()],
+    entries: [oilChange()],
+    parts: [oilFilter()],
+  );
+  final today = CalendarDate(2026, 12, 17);
+
+  test('round-trips every field', () {
+    final text = BackupCodec.encode(garage, exportedAt: today);
+    final read = BackupCodec.decode(text);
+    expect(BackupCodec.encode(read, exportedAt: today), text);
+    final json = jsonDecode(text) as Map<String, Object?>;
+    expect(json['format'], 'revizo-backup');
+    expect(json['version'], 1);
+    expect(json['exportedAt'], '2026-12-17');
+  });
+
+  test('suggests a dated file name', () {
+    expect(BackupCodec.fileName(today), 'revizo-backup-2026-12-17.json');
+  });
+
+  Map<String, Object?> json() =>
+      jsonDecode(BackupCodec.encode(garage, exportedAt: today))
+          as Map<String, Object?>;
+
+  BackupError? errorOf(Object? value) {
+    try {
+      BackupCodec.decode(value is String ? value : jsonEncode(value));
+      return null;
+    } on BackupException catch (e) {
+      return e.error;
+    }
+  }
+
+  test('refuses what is not a Revizo backup', () {
+    expect(errorOf('not json'), BackupError.notABackup);
+    expect(errorOf({'format': 'envelo-backup'}), BackupError.notABackup);
+    expect(errorOf([1, 2]), BackupError.notABackup);
+  });
+
+  test('refuses a newer version', () {
+    expect(errorOf(json()..['version'] = 2), BackupError.newerVersion);
+  });
+
+  test('refuses invalid records and broken links', () {
+    Map<String, Object?> withVehicle(Map<String, Object?> changes) {
+      final data = json();
+      final vehicles = data['vehicles']! as List<Object?>;
+      (vehicles.first! as Map<String, Object?>).addAll(changes);
+      return data;
+    }
+
+    expect(errorOf(withVehicle({'plate': 'AB-000-CD'})), BackupError.invalid);
+    expect(errorOf(withVehicle({'mileage': -1})), BackupError.invalid);
+    expect(errorOf(withVehicle({'vin': 'short'})), BackupError.invalid);
+    expect(
+      errorOf(withVehicle({'firstRegistration': '2026-02-30'})),
+      BackupError.invalid,
+    );
+
+    final orphan = json();
+    ((orphan['parts']! as List<Object?>).first!
+            as Map<String, Object?>)['maintenanceId'] =
+        'missing';
+    expect(errorOf(orphan), BackupError.invalid);
+
+    final duplicate = json();
+    final vehicles = duplicate['vehicles']! as List<Object?>;
+    vehicles.add({...(vehicles.first! as Map<String, Object?>), 'id': 'v2'});
+    expect(errorOf(duplicate), BackupError.invalid);
+  });
+
+  test('unknown catalogue keys from a newer catalogue read as other', () {
+    final data = json();
+    ((data['maintenance']! as List<Object?>).first!
+        as Map<String, Object?>)['operations'] = [
+      'oil_change',
+      'hydrogen_cell',
+    ];
+    final read = BackupCodec.decode(jsonEncode(data));
+    expect(read.entries.single.operations, [
+      CatalogueItem.oilChange,
+      CatalogueItem.other,
+    ]);
+  });
+
+  test('restoring replaces everything', () async {
+    final db = memoryDatabase();
+    final repository = GarageRepository(db);
+    await repository.saveVehicle(
+      Vehicle(id: 'old', plate: french('ZZ-999-ZZ'), mileage: 1),
+    );
+    await repository.replaceAll(
+      BackupCodec.decode(BackupCodec.encode(garage, exportedAt: today)),
+    );
+    final restored = await repository.loadGarage();
+    expect(restored.vehicles.map((v) => v.id), ['v1']);
+    expect(restored.entries.single.operations, hasLength(2));
+    expect(restored.parts.single.maintenanceId, 'e1');
+    await db.close();
+  });
+}
