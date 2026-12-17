@@ -44,3 +44,9 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   generate: true
+
+  # Spec 0003: Archivo, bundled (assets/fonts/archivo/README.md).
+  fonts:
+    - family: Archivo
+      fonts:
+        - asset: assets/fonts/archivo/Archivo-Variable.ttf
