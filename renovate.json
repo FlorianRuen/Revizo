@@ -1,0 +1,80 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended", ":semanticCommitTypeAll(chore)"],
+  "timezone": "Europe/Paris",
+  "schedule": ["before 9am on monday"],
+  "labels": ["dependencies"],
+  "rangeStrategy": "bump",
+  "packageRules": [
+    {
+      "description": "Dart and Flutter packages: minor and patch updates in one weekly PR.",
+      "matchManagers": ["pub"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "Dart packages (non-major)"
+    },
+    {
+      "description": "Major updates one by one: they may need code changes or a newer Flutter SDK.",
+      "matchUpdateTypes": ["major"],
+      "groupName": null,
+      "addLabels": ["major"]
+    },
+    {
+      "description": "GitHub Actions in one PR.",
+      "matchManagers": ["github-actions"],
+      "groupName": "GitHub Actions"
+    },
+    {
+      "description": "Flutter SDK used by CI: separate PR, it changes the Dart SDK for every package.",
+      "matchDepNames": ["flutter"],
+      "matchDatasources": ["flutter-version"],
+      "groupName": "Flutter SDK",
+      "addLabels": ["flutter-sdk"]
+    },
+    {
+      "description": "Flutter's Gradle plugin loader comes with the Flutter SDK and is not published: nothing to look up.",
+      "matchDepNames": ["dev.flutter.flutter-plugin-loader"],
+      "enabled": false
+    },
+    {
+      "description": "Android build toolchain (Gradle, Android Gradle plugin, Kotlin, JDK): they must stay compatible with each other and with Flutter's Gradle plugin. Minor and patch updates in one PR.",
+      "matchDepNames": ["gradle", "com.android.application", "org.jetbrains.kotlin.android", "java-jdk"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "Android build toolchain",
+      "addLabels": ["android-toolchain"]
+    },
+    {
+      "description": "Major toolchain updates together, out of the GitHub Actions group (the JDK is set in the workflows): Android Gradle plugin 9 needs Gradle 9, which needs it back, and a newer JDK needs a newer Gradle. Check that Flutter supports them first.",
+      "matchDepNames": ["gradle", "com.android.application", "org.jetbrains.kotlin.android", "java-jdk"],
+      "matchUpdateTypes": ["major"],
+      "groupName": "Android build toolchain (major)",
+      "addLabels": ["major", "android-toolchain"]
+    },
+    {
+      "description": "The Dart SDK constraint (environment: sdk) follows the Flutter version and is changed by hand with it: Renovate pinned it to a Dart newer than CI's Flutter.",
+      "matchDatasources": ["dart-version"],
+      "enabled": false
+    },
+    {
+      "description": "test is tied to the Flutter SDK: flutter_test pins an exact test_api, and a newer test needs a newer one (test 1.33 needs test_api 0.7.15, Flutter 3.50.2 pins 0.7.14). Out of the Dart packages group, and waiting on the Dependency Dashboard: approve it with a Flutter update that allows it.",
+      "matchManagers": ["pub"],
+      "matchDepNames": ["test"],
+      "groupName": null,
+      "dependencyDashboardApproval": true
+    },
+    {
+      "description": "androidx.core is only used for FileProvider. Newer versions need a higher compileSdk than Flutter's default (1.19 needs 37, Flutter 3.50 uses 36): updates wait on the Dependency Dashboard until Flutter catches up.",
+      "matchDepNames": ["androidx.core:core"],
+      "dependencyDashboardApproval": true
+    }
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Flutter version pinned in the CI workflows.",
+      "managerFilePatterns": ["/^\\.github/workflows/.+\\.ya?ml$/"],
+      "matchStrings": ["FLUTTER_VERSION: (?<currentValue>\\d+\\.\\d+\\.\\d+)"],
+      "depNameTemplate": "flutter",
+      "datasourceTemplate": "flutter-version"
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+name: Bug report
+description: Something does not work as expected
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! French or English, as you prefer.
+        **This issue is public**: use a made-up number plate and VIN, never your real ones or personal data. For security issues, see SECURITY.md instead.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: In one or two sentences.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: From a screen everyone can reach. Include the amounts and dates you used.
+      placeholder: |
+        1. Open the car "Clio"
+        2. Add a maintenance: oil change, 84,200 km, 89 €
+        3. Go back to the garage
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected
+      placeholder: The Clio shows 84,200 km.
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual
+      placeholder: The Clio still shows 80,000 km.
+    validations:
+      required: true
+  - type: dropdown
+    id: frequency
+    attributes:
+      label: How often?
+      options:
+        - Every time
+        - Sometimes
+        - Once
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: Leave out what you don't know.
+      placeholder: |
+        App language: French
+        Number of cars: 2
+        Plate format: French (AA-123-AA) or other
+        Date on the phone when it happened: 2026-12-31
+  - type: input
+    id: version
+    attributes:
+      label: Revizo version
+      description: Settings › About
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: input
+    id: regression
+    attributes:
+      label: Did it work in an earlier version?
+      placeholder: "Yes, in 0.1.0 / No / Don't know"
+  - type: input
+    id: device
+    attributes:
+      label: Device and Android version
+      placeholder: Galaxy S26, Android 16
+    validations:
+      required: true
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots or screen recording
+      description: Drag and drop them here. Hide real amounts.

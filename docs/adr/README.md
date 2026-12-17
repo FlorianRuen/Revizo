@@ -1,0 +1,23 @@
+# Architecture Decision Records
+
+Each file records one decision: the context, what was decided and what it
+implies. When a decision changes, add a new record that supersedes the old
+one instead of rewriting history.
+
+The decisions of v0.1.0 were made by the agent that built it, overnight,
+with the maintainer's advance agreement: they are **accepted, to review
+after testing**. Each says so in its status.
+
+| # | Decision | Status |
+|---|---|---|
+| [0001](0001-flutter-monorepo.md) | Flutter, Android first, pub workspace | Accepted |
+| [0002](0002-units-money-dates-mileage.md) | Costs in cents, dates without time, mileage in whole kilometres | Accepted |
+| [0003](0003-data-model.md) | Vehicles, maintenance entries and part references in a local SQLite database | Accepted |
+| [0004](0004-distribution-and-updates.md) | GitHub Releases, and an in-app update check only once the person agreed | Accepted |
+| [0005](0005-license.md) | GPL-3.0-only | Accepted |
+| [0006](0006-shop-links.md) | "Buy" opens a shop's search in the browser, with url_launcher, no affiliation | Accepted |
+| [0007](0007-json-backups.md) | Backups are one JSON file, and restoring replaces everything | Accepted |
+| [0008](0008-number-plates.md) | French plates validated and normalised, other plates free; no lookup by plate | Accepted |
+
+To add one, copy [TEMPLATE.md](TEMPLATE.md) and take the next number. What
+a single feature does goes in a [spec](../specs/README.md) instead.

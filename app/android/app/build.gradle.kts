@@ -1,0 +1,94 @@
+import java.util.Properties
+
+plugins {
+    id("com.android.application")
+    // No Kotlin plugin here: with android.builtInKotlin=false (gradle.properties),
+    // the Flutter Gradle Plugin applies it, as in Flutter's app template.
+    id("dev.flutter.flutter-gradle-plugin")
+}
+
+// Release signing key, see docs/RELEASING.md. Read from the REVIZO_* environment
+// variables (CI), or else from the untracked android/key.properties (local).
+val keyProperties =
+    Properties().apply {
+        val file = rootProject.file("key.properties")
+        if (file.exists()) file.inputStream().use { load(it) }
+    }
+
+fun signingValue(
+    environmentVariable: String,
+    property: String,
+): String? =
+    System.getenv(environmentVariable)?.takeIf { it.isNotBlank() }
+        ?: keyProperties.getProperty(property)?.takeIf { it.isNotBlank() }
+
+val releaseKeystore = signingValue("REVIZO_KEYSTORE_PATH", "storeFile")
+
+android {
+    namespace = "io.github.florianruen.revizo"
+    compileSdk = flutter.compileSdkVersion
+    ndkVersion = flutter.ndkVersion
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    defaultConfig {
+        applicationId = "io.github.florianruen.revizo"
+        // Android 8.0: more than 95 % of devices, and adaptive icons.
+        minSdk = 26
+        targetSdk = flutter.targetSdkVersion
+        versionCode = flutter.versionCode
+        versionName = flutter.versionName
+    }
+
+    signingConfigs {
+        if (releaseKeystore != null) {
+            create("release") {
+                fun required(
+                    environmentVariable: String,
+                    property: String,
+                ) = signingValue(environmentVariable, property)
+                    ?: throw GradleException(
+                        "Release keystore set but $environmentVariable " +
+                            "(or $property in key.properties) is missing.",
+                    )
+                storeFile = file(releaseKeystore)
+                storePassword = required("REVIZO_KEYSTORE_PASSWORD", "storePassword")
+                keyAlias = required("REVIZO_KEY_ALIAS", "keyAlias")
+                keyPassword = required("REVIZO_KEY_PASSWORD", "keyPassword")
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            signingConfig =
+                if (releaseKeystore != null) {
+                    signingConfigs.getByName("release")
+                } else {
+                    // No key here: sign with the debug key so that
+                    // `flutter run --release` keeps working. Such an APK cannot
+                    // update a published release.
+                    logger.warn("Revizo: no release key, release builds are signed with the debug key.")
+                    signingConfigs.getByName("debug")
+                }
+        }
+    }
+}
+
+dependencies {
+    // FileProvider, to hand downloaded updates to the Android installer.
+    implementation("androidx.core:core:1.13.1")
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
+    }
+}
+
+flutter {
+    source = "../.."
+}

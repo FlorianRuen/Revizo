@@ -1,0 +1,7 @@
+{
+  "@@locale": "en",
+  "appTitle": "Revizo",
+  "@appTitle": {"description": "The app's name, shown in the task switcher."},
+  "comingSoon": "Your cars' maintenance log is on its way.",
+  "@comingSoon": {"description": "Placeholder on the first screen, before the screens are built."}
+}
