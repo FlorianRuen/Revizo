@@ -7,6 +7,7 @@ construites depuis ce fichier
 
 ## Pas encore publié
 
+- Le nom du garage propose les garages déjà utilisés, puis les chaînes nationales (Feu Vert, Midas, Norauto…) ; tout autre nom peut toujours être saisi
 - Acheter cherche uniquement chez des spécialistes de la pièce auto : Oscaro, Autodoc, Mister Auto (corrigé, il ouvrait une page d’erreur), Piecesauto24 et Carter-Cash ; Amazon et eBay disparaissent
 
 ## 0.1.0 (2026-12-18)

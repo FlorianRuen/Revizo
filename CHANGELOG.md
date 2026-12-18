@@ -6,6 +6,7 @@ release notes and the app's "What's new" are built from this file
 
 ## Unreleased
 
+- The garage name suggests the garages you used before, then the national chains (Feu Vert, Midas, Norauto…); any name can still be typed
 - Buy searches car-parts shops only: Oscaro, Autodoc, Mister Auto (fixed, it opened an error page), Piecesauto24 and Carter-Cash; Amazon and eBay are gone
 
 ## 0.1.0 (2026-12-18)
