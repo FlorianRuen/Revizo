@@ -93,6 +93,8 @@ Released on 2026-12-18 ([v0.2.0](https://github.com/FlorianRuen/Revizo/releases/
 | Roadworthiness test due date | `done` | [0014](specs/0014-roadworthiness-due-date.md) | #54 | #60 |
 | Model generations, with their years | `done` | [0015](specs/0015-generations-and-engines.md) | #48 | #61 |
 | Engines from a list | `blocked`: ADEME's data does not fit, see spec 0015 | [0015](specs/0015-generations-and-engines.md) | #49 | – |
+| Fix: lists hidden under the navigation bar | `done` | – | #46 | #55 |
+| See a car online: HistoVec and L'argus | `ready` | [0013](specs/0013-car-lookup-links.md) ([ADR 0010](adr/0010-car-lookup-links.md)) | #50 | – |
 
 ## Later
 
