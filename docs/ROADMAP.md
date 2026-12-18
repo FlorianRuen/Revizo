@@ -6,28 +6,20 @@ _Last updated: 2026-12-18._ Update this section in every pull request that
 changes it, as it will be once the pull request is merged.
 
 - **State**: v0.1.0 is released
-  ([GitHub release](https://github.com/FlorianRuen/Revizo/releases/tag/v0.1.0)):
-  4 APKs signed with the release key (arm64 certificate checked),
-  `SHA256SUMS`, notes in English and French, signed tag `v0.1.0` on the
-  merge of #28. Every decision in it is the agent's, to review (#25).
-- **Next, maintainer**, in this order:
-  1. Install `revizo-0.1.0-arm64-v8a.apk` from the v0.1.0 release (or the
-     universal APK) and delete the draft "v0.1.0 debug build".
-  2. Try, on the phone:
-     - the intro (Skip, then the update question) and the quick start with
-       your own plate;
-     - a French plate with a typo (`AB-000-CD`, `AB-123-OU`), then an
-       Other plate (`52-XKL-7`);
-     - a maintenance with a higher mileage, then one with a lower mileage;
-     - a part reference and **Buy**, then each shop of the menu (#26: the
-       search URLs could not be checked);
-     - Back up, Reset everything, then Restore the file;
-     - light and dark, English and French.
-  3. Review the agent's decisions (#25) and say which to change.
-  4. Say in #26 which shop links do not open a search for the
-     reference.
-- **Next, agents**: fix what the phone test finds (one issue each), then
-  plan v0.2.0 from the `Later` ideas the maintainer picks.
+  ([GitHub release](https://github.com/FlorianRuen/Revizo/releases/tag/v0.1.0)).
+  The maintainer tested it on a phone (2026-12-18): Oscaro and Autodoc
+  open, Mister Auto answers 404; their feedback is v0.2.0 below. Every
+  decision of v0.1.0 is the agent's, to review (#25).
+- **Next, maintainer**:
+  1. Answer the open questions of specs 0009, 0010 and 0012 in their
+     pull request, and merge it.
+  2. Send, in #26, the search address of Mister Auto, Piecesauto24 and
+     Carter-Cash, read from the phone's address bar after a search.
+  3. Review the agent's decisions (#25).
+- **Next, agents**: the shop list (#26) once the addresses are known
+  (Amazon and eBay removed, a new ADR supersedes ADR 0006's list); then
+  specs 0011, 0009, 0010 and 0012, one pull request each, as they become
+  `ready`.
 
 ## Statuses
 
@@ -63,6 +55,16 @@ Rules:
 | Part references and Buy | `done`, released in v0.1.0 | 0007 | #9 | #27 |
 | Settings, backup, About, opt-in update check | `done`, released in v0.1.0 | 0008 | #10 | #27 |
 | Release v0.1.0 | `done`, released in v0.1.0 | 0002 | #11 | #28 |
+
+## v0.2.0: feedback from the first tests
+
+| Item | Status | Spec | Issue | PR |
+| --- | --- | --- | --- | --- |
+| Shops: car-parts specialists only, fix Mister Auto | `blocked`: waiting for the search addresses | – (new ADR) | #26 | – |
+| Garage suggestions | `ready` once the spec PR is merged | [0011](specs/0011-garage-suggestions.md) | #32 | – |
+| Make and model from a list | `spec draft` | [0009](specs/0009-makes-and-models.md) | #30 | – |
+| Part brands from a list | `spec draft` | [0010](specs/0010-part-brands.md) | #31 | – |
+| Redesign the car screen | `spec draft` | [0012](specs/0012-car-screen.md) | #33 | – |
 
 ## Later
 
