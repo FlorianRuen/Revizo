@@ -59,10 +59,11 @@ abstract final class CarLookup {
   static ({String? make, String? model}) _listed(String make, String model) {
     final listed = CarMakes.named(make.trim());
     if (listed == null) return (make: null, model: null);
-    final hasModel = listed.models.contains(model.trim());
+    // A generation opens its family's page (spec 0015, R5).
+    final family = listed.familyOf(model.trim());
     return (
       make: _argusName(listed.name),
-      model: hasModel ? _argusName(model.trim()) : null,
+      model: family == null ? null : _argusName(family),
     );
   }
 

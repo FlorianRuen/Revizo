@@ -69,7 +69,7 @@ List<Shot> shots() => [
       await screen.settle();
       await tester.enterText(find.byKey(const Key('pickerSearch')), 'clio');
       await screen.settle();
-      await tester.tap(find.byKey(const Key('pick-Clio')));
+      await tester.tap(find.byKey(const Key('pick-Clio IV')));
       await screen.settle();
       FocusManager.instance.primaryFocus?.unfocus();
       await screen.settle();

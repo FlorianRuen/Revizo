@@ -9,6 +9,7 @@ release notes and the app's "What's new" are built from this file
 - The garage of a maintenance is chosen from a list, like the make and the part brand: the garages you used, then the chains, and Other for any name; its search works with the keyboard open (fixed)
 - See a car online, from its Details: HistoVec for its history and roadworthiness tests, L'argus for its technical sheet or its value; only the make and model are sent, never the plate
 - A car's page shows when its next roadworthiness test is due, from its first registration and the tests logged, in amber 2 months before and in red when late
+- Choose your car's generation, with its years, for the most common models: Corsa A to Corsa F, Clio I to Clio VI, Golf III to Golf VIII…
 
 ## 0.2.0 (2026-12-18)
 

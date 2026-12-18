@@ -81,8 +81,11 @@ the plate. The gear at the top opens Settings.
 - **Nickname**, **Make**, **Model**, **Version** (the engine: "1.0 TCe
   90"), all optional. Make and model are chosen from a list: tap
   **Make**, type `citro` to find Citroën, then tap **Model** for that
-  make's models. Changing the make clears the model. The generation and
-  the body ("IV", "SW") go in **Version**. A make or model is missing?
+  make's models. For the most common models, the list gives each
+  generation with its years: type `corsa` for Corsa A (1982–1993) to
+  Corsa F (2019–), and pick yours by its year. Changing the make clears
+  the model. The body ("SW", "Estate") goes in **Version**, and the
+  generation too when the list has none. A make or model is missing?
   **Make or model missing?** at the bottom of the list asks for it on
   GitHub.
 - **Fuel**, **First registration** and **VIN**, optional. A VIN has 17

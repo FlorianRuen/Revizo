@@ -102,3 +102,4 @@ Don't:
 | 0012 | [The car screen: a dashboard of its maintenance](0012-car-screen.md) | Implemented | v0.2.0, Redesign the car screen (#33) |
 | 0013 | [See a car online: HistoVec and L'argus](0013-car-lookup-links.md) | Implemented | v0.3.0, See a car online (#50) |
 | 0014 | [When the next roadworthiness test is due](0014-roadworthiness-due-date.md) | Implemented | v0.3.0, Roadworthiness test due date (#54) |
+| 0015 | [Generations of the models, and engines](0015-generations-and-engines.md) | Implemented | v0.3.0, Model generations; engines from a list (#48, #49) |

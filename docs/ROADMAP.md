@@ -32,8 +32,7 @@ changes it, as it will be once the pull request is merged.
 - **Next, maintainer**: the tests above; then present Revizo to testers
   with [the launch plan](LAUNCH.md) (a social preview image to upload
   first).
-- **Next, agents**: spec 0015 (generations and engines, #48 and #49),
-  then the release of v0.3.0.
+- **Next, agents**: the release of v0.3.0.
 
 ## Statuses
 
@@ -92,6 +91,8 @@ Released on 2026-12-18 ([v0.2.0](https://github.com/FlorianRuen/Revizo/releases/
 | Fix: garage search; the garage chosen from a list | `done` | [0011](specs/0011-garage-suggestions.md) | #47 | #56 |
 | See a car online: HistoVec and L'argus | `done` | [0013](specs/0013-car-lookup-links.md) ([ADR 0010](adr/0010-car-lookup-links.md)) | #50 | #58 |
 | Roadworthiness test due date | `done` | [0014](specs/0014-roadworthiness-due-date.md) | #54 | #60 |
+| Model generations, with their years | `done` | [0015](specs/0015-generations-and-engines.md) | #48 | #61 |
+| Engines from a list | `blocked`: ADEME's data does not fit, see spec 0015 | [0015](specs/0015-generations-and-engines.md) | #49 | – |
 
 ## Later
 

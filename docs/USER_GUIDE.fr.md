@@ -90,9 +90,12 @@ plaque. La roue dentée en haut ouvre les Réglages.
 - **Surnom**, **Marque**, **Modèle**, **Version** (le moteur : « 1.0 TCe
   90 »), tous facultatifs. La marque et le modèle se choisissent dans une
   liste : touchez **Marque**, tapez `citro` pour trouver Citroën, puis
-  touchez **Modèle** pour les modèles de cette marque. Changer de marque
-  efface le modèle. La génération et la carrosserie (« IV », « SW »)
-  vont dans **Version**. Une marque ou un modèle manque ? **Marque ou
+  touchez **Modèle** pour les modèles de cette marque. Pour les modèles
+  les plus courants, la liste donne chaque génération avec ses années :
+  tapez `corsa` pour Corsa A (1982–1993) à Corsa F (2019–), et choisissez
+  la vôtre d'après son année. Changer de marque efface le modèle. La
+  carrosserie (« SW », « Estate ») va dans **Version**, et la génération
+  aussi quand la liste n'en donne pas. Une marque ou un modèle manque ? **Marque ou
   modèle manquant ?**, en bas de la liste, le demande sur GitHub.
 - **Énergie**, **Première immatriculation** et **Numéro VIN**,
   facultatifs. Un VIN compte 17 lettres et chiffres, sans I, O ni Q.

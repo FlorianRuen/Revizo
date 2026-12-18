@@ -16,7 +16,7 @@ Future<void> showCarLookup(BuildContext context, Vehicle vehicle) async {
   final make = vehicle.make.trim();
   final model = vehicle.model.trim();
   final listedMake = CarMakes.named(make);
-  final listedModel = listedMake?.models.contains(model) ?? false;
+  final listedModel = listedMake?.familyOf(model) != null;
   final car = '$make $model';
   final uri = await showModalBottomSheet<Uri>(
     context: context,
