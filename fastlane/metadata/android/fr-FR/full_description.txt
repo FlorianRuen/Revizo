@@ -1,0 +1,18 @@
+Revizo est un carnet d'entretien et de références de pièces pour vos voitures. Notez ce qui a été fait, quand et à quel kilométrage, gardez les références des pièces de chaque voiture, et ouvrez la recherche d'une boutique pour une pièce en un geste.
+
+Tout reste sur votre téléphone. Pas de compte, pas de pub, pas de statistiques, aucun pistage, et l'app fonctionne hors ligne.
+
+Ce qu'elle fait :
+
+- Plusieurs voitures, chacune reconnue par sa plaque. Les plaques françaises (AB-123-CD) sont vérifiées et toujours écrites de la même façon ; les autres plaques sont libres.
+- Les détails de chaque voiture : marque, modèle, moteur, énergie, première immatriculation, VIN et kilométrage.
+- Un historique d'entretien par voiture : date, kilométrage, opérations choisies dans un catalogue avec icônes (vidange, plaquettes de frein, courroie de distribution, pneus, contrôle technique…), ce qui a été fait, coût, garage ou fait vous-même, notes.
+- Le kilométrage de la voiture suit : un entretien à 84 200 km l'augmente, une vieille facture ne le baisse jamais.
+- Les références de pièces de chaque voiture : type, marque, référence, notes comme « à partir de 03/2019 », et l'entretien où la pièce a été posée.
+- Acheter : ouvre la recherche d'Oscaro, Autodoc, Mister Auto, Amazon ou eBay pour la référence dans votre navigateur. Aucune affiliation, rien d'autre que la référence dans le lien. Ou copiez la référence.
+- Des sauvegardes dans un fichier que vous gardez, et la restauration sur un autre téléphone.
+- Thèmes clair et sombre, français et anglais.
+
+Mises à jour : si vous êtes d'accord, Revizo recherche une nouvelle version une fois par jour sur GitHub, où il est publié, et l'installe avec votre confirmation. Rien d'autre n'est envoyé. C'est le seul appel réseau de Revizo.
+
+Revizo est un logiciel libre, sous licence GNU General Public License v3.0 (GPL-3.0-only). Code source, guide d'utilisation et signalement de bugs : https://github.com/FlorianRuen/Revizo

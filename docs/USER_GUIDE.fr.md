@@ -1,0 +1,245 @@
+# Guide d'utilisation de Revizo
+
+[English version](USER_GUIDE.md)
+
+Revizo est un carnet d'entretien et de références de pièces pour vos
+voitures. Vous notez ce qui a été fait, quand et à quel kilométrage ; vous
+gardez les références des pièces de chaque voiture ; et vous ouvrez la
+recherche d'une boutique pour une pièce en un geste.
+
+Tout reste sur votre téléphone. Pas de compte, pas de pub, aucun pistage,
+et l'app fonctionne hors ligne.
+
+- [Installer](#installer)
+- [Premier lancement](#premier-lancement)
+- [Vos voitures](#vos-voitures)
+- [Noter un entretien](#noter-un-entretien)
+- [Références de pièces et Acheter](#références-de-pièces-et-acheter)
+- [Réglages](#réglages)
+- [Sauvegarder et restaurer](#sauvegarder-et-restaurer)
+- [Mises à jour](#mises-à-jour)
+- [Tout recommencer](#tout-recommencer)
+- [Vie privée](#vie-privée)
+- [Signaler un bug](#signaler-un-bug)
+
+## Installer
+
+Revizo n'est pas sur un store. Téléchargez l'APK depuis la
+[dernière version](https://github.com/FlorianRuen/Revizo/releases/latest)
+sur GitHub, depuis votre téléphone :
+
+- `revizo-<version>-arm64-v8a.apk` pour presque tous les téléphones de ces
+  dernières années ;
+- `revizo-<version>-universal.apk` en cas de doute : il fonctionne sur
+  tous les téléphones, mais il est plus lourd ;
+- `armeabi-v7a` pour les vieux téléphones 32 bits, `x86_64` pour les
+  émulateurs.
+
+Ouvrez le fichier. La première fois, Android vous demande d'autoriser
+votre navigateur à installer des apps : autorisez-le, puis revenez en
+arrière. Revizo demande Android 8.0 ou plus récent.
+
+## Premier lancement
+
+Quatre diapositives présentent Revizo : l'historique de chaque voiture,
+les références de pièces, vos données qui restent sur votre téléphone, et
+les mises à jour sans store. Faites-les défiler ou touchez **Suivant** ;
+**Passer** mène directement à la dernière.
+
+La dernière vous demande si Revizo doit **rechercher les nouvelles
+versions une fois par jour sur GitHub**. **Activer** ou **Pas
+maintenant** : les deux conviennent, et vous pourrez changer d'avis dans
+**Réglages → Mises à jour**. Rien n'est envoyé à GitHub avant votre
+accord, et la première recherche a lieu au lancement suivant.
+
+Vient ensuite **Ajoutez votre première voiture** : la plaque, un surnom,
+la marque, le modèle et le kilométrage actuel. **Enregistrer** ouvre votre
+garage avec cette voiture. **Plus tard** ouvre un garage vide, d'où vous
+ajouterez une voiture.
+
+Les diapositives ne s'affichent qu'une fois. Elles ne reviennent qu'après
+[Tout effacer](#tout-recommencer).
+
+## Vos voitures
+
+Le garage est le premier écran. Il liste vos voitures dans l'ordre où vous
+les avez ajoutées. Chaque carte montre la plaque, le nom, la marque, le
+modèle et la version, le kilométrage, et la date du dernier entretien :
+
+> `[F| AB-123-CD]` **Clio** · Renault Clio 1.0 TCe 90 · 84 200 km ·
+> Dernier entretien : 2 mars 2026
+
+Le nom est le surnom ; sans surnom, la marque et le modèle ; sans eux, la
+plaque. La roue dentée en haut ouvre les Réglages.
+
+**Ajouter une voiture** demande :
+
+- la **plaque** et son **format** :
+  - **Française**, pour les plaques depuis 2009, `AA-123-AA`. Tapez-la
+    comme vous voulez (`ab123cd`, `AB 123 CD`) : Revizo l'écrit
+    `AB-123-CD`. Les plaques qui ne sont jamais attribuées sont refusées
+    (lettres I, O ou U, `SS` ou `WW`, `000`).
+  - **Autre**, pour toute autre plaque : étrangère, ou ancienne plaque
+    française (`123 ABC 45`). Jusqu'à 15 lettres, chiffres, espaces ou
+    tirets.
+
+  Pour une nouvelle voiture, le format suit ce que vous tapez : une plaque
+  qui se lit comme une plaque française sélectionne Française. Touchez un
+  format pour le garder. Les plaques françaises ont une bande bleue avec
+  un « F » ; les autres s'affichent sans.
+- **Surnom**, **Marque**, **Modèle**, **Version** (le moteur : « 1.0 TCe
+  90 »), tous facultatifs.
+- **Énergie**, **Première immatriculation** et **Numéro VIN**,
+  facultatifs. Un VIN compte 17 lettres et chiffres, sans I, O ni Q.
+- **Kilométrage**, obligatoire : `84200`, `84 200` et `84.200` donnent
+  tous 84 200 km.
+
+Deux voitures ne peuvent pas avoir la même plaque.
+
+Touchez une voiture pour l'ouvrir : sa plaque, son nom, son kilométrage et
+ses détails en haut, puis deux onglets, **Historique** et **Pièces**.
+**Modifier** change ses détails. **Supprimer**, dans le menu, supprime la
+voiture **avec ses entretiens et ses références de pièces**, après
+confirmation.
+
+## Noter un entretien
+
+Dans l'onglet **Historique** d'une voiture, touchez **Ajouter un
+entretien** :
+
+- **Date** : aujourd'hui par défaut.
+- **Kilométrage** : celui de la voiture par défaut.
+- **Opérations** : touchez celles qui ont été faites, parmi vidange,
+  filtre à huile, filtre à air, filtre d'habitacle, filtre à carburant,
+  plaquettes de frein, disques de frein, pneus, amortisseurs, courroie de
+  distribution, batterie, bougies, climatisation, liquide de
+  refroidissement, essuie-glaces, ampoules, embrayage, contrôle technique
+  et autre. Touchez-la à nouveau pour la retirer.
+- **Ce qui a été fait** : texte libre, obligatoire si vous n'avez choisi
+  aucune opération.
+- **Coût**, en euros, facultatif : `89` ou `89,90`.
+- **Fait par** : **Garage**, avec son nom si vous voulez, ou **Moi-même**.
+- **Notes**.
+
+Exemple : la Clio est à 80 000 km. Vous notez une vidange et un filtre à
+huile le 2 mars 2026, à 84 200 km, au Garage Martin, pour 89 €. La Clio
+affiche maintenant 84 200 km.
+
+**La règle du kilométrage.** Enregistrer un entretien augmente le
+kilométrage de la voiture quand celui de l'entretien est plus élevé. Il
+ne le baisse jamais. Vous pouvez noter une vieille facture (14 mai 2024,
+61 000 km, courroie de distribution, 650 €) : Revizo signale que le
+kilométrage est inférieur à celui de la voiture, et l'enregistre ; la Clio
+reste à 84 200 km. Modifier ou supprimer un entretien ne change pas non
+plus le kilométrage de la voiture : corrigez-le dans **Modifier** si
+besoin.
+
+L'historique est rangé par année, le plus récent en premier. Chaque ligne
+montre la date, le kilométrage, les opérations avec leurs icônes, le
+texte, le coût et qui l'a fait. Touchez-en une pour tout voir, avec les
+pièces posées lors de cet entretien et **Ajouter une pièce**.
+**Supprimer** garde les pièces posées, sans le lien.
+
+## Références de pièces et Acheter
+
+L'onglet **Pièces** liste les références qui vont sur la voiture, rangées
+par type : filtre à huile, plaquettes de frein, pneus… **Ajouter une
+pièce** demande :
+
+- le **type** ;
+- la **marque** (« Purflux ») et la **référence** (« LS 973 »), telles
+  qu'écrites sur la boîte ou la facture ;
+- des **notes** : « à partir de 03/2019 », la plage de VIN, avant ou
+  arrière ;
+- **Posée lors de** : l'entretien où elle a été posée, si vous voulez.
+
+Sur une pièce, **Acheter sur Oscaro** ouvre la recherche d'Oscaro pour
+cette référence dans votre navigateur : pour `LS 973`,
+`https://www.oscaro.com/search?q=LS+973`. Le menu à côté cherche plutôt
+sur Autodoc, Mister Auto, Amazon ou eBay, ou **copie la référence**.
+Revizo ne gagne rien sur ces liens, et ils ne contiennent que la
+référence. Choisissez la boutique du bouton dans **Réglages → Boutique
+préférée**.
+
+## Réglages
+
+La roue dentée du garage ouvre les Réglages :
+
+- **Apparence** : Système, Clair ou Sombre.
+- **Langue** : Système, English ou Français.
+- **Boutique préférée** : celle du bouton **Acheter**. Oscaro par défaut.
+- **Données et sauvegarde** : [les sauvegardes](#sauvegarder-et-restaurer)
+  et [Tout effacer](#tout-recommencer).
+- **Mises à jour** : [voir plus bas](#mises-à-jour).
+- **À propos** : la version, la licence (GPL-3.0-only), le code source,
+  **Signaler un bug**, et ce que Revizo fait de vos données.
+
+## Sauvegarder et restaurer
+
+Vos données ne sont que sur votre téléphone. Sauvegardez-les avant de
+changer de téléphone ou de le réinitialiser.
+
+- **Réglages → Données et sauvegarde → Sauvegarder** enregistre un
+  fichier, par exemple `revizo-backup-2026-12-17.json`, où vous voulez :
+  le téléphone, un espace en ligne, une clé USB. Le fichier contient vos
+  plaques et VIN en clair : gardez-le en lieu sûr.
+- **Restaurer** lit un tel fichier. Revizo le vérifie d'abord, puis montre
+  ce qu'il contient (« 2 voitures, 14 entretiens, 9 références de
+  pièces ») et demande de **remplacer toutes les voitures de ce
+  téléphone**. La restauration ne fusionne pas : ce qui était sur le
+  téléphone est remplacé.
+
+Si le fichier n'est pas une sauvegarde Revizo, vient d'une version plus
+récente de Revizo (mettez d'abord l'app à jour) ou est endommagé, Revizo
+le dit et ne change rien.
+
+Le thème, la langue, la boutique et les mises à jour sont des réglages du
+téléphone : ils ne sont pas dans la sauvegarde.
+
+## Mises à jour
+
+Si vous les avez activées, Revizo demande à GitHub une fois par jour, au
+démarrage, si une nouvelle version est sortie. Dans **Réglages → Mises à
+jour** :
+
+- **Vérifier automatiquement** active ou coupe la recherche quotidienne.
+- **Vérifier** cherche une fois, tout de suite, même interrupteur coupé.
+- Quand une version est disponible, **Nouveautés** montre ses notes dans
+  votre langue, et **Mettre à jour** télécharge l'APK de votre téléphone,
+  le vérifie et le confie à Android, qui vous demande de confirmer. Vos
+  voitures restent.
+
+Vous pouvez aussi télécharger vous-même un nouvel APK sur GitHub Releases
+et l'installer par-dessus l'ancien.
+
+## Tout recommencer
+
+**Réglages → Données et sauvegarde → Tout effacer** efface, sur ce
+téléphone : toutes les voitures, leurs entretiens et leurs pièces, et les
+réglages (thème, langue, boutique, votre réponse sur les mises à jour).
+Sauvegardez d'abord si vous pourriez vouloir retrouver vos données : c'est
+définitif. Les fichiers de sauvegarde enregistrés ne sont pas touchés.
+Revizo redémarre ensuite comme au premier jour, avec les diapositives.
+
+## Vie privée
+
+- Pas de compte, pas de pub, pas de statistiques, pas de rapports de
+  plantage.
+- Vos données restent sur votre téléphone, dans le stockage privé de
+  l'app.
+- Le seul appel réseau de Revizo est la recherche de mises à jour, si vous
+  l'avez activée, ou quand vous touchez **Vérifier**. Il n'envoie rien
+  d'autre.
+- **Acheter** ouvre votre navigateur sur le site de la boutique, avec la
+  référence seulement : à partir de là, c'est le site de la boutique, avec
+  ses propres règles.
+
+## Signaler un bug
+
+Ouvrez un ticket sur [GitHub](https://github.com/FlorianRuen/Revizo/issues/new/choose),
+avec le formulaire **Bug report** : ce qui s'est passé, les étapes, et
+votre version (dans **Réglages → À propos** ; **Signaler un bug** la
+remplit pour vous). Les idées vont dans **Feature request**, et vos
+impressions après avoir essayé Revizo dans **Feedback from a tester**.
+Vous pouvez écrire en français ou en anglais. Les tickets sont publics :
+n'y écrivez jamais votre plaque ni votre VIN.

@@ -88,4 +88,11 @@ Don't:
 
 | # | Spec | Status | Roadmap item |
 | --- | --- | --- | --- |
-| – | Written in the specs pull request (#2) | – | – |
+| 0001 | [Screenshots generated from the app](0001-generated-screenshots.md) | Accepted | v0.1.0, Identity (#5) |
+| 0002 | [Release notes from a changelog](0002-release-notes-changelog.md) | Accepted | v0.1.0, Release v0.1.0 (#11) |
+| 0003 | [Identity: name, colours, type, mark, plate badge, catalogue icons](0003-identity.md) | Accepted | v0.1.0, Identity (#5) |
+| 0004 | [Intro slides and quick start](0004-intro-and-quick-start.md) | Accepted | v0.1.0, Intro slides and quick start (#6) |
+| 0005 | [Vehicles](0005-vehicles.md) | Accepted | v0.1.0, Vehicles (#7) |
+| 0006 | [Maintenance log](0006-maintenance.md) | Accepted | v0.1.0, Maintenance log (#8) |
+| 0007 | [Part references and Buy](0007-part-references.md) | Accepted | v0.1.0, Part references and Buy (#9) |
+| 0008 | [Settings: appearance, shop, backup, updates, About, reset](0008-settings.md) | Accepted | v0.1.0, Settings, backup, About, opt-in update check (#10) |

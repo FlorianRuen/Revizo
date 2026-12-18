@@ -1,0 +1,18 @@
+Revizo is a maintenance log and part-reference book for your cars. Note what was done, when and at what mileage, keep the part numbers that fit each car, and open a shop's search for a part in one tap.
+
+Everything stays on your phone. There is no account, no ads, no analytics and no tracking, and the app works offline.
+
+What it does:
+
+- Several cars, each known by its plate. French plates (AB-123-CD) are checked and always written the same way; other plates are free.
+- Each car's details: make, model, engine, fuel, first registration, VIN and mileage.
+- A maintenance history per car: date, mileage, operations chosen from a catalogue with icons (oil change, brake pads, timing belt, tyres, roadworthiness test…), what was done, cost, garage or done yourself, notes.
+- The car's mileage follows: a maintenance at 84,200 km raises it, an old invoice never lowers it.
+- Part references per car: type, brand, reference, notes such as "from 03/2019", and the maintenance where the part was fitted.
+- Buy: opens the search of Oscaro, Autodoc, Mister Auto, Amazon or eBay for the reference in your browser. No affiliation, nothing but the reference in the link. Or copy the reference.
+- Backups to one file you keep, and restore from it on another phone.
+- Light and dark themes, French and English.
+
+Updates: if you agree, Revizo looks for a new version once a day on GitHub, where it is published, and installs it with your confirmation. Nothing else is sent. This is the only network call Revizo makes.
+
+Revizo is free software, under the GNU General Public License v3.0 (GPL-3.0-only). Source code, user guide and bug reports: https://github.com/FlorianRuen/Revizo
