@@ -5,34 +5,36 @@
 _Last updated: 2026-12-18._ Update this section in every pull request that
 changes it, as it will be once the pull request is merged.
 
-- **State**: v0.2.0 is released
-  ([GitHub release](https://github.com/FlorianRuen/Revizo/releases/tag/v0.2.0)),
-  signed with the same key as v0.1.0. It ships the feedback of the first
-  tests: shops, garage suggestions, makes and models, part brands, the
-  car's page and the favourite car. The README is at Envelo's level, and
-  [the launch plan](LAUNCH.md) is ready.
-- **To test on a phone** (maintainer): update from 0.1.0 through the
-  in-app updater, or install `revizo-0.2.0-arm64-v8a.apk`, then check:
-  - the app opens on your first car, which has the filled star, and
-    Back leads to the garage;
-  - the car's page: the three figures, the mileage chart (tap and drag a
-    point, the 1 year / 3 years / All periods), the history, the Parts
-    row and page;
-  - a new maintenance: the garage name suggests yours, then the chains;
-  - a car's make and model from the list, with the search ("skoda"
-    finds Škoda);
-  - a part's brand from the list, with your maker's original part and
-    Other;
-  - Buy at Mister Auto, Piecesauto24 and Carter-Cash, chosen in
-    Settings;
-  - TalkBack on the chart, if you use it.
-- **Decisions to review** (maintainer): the agent's choices of v0.2.0
-  (#44) and of v0.1.0 (#25); licence-free cars in the list of makes
-  (#37).
-- **Next, maintainer**: the tests above; then present Revizo to testers
-  with [the launch plan](LAUNCH.md) (a social preview image to upload
-  first).
-- **Next, agents**: the release of v0.3.0.
+- **State**: v0.3.0 is released
+  ([GitHub release](https://github.com/FlorianRuen/Revizo/releases/tag/v0.3.0)),
+  signed with the same key as v0.1.0 and v0.2.0. It ships the
+  roadworthiness test due date, the generations of the most common models,
+  See it online (HistoVec, L'argus), the garage chosen from a list, the
+  shorter add buttons, and the fix for lists hidden under the navigation
+  bar. Engines from a list (#49) are blocked: ADEME's data does not fit
+  (spec 0015).
+- **To test on a phone** (maintainer): update from 0.2.0 through the
+  in-app updater, or install `revizo-0.3.0-arm64-v8a.apk`, then check:
+  - the end of a car's page (Details, See it online) scrolls above the
+    navigation bar, and so do Settings, About and a long history;
+  - the roadworthiness test line in the car's summary, for a car with a
+    French plate: with a test logged, with only the first registration,
+    and with neither (the hint in Details);
+  - **See it online**: HistoVec opens, and the L'argus technical sheet
+    and price guide open the right page for your car. Check the sample
+    of #57 and report a wrong address there;
+  - **Model**: type `corsa` or `clio`, pick a generation by its years;
+    your saved cars keep their model;
+  - a new maintenance: **Garage** opens a list (Already used, Chains,
+    Other…), and its search works with the keyboard open;
+  - the buttons **+ Maintenance** and **+ Part** on one line.
+- **Decisions to review** (maintainer): the agent's choices of v0.3.0
+  (#63), v0.2.0 (#44) and v0.1.0 (#25); the per-car choice for the
+  roadworthiness test (#59); engines (#49); licence-free cars (#37).
+- **Next, maintainer**: the tests above and #57; then the decisions;
+  then present Revizo to testers with [the launch plan](LAUNCH.md).
+- **Next, agents**: wait for the maintainer's answers; then v0.4.0
+  (milestone `v0.4.0`: reminders #13, and whatever the answers bring).
 
 ## Statuses
 
@@ -87,14 +89,14 @@ Released on 2026-12-18 ([v0.2.0](https://github.com/FlorianRuen/Revizo/releases/
 
 | Item | Status | Spec | Issue | PR |
 | --- | --- | --- | --- | --- |
-| Shorter add buttons on a car's page | `done` | – (0012, Decisions) | #51 | #52 |
-| Fix: garage search; the garage chosen from a list | `done` | [0011](specs/0011-garage-suggestions.md) | #47 | #56 |
-| See a car online: HistoVec and L'argus | `done` | [0013](specs/0013-car-lookup-links.md) ([ADR 0010](adr/0010-car-lookup-links.md)) | #50 | #58 |
-| Roadworthiness test due date | `done` | [0014](specs/0014-roadworthiness-due-date.md) | #54 | #60 |
-| Model generations, with their years | `done` | [0015](specs/0015-generations-and-engines.md) | #48 | #61 |
+| Shorter add buttons on a car's page | `done`, released in v0.3.0 | – (0012, Decisions) | #51 | #52 |
+| Fix: garage search; the garage chosen from a list | `done`, released in v0.3.0 | [0011](specs/0011-garage-suggestions.md) | #47 | #56 |
+| See a car online: HistoVec and L'argus | `done`, released in v0.3.0 | [0013](specs/0013-car-lookup-links.md) ([ADR 0010](adr/0010-car-lookup-links.md)) | #50 | #58 |
+| Roadworthiness test due date | `done`, released in v0.3.0 | [0014](specs/0014-roadworthiness-due-date.md) | #54 | #60 |
+| Model generations, with their years | `done`, released in v0.3.0 | [0015](specs/0015-generations-and-engines.md) | #48 | #61 |
 | Engines from a list | `blocked`: ADEME's data does not fit, see spec 0015 | [0015](specs/0015-generations-and-engines.md) | #49 | – |
-| Fix: lists hidden under the navigation bar | `done` | – | #46 | #55 |
-| See a car online: HistoVec and L'argus | `ready` | [0013](specs/0013-car-lookup-links.md) ([ADR 0010](adr/0010-car-lookup-links.md)) | #50 | – |
+| Fix: lists hidden under the navigation bar | `done`, released in v0.3.0 | – | #46 | #55 |
+| Release v0.3.0 | `done`, released in v0.3.0 | 0002 | – | #62, #64 |
 
 ## Later
 
