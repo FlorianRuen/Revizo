@@ -1,6 +1,6 @@
 # 0010. Part brands chosen from a list, or Other
 
-- Status: Draft
+- Status: Accepted
 - Roadmap: v0.2.0, "Part brands from a list" (#31)
 - ADRs: [0003](../adr/0003-data-model.md) (part references)
 - Specs: [0007](0007-part-references.md) (part editor)
@@ -24,7 +24,6 @@ correctly (spec 0007 sorts them by brand).
 - Checking that a reference exists for a brand, or looking up references
   online.
 - Logos of the brands.
-- Car makers' own parts ("pièce d'origine"): see Q2.
 
 ## Behaviour
 
@@ -39,6 +38,8 @@ correctly (spec 0007 sorts them by brand).
      parts, any car, not in the list, alphabetical;
   3. **All brands**: the others, alphabetical;
   4. **Other**, last.
+  Above the groups, when the car has a make, one line
+  "Renault (original part)" (R6).
   Typing filters every group as in spec 0009, R2 (case, accents, spaces
   and dashes do not count). An empty group is not shown.
 - **R3.** **Other** opens a text field, "Brand", 40 characters at most,
@@ -48,7 +49,10 @@ correctly (spec 0007 sorts them by brand).
   accents, spaces and dashes are ignored ("mann filter"), the listed
   name is stored ("Mann-Filter").
 - **R5.** Changing the part's type does not change the brand.
-- **R6.** A part with a brand typed in v0.1.0 keeps it as it is, shown
+- **R6.** The line "{make} (original part)" stores the car's make as
+  the brand: "Renault" for a Clio with make Renault. It is a brand like
+  any other afterwards. A car without a make has no such line.
+- **R7.** A part with a brand typed in v0.1.0 keeps it as it is, shown
   everywhere; it appears in **Already used** unless it matches a listed
   brand (R4's rule).
 
@@ -97,6 +101,7 @@ sheet: search field, the groups of R2, Other.
 | `brandsUsed` | Already used | Déjà utilisées |
 | `brandsAll` | All brands | Toutes les marques |
 | `brandOther` | Other | Autre |
+| `brandOriginal` | {make} (original part) | {make} (pièce d’origine) |
 | `searchBrand` | Search a brand | Rechercher une marque |
 | `noBrandMatches` | No brand matches | Aucune marque ne correspond |
 | `errorBrandEmpty` | Type the brand. | Saisissez la marque. |
@@ -112,7 +117,7 @@ longer used and is removed.
   brand is one tap away.
 - A brand of 40 characters: one line with an ellipsis in the part tile;
   whole on the part screen.
-- A backup from v0.1.0: R6.
+- A backup from v0.1.0: R7.
 
 ## Acceptance criteria
 
@@ -126,22 +131,22 @@ longer used and is removed.
 - [ ] **AC5.** Every brand of the Data section is in the list once, and
       every part type except Other has at least one brand (a
       `revizo_core` test).
-- [ ] **AC6.** The screenshots of the part editor are updated.
+- [ ] **AC6.** For a Clio of make Renault, "Renault (original part)"
+      stores "Renault"; a car without a make has no such line (R6).
+- [ ] **AC7.** The screenshots of the part editor are updated.
 
 ## Open questions
 
-- **Q1.** **Already used (R2)**: suggest the brands typed with Other
-  before (recommended: a local garage's brand is typed once), or show
-  only the list and Other?
-- **Q2.** **Car makers' parts**: add an entry "Car maker (original
-  part)" that stores the car's make, for example "Renault" for a Clio
-  (recommended: dealers sell many parts under the car's brand), or leave
-  it to Other?
+None.
 
 ## Decisions
 
 - 2026-12-18 (maintainer, #31): a list of the best-known brands, with
   **Other** to type one.
+- 2026-12-18 (maintainer, #34), Q1: the brands typed with Other come
+  back under **Already used** (R2).
+- 2026-12-18 (maintainer, #34), Q2: a line for the car maker's original
+  part (R6).
 
 ## Implementation notes
 

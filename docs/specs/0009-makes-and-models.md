@@ -1,6 +1,6 @@
 # 0009. Make and model chosen from a list
 
-- Status: Draft
+- Status: Accepted
 - Roadmap: v0.2.0, "Make and model from a list" (#30)
 - ADRs: [0003](../adr/0003-data-model.md) (vehicles)
 - Specs: [0004](0004-intro-and-quick-start.md) (quick start), [0005](0005-vehicles.md) (vehicle editor)
@@ -140,21 +140,17 @@ No result: "No make matches" or "No model matches".
 
 ## Open questions
 
-- **Q1.** **Cars from v0.1.0 (R7)**: keep a make or model typed by hand
-  until the person chooses one from the list (recommended: nothing is
-  lost, nothing to do), or ask them to choose one when they next edit
-  the car?
-- **Q2.** **Which makes and years (R6)**: makes sold since 1990, as
-  listed in Data (recommended: covers the cars still on the road), or
-  also older and rarer makes (Simca, Talbot, Austin, Trabant) for
-  collectors?
-- **Q3.** **A missing make (R8)**: link to a feature request on GitHub
-  (recommended: the list grows with each release), or nothing, the
-  person leaves the field empty?
+None.
 
 ## Decisions
 
 - 2026-12-18 (maintainer, #30): a list, no free text.
+- 2026-12-18 (maintainer, #34), Q1: no special treatment for the cars
+  of v0.1.0 beyond R7, since the maintainer resets his test data.
+- 2026-12-18 (maintainer, #34), Q2: makes sold since 1990, as listed in
+  Data.
+- 2026-12-18 (maintainer, #34), Q3: "Make or model missing?" links to a
+  feature request (R8).
 
 ## Implementation notes
 

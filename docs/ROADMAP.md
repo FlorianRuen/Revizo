@@ -11,15 +11,11 @@ changes it, as it will be once the pull request is merged.
   open, Mister Auto answers 404; their feedback is v0.2.0 below. Every
   decision of v0.1.0 is the agent's, to review (#25).
 - **Next, maintainer**:
-  1. Answer the open questions of specs 0009, 0010 and 0012 in their
-     pull request, and merge it.
-  2. Send, in #26, the search address of Mister Auto, Piecesauto24 and
-     Carter-Cash, read from the phone's address bar after a search.
-  3. Review the agent's decisions (#25).
-- **Next, agents**: the shop list (#26) once the addresses are known
-  (Amazon and eBay removed, a new ADR supersedes ADR 0006's list); then
-  specs 0011, 0009, 0010 and 0012, one pull request each, as they become
-  `ready`.
+  1. Answer the open questions of spec 0012 (the car screen as a
+     dashboard, the favourite car) in #34, then merge it.
+  2. Review the agent's decisions (#25).
+- **Next, agents**: merge the shop fix (#35) once green; then build specs
+  0011, 0009 and 0010, one pull request each; spec 0012 once `Accepted`.
 
 ## Statuses
 
@@ -60,10 +56,10 @@ Rules:
 
 | Item | Status | Spec | Issue | PR |
 | --- | --- | --- | --- | --- |
-| Shops: car-parts specialists only, fix Mister Auto | `blocked`: waiting for the search addresses | – (new ADR) | #26 | – |
+| Shops: car-parts specialists only, fix Mister Auto | `in progress` | – ([ADR 0009](adr/0009-shop-list.md)) | #26 | #35 |
 | Garage suggestions | `ready` once the spec PR is merged | [0011](specs/0011-garage-suggestions.md) | #32 | – |
-| Make and model from a list | `spec draft` | [0009](specs/0009-makes-and-models.md) | #30 | – |
-| Part brands from a list | `spec draft` | [0010](specs/0010-part-brands.md) | #31 | – |
+| Make and model from a list | `ready` once the spec PR is merged | [0009](specs/0009-makes-and-models.md) | #30 | – |
+| Part brands from a list | `ready` once the spec PR is merged | [0010](specs/0010-part-brands.md) | #31 | – |
 | Redesign the car screen | `spec draft` | [0012](specs/0012-car-screen.md) | #33 | – |
 
 ## Later
