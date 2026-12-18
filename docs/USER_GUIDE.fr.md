@@ -121,6 +121,7 @@ Touchez une voiture pour ouvrir sa page, un seul écran qui défile :
   de première immatriculation ; une voiture de plus de 4 ans sans contrôle
   noté demande le dernier ;
 - **Ajouter un entretien** et **Ajouter une pièce** ;
+- **+ Entretien** et **+ Pièce**, pour en ajouter un ou une ;
 - **Kilométrage** : un graphique du kilométrage à chaque entretien, sur
   **1 an**, **3 ans** ou **Tout**. Touchez un point pour lire sa date et
   son kilométrage. Il faut deux entretiens dans la période ;
@@ -152,7 +153,7 @@ confirmation.
 
 ## Noter un entretien
 
-Sur la page d'une voiture, touchez **Ajouter un entretien** :
+Sur la page d'une voiture, touchez **+ Entretien** :
 
 - **Date** : aujourd'hui par défaut.
 - **Kilométrage** : celui de la voiture par défaut.

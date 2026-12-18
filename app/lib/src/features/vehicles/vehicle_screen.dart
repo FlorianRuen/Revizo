@@ -294,17 +294,49 @@ class _Actions extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final maintenance = FilledButton.icon(
+    // "+ Maintenance", "+ Part": the icon says "add" (#51). Screen
+    // readers and the tooltip keep the whole action.
+    Widget button({
+      required Key key,
+      required bool filled,
+      required String label,
+      required String action,
+      required VoidCallback onPressed,
+    }) {
+      final text = Text(label, semanticsLabel: action);
+      const icon = Icon(Icons.add);
+      return Tooltip(
+        message: action,
+        excludeFromSemantics: true,
+        child: filled
+            ? FilledButton.icon(
+                key: key,
+                onPressed: onPressed,
+                icon: icon,
+                label: text,
+              )
+            : FilledButton.tonalIcon(
+                key: key,
+                onPressed: onPressed,
+                icon: icon,
+                label: text,
+              ),
+      );
+    }
+
+    final maintenance = button(
       key: const Key('addMaintenance'),
+      filled: true,
+      label: l10n.carActionMaintenance,
+      action: l10n.addMaintenance,
       onPressed: () => context.push(Routes.newEntry(vehicle.id)),
-      icon: const Icon(Icons.add),
-      label: Text(l10n.addMaintenance),
     );
-    final part = FilledButton.tonalIcon(
+    final part = button(
       key: const Key('addPart'),
+      filled: false,
+      label: l10n.carActionPart,
+      action: l10n.addPart,
       onPressed: () => context.push(Routes.newPart(vehicle.id)),
-      icon: const Icon(Icons.add),
-      label: Text(l10n.addPart),
     );
     return Padding(
       padding: const EdgeInsets.fromLTRB(
