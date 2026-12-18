@@ -9,6 +9,7 @@ import '../../data/providers.dart';
 import '../../formatting/formats.dart';
 import '../../theme/tokens.dart';
 import '../../widgets/common.dart';
+import 'garage_name_field.dart';
 
 /// Adds a maintenance to a car, or edits one (spec 0006). Give
 /// [vehicleId] to add, [entryId] to edit.
@@ -277,14 +278,10 @@ class _EntryEditorState extends ConsumerState<EntryEditor> {
                 ),
                 if (_performer == Performer.garage) ...[
                   const SizedBox(height: Space.m),
-                  TextFormField(
-                    key: const Key('entryGarage'),
+                  GarageNameField(
                     controller: _garage,
-                    textCapitalization: TextCapitalization.words,
-                    decoration: InputDecoration(
-                      labelText: l10n.fieldGarageName,
-                      helperText: l10n.optional,
-                    ),
+                    entries:
+                        ref.watch(garageProvider).value?.entries ?? const [],
                   ),
                 ],
                 const SizedBox(height: Space.m),

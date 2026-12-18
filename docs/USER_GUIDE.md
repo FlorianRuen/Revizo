@@ -105,7 +105,11 @@ On a car's **History** tab, tap **Add a maintenance**:
   remove one.
 - **What was done**: free text, required if you chose no operation.
 - **Cost**, in euros, optional: `89` or `89,90`.
-- **Done by**: **Garage**, with its name if you want, or **Myself**.
+- **Done by**: **Garage**, with its name if you want, or **Myself**. The
+  name field suggests the garages you used before, most recent first, then
+  the national chains (Feu Vert, Midas, Norauto…). Type `nor` to find
+  Norauto, then add the town if you like: "Norauto Cesson". Any other name
+  can be typed.
 - **Notes**.
 
 Example: the Clio is at 80,000 km. You log an oil change and an oil filter

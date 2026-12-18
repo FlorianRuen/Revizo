@@ -1,6 +1,6 @@
 # 0011. Garage names suggested: the ones used before, then the chains
 
-- Status: Accepted
+- Status: Implemented
 - Roadmap: v0.2.0, "Garage suggestions" (#32)
 - ADRs: [0003](../adr/0003-data-model.md) (maintenance entries)
 - Specs: [0006](0006-maintenance.md) (maintenance editor)
@@ -65,7 +65,7 @@ used are computed from the entries, never stored. The chains are code in
 `revizo_core` (a constant). First version:
 
 AD, Bosch Car Service, Carglass, Carter-Cash, Euromaster, Eurorepar,
-Feu Vert, First Stop, Midas, Motrio, Norauto, Point S, Profil+, Roady,
+Feu Vert, First Stop, Midas, Motrio, Norauto, Point S, Profil Plus, Roady,
 Speedy, Top Garage, Vulco.
 
 ## Screens and text
@@ -109,6 +109,12 @@ details below are the agent's, to change in this pull request if needed.
 - 2026-12-18 (agent): at most 5 garages used before; the chain list of
   Data; no "dealer" entry, since a dealer is named by its town or its
   make ("Renault Rennes"), which free text already allows.
+- 2026-12-18 (agent, implementation): the chains were checked against the
+  networks listed by idgarages.com; "Profil+" is written "Profil Plus",
+  the network's name. The limit of 5 garages used before applies after
+  the filter, so typing still finds an older garage. The suggestions open
+  towards the side with the most room (above the field when the keyboard
+  leaves little room below).
 
 ## Implementation notes
 

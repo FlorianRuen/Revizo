@@ -119,6 +119,10 @@ entretien** :
   aucune opération.
 - **Coût**, en euros, facultatif : `89` ou `89,90`.
 - **Fait par** : **Garage**, avec son nom si vous voulez, ou **Moi-même**.
+  Le champ du nom propose les garages déjà utilisés, du plus récent au plus
+  ancien, puis les chaînes nationales (Feu Vert, Midas, Norauto…). Tapez
+  `nor` pour trouver Norauto, puis ajoutez la ville si vous voulez :
+  « Norauto Cesson ». Tout autre nom peut être saisi.
 - **Notes**.
 
 Exemple : la Clio est à 80 000 km. Vous notez une vidange et un filtre à

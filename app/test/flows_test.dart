@@ -116,6 +116,44 @@ void main() {
     expect(garage.entries.single.cost, Money(8990, Currency.eur));
   });
 
+  testWidgets('spec 0011: garages used before, then the chains', (
+    tester,
+  ) async {
+    final app = await pumpRevizo(
+      tester,
+      seed: (r) async {
+        await r.saveVehicle(clio());
+        await r.saveEntry(oilChange());
+      },
+    );
+    await tapIn(tester, find.text('Clio'));
+    await tapIn(tester, find.byKey(const Key('vehicleFab')));
+    await tapIn(tester, find.byKey(const Key('op-tyres')));
+    await tapIn(tester, find.byKey(const Key('entryGarage')));
+    final used = find.byKey(const Key('garageSuggestion-Garage du Centre'));
+    final chain = find.byKey(const Key('garageSuggestion-AD'));
+    expect(used, findsOneWidget);
+    expect(chain, findsOneWidget);
+    expect(
+      tester.getTopLeft(used).dy,
+      lessThan(tester.getTopLeft(chain).dy),
+      reason: 'R2: the garages used before come first',
+    );
+
+    await tester.enterText(find.byKey(const Key('entryGarage')), 'feu');
+    await settle(tester);
+    expect(used, findsNothing);
+    await tester.tap(find.byKey(const Key('garageSuggestion-Feu Vert')));
+    await settle(tester);
+    await tapIn(tester, find.byKey(const Key('saveEntry')));
+
+    final garage = await tester.runAsync(app.repository.loadGarage);
+    expect(
+      garage!.entries.map((entry) => entry.garageName),
+      containsAll(['Garage du Centre', 'Feu Vert']),
+    );
+  });
+
   testWidgets('spec 0006: a lower mileage is accepted, with a hint', (
     tester,
   ) async {
