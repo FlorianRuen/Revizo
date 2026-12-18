@@ -95,7 +95,13 @@ plaque. La roue dentée en haut ouvre les Réglages.
   tapez `corsa` pour Corsa A (1982–1993) à Corsa F (2019–), et choisissez
   la vôtre d'après son année. Changer de marque efface le modèle. La
   carrosserie (« SW », « Estate ») va dans **Version**, et la génération
-  aussi quand la liste n'en donne pas. Une marque ou un modèle manque ? **Marque ou
+  aussi quand la liste n'en donne pas. Pour une génération vendue à
+  partir de 2012 (Clio IV, 208 I, Golf VII…), **Version** est la liste
+  de ses motorisations, par énergie, d'après les données ouvertes de
+  l'ADEME : touchez « dCi 90 ch » et **Énergie** passe à Diesel.
+  **Autre** permet de saisir n'importe quelle version, **Motorisation
+  manquante ?** la demande sur GitHub, et une version saisie avant reste.
+  Une marque ou un modèle manque ? **Marque ou
   modèle manquant ?**, en bas de la liste, le demande sur GitHub.
 - **Énergie**, **Première immatriculation** et **Numéro VIN**,
   facultatifs. Un VIN compte 17 lettres et chiffres, sans I, O ni Q.

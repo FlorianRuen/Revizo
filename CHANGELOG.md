@@ -6,6 +6,8 @@ release notes and the app's "What's new" are built from this file
 
 ## Unreleased
 
+- Choose your car's engine from a list, for the generations sold from 2012 on (Clio IV, 208 I, Golf VII…): "dCi 90 ch" also fills the fuel; Other types any version
+
 ## 0.3.0 (2026-12-18)
 
 the next roadworthiness test, model generations, and a car seen online

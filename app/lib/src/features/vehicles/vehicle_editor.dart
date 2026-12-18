@@ -180,6 +180,67 @@ class _VehicleEditorState extends ConsumerState<VehicleEditor> {
     setState(() => _model.text = model);
   }
 
+  /// The engines of the chosen generation, or none (spec 0015, R8).
+  List<CarEngine> get _engines =>
+      CarMakes.named(_make.text)?.enginesOf(_model.text) ?? const [];
+
+  Future<void> _chooseEngine() async {
+    final l10n = AppLocalizations.of(context);
+    final engines = _engines;
+    final name = await showNamePicker(
+      context,
+      searchHint: l10n.searchEngine,
+      noMatch: l10n.noEngineMatches,
+      groups: (query) => [
+        for (final fuel in Fuel.values)
+          (
+            title: fuel.label(l10n),
+            names: [
+              for (final engine in engines)
+                if (engine.fuel == fuel &&
+                    NameSearch.matches(engine.name, query))
+                  engine.name,
+            ],
+          ),
+      ],
+      // R9: any version, and a way to ask for a missing one.
+      footer: (context, query, choose) => Column(
+        children: [
+          ListTile(
+            key: const Key('versionOther'),
+            leading: const Icon(Icons.edit_outlined),
+            title: Text(l10n.versionOther),
+            onTap: () async {
+              final typed = await showDialog<String>(
+                context: context,
+                builder: (context) => _OtherVersionDialog(initial: query),
+              );
+              if (typed != null) choose(typed.trim());
+            },
+          ),
+          ListTile(
+            key: const Key('missingEngine'),
+            leading: const Icon(Icons.add_comment_outlined),
+            title: Text(l10n.missingEngine),
+            onTap: () => ref.read(openLinkProvider)(
+              RevizoLinks.featureRequestTitled(
+                'Missing engine: ${_make.text} ${_model.text} ',
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+    if (name == null || !mounted) return;
+    setState(() {
+      _version.text = name;
+      // R10: the engine fills the fuel.
+      for (final engine in engines) {
+        if (engine.name == name) _fuel = engine.fuel;
+      }
+    });
+  }
+
   Future<void> _save() async {
     setState(() => _duplicate = false);
     if (!_form.currentState!.validate() || _saving) return;
@@ -337,25 +398,39 @@ class _VehicleEditorState extends ConsumerState<VehicleEditor> {
       ),
       if (!widget.welcome) ...[
         const SizedBox(height: Space.m),
-        TextFormField(
-          key: const Key('version'),
-          controller: _version,
-          decoration: InputDecoration(
-            labelText: l10n.fieldVersion,
-            hintText: l10n.versionHint,
+        // Spec 0015, R8: a generation with engines offers them in a list.
+        if (_engines.isEmpty)
+          TextFormField(
+            key: const Key('version'),
+            controller: _version,
+            decoration: InputDecoration(
+              labelText: l10n.fieldVersion,
+              hintText: l10n.versionHint,
+            ),
+          )
+        else
+          PickerField(
+            key: const Key('version'),
+            label: l10n.fieldVersion,
+            value: _version.text,
+            onTap: _chooseEngine,
+            onClear: () => setState(_version.clear),
           ),
-        ),
         const SizedBox(height: Space.m),
-        DropdownButtonFormField<Fuel?>(
-          key: const Key('fuel'),
-          initialValue: _fuel,
-          decoration: InputDecoration(labelText: l10n.fieldFuel),
-          items: [
-            DropdownMenuItem(value: null, child: Text(l10n.notSet)),
-            for (final fuel in Fuel.values)
-              DropdownMenuItem(value: fuel, child: Text(fuel.label(l10n))),
-          ],
-          onChanged: (fuel) => setState(() => _fuel = fuel),
+        // Rebuilt when an engine fills the fuel (spec 0015, R10).
+        KeyedSubtree(
+          key: ValueKey(_fuel),
+          child: DropdownButtonFormField<Fuel?>(
+            key: const Key('fuel'),
+            initialValue: _fuel,
+            decoration: InputDecoration(labelText: l10n.fieldFuel),
+            items: [
+              DropdownMenuItem(value: null, child: Text(l10n.notSet)),
+              for (final fuel in Fuel.values)
+                DropdownMenuItem(value: fuel, child: Text(fuel.label(l10n))),
+            ],
+            onChanged: (fuel) => setState(() => _fuel = fuel),
+          ),
         ),
         const SizedBox(height: Space.m),
         InputDecorator(
@@ -427,6 +502,56 @@ class _VehicleEditorState extends ConsumerState<VehicleEditor> {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// The dialog of Other in the engine list: any version (spec 0015, R9).
+class _OtherVersionDialog extends StatefulWidget {
+  const _OtherVersionDialog({required this.initial});
+
+  final String initial;
+
+  @override
+  State<_OtherVersionDialog> createState() => _OtherVersionDialogState();
+}
+
+class _OtherVersionDialogState extends State<_OtherVersionDialog> {
+  late final _text = TextEditingController(text: widget.initial.trim());
+
+  @override
+  void dispose() {
+    _text.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    void confirm() => Navigator.of(context).pop(_text.text);
+    return AlertDialog(
+      title: Text(l10n.fieldVersion),
+      content: TextField(
+        key: const Key('otherVersion'),
+        controller: _text,
+        autofocus: true,
+        decoration: InputDecoration(
+          labelText: l10n.fieldVersion,
+          hintText: l10n.versionHint,
+        ),
+        onSubmitted: (_) => confirm(),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(),
+          child: Text(l10n.cancel),
+        ),
+        TextButton(
+          key: const Key('otherVersionOk'),
+          onPressed: confirm,
+          child: Text(l10n.ok),
+        ),
+      ],
     );
   }
 }

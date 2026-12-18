@@ -7,6 +7,8 @@ construites depuis ce fichier
 
 ## Pas encore publié
 
+- Choisissez la motorisation de votre voiture dans une liste, pour les générations vendues à partir de 2012 (Clio IV, 208 I, Golf VII…) : « dCi 90 ch » remplit aussi l’énergie ; Autre permet de saisir n’importe quelle version
+
 ## 0.3.0 (2026-12-18)
 
 le prochain contrôle technique, les générations des modèles, et une voiture vue en ligne

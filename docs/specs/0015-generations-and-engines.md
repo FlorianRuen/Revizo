@@ -16,41 +16,60 @@ so most people leave **Version** empty (#49).
 ## Goals
 
 - Choose the generation of the most common models, helped by its years.
+- Choose the engine of a generation from a list, which fills the fuel.
 - Keep the cars already saved as they are.
 
 ## Non-goals
 
-- **Engines from a list (#49)**: left out, see "The engines" below.
-  **Version** stays free text.
+- Engines of the generations sold only before 2012: ADEME's files for
+  those years are Excel 97 files, which the script does not read (see
+  "The engines"). **Version** stays free text for them.
 - Generations of every family of every make: the list starts with the
   41 most common families in France and grows through requests (spec 0009,
   R8).
 
 ## The engines
 
-The source named by #49 is ADEME's open data, under Licence Ouverte (Etalab;
-v1.0 for the yearly files, v2.0 for Car Labelling), read on 2026-12-18:
+The source is ADEME's open data, under Licence Ouverte (Etalab; v1.0 for
+the yearly files, v2.0 for Car Labelling), read on 2026-12-18:
 
 - **"Émissions de CO2 et de polluants des véhicules commercialisés en
-  France"** (data.gouv.fr): one file per year from 2001 to 2015, from the
-  UTAC. Columns `lib_mrq_doss` (make), `lib_mod_doss` (model, "CLIO"),
-  `dscom` (commercial description), `energ` (fuel: `ES`, `GO`, `EL`…),
-  `puiss_max` (kW), `typ_boite_nb_rapp`. The descriptions carry the
-  engine and power, written in many ways: "CLIO dCi (90ch) eco² 90g",
-  "CLIO Energy TCe (90ch) eco²", "MEGANE Estate BusinESEnergy dCi (110ch)
-  eco2", "208 5P. 1.6 e_Hdi FAP BVM5 BLUE LION".
-- **"ADEME - Car Labelling"**: only the cars on sale today. Its
-  "Description Commerciale" has no engine name: "CLIO (101ch)",
-  "208 (130ch)".
-- Nothing covers 2016 to the cars on sale today.
-- Neither names the generation: "CLIO" is a Clio II, III or IV.
+  France"**
+  ([data.gouv.fr](https://www.data.gouv.fr/datasets/emissions-de-co2-et-de-polluants-des-vehicules-commercialises-en-france)):
+  one file per year from 2001 to 2015, from the UTAC. The files of 2012
+  to 2015 are CSV; those of 2001 to 2011 are Excel 97 (`.xls`). Columns
+  used: the make (`lib_mrq`, `lib_mrq_doss` or `Marque`), the model family
+  (`lib_mod_doss`, "CLIO"), the commercial description (`dscom`), the fuel
+  (`typ_cbr`, `cod_cbr`, `energ` or `Carburant`: `ES`, `GO`, `EH`, `EE`,
+  `EL`, `ES/GP`…) and the power in kW (`puiss_max`).
+- **"ADEME - Car Labelling"**
+  ([data.gouv.fr](https://www.data.gouv.fr/datasets/ademe-car-labelling)):
+  the cars on sale today (file of 2026-12-15). Columns `Marque`, `Modèle`,
+  `Description Commerciale` ("CLIO (101ch)"), `Energie`, `Cylindrée`,
+  `Puissance maximale`.
 
-So a list of engines per generation cannot be built from them without
-guessing: the generation of each line would come from its year (wrong at
-every changeover), the names would need rewriting by hand line by line, and
-ten years would be missing. #49 stays open with this explanation. A
-hand-made list for the most common generations, growing through requests,
-is the way left; it is for the maintainer to decide.
+The descriptions carry the engine and the power, written in many ways
+("CLIO Energy dCi (90ch) eco² 90g", "208 5P. 1.6 e_Hdi FAP BVM5 BLUE
+LION"). The script `tool/bin/car_engines.dart` keeps three things and
+drops the rest (body, trim, gearbox, "eco²", "Nouvelle"):
+
+1. the displacement, "1.6", from the description, Ford's "1600", or Car
+   Labelling's column in cm³;
+2. the engine codes of a fixed list, written as makers do: dCi, TCe, HDi,
+   e-HDi, BlueHDi, PureTech, VTi, THP, TDI, TSI, CDTI, TDCi, EcoBoost,
+   MultiJet, TwinAir, 16V…;
+3. the power in ch, from "(90ch)" or the kW column (× 1.36).
+
+A gas or hybrid version says so ("1.2 16V GPL 75 ch", "1.6 Hybrid
+94 ch"). The result reads like the makers' names: "1.5 dCi 90 ch",
+"1.6 TDI 110 ch", "1.2 PureTech 82 ch". Car Labelling gives no engine
+name, so today's generations read "1.0 91 ch".
+
+The script reads files downloaded by hand and writes
+`packages/revizo_core/lib/src/car_engines.dart`, which is versioned: the
+app makes no network call for it. Run it again with newer files to update
+the list (its header says how). Today: 609 engines for 74 of the 138
+generations.
 
 ## Behaviour
 
@@ -69,6 +88,19 @@ is the way left; it is for the maintainer to decide.
   hand), as spec 0009, R7 says; opening the list shows the generations.
 - **R7.** A missing generation is asked for with the line "Make or model
   missing?" (spec 0009, R8).
+- **R8.** When the car's model is a generation with engines, **Version**
+  is a list of them, grouped by fuel, with a search: "dci 90" finds
+  "dCi 90 ch". A line of the file of year Y belongs to every generation
+  of its family sold in Y; when two were sold that year, "Nouvelle" or
+  "NEW" in the description picks the newer one, and a numeral ("CLIO
+  III") picks that one. Otherwise **Version** stays a text field.
+- **R9.** Below the list, **Other** opens a field to type any version, and
+  **Engine missing?** opens the feature request form on GitHub, titled
+  "Missing engine: Renault Clio IV ".
+- **R10.** Choosing an engine of the list fills **Fuel**; it can still be
+  changed by hand.
+- **R11.** A version saved before (typed, "1.5 dCi 90") is kept and shown
+  as it is; choosing in the list replaces it.
 
 ### Examples
 
@@ -78,6 +110,8 @@ is the way left; it is for the maintainer to decide.
   "Opel Corsa D".
 - A Clio saved with v0.2.0 as "Clio" still reads "Renault Clio"; its
   editor's list offers Clio I to Clio VI.
+- A Clio IV: tap **Version**, type `dci 90`, tap "dCi 90 ch": **Fuel**
+  becomes Diesel.
 
 ## Data
 
@@ -99,7 +133,15 @@ on a caption of the C4 page only.
 
 ## Screens and text
 
-The model list of spec 0009 shows "name (years)"; no new string.
+The model list of spec 0009 shows "name (years)". **Version**, for a
+generation with engines, is a field that opens the list (like **Model**).
+
+| Key | English | French |
+| --- | --- | --- |
+| `searchEngine` | Search an engine | Rechercher une motorisation |
+| `noEngineMatches` | No engine matches | Aucune motorisation ne correspond |
+| `versionOther` | Other | Autre |
+| `missingEngine` | Engine missing? | Motorisation manquante ? |
 
 ## Edge cases
 
@@ -109,6 +151,11 @@ The model list of spec 0009 shows "name (years)"; no new string.
   v0.1.0) is now in the list: the editor shows it, and See it online opens
   the Clio's page.
 - A restored backup: nothing changes, models are text.
+- Engines are attached by year of sale, so a version sold beside a newer
+  generation may show in both (the Golf VI cabriolet, sold until 2016,
+  shows its engines under Golf VII). **Other** covers what is missing.
+- A few ADEME lines carry a wrong fuel code ("BlueHDi" as petrol): a name
+  keeps the fuel most lines give.
 
 ## Acceptance criteria
 
@@ -119,6 +166,13 @@ The model list of spec 0009 shows "name (years)"; no new string.
 - [x] **AC3.** Choosing "308 II (2013–2021)" stores "308 II"; changing the
   make clears it (widget test).
 - [x] **AC4.** "Corsa D" opens the Corsa's pages on L'argus.
+- [x] **AC5.** The script's cleaning, fuel codes, overlap rule and sort,
+  in `tool` tests, with descriptions from the files.
+- [x] **AC6.** Every generation of the engine data is in the list, names
+  are unique within a generation (`revizo_core` test).
+- [x] **AC7.** Choosing "dCi 90 ch" for a Clio IV stores it with Diesel;
+  Other and Engine missing? work; a typed version is kept; a generation
+  without engines keeps the text field (widget tests).
 
 ## Open questions
 
@@ -140,11 +194,24 @@ and #49 (2026-12-18, agent).
 - **No "Corsa" without a generation** (agent): the family name is not
   offered next to its generations. The years make the choice easy; a car
   saved as "Corsa" keeps it (R6).
-- **#49, engines**: not built; ADEME does not name the generation, its
-  names are irregular, and 2016 onwards is missing (see "The engines").
+- **#49, Q1, source**: ADEME, cleaned by the script, then requests for
+  the gaps (Other and Engine missing?).
+- **#49, Q2, shape**: the engine with its power ("1.5 dCi 90 ch"); the
+  years are those of the generation, already chosen.
+- **#49, Q3**: the engine fills the fuel.
+- **#49, Q4**: one spec with the generations.
+- **Engines before 2012** (agent): left out rather than adding a
+  dependency to read Excel 97 files; the generations sold only before
+  2012 keep a text field.
+- First published without engines in v0.3.0 (they were wrongly judged
+  unusable); added after the release, for the next one.
 
 ## Implementation notes
 
 - `CarMake.choices`, `choicesMatching`, `generation` and `familyOf` in
   `packages/revizo_core/lib/src/car_makes.dart`.
 - `showNamePicker` takes a `label` to show "name (years)".
+- `CarMake.enginesOf`, `CarEngine`, and the generated
+  `packages/revizo_core/lib/src/car_engines.dart`.
+- `tool/lib/car_engines.dart` (the cleaning, tested) and
+  `tool/bin/car_engines.dart` (reads the files, writes the Dart file).
