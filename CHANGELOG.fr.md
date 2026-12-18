@@ -7,12 +7,18 @@ construites depuis ce fichier
 
 ## Pas encore publié
 
-- Mettez une étoile à votre voiture favorite : Revizo s’ouvre sur elle, et elle vient en premier dans le garage ; la première voiture ajoutée est la favorite
+## 0.2.0 (2026-12-18)
+
+une page par voiture avec son graphique du kilométrage, une voiture favorite, et des listes pour les marques, les pièces et les garages
+
+- Mettez une étoile à votre voiture favorite : Revizo s’ouvre sur elle, et elle vient en premier dans le garage ; votre première voiture est la favorite pour commencer
 - La page d’une voiture tient en un écran : son kilométrage, son dernier entretien, sa distance par an, un graphique du kilométrage sur 1 an, 3 ans ou tout, son historique, et deux boutons pour ajouter un entretien ou une pièce ; les pièces ont leur propre page
 - Choisissez la marque d’une pièce dans une liste, avec d’abord les marques de ce type de pièce et la pièce d’origine du constructeur ; Autre permet de saisir n’importe quelle marque
 - Choisissez la marque de votre voiture, puis son modèle, dans une liste d’environ 70 marques vendues en France et en Europe depuis 1990, avec une recherche qui ignore les accents
 - Le nom du garage propose les garages déjà utilisés, puis les chaînes nationales (Feu Vert, Midas, Norauto…) ; tout autre nom peut toujours être saisi
 - Acheter cherche uniquement chez des spécialistes de la pièce auto : Oscaro, Autodoc, Mister Auto (corrigé, il ouvrait une page d’erreur), Piecesauto24 et Carter-Cash ; Amazon et eBay disparaissent
+
+Vos voitures, leur historique et leurs pièces ne changent pas. Les marques, modèles et marques de pièces saisis en 0.1.0 restent tels quels. Si vous aviez choisi Amazon ou eBay pour Acheter, il ouvre maintenant Oscaro ; choisissez une autre boutique dans les Réglages.
 
 ## 0.1.0 (2026-12-18)
 
