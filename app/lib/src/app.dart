@@ -6,6 +6,7 @@ import '../l10n/app_localizations.dart';
 import 'routing/router.dart';
 import 'settings/app_settings.dart';
 import 'theme/app_theme.dart';
+import 'updates/updates.dart';
 
 /// Revizo's root widget.
 class RevizoApp extends ConsumerStatefulWidget {
@@ -38,6 +39,10 @@ class _RevizoAppState extends ConsumerState<RevizoApp> {
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       routerConfig: _router,
+      builder: (context, child) => UpdatePrompt(
+        onUpdate: () => _router.go(Routes.settings),
+        child: child!,
+      ),
       debugShowCheckedModeBanner: false,
     );
   }

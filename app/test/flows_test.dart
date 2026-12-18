@@ -2,10 +2,13 @@ import 'dart:typed_data';
 
 import 'dart:convert';
 
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:revizo_core/revizo_core.dart';
 import 'package:revizo_data/revizo_data.dart';
+
+import 'package:revizo/src/updates/updates.dart';
 
 import 'helpers.dart';
 
@@ -16,6 +19,9 @@ void main() {
     final app = await pumpRevizo(tester, introSeen: false);
     expect(find.text('Every car, its history'), findsOneWidget);
     await tapIn(tester, find.byKey(const Key('introSkip')));
+    // Skip goes to the last slide (spec 0004, R4).
+    expect(find.text('Free and up to date'), findsOneWidget);
+    await tapIn(tester, find.byKey(const Key('introContinue')));
     expect(find.text('Add your first car'), findsOneWidget);
 
     await tester.enterText(find.byKey(const Key('plate')), 'ab123cd');
@@ -31,9 +37,31 @@ void main() {
     expect(garage!.vehicles.single.plate.format, PlateFormat.french);
   });
 
+  testWidgets('spec 0004: the update question, in builds with the updater', (
+    tester,
+  ) async {
+    await pumpRevizo(
+      tester,
+      introSeen: false,
+      overrides: [updaterEnabledProvider.overrideWithValue(true)],
+    );
+    await tapIn(tester, find.byKey(const Key('introSkip')));
+    expect(find.byKey(const Key('introContinue')), findsNothing);
+    final notNow = tester.getSize(find.byKey(const Key('updatesNotNow')));
+    final turnOn = tester.getSize(find.byKey(const Key('updatesTurnOn')));
+    expect(notNow, turnOn);
+    await tapIn(tester, find.byKey(const Key('updatesTurnOn')));
+    expect(find.text('Add your first car'), findsOneWidget);
+    final container = ProviderScope.containerOf(
+      tester.element(find.text('Add your first car')),
+    );
+    expect(container.read(automaticUpdateChecksProvider).on, isTrue);
+  });
+
   testWidgets('spec 0004: Later opens the empty garage', (tester) async {
     await pumpRevizo(tester, introSeen: false);
     await tapIn(tester, find.byKey(const Key('introSkip')));
+    await tapIn(tester, find.byKey(const Key('introContinue')));
     await tapIn(tester, find.text('Later'));
     expect(find.text('No car yet'), findsOneWidget);
   });
@@ -174,6 +202,10 @@ void main() {
     final garage = await tester.runAsync(app.repository.loadGarage);
     expect(garage!.vehicles.single.plate.value, 'AB-123-CD');
 
+    // Restored: back to the garage (spec 0008, R4).
+    expect(find.text('Clio'), findsOneWidget);
+    await tapIn(tester, find.byTooltip('Settings'));
+    await tapIn(tester, find.text('Data and backup'));
     app.outside.toPick = Uint8List.fromList(utf8.encode('{"format":"x"}'));
     await tapIn(tester, find.byKey(const Key('restore')));
     expect(find.text('This file is not a Revizo backup.'), findsOneWidget);
@@ -184,6 +216,7 @@ void main() {
   ) async {
     final app = await pumpRevizo(tester, seed: (r) => r.saveVehicle(clio()));
     await tapIn(tester, find.byTooltip('Settings'));
+    await tapIn(tester, find.text('Data and backup'));
     await tapIn(tester, find.byKey(const Key('reset')));
     await tapIn(tester, find.text('Delete everything'));
     expect(find.text('Every car, its history'), findsOneWidget);

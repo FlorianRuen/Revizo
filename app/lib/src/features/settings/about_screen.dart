@@ -5,13 +5,8 @@ import '../../../l10n/app_localizations.dart';
 import '../../brand/revizo_mark.dart';
 import '../../links/links.dart';
 import '../../theme/tokens.dart';
+import '../../updates/updates.dart';
 import '../../widgets/common.dart';
-
-/// The version this build was made from: the release's version, or `dev`.
-const appVersion = String.fromEnvironment(
-  'REVIZO_VERSION',
-  defaultValue: 'dev',
-);
 
 /// Settings → About (spec 0008).
 class AboutScreen extends ConsumerWidget {
@@ -21,6 +16,7 @@ class AboutScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
+    final version = ref.watch(currentVersionProvider);
     Future<void> open(Uri uri) async {
       final opened = await ref.read(openLinkProvider)(uri);
       if (!opened && context.mounted) {
@@ -42,7 +38,7 @@ class AboutScreen extends ConsumerWidget {
             textAlign: TextAlign.center,
           ),
           Text(
-            l10n.aboutVersion(appVersion),
+            l10n.aboutVersion(version),
             style: theme.textTheme.bodyMedium?.copyWith(
               color: theme.colorScheme.onSurfaceVariant,
             ),
@@ -80,7 +76,7 @@ class AboutScreen extends ConsumerWidget {
                 leading: const Icon(Icons.bug_report_outlined),
                 title: Text(l10n.aboutReportBug),
                 trailing: const Icon(Icons.open_in_new),
-                onTap: () => open(RevizoLinks.bugReport),
+                onTap: () => open(RevizoLinks.bugReport(version)),
               ),
               const Divider(indent: Space.l, endIndent: Space.l),
               ListTile(

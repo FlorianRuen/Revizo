@@ -328,7 +328,7 @@ class _VehicleEditorState extends ConsumerState<VehicleEditor> {
       FilledButton(
         key: const Key('saveVehicle'),
         onPressed: _saving ? null : _save,
-        child: Text(widget.welcome ? l10n.addCar : l10n.save),
+        child: Text(l10n.save),
       ),
       if (widget.welcome) ...[
         const SizedBox(height: Space.s),

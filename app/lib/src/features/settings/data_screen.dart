@@ -3,12 +3,16 @@ import 'dart:typed_data';
 
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:revizo_data/revizo_data.dart';
 
 import '../../../l10n/app_localizations.dart';
 import '../../data/providers.dart';
+import '../../routing/router.dart';
+import '../../settings/app_settings.dart';
 import '../../theme/tokens.dart';
+import '../../updates/updates.dart';
 import '../../widgets/common.dart';
 
 /// How a backup file is saved: the system's save screen. False when the
@@ -95,7 +99,26 @@ class DataScreen extends ConsumerWidget {
     );
     if (!confirmed) return;
     await ref.read(repositoryProvider).replaceAll(backup);
-    if (context.mounted) showMessage(context, l10n.restoreDone);
+    if (!context.mounted) return;
+    showMessage(context, l10n.restoreDone);
+    context.go(Routes.garage);
+  }
+
+  /// Spec 0008, R10 and R11: the data, then every device setting; the
+  /// intro then starts as on a new install.
+  Future<void> _reset(BuildContext context, WidgetRef ref) async {
+    final l10n = AppLocalizations.of(context);
+    final confirmed = await confirmDelete(
+      context,
+      title: l10n.resetTitle,
+      body: l10n.resetBody,
+      confirm: l10n.resetConfirm,
+    );
+    if (!confirmed) return;
+    await ref.read(repositoryProvider).eraseEverything();
+    await ref.read(automaticUpdateChecksProvider.notifier).reset();
+    // Last: the intro comes back and the router leaves this screen.
+    await ref.read(appSettingsProvider.notifier).reset();
   }
 
   @override
@@ -149,6 +172,23 @@ class DataScreen extends ConsumerWidget {
                   icon: const Icon(Icons.restore),
                   label: Text(l10n.restoreAction),
                 ),
+              ),
+            ],
+          ),
+          const SizedBox(height: Space.xxl),
+          GroupCard(
+            children: [
+              ListTile(
+                key: const Key('reset'),
+                leading: Icon(
+                  Icons.delete_forever_outlined,
+                  color: theme.colorScheme.error,
+                ),
+                title: Text(
+                  l10n.settingsReset,
+                  style: TextStyle(color: theme.colorScheme.error),
+                ),
+                onTap: () => _reset(context, ref),
               ),
             ],
           ),

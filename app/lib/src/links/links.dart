@@ -18,9 +18,12 @@ final openLinkProvider = Provider<OpenLink>((ref) => _openExternally);
 /// Revizo's pages on GitHub.
 abstract final class RevizoLinks {
   static final repository = Uri.parse('https://github.com/FlorianRuen/Revizo');
-  static final bugReport = Uri.parse(
-    'https://github.com/FlorianRuen/Revizo/issues/new?template=bug_report.yml',
-  );
+
+  /// The bug report form, with [version] filled in.
+  static Uri bugReport(String version) =>
+      Uri.parse('https://github.com/FlorianRuen/Revizo/issues/new').replace(
+        queryParameters: {'template': 'bug_report.yml', 'version': version},
+      );
   static final featureRequest = Uri.parse(
     'https://github.com/FlorianRuen/Revizo/issues/new?template=feature_request.yml',
   );

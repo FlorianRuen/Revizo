@@ -72,7 +72,11 @@ class _IntroScreenState extends ConsumerState<IntroScreen> {
                   visible: !last,
                   child: TextButton(
                     key: const Key('introSkip'),
-                    onPressed: _finish,
+                    onPressed: () => _pages.animateToPage(
+                      _count - 1,
+                      duration: Motion.of(context, Motion.medium),
+                      curve: Motion.curve,
+                    ),
                     child: Text(l10n.introSkip),
                   ),
                 ),

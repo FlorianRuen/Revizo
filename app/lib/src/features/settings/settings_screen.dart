@@ -4,10 +4,10 @@ import 'package:material_ui/material_ui.dart';
 import 'package:revizo_core/revizo_core.dart';
 
 import '../../../l10n/app_localizations.dart';
-import '../../data/providers.dart';
 import '../../routing/router.dart';
 import '../../settings/app_settings.dart';
 import '../../theme/tokens.dart';
+import '../../updates/updates.dart';
 import '../../widgets/common.dart';
 
 /// Settings (spec 0008).
@@ -16,23 +16,6 @@ class SettingsScreen extends ConsumerWidget {
 
   /// The languages Revizo is translated into, by code.
   static const languages = {'en': 'English', 'fr': 'Français'};
-
-  Future<void> _reset(BuildContext context, WidgetRef ref) async {
-    final l10n = AppLocalizations.of(context);
-    final confirmed = await confirmDelete(
-      context,
-      title: l10n.resetTitle,
-      body: l10n.resetBody,
-      confirm: l10n.resetConfirm,
-    );
-    if (!confirmed) return;
-    await ref.read(repositoryProvider).eraseEverything();
-    for (final reset in ref.read(resetHooksProvider)) {
-      await reset(ref);
-    }
-    // Last: the intro comes back and the router leaves this screen.
-    await ref.read(appSettingsProvider.notifier).reset();
-  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -124,7 +107,13 @@ class SettingsScreen extends ConsumerWidget {
               ),
             ],
           ),
-          ...ref.watch(settingsExtraSectionsProvider),
+          if (ref.watch(updaterEnabledProvider)) ...[
+            SectionLabel(l10n.updateTitle),
+            const Padding(
+              padding: EdgeInsets.symmetric(horizontal: Space.screen),
+              child: UpdateTile(),
+            ),
+          ],
           SectionLabel(l10n.sectionData),
           GroupCard(
             children: [
@@ -139,21 +128,11 @@ class SettingsScreen extends ConsumerWidget {
               ListTile(
                 leading: const Icon(Icons.info_outline),
                 title: Text(l10n.settingsAbout),
+                subtitle: Text(
+                  l10n.aboutVersion(ref.watch(currentVersionProvider)),
+                ),
                 trailing: const Icon(Icons.chevron_right),
                 onTap: () => context.push(Routes.about),
-              ),
-              const Divider(indent: Space.l, endIndent: Space.l),
-              ListTile(
-                key: const Key('reset'),
-                leading: Icon(
-                  Icons.delete_forever_outlined,
-                  color: theme.colorScheme.error,
-                ),
-                title: Text(
-                  l10n.settingsReset,
-                  style: TextStyle(color: theme.colorScheme.error),
-                ),
-                onTap: () => _reset(context, ref),
               ),
             ],
           ),
@@ -162,13 +141,3 @@ class SettingsScreen extends ConsumerWidget {
     );
   }
 }
-
-/// Sections added to Settings by other features (the updater), between
-/// App and Your data.
-final settingsExtraSectionsProvider = Provider<List<Widget>>((ref) => const []);
-
-/// What Reset everything also erases, besides the garage and the app
-/// settings (the updater's answer).
-final resetHooksProvider = Provider<List<Future<void> Function(WidgetRef)>>(
-  (ref) => const [],
-);
