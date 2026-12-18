@@ -5,6 +5,28 @@ with the roadmap's "Now" section when resuming. One entry per session; the
 state of the project itself is in the roadmap, the issues and the pull
 requests.
 
+## 2026-12-18: v0.2.0, built by an agent
+
+Brief: implement specs 0011, 0009, 0010 and 0012 in that order, one pull
+request per step; bring the README to Envelo's level; release v0.2.0 with
+a signed tag; record it. The maintainer was away: the agent decided what
+the specs left open and listed it in #44.
+
+- Shops fixed with ADR 0009 (#35); garage suggestions (#36); makes and
+  models (#38); part brands (#39); the car's page (#40) and the favourite
+  car (#41); README, README.fr and LAUNCH.md (#42); release notes (#43).
+- Lists checked by agents against makers' sites, Wikipedia, L'argus,
+  Oscaro and idgarages.com; each PR says how.
+- After the update from 0.1.0, the first car becomes the favourite, as
+  the maintainer asked; recorded in spec 0012.
+- Repository description and topics updated with `gh repo edit` (allowed
+  by the brief).
+- v0.2.0 tagged (signed, annotated) on #43's merge; the Release workflow
+  passed; the arm64 APK's checksum is right and its certificate is
+  v0.1.0's (SHA-256 `a77c84d9…b476d0`).
+- Left: phone tests and the decisions to review (roadmap "Now"), #25 moved
+  to v0.3.0, #37 and #44 open.
+
 ## 2026-12-17 (night): v0.1.0, built by an agent
 
 Brief: build and publish Revizo v0.1.0 overnight, alone, on the model of

@@ -5,15 +5,35 @@
 _Last updated: 2026-12-18._ Update this section in every pull request that
 changes it, as it will be once the pull request is merged.
 
-- **State**: v0.1.0 is released
-  ([GitHub release](https://github.com/FlorianRuen/Revizo/releases/tag/v0.1.0)).
-  The maintainer tested it on a phone (2026-12-18): Oscaro and Autodoc
-  open, Mister Auto answers 404; their feedback is v0.2.0 below. Every
-  decision of v0.1.0 is the agent's, to review (#25).
-- **Next, maintainer**: merge the specs (#34); review the agent's
-  decisions (#25).
-- **Next, agents**: the release of v0.2.0. Then the maintainer presents
-  Revizo to testers, with [the launch plan](LAUNCH.md).
+- **State**: v0.2.0 is released
+  ([GitHub release](https://github.com/FlorianRuen/Revizo/releases/tag/v0.2.0)),
+  signed with the same key as v0.1.0. It ships the feedback of the first
+  tests: shops, garage suggestions, makes and models, part brands, the
+  car's page and the favourite car. The README is at Envelo's level, and
+  [the launch plan](LAUNCH.md) is ready.
+- **To test on a phone** (maintainer): update from 0.1.0 through the
+  in-app updater, or install `revizo-0.2.0-arm64-v8a.apk`, then check:
+  - the app opens on your first car, which has the filled star, and
+    Back leads to the garage;
+  - the car's page: the three figures, the mileage chart (tap and drag a
+    point, the 1 year / 3 years / All periods), the history, the Parts
+    row and page;
+  - a new maintenance: the garage name suggests yours, then the chains;
+  - a car's make and model from the list, with the search ("skoda"
+    finds Škoda);
+  - a part's brand from the list, with your maker's original part and
+    Other;
+  - Buy at Mister Auto, Piecesauto24 and Carter-Cash, chosen in
+    Settings;
+  - TalkBack on the chart, if you use it.
+- **Decisions to review** (maintainer): the agent's choices of v0.2.0
+  (#44) and of v0.1.0 (#25); licence-free cars in the list of makes
+  (#37).
+- **Next, maintainer**: the tests above; then present Revizo to testers
+  with [the launch plan](LAUNCH.md) (a social preview image to upload
+  first).
+- **Next, agents**: nothing planned for v0.3.0 yet; the answers to #44,
+  #25 and #37, and the testers' feedback, will fill it.
 
 ## Statuses
 
@@ -52,13 +72,17 @@ Rules:
 
 ## v0.2.0: feedback from the first tests
 
+Released on 2026-12-18 ([v0.2.0](https://github.com/FlorianRuen/Revizo/releases/tag/v0.2.0), #43).
+
 | Item | Status | Spec | Issue | PR |
 | --- | --- | --- | --- | --- |
-| Shops: car-parts specialists only, fix Mister Auto | `done` | – ([ADR 0009](adr/0009-shop-list.md)) | #26 | #35 |
-| Garage suggestions | `done` | [0011](specs/0011-garage-suggestions.md) | #32 | #36 |
-| Make and model from a list | `done` | [0009](specs/0009-makes-and-models.md) | #30 | #38 |
-| Part brands from a list | `done` | [0010](specs/0010-part-brands.md) | #31 | #39 |
-| Redesign the car screen | `done` | [0012](specs/0012-car-screen.md) | #33 | #40, #41 |
+| Shops: car-parts specialists only, fix Mister Auto | `done`, released in v0.2.0 | – ([ADR 0009](adr/0009-shop-list.md)) | #26 | #35 |
+| Garage suggestions | `done`, released in v0.2.0 | [0011](specs/0011-garage-suggestions.md) | #32 | #36 |
+| Make and model from a list | `done`, released in v0.2.0 | [0009](specs/0009-makes-and-models.md) | #30 | #38 |
+| Part brands from a list | `done`, released in v0.2.0 | [0010](specs/0010-part-brands.md) | #31 | #39 |
+| Redesign the car screen | `done`, released in v0.2.0 | [0012](specs/0012-car-screen.md) | #33 | #40, #41 |
+| README and launch plan | `done`, released in v0.2.0 | – | – | #42 |
+| Release v0.2.0 | `done`, released in v0.2.0 | 0002 | – | #43, #45 |
 
 ## Later
 
