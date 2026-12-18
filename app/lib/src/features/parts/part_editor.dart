@@ -9,6 +9,7 @@ import '../../data/providers.dart';
 import '../../formatting/formats.dart';
 import '../../theme/tokens.dart';
 import '../../widgets/common.dart';
+import '../../widgets/name_picker.dart';
 
 /// Adds a part reference to a car, or edits one (spec 0007). [entryId]
 /// pre-fills "Fitted during" when adding from a maintenance.
@@ -57,6 +58,60 @@ class _PartEditorState extends ConsumerState<PartEditor> {
       _type = entry?.operations.where((item) => item.isPart).firstOrNull;
     }
   }
+
+  Future<void> _chooseBrand() async {
+    final l10n = AppLocalizations.of(context);
+    final garage = ref.read(garageProvider).value;
+    final make = garage?.vehicle(_vehicleId ?? '')?.make ?? '';
+    final parts = garage?.parts ?? const <PartReference>[];
+    final brand = await showNamePicker(
+      context,
+      searchHint: l10n.searchBrand,
+      noMatch: l10n.noBrandMatches,
+      groups: (query) {
+        final groups = PartBrands.groups(
+          type: _type,
+          parts: parts,
+          query: query,
+        );
+        return [
+          (title: l10n.brandsForPart, names: groups.forPart),
+          (title: l10n.brandsUsed, names: groups.usedBefore),
+          (title: l10n.brandsAll, names: groups.others),
+        ];
+      },
+      // R6: the car maker's own part.
+      header: (context, query, choose) =>
+          make.isEmpty || !NameSearch.matches(make, query)
+          ? null
+          : ListTile(
+              key: const Key('brandOriginal'),
+              leading: const Icon(Icons.verified_outlined),
+              title: Text(l10n.brandOriginal(make)),
+              onTap: () => choose(make),
+            ),
+      // R3: a brand that is not listed.
+      footer: (context, query, choose) => ListTile(
+        key: const Key('brandOther'),
+        leading: const Icon(Icons.edit_outlined),
+        title: Text(l10n.brandOther),
+        onTap: () async {
+          final typed = await _typeBrand(context, query);
+          if (typed != null) choose(typed);
+        },
+      ),
+    );
+    if (brand == null || !mounted) return;
+    setState(() => _brand.text = brand);
+  }
+
+  /// The dialog of Other: a brand of 40 characters at most (R3), stored
+  /// as the listed name when it reads as one (R4).
+  Future<String?> _typeBrand(BuildContext context, String initial) =>
+      showDialog<String>(
+        context: context,
+        builder: (context) => _OtherBrandDialog(initial: initial),
+      );
 
   @override
   void dispose() {
@@ -143,15 +198,12 @@ class _PartEditorState extends ConsumerState<PartEditor> {
                       (value ?? '').trim().isEmpty ? l10n.errorReference : null,
                 ),
                 const SizedBox(height: Space.m),
-                TextFormField(
+                PickerField(
                   key: const Key('partBrand'),
-                  controller: _brand,
-                  textCapitalization: TextCapitalization.words,
-                  decoration: InputDecoration(
-                    labelText: l10n.fieldBrand,
-                    hintText: l10n.brandHint,
-                    helperText: l10n.optional,
-                  ),
+                  label: l10n.fieldBrand,
+                  value: _brand.text,
+                  onTap: _chooseBrand,
+                  onClear: () => setState(_brand.clear),
                 ),
                 const SizedBox(height: Space.m),
                 TextFormField(
@@ -199,6 +251,68 @@ class _PartEditorState extends ConsumerState<PartEditor> {
           ),
         ),
       ),
+    );
+  }
+}
+
+class _OtherBrandDialog extends StatefulWidget {
+  const _OtherBrandDialog({required this.initial});
+
+  final String initial;
+
+  @override
+  State<_OtherBrandDialog> createState() => _OtherBrandDialogState();
+}
+
+class _OtherBrandDialogState extends State<_OtherBrandDialog> {
+  late final _text = TextEditingController(text: widget.initial);
+  bool _showError = false;
+
+  @override
+  void dispose() {
+    _text.dispose();
+    super.dispose();
+  }
+
+  void _confirm() {
+    if (_text.text.trim().isEmpty) {
+      setState(() => _showError = true);
+      return;
+    }
+    Navigator.of(context).pop(PartBrands.normalize(_text.text));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return AlertDialog(
+      title: Text(l10n.fieldBrand),
+      content: TextField(
+        key: const Key('otherBrand'),
+        controller: _text,
+        autofocus: true,
+        maxLength: 40,
+        textCapitalization: TextCapitalization.words,
+        decoration: InputDecoration(
+          labelText: l10n.fieldBrand,
+          errorText: _showError ? l10n.errorBrandEmpty : null,
+        ),
+        onChanged: (_) {
+          if (_showError) setState(() => _showError = false);
+        },
+        onSubmitted: (_) => _confirm(),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(),
+          child: Text(l10n.cancel),
+        ),
+        TextButton(
+          key: const Key('otherBrandOk'),
+          onPressed: _confirm,
+          child: Text(l10n.ok),
+        ),
+      ],
     );
   }
 }

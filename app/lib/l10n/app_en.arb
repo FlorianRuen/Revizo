@@ -509,10 +509,6 @@
   "@fieldBrand": {
     "description": "Field label: brand of the part."
   },
-  "brandHint": "Bosch, Mahle, Valeo…",
-  "@brandHint": {
-    "description": "Hint."
-  },
   "fieldReference": "Reference",
   "@fieldReference": {
     "description": "Field label."
@@ -987,5 +983,47 @@
   "missingMakeOrModel": "Make or model missing?",
   "@missingMakeOrModel": {
     "description": "Line at the bottom of the lists of makes and models; opens a feature request on GitHub."
+  },
+  "brandsForPart": "For this part",
+  "@brandsForPart": {
+    "description": "Heading of the brands that make the part’s type, in the list of brands."
+  },
+  "brandsUsed": "Already used",
+  "@brandsUsed": {
+    "description": "Heading of the brands typed before with Other, in the list of brands."
+  },
+  "brandsAll": "All brands",
+  "@brandsAll": {
+    "description": "Heading of the other brands, in the list of brands."
+  },
+  "brandOther": "Other",
+  "@brandOther": {
+    "description": "Last line of the list of brands: type a brand that is not listed."
+  },
+  "searchBrand": "Search a brand",
+  "@searchBrand": {
+    "description": "Hint of the search field in the list of brands."
+  },
+  "noBrandMatches": "No brand matches",
+  "@noBrandMatches": {
+    "description": "Shown when the search finds no brand."
+  },
+  "errorBrandEmpty": "Type the brand.",
+  "@errorBrandEmpty": {
+    "description": "Error when Other is confirmed with an empty brand."
+  },
+  "ok": "OK",
+  "@ok": {
+    "description": "Confirms a short dialog."
+  },
+  "brandOriginal": "{make} (original part)",
+  "@brandOriginal": {
+    "description": "Line at the top of the list of brands: the car maker's own part. Stores the make.",
+    "placeholders": {
+      "make": {
+        "type": "String",
+        "example": "Renault"
+      }
+    }
   }
 }

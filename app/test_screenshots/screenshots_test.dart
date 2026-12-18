@@ -135,6 +135,16 @@ List<Shot> shots() => [
     go: (screen) => screen.go(Routes.part(oilFilterPartId)),
   ),
   (
+    name: 'part-brand-picker',
+    withGarage: true,
+    intro: false,
+    go: (screen) async {
+      await screen.go(Routes.editPart(oilFilterPartId));
+      await screen.tester.tap(find.byKey(const Key('partBrand')));
+      await screen.settle();
+    },
+  ),
+  (
     name: 'settings',
     withGarage: true,
     intro: false,

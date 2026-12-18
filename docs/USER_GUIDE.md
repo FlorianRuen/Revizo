@@ -140,7 +140,10 @@ oil filter, brake pads, tyres… **Add a part** asks for:
 
 - the **type**;
 - the **brand** ("Purflux") and the **reference** ("LS 973"), as written
-  on the box or the invoice;
+  on the box or the invoice. The brand is chosen from a list: the brands
+  that make this type of part come first, then the ones you typed before,
+  then all the others. "Renault (original part)" stores your car's make.
+  **Other**, at the bottom, lets you type a brand that is not listed;
 - **notes**: "from 03/2019", the VIN range, front or rear;
 - **Fitted during**: the maintenance where it was fitted, if you want.
 
