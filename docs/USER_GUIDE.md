@@ -110,7 +110,6 @@ Tap a car to open its page, one screen that scrolls:
   re-inspection logged within 2 months of a test does not move the date.
   With no date to count from, Details asks for the first registration
   date; a car over 4 years old with no test logged asks for its last test;
-- **Add a maintenance** and **Add a part**;
 - **+ Maintenance** and **+ Part**, to add one;
 - **Mileage**: a chart of the mileage at each maintenance, over **1
   year**, **3 years** or **All**. Tap a point to read its date and

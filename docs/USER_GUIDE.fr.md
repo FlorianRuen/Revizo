@@ -120,7 +120,6 @@ Touchez une voiture pour ouvrir sa page, un seul écran qui défile :
   déplace pas la date. Sans date de départ, les Détails demandent la date
   de première immatriculation ; une voiture de plus de 4 ans sans contrôle
   noté demande le dernier ;
-- **Ajouter un entretien** et **Ajouter une pièce** ;
 - **+ Entretien** et **+ Pièce**, pour en ajouter un ou une ;
 - **Kilométrage** : un graphique du kilométrage à chaque entretien, sur
   **1 an**, **3 ans** ou **Tout**. Touchez un point pour lire sa date et
