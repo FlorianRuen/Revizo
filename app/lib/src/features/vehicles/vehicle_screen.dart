@@ -17,6 +17,7 @@ import '../../widgets/plate_badge.dart';
 import '../garage/garage_screen.dart';
 import '../maintenance/entry_tile.dart';
 import '../parts/part_tile.dart';
+import 'car_lookup_sheet.dart';
 import 'mileage_chart.dart';
 
 /// A car's dashboard: its figures, how its mileage grew, its history
@@ -428,16 +429,25 @@ class _Details extends StatelessWidget {
           child: DetailRow(label: l10n.fieldVin, value: vehicle.vin),
         ),
     ];
-    if (details.isEmpty) return const SizedBox.shrink();
+    // R1 of spec 0013: the card always shows, ending with See it online.
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         SectionLabel(l10n.vehicleDetails),
         GroupCard(
           children: [
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: Space.s),
-              child: Column(children: details),
+            if (details.isNotEmpty)
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: Space.s),
+                child: Column(children: details),
+              ),
+            ListTile(
+              key: const Key('lookupOnline'),
+              leading: const Icon(Icons.travel_explore),
+              title: Text(l10n.lookupTitle),
+              subtitle: Text(l10n.lookupSites),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => showCarLookup(context, vehicle),
             ),
           ],
         ),

@@ -249,5 +249,16 @@
   "garagesUsed": "Déjà utilisés",
   "garageChains": "Enseignes",
   "garageOther": "Autre",
-  "errorGarageEmpty": "Saisissez le nom du garage."
+  "errorGarageEmpty": "Saisissez le nom du garage.",
+  "lookupTitle": "Voir en ligne",
+  "lookupSites": "HistoVec, L'argus",
+  "lookupHistovec": "HistoVec",
+  "lookupHistovecDetail": "Historique et contrôles techniques, avec votre carte grise",
+  "lookupArgusSheet": "L'argus : fiche technique",
+  "lookupArgusSheetDetail": "Motorisations et caractéristiques de votre {car}",
+  "lookupArgusSheetAny": "Motorisations et caractéristiques",
+  "lookupArgusPrice": "L'argus : cote",
+  "lookupArgusPriceDetail": "Valeur de votre {car}",
+  "lookupArgusPriceAny": "Cotes des voitures",
+  "lookupNotice": "S'ouvre dans votre navigateur. Ces sites ne reçoivent que la marque et le modèle, jamais votre plaque, et Revizo ne gagne rien."
 }

@@ -106,7 +106,15 @@ Tap a car to open its page, one screen that scrolls:
 - the **History**, grouped by year;
 - **Parts**, with the number of references, which opens the car's parts;
 - **Details**: fuel, first registration and VIN. A long press on the VIN
-  copies it.
+  copies it. **See it online** opens, in your browser:
+  - **HistoVec**, the government's service where the owner gets the car's
+    history and its roadworthiness tests, with the registration
+    certificate;
+  - **L'argus**: the technical sheet (engines, specifications) or the
+    price guide of the car's make and model.
+
+  These sites receive only the make and model, never your plate, and
+  Revizo earns nothing.
 
 The car's mileage is the one of its latest maintenance, or the one typed
 in the car's details. **Edit** changes its details.

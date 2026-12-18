@@ -201,6 +201,11 @@ void main() {
     expect(find.byKey(const Key('mileageChart')), findsOneWidget);
 
     // AC4, R6, R8: the parts row opens the parts page.
+    await tester.scrollUntilVisible(
+      find.text('1 reference'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
     expect(find.text('1 reference'), findsOneWidget);
     await tapIn(tester, find.byKey(const Key('partsRow')));
     expect(find.text('Mahle · OC 90'), findsOneWidget);

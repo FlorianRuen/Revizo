@@ -1130,5 +1130,61 @@
   "errorGarageEmpty": "Type the garage's name.",
   "@errorGarageEmpty": {
     "description": "Error of the Other dialog of the list of garages when nothing is typed."
+  },
+  "lookupTitle": "See it online",
+  "@lookupTitle": {
+    "description": "Row at the end of a car's Details, and title of its sheet: sites about the car (spec 0013)."
+  },
+  "lookupSites": "HistoVec, L'argus",
+  "@lookupSites": {
+    "description": "Subtitle of the See it online row: the sites it offers."
+  },
+  "lookupHistovec": "HistoVec",
+  "@lookupHistovec": {
+    "description": "The HistoVec choice of the See it online sheet."
+  },
+  "lookupHistovecDetail": "History and roadworthiness tests, with your registration certificate",
+  "@lookupHistovecDetail": {
+    "description": "What HistoVec gives, under its name."
+  },
+  "lookupArgusSheet": "L'argus: technical sheet",
+  "@lookupArgusSheet": {
+    "description": "L'argus' technical sheet choice."
+  },
+  "lookupArgusSheetDetail": "Engines and specifications of your {car}",
+  "@lookupArgusSheetDetail": {
+    "description": "Under the technical sheet choice; car is the make and model.",
+    "placeholders": {
+      "car": {
+        "type": "String",
+        "example": "Renault Clio"
+      }
+    }
+  },
+  "lookupArgusSheetAny": "Engines and specifications",
+  "@lookupArgusSheetAny": {
+    "description": "Under the technical sheet choice when the make is not in the list."
+  },
+  "lookupArgusPrice": "L'argus: price guide",
+  "@lookupArgusPrice": {
+    "description": "L'argus' price guide choice."
+  },
+  "lookupArgusPriceDetail": "Value of your {car}",
+  "@lookupArgusPriceDetail": {
+    "description": "Under the price guide choice; car is the make and model.",
+    "placeholders": {
+      "car": {
+        "type": "String",
+        "example": "Renault Clio"
+      }
+    }
+  },
+  "lookupArgusPriceAny": "Car values",
+  "@lookupArgusPriceAny": {
+    "description": "Under the price guide choice when the model is not in the list."
+  },
+  "lookupNotice": "Opens in your browser. These sites receive only the make and model, never your plate, and Revizo earns nothing.",
+  "@lookupNotice": {
+    "description": "Note at the bottom of the See it online sheet (ADR 0010)."
   }
 }

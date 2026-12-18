@@ -7,6 +7,8 @@ release notes and the app's "What's new" are built from this file
 ## Unreleased
 
 - The garage of a maintenance is chosen from a list, like the make and the part brand: the garages you used, then the chains, and Other for any name; its search works with the keyboard open (fixed)
+- See a car online, from its Details: HistoVec for its history and roadworthiness tests, L'argus for its technical sheet or its value; only the make and model are sent, never the plate
+
 ## 0.2.0 (2026-12-18)
 
 a page per car with its mileage chart, a favourite car, and lists for makes, part brands and garages
