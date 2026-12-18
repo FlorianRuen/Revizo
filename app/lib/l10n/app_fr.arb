@@ -68,9 +68,7 @@
   "fieldNickname": "Surnom",
   "nicknameHint": "La voiture familiale",
   "fieldMake": "Marque",
-  "makeHint": "Renault",
   "fieldModel": "Modèle",
-  "modelHint": "Clio IV",
   "fieldVersion": "Motorisation ou version",
   "versionHint": "1.5 dCi 90",
   "fieldFuel": "Carburant",
@@ -215,5 +213,13 @@
   "introUpdatesBody": "Revizo est gratuit et open source. Il peut vous prévenir quand une nouvelle version sort et l’installer, sans passer par un store.",
   "updatesQuestion": "Rechercher les nouvelles versions une fois par jour ? Revizo interroge alors GitHub, où ses versions sont publiées, et n’envoie rien d’autre. Elles ne passent pas par le store d’où vous l’avez peut-être installé.",
   "updatesNotNow": "Pas maintenant",
-  "updatesTurnOn": "Activer"
+  "updatesTurnOn": "Activer",
+  "chooseValue": "Choisir",
+  "clearValue": "Effacer",
+  "chooseMakeFirst": "Choisissez d’abord la marque",
+  "searchMake": "Rechercher une marque",
+  "searchModel": "Rechercher un modèle",
+  "noMakeMatches": "Aucune marque ne correspond",
+  "noModelMatches": "Aucun modèle ne correspond",
+  "missingMakeOrModel": "Marque ou modèle manquant ?"
 }

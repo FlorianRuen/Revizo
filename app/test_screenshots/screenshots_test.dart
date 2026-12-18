@@ -55,10 +55,39 @@ List<Shot> shots() => [
       final tester = screen.tester;
       await tester.enterText(find.byKey(const Key('plate')), 'AB-123-CD');
       await tester.enterText(find.byKey(const Key('nickname')), 'Clio');
-      await tester.enterText(find.byKey(const Key('make')), 'Renault');
-      await tester.enterText(find.byKey(const Key('model')), 'Clio');
       await tester.enterText(find.byKey(const Key('mileage')), '84200');
       FocusManager.instance.primaryFocus?.unfocus();
+      await screen.settle();
+      await tester.tap(find.byKey(const Key('make')));
+      await screen.settle();
+      await tester.enterText(find.byKey(const Key('pickerSearch')), 'ren');
+      await screen.settle();
+      await tester.tap(find.byKey(const Key('pick-Renault')));
+      await screen.settle();
+      await tester.tap(find.byKey(const Key('model')));
+      await screen.settle();
+      await tester.enterText(find.byKey(const Key('pickerSearch')), 'clio');
+      await screen.settle();
+      await tester.tap(find.byKey(const Key('pick-Clio')));
+      await screen.settle();
+      FocusManager.instance.primaryFocus?.unfocus();
+      await screen.settle();
+    },
+  ),
+  (
+    name: 'vehicle-model-picker',
+    withGarage: false,
+    intro: false,
+    go: (screen) async {
+      await screen.go(Routes.welcome);
+      final tester = screen.tester;
+      await tester.tap(find.byKey(const Key('make')));
+      await screen.settle();
+      await tester.enterText(find.byKey(const Key('pickerSearch')), 'ren');
+      await screen.settle();
+      await tester.tap(find.byKey(const Key('pick-Renault')));
+      await screen.settle();
+      await tester.tap(find.byKey(const Key('model')));
       await screen.settle();
     },
   ),

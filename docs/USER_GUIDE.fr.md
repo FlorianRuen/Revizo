@@ -88,7 +88,12 @@ plaque. La roue dentée en haut ouvre les Réglages.
   format pour le garder. Les plaques françaises ont une bande bleue avec
   un « F » ; les autres s'affichent sans.
 - **Surnom**, **Marque**, **Modèle**, **Version** (le moteur : « 1.0 TCe
-  90 »), tous facultatifs.
+  90 »), tous facultatifs. La marque et le modèle se choisissent dans une
+  liste : touchez **Marque**, tapez `citro` pour trouver Citroën, puis
+  touchez **Modèle** pour les modèles de cette marque. Changer de marque
+  efface le modèle. La génération et la carrosserie (« IV », « SW »)
+  vont dans **Version**. Une marque ou un modèle manque ? **Marque ou
+  modèle manquant ?**, en bas de la liste, le demande sur GitHub.
 - **Énergie**, **Première immatriculation** et **Numéro VIN**,
   facultatifs. Un VIN compte 17 lettres et chiffres, sans I, O ni Q.
 - **Kilométrage**, obligatoire : `84200`, `84 200` et `84.200` donnent
