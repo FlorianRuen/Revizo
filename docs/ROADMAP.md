@@ -10,12 +10,10 @@ changes it, as it will be once the pull request is merged.
   The maintainer tested it on a phone (2026-12-18): Oscaro and Autodoc
   open, Mister Auto answers 404; their feedback is v0.2.0 below. Every
   decision of v0.1.0 is the agent's, to review (#25).
-- **Next, maintainer**:
-  1. Answer the open questions of spec 0012 (the car screen as a
-     dashboard, the favourite car) in #34, then merge it.
-  2. Review the agent's decisions (#25).
-- **Next, agents**: build specs
-  0011, 0009 and 0010, one pull request each; spec 0012 once `Accepted`.
+- **Next, maintainer**: merge the specs (#34); review the agent's
+  decisions (#25).
+- **Next, agents**: build specs 0011, 0009, 0010, then 0012 (the car
+  screen, then the favourite car), one pull request each.
 
 ## Statuses
 
@@ -60,7 +58,7 @@ Rules:
 | Garage suggestions | `ready` once the spec PR is merged | [0011](specs/0011-garage-suggestions.md) | #32 | – |
 | Make and model from a list | `ready` once the spec PR is merged | [0009](specs/0009-makes-and-models.md) | #30 | – |
 | Part brands from a list | `ready` once the spec PR is merged | [0010](specs/0010-part-brands.md) | #31 | – |
-| Redesign the car screen | `spec draft` | [0012](specs/0012-car-screen.md) | #33 | – |
+| Redesign the car screen | `ready` once the spec PR is merged | [0012](specs/0012-car-screen.md) | #33 | – |
 
 ## Later
 

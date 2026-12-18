@@ -1,6 +1,6 @@
 # 0012. The car screen: a dashboard of its maintenance
 
-- Status: Draft
+- Status: Accepted
 - Roadmap: v0.2.0, "Redesign the car screen" (#33)
 - ADRs: [0002](../adr/0002-units-money-dates-mileage.md) (mileage, dates), [0003](../adr/0003-data-model.md) (computed values)
 - Specs: [0003](0003-identity.md) (identity), [0005](0005-vehicles.md) (R1, R9 to R11), [0006](0006-maintenance.md) (history), [0007](0007-part-references.md) (parts)
@@ -91,8 +91,11 @@ Replaces spec 0005, R9 and R10. R11 (Edit, Delete) is unchanged.
 - **R11.** At launch, once the intro is done, the app opens on the
   favourite car's screen. Back from it leads to the garage. Without a
   favourite, the app opens on the garage, as in v0.1.0.
-- **R12.** In the garage, the favourite car comes first, with a star on
-  its card. The others follow in the order they were added.
+- **R12.** In the garage, the favourite car comes first. Every card has
+  a star button: filled on the favourite, outlined on the others.
+  Tapping an outlined star makes that car the favourite (R10's rule:
+  only one), without opening the car. Tapping the filled star removes
+  the favourite. The other cars follow in the order they were added.
 - **R13.** The first car added becomes the favourite, so that a person
   with one car lands on it without doing anything. Deleting the
   favourite leaves no favourite.
@@ -145,6 +148,7 @@ the car screen, of the parts page and of the garage change (spec 0001).
 | `favouriteAdd` | Make it the favourite | En faire la favorite |
 | `favouriteRemove` | Remove from favourite | Retirer des favoris |
 | `favouriteTooltip` | Favourite car | Voiture favorite |
+| `favouriteMake` | Make {name} the favourite | Faire de {name} la favorite |
 | `vinCopied` | VIN copied | VIN copié |
 
 `tabParts` becomes the title of the parts page and of the parts row.
@@ -185,23 +189,16 @@ are reused.
 - [ ] **AC5.** Starring a car removes the star from the other one. The
       next launch opens on the starred car, and Back leads to the garage
       (R10, R11).
-- [ ] **AC6.** The first car added is the favourite. Deleting it leaves
+- [ ] **AC6.** In the garage, tapping the outlined star of the 308 makes
+      it the favourite, moves it first, and does not open it (R12).
+- [ ] **AC7.** The first car added is the favourite. Deleting it leaves
       none (R13).
-- [ ] **AC7.** Screenshots of the car screen, the parts page and the
+- [ ] **AC8.** Screenshots of the car screen, the parts page and the
       garage with a favourite, in light and dark, English and French.
 
 ## Open questions
 
-- **Q1. Where the dashboard lives.** The car's own screen, with the app
-  opening on the favourite car (R11, recommended: one screen per car,
-  and the garage stays as the list), or a separate home dashboard that
-  shows the favourite, above the garage list?
-- **Q2. The figures (R2).** Last maintenance, number of entries, and
-  km per year (recommended: all can be computed without costs), or
-  others?
-- **Q3. The first car is the favourite (R13).** Yes (recommended: one
-  car means no choice to make), or no favourite until the person picks
-  one?
+None.
 
 ## Decisions
 
@@ -212,6 +209,13 @@ are reused.
   "update the mileage": the car's mileage is the one of its latest
   maintenance, or the one typed in the car's editor. Animations may
   come later.
+- 2026-12-18 (maintainer, #34), Q1: the dashboard is each car's own
+  screen, and the app opens on the favourite (R11).
+- 2026-12-18 (maintainer, #34), Q2: last maintenance, number of entries,
+  km per year, for now.
+- 2026-12-18 (maintainer, #34), Q3: the first car added is the
+  favourite, and a star on each card of the garage changes it in one
+  tap (R12, R13).
 
 ## Implementation notes
 
