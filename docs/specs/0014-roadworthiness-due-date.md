@@ -166,8 +166,8 @@ None.
 ## Decisions
 
 The maintainer was away; the agent decided with the recommendations of
-#54 (2026-12-18, agent). To review in #44's way: open a `needs decision`
-issue for any to change.
+#54 (2026-12-18, agent). The maintainer reviews them; a change goes in
+a new issue.
 
 - **Q1. Where it shows.** A line in the summary, amber within 2 months,
   red when late.
@@ -187,4 +187,6 @@ issue for any to change.
 ## Implementation notes
 
 - `packages/revizo_core/lib/src/roadworthiness.dart`: `RoadworthinessDue`.
-- The car's page reads today with `CalendarDate.today()`.
+- The car's page reads today from `clockProvider`, which the screenshots
+  fix to their demo date, and computes the date once for the summary and
+  Details.

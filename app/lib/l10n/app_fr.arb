@@ -260,5 +260,10 @@
   "lookupArgusPrice": "L'argus : cote",
   "lookupArgusPriceDetail": "Valeur de votre {car}",
   "lookupArgusPriceAny": "Cotes des voitures",
-  "lookupNotice": "S'ouvre dans votre navigateur. Ces sites ne reçoivent que la marque et le modèle, jamais votre plaque, et Revizo ne gagne rien."
+  "lookupNotice": "S'ouvre dans votre navigateur. Ces sites ne reçoivent que la marque et le modèle, jamais votre plaque, et Revizo ne gagne rien.",
+  "roadworthinessFirst": "Premier contrôle technique au plus tard le {date}",
+  "roadworthinessNext": "Prochain contrôle technique au plus tard le {date}",
+  "roadworthinessLate": "Contrôle technique en retard : à faire au plus tard le {date}",
+  "roadworthinessLogLast": "Ajoutez votre dernier contrôle technique pour connaître la date du prochain",
+  "roadworthinessHint": "Ajoutez la date de première immatriculation pour connaître l’échéance du contrôle technique"
 }

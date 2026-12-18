@@ -1186,5 +1186,40 @@
   "lookupNotice": "Opens in your browser. These sites receive only the make and model, never your plate, and Revizo earns nothing.",
   "@lookupNotice": {
     "description": "Note at the bottom of the See it online sheet (ADR 0010)."
+  },
+  "roadworthinessFirst": "First roadworthiness test by {date}",
+  "@roadworthinessFirst": {
+    "description": "Car summary: last day for the first roadworthiness test (spec 0014, R1). date is formatted.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "roadworthinessNext": "Next roadworthiness test by {date}",
+  "@roadworthinessNext": {
+    "description": "Car summary: last day for the next roadworthiness test (spec 0014, R2).",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "roadworthinessLate": "Roadworthiness test overdue: due by {date}",
+  "@roadworthinessLate": {
+    "description": "Car summary, in red: the roadworthiness test is late (spec 0014, R4).",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "roadworthinessLogLast": "Log your last roadworthiness test to know when the next one is due",
+  "@roadworthinessLogLast": {
+    "description": "Car summary: over 4 years old with no test logged (spec 0014, R5)."
+  },
+  "roadworthinessHint": "Add the first registration date to know when the roadworthiness test is due",
+  "@roadworthinessHint": {
+    "description": "Details of a car with no first registration and no test; opens its editor (spec 0014, R5)."
   }
 }
