@@ -151,6 +151,10 @@ List<Shot> shots() => [
       await tester.ensureVisible(find.byKey(const Key('entryGarage')));
       await screen.settle();
       await tester.tap(find.byKey(const Key('entryGarage')));
+      await screen.settle();
+    },
+  ),
+  (
     name: 'car-lookup',
     withGarage: true,
     intro: false,

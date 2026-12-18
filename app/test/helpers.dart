@@ -156,7 +156,10 @@ Future<void> tapIn(WidgetTester tester, Finder finder) async {
   // Only when it is off screen: ensureVisible brings it to the top, which
   // scrolls a page that the test then reads.
   final rect = tester.getRect(finder);
-  final height = tester.view.physicalSize.height / tester.view.devicePixelRatio;
+  // Above the keyboard, when a test shows one.
+  final height =
+      (tester.view.physicalSize.height - tester.view.viewInsets.bottom) /
+      tester.view.devicePixelRatio;
   if (rect.top < 0 || rect.bottom > height) {
     await tester.ensureVisible(finder);
     await tester.pumpAndSettle();
