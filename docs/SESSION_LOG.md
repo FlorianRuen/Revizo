@@ -5,6 +5,35 @@ with the roadmap's "Now" section when resuming. One entry per session; the
 state of the project itself is in the roadmap, the issues and the pull
 requests.
 
+## 2026-12-18 (evening): v0.3.0, built by an agent
+
+Brief: merge #52 and #53; fix #46 and #47 test first; build spec 0013
+(See it online), write and build spec 0014 (roadworthiness test due date)
+and spec 0015 (generations, engines); release v0.3.0 with a signed tag;
+record it. The maintainer was away: the agent decided what the specs left
+open and listed it in #63.
+
+- Shorter add buttons (#52); spec 0013 and ADR 0010 (#53); lists above
+  the navigation bar on every screen (#55); the garage chosen from a list
+  (#56); See it online (#58); roadworthiness test due date (#60);
+  generations (#61); release notes (#62).
+- Roadworthiness rule checked on service-public.gouv.fr (F33354, F328,
+  F2880); Légifrance refuses automated reads, so R323-22 was read through
+  the pages that cite it.
+- Generations: 138 for 41 families, checked on French Wikipedia by three
+  independent reads; about 30 values corrected.
+- Engines (#49) not built: ADEME's data has no generation, irregular
+  names, and nothing after 2015. Explained in spec 0015 and #49.
+- A test helper fix: `tapIn` no longer scrolls a target already on
+  screen, which had moved the page under test.
+- v0.3.0 tagged (signed, annotated) on #62's merge (87f954f); the Release
+  workflow passed; 4 APKs and SHA256SUMS; the arm64 APK's checksum is
+  right and its certificate is v0.2.0's (SHA-256 `a77c84d9…b476d0`); the
+  published notes match the preview.
+- Left: phone tests and #57 (L'argus links), decisions #63, #59, #49,
+  #44, #25, #37, all in milestone v0.4.0. Milestone v0.3.0 has no open
+  issue and is not closed.
+
 ## 2026-12-18: v0.2.0, built by an agent
 
 Brief: implement specs 0011, 0009, 0010 and 0012 in that order, one pull
