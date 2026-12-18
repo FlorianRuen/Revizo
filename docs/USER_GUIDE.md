@@ -114,7 +114,8 @@ in the car's details. **Edit** changes its details.
 **The favourite car.** The star in a car's page, or on its card in the
 garage, makes it the favourite: Revizo opens on it, and Back leads to the
 garage, where it comes first. Only one car is the favourite; tap its star
-again to have none. The first car you add is the favourite.
+again to have none. The first car you add is the favourite; after the
+update from 0.1.0, your first car is.
 **Delete**, in the menu, deletes the car **with its maintenance and its
 part references**, after a confirmation.
 

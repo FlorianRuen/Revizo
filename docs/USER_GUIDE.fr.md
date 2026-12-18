@@ -125,7 +125,8 @@ saisi dans ses détails. **Modifier** change ses détails.
 carte dans le garage, en fait la favorite : Revizo s'ouvre sur elle, et
 Retour mène au garage, où elle vient en premier. Une seule voiture est
 favorite ; touchez à nouveau son étoile pour n'en avoir aucune. La
-première voiture ajoutée est la favorite. **Supprimer**, dans le menu, supprime la
+première voiture ajoutée est la favorite ; après la mise à jour depuis
+la 0.1.0, c'est votre première voiture. **Supprimer**, dans le menu, supprime la
 voiture **avec ses entretiens et ses références de pièces**, après
 confirmation.
 

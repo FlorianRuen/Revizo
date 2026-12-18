@@ -266,6 +266,28 @@ void main() {
       expect(find.byType(VehicleScreen), findsNothing);
     });
 
+    testWidgets('a garage from v0.1.0: its first car becomes the favourite', (
+      tester,
+    ) async {
+      await pumpRevizo(
+        tester,
+        seed: twoCars,
+        prefs: {'settings.favouriteVehicle': null},
+      );
+      expect(find.byType(VehicleScreen), findsOneWidget);
+      expect(find.byTooltip('Remove from favourite'), findsOneWidget);
+      await tester.pageBack();
+      await settle(tester);
+      // The Clio, added first, is the one with the filled star.
+      expect(
+        find.descendant(
+          of: find.byKey(const Key('star-v1')),
+          matching: find.byIcon(Icons.star),
+        ),
+        findsOneWidget,
+      );
+    });
+
     testWidgets('R13: a favourite that no longer exists is none', (
       tester,
     ) async {

@@ -229,6 +229,12 @@ None.
   the favourite only when the intro was already done at launch, so the
   quick start still ends on the garage. Reset everything forgets the
   favourite with the other device settings.
+- 2026-12-18 (agent): a garage that never had a favourite, such as one
+  from v0.1.0, gets its first car as the favourite at the first launch
+  after the update, as the maintainer asked ("par défaut sur la
+  première"). R13 alone would leave it without one. Removing the
+  favourite is remembered as a choice ("no favourite"), so it does not
+  come back.
 
 ## Implementation notes
 

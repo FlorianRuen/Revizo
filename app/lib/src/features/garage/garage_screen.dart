@@ -22,15 +22,30 @@ class GarageScreen extends ConsumerWidget {
 
   /// At launch, opens the favourite car above the garage, so that Back
   /// leads here (spec 0012, R11).
-  void _openFavouriteAtLaunch(BuildContext context, WidgetRef ref) {
-    if (!ref.read(openFavouriteAtLaunchProvider)) return;
-    WidgetsBinding.instance.addPostFrameCallback((_) {
+  void _openFavouriteAtLaunch(
+    BuildContext context,
+    WidgetRef ref,
+    Garage garage,
+  ) {
+    final settings = ref.read(appSettingsProvider);
+    final firstFavourite =
+        !settings.favouriteChosen && garage.vehicles.isNotEmpty;
+    if (!ref.read(openFavouriteAtLaunchProvider) && !firstFavourite) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      if (!context.mounted) return;
+      // A garage that never had a favourite, such as one from v0.1.0:
+      // its first car becomes it (spec 0012, Decisions).
+      if (firstFavourite && !ref.read(appSettingsProvider).favouriteChosen) {
+        await ref
+            .read(appSettingsProvider.notifier)
+            .setFavourite(garage.vehicles.first.id);
+      }
       if (!context.mounted || !ref.read(openFavouriteAtLaunchProvider)) {
         return;
       }
       ref.read(openFavouriteAtLaunchProvider.notifier).done();
       final favourite = ref.read(favouriteVehicleProvider);
-      if (favourite != null) context.push(Routes.vehicle(favourite));
+      if (favourite != null) await context.push(Routes.vehicle(favourite));
     });
   }
 
@@ -39,7 +54,7 @@ class GarageScreen extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     final garage = ref.watch(garageProvider).value;
     final favourite = ref.watch(favouriteVehicleProvider);
-    if (garage != null) _openFavouriteAtLaunch(context, ref);
+    if (garage != null) _openFavouriteAtLaunch(context, ref, garage);
     final vehicles = [
       ...?garage?.vehicles.where((vehicle) => vehicle.id == favourite),
       ...?garage?.vehicles.where((vehicle) => vehicle.id != favourite),

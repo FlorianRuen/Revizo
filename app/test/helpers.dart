@@ -29,14 +29,21 @@ Future<({RevizoDatabase db, GarageRepository repository, Outside outside})>
 pumpRevizo(
   WidgetTester tester, {
   bool introSeen = true,
-  Map<String, Object> prefs = const {},
+
+  /// A `null` value leaves the key out.
+  Map<String, Object?> prefs = const {},
   Future<void> Function(GarageRepository repository)? seed,
   List<Override> overrides = const [],
 }) async {
   SharedPreferences.setMockInitialValues({
-    if (introSeen) 'intro.seen': true,
-    'settings.locale': 'en',
-    ...prefs,
+    for (final MapEntry(:key, :value) in {
+      if (introSeen) 'intro.seen': true,
+      'settings.locale': 'en',
+      // No favourite, chosen: tests start on the garage (spec 0012).
+      'settings.favouriteVehicle': '',
+      ...prefs,
+    }.entries)
+      key: ?value,
   });
   driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
   final db = RevizoDatabase(
