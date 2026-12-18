@@ -7,12 +7,18 @@ construites depuis ce fichier
 
 ## Pas encore publié
 
-- Le garage d’un entretien se choisit dans une liste, comme la marque et la marque de pièce : les garages déjà utilisés, puis les enseignes, et Autre pour n’importe quel nom ; sa recherche marche avec le clavier ouvert (corrigé)
-- Voir une voiture en ligne, depuis ses Détails : HistoVec pour son historique et ses contrôles techniques, L’argus pour sa fiche technique ou sa cote ; seules la marque et le modèle sont envoyés, jamais la plaque
+## 0.3.0 (2026-12-18)
+
+le prochain contrôle technique, les générations des modèles, et une voiture vue en ligne
+
 - La page d’une voiture montre la date limite de son prochain contrôle technique, d’après sa première immatriculation et les contrôles notés, en orange 2 mois avant et en rouge en retard
 - Choisissez la génération de votre voiture, avec ses années, pour les modèles les plus courants : Corsa A à Corsa F, Clio I à Clio VI, Golf III à Golf VIII…
+- Voir une voiture en ligne, depuis ses Détails : HistoVec pour son historique et ses contrôles techniques, L’argus pour sa fiche technique ou sa cote ; seules la marque et le modèle sont envoyés, jamais la plaque
+- Le garage d’un entretien se choisit dans une liste, comme la marque et la marque de pièce : les garages déjà utilisés, puis les enseignes, et Autre pour n’importe quel nom ; sa recherche marche avec le clavier ouvert (corrigé)
 - Les boutons de la page d’une voiture sont plus courts, + Entretien et + Pièce, et tiennent sur une ligne
 - Corrigé : la fin de la page d’une voiture, et d’autres écrans, restait cachée sous la barre de navigation d’Android et ne pouvait pas être atteinte
+
+Vos voitures, leur historique et leurs pièces ne changent pas. Un modèle choisi ou saisi avant garde son nom ; choisissez sa génération dans l’édition de la voiture si vous le souhaitez.
 
 ## 0.2.0 (2026-12-18)
 
