@@ -29,8 +29,10 @@ keeps the same spelling from one entry to the next.
 ## Behaviour
 
 - **R1.** In the maintenance editor, when **Done by** is **A garage**
-  (spec 0006, R1), **Garage name** stays a text field, with suggestions
-  below it while it has the focus.
+  (spec 0006, R1), **Garage name** opens a list like the makes and the
+  part brands (spec 0009): a search field, the groups of R2 under the
+  headings **Already used** and **Chains**, and **Other** at the end.
+  *(Changed by #47: it was a text field with suggestions below it.)*
 - **R2.** The suggestions, in this order:
   1. the garage names of this person's entries, on any car, most
      recently used first (by entry date), at most 5;
@@ -40,12 +42,17 @@ keeps the same spelling from one entry to the next.
   types, both groups keep only the names that contain the text, case,
   accents, spaces and dashes ignored ("feu" finds Feu Vert, "norauto"
   finds "Norauto Rennes Cesson").
-- **R3.** Tapping a suggestion fills the field with it and closes the
-  suggestions; the person may keep typing ("Norauto" then " Cesson").
+- **R3.** Tapping a name fills the field with it and closes the list.
+  The field's clear button empties it (the name is optional).
+  *(Changed by #47: a chain and a town, "Norauto Cesson", are typed with
+  Other.)*
 - **R4.** Names used before that differ only by case or accents
   ("norauto", "Norauto") show once, with the most recent spelling.
-- **R5.** Nothing typed has to match a suggestion: "Garage Martin" is
-  saved as typed, and becomes a suggestion for the next entries.
+- **R5.** **Other** opens a dialog to type any name, 60 characters at
+  most, starting with what was searched: "Garage Martin" is saved as
+  typed, and becomes a suggestion for the next entries. A typed name that
+  reads as a garage used before or a chain takes its spelling ("norauto"
+  is saved "Norauto").
 
 ### Examples
 
@@ -70,12 +77,18 @@ Speedy, Top Garage, Vulco.
 
 ## Screens and text
 
-The maintenance editor keeps its layout; the suggestions show under
-**Garage name**, as a list of at most 8 lines that scrolls. Each line of
-group 1 has a history icon, each chain a shop icon, so the two groups are
-told apart without a heading.
+**Garage name** is a field that opens a bottom sheet, as the make, the
+model and the part brand do: a search field, then **Already used** and
+**Chains**, then **Other**, which opens a dialog. *(Changed by #47.)*
 
-No new string.
+| Key | English | French |
+| --- | --- | --- |
+| `searchGarage` | Search a garage | Rechercher un garage |
+| `noGarageMatches` | No garage matches | Aucun garage ne correspond |
+| `garagesUsed` | Already used | Déjà utilisés |
+| `garageChains` | Chains | Enseignes |
+| `garageOther` | Other | Autre |
+| `errorGarageEmpty` | Type the garage's name. | Saisissez le nom du garage. |
 
 ## Edge cases
 
@@ -115,6 +128,12 @@ details below are the agent's, to change in this pull request if needed.
   the filter, so typing still finds an older garage. The suggestions open
   towards the side with the most room (above the field when the keyboard
   leaves little room below).
+- 2026-12-18 (agent, #47, under the maintainer's brief): the suggestions
+  under the text field opened away from it once the keyboard was up (at
+  the top of the screen, under the status and app bars), so search
+  seemed not to work. The field becomes the list of specs 0009 and 0010
+  (the maintainer's option A in #47). Other accepts 60 characters and
+  takes the spelling of a known garage or chain.
 
 ## Implementation notes
 

@@ -107,4 +107,26 @@ void main() {
       expect(chains, sorted);
     });
   });
+  group('GarageSuggestions.normalize (#47)', () {
+    final entries = [atGarage('c1', '2026-03-02', 'Garage Martin')];
+
+    test('a name that reads as a garage used before keeps its spelling', () {
+      expect(
+        GarageSuggestions.normalize(entries, '  garage martin '),
+        'Garage Martin',
+      );
+    });
+
+    test('a name that reads as a chain takes the chain name', () {
+      expect(GarageSuggestions.normalize(entries, 'NORAUTO'), 'Norauto');
+      expect(GarageSuggestions.normalize(entries, 'feu-vert'), 'Feu Vert');
+    });
+
+    test('any other name is kept, trimmed', () {
+      expect(
+        GarageSuggestions.normalize(entries, ' Garage Émile '),
+        'Garage Émile',
+      );
+    });
+  });
 }

@@ -142,6 +142,19 @@ List<Shot> shots() => [
     },
   ),
   (
+    name: 'garage-picker',
+    withGarage: true,
+    intro: false,
+    go: (screen) async {
+      await screen.go(Routes.editEntry(oilChangeId));
+      final tester = screen.tester;
+      await tester.ensureVisible(find.byKey(const Key('entryGarage')));
+      await screen.settle();
+      await tester.tap(find.byKey(const Key('entryGarage')));
+      await screen.settle();
+    },
+  ),
+  (
     name: 'settings',
     withGarage: true,
     intro: false,
