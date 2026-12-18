@@ -7,7 +7,11 @@ construites depuis ce fichier
 
 ## Pas encore publié
 
-- Toutes les voitures du foyer dans un garage : les plaques françaises (`AB-123-CD`) sont vérifiées et mises en forme, les autres sont libres ; surnom, marque, modèle, version, énergie, première immatriculation, VIN et kilométrage.
+## 0.1.0 (2026-12-18)
+
+un carnet d’entretien et les références de pièces de vos voitures
+
+- Toutes les voitures du foyer dans un garage : les plaques françaises (AB-123-CD) sont vérifiées et mises en forme, les autres sont libres ; surnom, marque, modèle, version, énergie, première immatriculation, VIN et kilométrage.
 - Notez chaque entretien : date, kilométrage, opérations parmi 19 (vidange, filtres, freins, pneus, courroie de distribution, contrôle technique…) ou vos propres mots, prix, garage ou fait vous-même, notes. L’historique est groupé par année avec son total, et un kilométrage plus élevé met celui de la voiture à jour.
 - Gardez les références des pièces de votre voiture (marque, référence, notes, l’entretien où elles ont été posées) et touchez Acheter pour en chercher une chez Oscaro, ou Autodoc, Mister Auto, Amazon ou eBay, dans votre navigateur. Revizo ne gagne rien sur ces boutiques.
 - Sauvegardez tout le garage dans un fichier et restaurez-le sur un autre téléphone.

@@ -5,20 +5,15 @@
 _Last updated: 2026-12-18._ Update this section in every pull request that
 changes it, as it will be once the pull request is merged.
 
-- **State**: all of v0.1.0 is built, in one pull request, #27: domain,
-  storage, every screen, the updater, specs 0001 to 0008, the user guide,
-  rendered screenshots and icons. Every check of CI passes locally (149
-  tests, the analyzer, the format, the generated code, the screenshots).
-  The workflows (CI, changelog check, release) are installed by #27
-  itself, once the token got the `workflow` scope (#24). **It is not
-  merged and not released yet.**
+- **State**: all of v0.1.0 is merged (#27): domain, storage, every
+  screen, the updater, specs 0001 to 0008, the user guide, rendered
+  screenshots and icons, CI and the release workflow. CI is green on
+  `main`. The release is cut from the merge of the release notes pull
+  request, with the signed tag `v0.1.0` (#11).
 - **Next, maintainer**, in this order:
-  1. Add the signing secrets (`REVIZO_KEYSTORE_BASE64`,
-     `REVIZO_KEYSTORE_PASSWORD`, `REVIZO_KEY_ALIAS`, `REVIZO_KEY_PASSWORD`,
-     [RELEASING.md](RELEASING.md)) and make `Format, analyze, test` and
-     `Build Android` required checks on `main`.
-  2. Install the debug APK attached to the draft release
-     "v0.1.0 debug build" (linked in #24) and try, on the phone:
+  1. Install `revizo-0.1.0-arm64-v8a.apk` from the v0.1.0 release (or the
+     universal APK) and delete the draft "v0.1.0 debug build".
+  2. Try, on the phone:
      - the intro (Skip, then the update question) and the quick start with
        your own plate;
      - a French plate with a typo (`AB-000-CD`, `AB-123-OU`), then an
@@ -29,11 +24,10 @@ changes it, as it will be once the pull request is merged.
      - Back up, Reset everything, then Restore the file;
      - light and dark, English and French.
   3. Review the agent's decisions (#25) and say which to change.
-  4. Merge #27 once CI is green, then the release can be cut (#11,
-     [RELEASING.md](RELEASING.md)): signing secrets, release notes pull
-     request, signed tag `v0.1.0`.
-- **Next, agents**: wait for #24; then rebase #27 if needed, fix what CI
-  finds, and prepare the release notes pull request (#11).
+  4. Say in #26 which shop links do not open a search for the
+     reference.
+- **Next, agents**: fix what the phone test finds (one issue each), then
+  record the release on the roadmap items (`done`, released in v0.1.0).
 
 ## Statuses
 
@@ -68,7 +62,7 @@ Rules:
 | Maintenance log | `in progress` | 0006 | #8 | #27 |
 | Part references and Buy | `in progress` | 0007 | #9 | #27 |
 | Settings, backup, About, opt-in update check | `in progress` | 0008 | #10 | #27 |
-| Release v0.1.0 | `blocked` (#24) | 0002 | #11 |  |
+| Release v0.1.0 | `in progress` | 0002 | #11 | #28 |
 
 ## Later
 

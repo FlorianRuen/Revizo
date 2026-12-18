@@ -6,7 +6,11 @@ release notes and the app's "What's new" are built from this file
 
 ## Unreleased
 
-- Keep every car of the household in one garage: French plates (`AB-123-CD`) are checked and formatted, other plates are free; nickname, make, model, version, fuel, first registration, VIN and mileage.
+## 0.1.0 (2026-12-18)
+
+a maintenance log and part references for your cars
+
+- Keep every car of the household in one garage: French plates (AB-123-CD) are checked and formatted, other plates are free; nickname, make, model, version, fuel, first registration, VIN and mileage.
 - Log each maintenance: date, mileage, operations from a list of 19 (oil change, filters, brakes, tyres, timing belt, roadworthiness test…) or your own words, cost, garage or done yourself, notes. The history is grouped by year with its total, and a higher mileage updates the car's.
 - Keep the part references that fit your car (brand, reference, notes, the maintenance they were fitted at) and tap Buy to search one at Oscaro, or Autodoc, Mister Auto, Amazon or eBay, in your browser. Revizo earns nothing from these shops.
 - Back up the whole garage to one file and restore it on another phone.
