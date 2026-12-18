@@ -14,7 +14,7 @@ changes it, as it will be once the pull request is merged.
   1. Answer the open questions of spec 0012 (the car screen as a
      dashboard, the favourite car) in #34, then merge it.
   2. Review the agent's decisions (#25).
-- **Next, agents**: merge the shop fix (#35) once green; then build specs
+- **Next, agents**: build specs
   0011, 0009 and 0010, one pull request each; spec 0012 once `Accepted`.
 
 ## Statuses
@@ -56,7 +56,7 @@ Rules:
 
 | Item | Status | Spec | Issue | PR |
 | --- | --- | --- | --- | --- |
-| Shops: car-parts specialists only, fix Mister Auto | `in progress` | – ([ADR 0009](adr/0009-shop-list.md)) | #26 | #35 |
+| Shops: car-parts specialists only, fix Mister Auto | `done` | – ([ADR 0009](adr/0009-shop-list.md)) | #26 | #35 |
 | Garage suggestions | `ready` once the spec PR is merged | [0011](specs/0011-garage-suggestions.md) | #32 | – |
 | Make and model from a list | `ready` once the spec PR is merged | [0009](specs/0009-makes-and-models.md) | #30 | – |
 | Part brands from a list | `ready` once the spec PR is merged | [0010](specs/0010-part-brands.md) | #31 | – |
