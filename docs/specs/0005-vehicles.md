@@ -1,6 +1,6 @@
 # 0005. Vehicles: the garage, the vehicle editor and the vehicle screen
 
-- Status: Accepted
+- Status: Implemented
 - Roadmap: v0.1.0, "Vehicles" (#7)
 - ADRs: [0002](../adr/0002-units-money-dates-mileage.md) (mileage, dates), [0003](../adr/0003-data-model.md) (vehicles), [0008](../adr/0008-number-plates.md) (plates, VIN)
 - Specs: [0003](0003-identity.md) (plate badge), [0006](0006-maintenance.md) (History tab), [0007](0007-part-references.md) (Parts tab)
@@ -177,6 +177,7 @@ None.
 - 2026-12-17: first registration cannot be after today.
 - 2026-12-17: the description is hidden when it is the same text as the
   display name (R2).
+- 2026-12-18: implemented in #27. The string keys and a few wordings differ from the tables; the ARB files are the reference.
 
 ## Implementation notes
 

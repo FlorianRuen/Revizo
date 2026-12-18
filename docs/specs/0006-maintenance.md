@@ -1,6 +1,6 @@
 # 0006. Maintenance log
 
-- Status: Accepted
+- Status: Implemented
 - Roadmap: v0.1.0, "Maintenance log" (#8)
 - ADRs: [0002](../adr/0002-units-money-dates-mileage.md) (costs, dates, mileage), [0003](../adr/0003-data-model.md) (entries, the mileage rule)
 - Specs: [0003](0003-identity.md) (catalogue icons and names), [0005](0005-vehicles.md) (the vehicle screen), [0007](0007-part-references.md) (parts fitted during an entry)
@@ -167,6 +167,7 @@ None.
   (R3).
 - 2026-12-17: Garage is the default for Done by; cost not negative; no
   length limit on texts.
+- 2026-12-18: implemented in #27. The string keys and a few wordings differ from the tables; the ARB files are the reference.
 
 ## Implementation notes
 

@@ -6,3 +6,10 @@ construites depuis ce fichier
 ([spec 0002](docs/specs/0002-release-notes-changelog.md)).
 
 ## Pas encore publié
+
+- Toutes les voitures du foyer dans un garage : les plaques françaises (`AB-123-CD`) sont vérifiées et mises en forme, les autres sont libres ; surnom, marque, modèle, version, énergie, première immatriculation, VIN et kilométrage.
+- Notez chaque entretien : date, kilométrage, opérations parmi 19 (vidange, filtres, freins, pneus, courroie de distribution, contrôle technique…) ou vos propres mots, prix, garage ou fait vous-même, notes. L’historique est groupé par année avec son total, et un kilométrage plus élevé met celui de la voiture à jour.
+- Gardez les références des pièces de votre voiture (marque, référence, notes, l’entretien où elles ont été posées) et touchez Acheter pour en chercher une chez Oscaro, ou Autodoc, Mister Auto, Amazon ou eBay, dans votre navigateur. Revizo ne gagne rien sur ces boutiques.
+- Sauvegardez tout le garage dans un fichier et restaurez-le sur un autre téléphone.
+- Thèmes clair et sombre, français et anglais, une courte présentation et un démarrage rapide pour ajouter votre première voiture.
+- Si vous l’activez, Revizo cherche une nouvelle version sur GitHub une fois par jour et l’installe ; il ne contacte rien d’autre.

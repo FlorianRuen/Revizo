@@ -1,6 +1,6 @@
 # 0004. Intro slides and quick start
 
-- Status: Accepted
+- Status: Implemented
 - Roadmap: v0.1.0, "Intro slides and quick start" (#6)
 - ADRs: [0004](../adr/0004-distribution-and-updates.md) (the update question), [0008](../adr/0008-number-plates.md) (plates)
 - Specs: [0003](0003-identity.md) (the mark), [0005](0005-vehicles.md) (the car's fields and checks), [0008](0008-settings.md) (Updates, Reset everything), [0001](0001-generated-screenshots.md) (screenshots)
@@ -167,6 +167,7 @@ None.
   closing the app there opens the garage next time (R6).
 - 2026-12-17: the update question's text and buttons follow Envelo spec
   0020; no migration rule, since no earlier Revizo checked for updates.
+- 2026-12-18: implemented in #27. The string keys and a few wordings differ from the table; `app_en.arb` and `app_fr.arb` are the reference. The slide position is shown by dots, without the "Slide 2 of 4" label yet.
 
 ## Implementation notes
 

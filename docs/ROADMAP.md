@@ -2,18 +2,36 @@
 
 ## Now
 
-_Last updated: 2026-12-17._ Update this section in every pull request that
+_Last updated: 2026-12-18._ Update this section in every pull request that
 changes it, as it will be once the pull request is merged.
 
-- **State**: v0.1.0 is being built overnight by an agent, on the
-  maintainer's brief, one pull request per step. The foundations
-  (workspace, docs, ADRs 0001 to 0008, CI and the release workflow) are
-  merged with #1's pull request. Every decision of v0.1.0 is the agent's,
-  accepted in advance, to review after testing.
-- **Next, agents**: the specs of v0.1.0 (#2), then the domain (#3),
-  storage (#4), the screens (#5 to #10) and the release (#11). Progress is
-  logged in [SESSION_LOG.md](SESSION_LOG.md).
-- **Next, maintainer**: nothing until the release.
+- **State**: all of v0.1.0 is built, in one pull request, #27: domain,
+  storage, every screen, the updater, specs 0001 to 0008, the user guide,
+  rendered screenshots and icons. Every check of CI passes locally (149
+  tests, the analyzer, the format, the generated code, the screenshots). **It is not merged and not released**: the
+  agent's GitHub token cannot push workflow files, so CI, the release
+  workflow and the required checks do not exist on GitHub yet (#24). The
+  workflows wait in `.github/workflows.pending/`.
+- **Next, maintainer**, in this order:
+  1. Unblock CI (#24): move the workflows into place with a token that has
+     the `workflow` scope, as `.github/workflows.pending/README.md` says.
+  2. Install the debug APK attached to the draft release
+     "v0.1.0 debug build" (linked in #24) and try, on the phone:
+     - the intro (Skip, then the update question) and the quick start with
+       your own plate;
+     - a French plate with a typo (`AB-000-CD`, `AB-123-OU`), then an
+       Other plate (`52-XKL-7`);
+     - a maintenance with a higher mileage, then one with a lower mileage;
+     - a part reference and **Buy**, then each shop of the menu (#26: the
+       search URLs could not be checked);
+     - Back up, Reset everything, then Restore the file;
+     - light and dark, English and French.
+  3. Review the agent's decisions (#25) and say which to change.
+  4. Merge #27 once CI is green, then the release can be cut (#11,
+     [RELEASING.md](RELEASING.md)): signing secrets, release notes pull
+     request, signed tag `v0.1.0`.
+- **Next, agents**: wait for #24; then rebase #27 if needed, fix what CI
+  finds, and prepare the release notes pull request (#11).
 
 ## Statuses
 
@@ -38,17 +56,17 @@ Rules:
 
 | Item | Status | Spec | Issue | PR |
 | --- | --- | --- | --- | --- |
-| Foundations: workspace, docs, ADRs, CI, release workflow | `in progress` | – | #1 | |
-| Specs of v0.1.0 | `to spec` | – | #2 | |
-| Domain (`revizo_core`) | `to spec` | – | #3 | |
-| Storage and JSON backups (`revizo_data`) | `to spec` | – | #4 | |
-| Identity: colours, logo, app icon, operation icons | `to spec` | 0003 | #5 | |
-| Intro slides and quick start | `to spec` | 0004 | #6 | |
-| Vehicles | `to spec` | 0005 | #7 | |
-| Maintenance log | `to spec` | 0006 | #8 | |
-| Part references and Buy | `to spec` | 0007 | #9 | |
-| Settings, backup, About, opt-in update check | `to spec` | 0008 | #10 | |
-| Release v0.1.0 | `to spec` | – | #11 | |
+| Foundations: workspace, docs, ADRs, CI, release workflow | `in progress` | – | #1 | #27 |
+| Specs of v0.1.0 | `in progress` | 0001 to 0008 | #2 | #27 |
+| Domain (`revizo_core`) | `in progress` | 0005 to 0007 | #3 | #27 |
+| Storage and JSON backups (`revizo_data`) | `in progress` | 0008 | #4 | #27 |
+| Identity: colours, logo, app icon, operation icons | `in progress` | 0003 | #5 | #27 |
+| Intro slides and quick start | `in progress` | 0004 | #6 | #27 |
+| Vehicles | `in progress` | 0005 | #7 | #27 |
+| Maintenance log | `in progress` | 0006 | #8 | #27 |
+| Part references and Buy | `in progress` | 0007 | #9 | #27 |
+| Settings, backup, About, opt-in update check | `in progress` | 0008 | #10 | #27 |
+| Release v0.1.0 | `blocked` (#24) | 0002 | #11 |  |
 
 ## Later
 

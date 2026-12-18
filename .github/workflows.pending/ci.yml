@@ -79,3 +79,85 @@ jobs:
           name: revizo-debug-apk
           path: app/build/app/outputs/flutter-apk/app-debug.apk
           retention-days: 14
+
+  screenshots:
+    # Spec 0001: renders the main screens and compares them with
+    # docs/screenshots/. When they differ, the new images are in the
+    # "screenshots" artifact: see docs/screenshots/README.md.
+    name: Screenshots
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - name: Get dependencies, as locked
+        run: flutter pub get --enforce-lockfile
+      - name: Generate translations
+        working-directory: app
+        run: flutter gen-l10n
+      - name: Render the screenshots
+        working-directory: app
+        run: flutter test test_screenshots --update-goldens
+      - name: Compare with the committed images
+        id: compare
+        run: |
+          failed=0
+          changed=$(git status --porcelain --untracked-files=all -- docs/screenshots)
+          if [[ -n "$changed" ]]; then
+            screens=$(sed -E 's#.*/##; s#\.png$##' <<< "$changed" | sort -u | paste -sd ',' - | sed 's/,/, /g')
+            {
+              echo "## Screenshots out of date: $screens"
+              echo
+              echo "Download the \`screenshots\` artifact of this run, replace \`docs/screenshots/\` with its content and commit it: see [docs/screenshots/README.md]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/blob/main/docs/screenshots/README.md)."
+              echo
+              echo '```'
+              echo "$changed"
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+            echo "::error title=Screenshots out of date::$screens. Commit the images of the \"screenshots\" artifact (docs/screenshots/README.md)."
+            echo "screenshots=true" >> "$GITHUB_OUTPUT"
+            failed=1
+          fi
+          # Spec 0003, R9: the app icon, the launch screen and the READMEs' logo,
+          # rendered from the one drawing of the mark, and the store icon of
+          # the fastlane metadata.
+          changed=$(git status --porcelain --untracked-files=all -- docs/brand app/android/app/src/main/res fastlane)
+          if [[ -n "$changed" ]]; then
+            {
+              echo "## Brand images out of date"
+              echo
+              echo "Download the \`brand\` artifact of this run, unzip it at the root of the repository and commit the images: see [docs/screenshots/README.md]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/blob/main/docs/screenshots/README.md)."
+              echo
+              echo '```'
+              echo "$changed"
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+            echo "::error title=Brand images out of date::Brand images changed. Commit the images of the \"brand\" artifact (docs/screenshots/README.md)."
+            echo "brand=true" >> "$GITHUB_OUTPUT"
+            failed=1
+          fi
+          if [[ $failed == 0 ]]; then
+            echo "Screenshots and brand images are up to date."
+          fi
+          exit $failed
+      - name: Upload the new screenshots
+        if: failure() && steps.compare.outputs.screenshots == 'true'
+        uses: actions/upload-artifact@v7
+        with:
+          name: screenshots
+          path: docs/screenshots/
+          retention-days: 14
+      - name: Upload the new brand images
+        if: failure() && steps.compare.outputs.brand == 'true'
+        uses: actions/upload-artifact@v7
+        with:
+          name: brand
+          # The paths keep their place from the root of the repository.
+          path: |
+            docs/brand/
+            app/android/app/src/main/res/**/*.png
+            fastlane/metadata/android/*/images/
+          retention-days: 14

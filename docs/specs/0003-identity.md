@@ -1,6 +1,6 @@
 # 0003. Identity: name, colours, type, mark, plate badge, catalogue icons
 
-- Status: Accepted
+- Status: Implemented
 - Roadmap: v0.1.0, "Identity: colours, logo, app icon, operation icons" (#5)
 - ADRs: [0003](../adr/0003-data-model.md) (the catalogue), [0005](../adr/0005-license.md), [0008](../adr/0008-number-plates.md) (plates)
 - Specs: [0001](0001-generated-screenshots.md) (the check that renders the images)
@@ -170,6 +170,7 @@ None.
   icons later (#21).
 - 2026-12-17: the plate badge shows only the "F" band of French plates,
   without the regional band on the right, which Revizo does not know.
+- 2026-12-18: implemented in #27. The catalogue icons are Material icons chosen in `catalogue_visuals.dart`, close to but not always those listed here.
 
 ## Implementation notes
 

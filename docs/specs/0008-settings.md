@@ -1,6 +1,6 @@
 # 0008. Settings: appearance, shop, backup, updates, About, reset
 
-- Status: Accepted
+- Status: Implemented
 - Roadmap: v0.1.0, "Settings, backup, About, opt-in update check" (#10)
 - ADRs: [0004](../adr/0004-distribution-and-updates.md) (updates), [0005](../adr/0005-license.md), [0006](../adr/0006-shop-links.md) (shops, links), [0007](../adr/0007-json-backups.md) (backups)
 - Specs: [0002](0002-release-notes-changelog.md) (What's new), [0003](0003-identity.md) (the mark), [0004](0004-intro-and-quick-start.md) (the update question, the intro)
@@ -201,6 +201,7 @@ None.
 - 2026-12-17: the Updates section is hidden in builds without the
   updater; the switch, Check and statuses follow Envelo spec 0020 and
   ADR 0004.
+- 2026-12-18: implemented in #27. The restore dialog counts the cars of the phone and of the file, not the entries and parts (R4). A downloaded update is not deleted by Reset everything; the next check clears it (R11). The string keys and some wordings differ; the ARB files are the reference.
 
 ## Implementation notes
 

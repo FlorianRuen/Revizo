@@ -80,7 +80,11 @@ class _EntryEditorState extends ConsumerState<EntryEditor> {
       context: context,
       initialDate: DateTime(_date.year, _date.month, _date.day),
       firstDate: DateTime(1900),
-      lastDate: DateTime(2100),
+      // A maintenance is never in the future (spec 0006).
+      lastDate: () {
+        final today = ref.read(clockProvider)();
+        return DateTime(today.year, today.month, today.day);
+      }(),
     );
     if (picked != null) {
       setState(() => _date = CalendarDate.fromDateTime(picked));

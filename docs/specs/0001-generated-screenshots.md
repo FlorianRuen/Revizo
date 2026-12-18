@@ -1,6 +1,6 @@
 # 0001. Screenshots generated from the app
 
-- Status: Accepted
+- Status: Implemented
 - Roadmap: v0.1.0, "Identity: colours, logo, app icon, operation icons" (#5)
 - ADRs: [0001](../adr/0001-flutter-monorepo.md), [0004](../adr/0004-distribution-and-updates.md)
 - Specs: [0002](0002-release-notes-changelog.md) (the "Screens" part of the release notes), [0003](0003-identity.md) (icon and brand images, rendered by the same check)
@@ -152,6 +152,7 @@ None.
 - 2026-12-17: all images committed, compressed losslessly.
 - 2026-12-17: not a required check in v0.1.0 (R7); the README gallery and
   store screenshots come later (Non-goals).
+- 2026-12-18: implemented in #27, rendered on the build machine; CI's first run may need its artifact committed (fonts).
 
 ## Implementation notes
 

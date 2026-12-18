@@ -1,6 +1,6 @@
 # 0007. Part references and Buy
 
-- Status: Accepted
+- Status: Implemented
 - Roadmap: v0.1.0, "Part references and Buy" (#9)
 - ADRs: [0003](../adr/0003-data-model.md) (part references), [0006](../adr/0006-shop-links.md) (shops, url_launcher)
 - Specs: [0003](0003-identity.md) (catalogue icons), [0005](0005-vehicles.md) (Parts tab), [0006](0006-maintenance.md) (entries), [0008](0008-settings.md) (preferred shop)
@@ -157,6 +157,7 @@ None.
   that people know where it goes before tapping.
 - 2026-12-17: Add a part from an entry does not guess the type from the
   entry's operations.
+- 2026-12-18: implemented in #27. Adding a part from a maintenance suggests its first part type (the spec said no guess): to review in #25. The string keys and some wordings differ; the ARB files are the reference.
 
 ## Implementation notes
 
