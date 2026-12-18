@@ -5,7 +5,7 @@ Tout reste sur votre téléphone. Pas de compte, pas de pub, pas de statistiques
 Ce qu'elle fait :
 
 - Plusieurs voitures, chacune reconnue par sa plaque. Les plaques françaises (AB-123-CD) sont vérifiées et toujours écrites de la même façon ; les autres plaques sont libres.
-- Les détails de chaque voiture : marque et modèle dans une liste de 67 marques, avec la génération et ses années pour les modèles les plus courants (Corsa D, 2006–2014), moteur, énergie, première immatriculation, VIN et kilométrage. Mettez une étoile à votre favorite : Revizo s'ouvre sur elle.
+- Les détails de chaque voiture : marque et modèle dans une liste de 67 marques, avec la génération et ses années pour les modèles les plus courants (Corsa D, 2006–2014), la motorisation dans une liste pour les générations vendues depuis 2012 (elle remplit l'énergie), énergie, première immatriculation, VIN et kilométrage. Mettez une étoile à votre favorite : Revizo s'ouvre sur elle.
 - Une page par voiture : kilométrage, dernier entretien, distance par an, la date limite du prochain contrôle technique (règle française), un graphique du kilométrage sur 1 an, 3 ans ou tout, et l'historique par année.
 - Voir en ligne : ouvre HistoVec, ou la fiche technique ou la cote L'argus de la marque et du modèle de la voiture, dans votre navigateur. Seules la marque et le modèle sont dans le lien, jamais la plaque.
 - Un historique d'entretien par voiture : date, kilométrage, opérations choisies dans un catalogue avec icônes (vidange, plaquettes de frein, courroie de distribution, pneus, contrôle technique…), ce qui a été fait, coût, garage ou fait vous-même (les garages déjà utilisés d'abord, puis les enseignes), notes.
