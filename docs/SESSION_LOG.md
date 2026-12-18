@@ -5,6 +5,19 @@ with the roadmap's "Now" section when resuming. One entry per session; the
 state of the project itself is in the roadmap, the issues and the pull
 requests.
 
+## 2026-12-18 (night): v0.3.1, the engines
+
+- The engines per generation (#49) were wrongly left out of v0.3.0:
+  ADEME's 2012–2015 files do name them. Built in #65 after v0.3.0 was
+  published (spec 0015 R8–R11; 609 engines for 74 generations).
+- The maintainer chose to release them as v0.3.1 (#66, option A) rather
+  than recreate v0.3.0. Notes in #67; signed tag `v0.3.1` on its merge;
+  Release workflow green; 4 APKs and SHA256SUMS; arm64 checksum OK and
+  certificate identical to v0.2.0 and v0.3.0
+  (`a77c84d9…b2eceb476d0`); notes match the preview.
+- Left: test the engines on a phone (roadmap "Now"); the decisions of
+  #63 and the other issues for the maintainer.
+
 ## 2026-12-18 (evening): v0.3.0, built by an agent
 
 Brief: merge #52 and #53; fix #46 and #47 test first; build spec 0013
