@@ -3,6 +3,7 @@
 library;
 
 export 'src/calendar_date.dart';
+export 'src/car_makes.dart';
 export 'src/catalogue.dart';
 export 'src/entities.dart';
 export 'src/fuel.dart';

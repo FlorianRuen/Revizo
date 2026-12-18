@@ -27,4 +27,9 @@ abstract final class RevizoLinks {
   static final featureRequest = Uri.parse(
     'https://github.com/FlorianRuen/Revizo/issues/new?template=feature_request.yml',
   );
+
+  /// The feature request form, with [title] filled in.
+  static Uri featureRequestTitled(String title) => featureRequest.replace(
+    queryParameters: {...featureRequest.queryParameters, 'title': title},
+  );
 }

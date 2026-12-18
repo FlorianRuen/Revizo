@@ -1,6 +1,6 @@
 # 0009. Make and model chosen from a list
 
-- Status: Accepted
+- Status: Implemented
 - Roadmap: v0.2.0, "Make and model from a list" (#30)
 - ADRs: [0003](../adr/0003-data-model.md) (vehicles)
 - Specs: [0004](0004-intro-and-quick-start.md) (quick start), [0005](0005-vehicles.md) (vehicle editor)
@@ -151,6 +151,16 @@ None.
   Data.
 - 2026-12-18 (maintainer, #34), Q3: "Make or model missing?" links to a
   feature request (R8).
+- 2026-12-18 (agent, implementation): a second review of the list against
+  Wikipedia, L'argus and the makers' French sites added models (Citroën
+  C15 and C3 Pluriel, Mercedes 190, Classe T, EQT and Classe CLE, Toyota
+  Yaris Verso, Avensis Verso and Corolla Verso, Audi Q8 e-tron, Honda
+  CRX, and others) and makes sold new in France (Aiways, Ineos, Jaecoo,
+  Leapmotor, McLaren, Omoda, Rolls-Royce, Xpeng). Škoda is written with
+  its accent, as the maker does. Mini's three- and five-door is "Cooper",
+  its name since 2024. Models are sorted in reading order: "106" before
+  "1007". Licence-free cars (Aixam, Ligier…) are a question for the
+  maintainer (#37).
 
 ## Implementation notes
 

@@ -277,17 +277,9 @@
   "@fieldMake": {
     "description": "Car make field."
   },
-  "makeHint": "Renault",
-  "@makeHint": {
-    "description": "Hint of the make field."
-  },
   "fieldModel": "Model",
   "@fieldModel": {
     "description": "Car model field."
-  },
-  "modelHint": "Clio IV",
-  "@modelHint": {
-    "description": "Hint of the model field."
   },
   "fieldVersion": "Engine or trim",
   "@fieldVersion": {
@@ -963,5 +955,37 @@
   "updatesTurnOn": "Turn on",
   "@updatesTurnOn": {
     "description": "Intro, last slide: turns automatic update checks on (the first check is at the next launch) and leaves the intro."
+  },
+  "chooseValue": "Choose",
+  "@chooseValue": {
+    "description": "Shown in a list field (make, model, brand) when nothing is chosen yet."
+  },
+  "clearValue": "Clear",
+  "@clearValue": {
+    "description": "Tooltip of the cross that empties a list field."
+  },
+  "chooseMakeFirst": "Choose the make first",
+  "@chooseMakeFirst": {
+    "description": "The model field, greyed out until a make is chosen."
+  },
+  "searchMake": "Search a make",
+  "@searchMake": {
+    "description": "Hint of the search field in the list of makes."
+  },
+  "searchModel": "Search a model",
+  "@searchModel": {
+    "description": "Hint of the search field in the list of models."
+  },
+  "noMakeMatches": "No make matches",
+  "@noMakeMatches": {
+    "description": "Shown when the search finds no make."
+  },
+  "noModelMatches": "No model matches",
+  "@noModelMatches": {
+    "description": "Shown when the search finds no model."
+  },
+  "missingMakeOrModel": "Make or model missing?",
+  "@missingMakeOrModel": {
+    "description": "Line at the bottom of the lists of makes and models; opens a feature request on GitHub."
   }
 }

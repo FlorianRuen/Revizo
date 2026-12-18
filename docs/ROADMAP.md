@@ -12,7 +12,7 @@ changes it, as it will be once the pull request is merged.
   decision of v0.1.0 is the agent's, to review (#25).
 - **Next, maintainer**: merge the specs (#34); review the agent's
   decisions (#25).
-- **Next, agents**: build specs 0009, 0010, then 0012 (the car
+- **Next, agents**: build specs 0010, then 0012 (the car
   screen, then the favourite car), one pull request each.
 
 ## Statuses
@@ -56,9 +56,9 @@ Rules:
 | --- | --- | --- | --- | --- |
 | Shops: car-parts specialists only, fix Mister Auto | `done` | – ([ADR 0009](adr/0009-shop-list.md)) | #26 | #35 |
 | Garage suggestions | `done` | [0011](specs/0011-garage-suggestions.md) | #32 | #36 |
-| Make and model from a list | `ready` once the spec PR is merged | [0009](specs/0009-makes-and-models.md) | #30 | – |
-| Part brands from a list | `ready` once the spec PR is merged | [0010](specs/0010-part-brands.md) | #31 | – |
-| Redesign the car screen | `ready` once the spec PR is merged | [0012](specs/0012-car-screen.md) | #33 | – |
+| Make and model from a list | `done` | [0009](specs/0009-makes-and-models.md) | #30 | #38 |
+| Part brands from a list | `ready` | [0010](specs/0010-part-brands.md) | #31 | – |
+| Redesign the car screen | `ready` | [0012](specs/0012-car-screen.md) | #33 | – |
 
 ## Later
 

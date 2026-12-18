@@ -10,7 +10,9 @@ import '../../catalogue/catalogue_visuals.dart';
 import '../../data/providers.dart';
 import '../../formatting/formats.dart';
 import '../../routing/router.dart';
+import '../../links/links.dart';
 import '../../theme/tokens.dart';
+import '../../widgets/name_picker.dart';
 
 /// Adds or edits a car (spec 0005). With [welcome], it is the quick start's
 /// "Add your first car" (spec 0004).
@@ -116,6 +118,60 @@ class _VehicleEditorState extends ConsumerState<VehicleEditor> {
     if (picked != null) {
       setState(() => _firstRegistration = CalendarDate.fromDateTime(picked));
     }
+  }
+
+  /// The line under the lists of makes and models (spec 0009, R8).
+  Widget _missingLine(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return ListTile(
+      key: const Key('missingMakeOrModel'),
+      leading: const Icon(Icons.add_comment_outlined),
+      title: Text(l10n.missingMakeOrModel),
+      onTap: () => ref.read(openLinkProvider)(
+        RevizoLinks.featureRequestTitled('Missing make or model: '),
+      ),
+    );
+  }
+
+  Future<void> _chooseMake() async {
+    final l10n = AppLocalizations.of(context);
+    final make = await showNamePicker(
+      context,
+      searchHint: l10n.searchMake,
+      noMatch: l10n.noMakeMatches,
+      groups: (query) => [
+        (
+          title: null,
+          names: [for (final make in CarMakes.matching(query)) make.name],
+        ),
+      ],
+      footer: (context, query, choose) => _missingLine(context),
+    );
+    if (make == null || !mounted) return;
+    setState(() {
+      if (make != _make.text) {
+        // R4: another make clears the model, unless it has the same one.
+        final models = CarMakes.named(make)?.models ?? const [];
+        if (!models.contains(_model.text)) _model.clear();
+      }
+      _make.text = make;
+    });
+  }
+
+  Future<void> _chooseModel() async {
+    final l10n = AppLocalizations.of(context);
+    final make = CarMakes.named(_make.text);
+    final model = await showNamePicker(
+      context,
+      searchHint: l10n.searchModel,
+      noMatch: l10n.noModelMatches,
+      groups: (query) => [
+        (title: null, names: make?.modelsMatching(query) ?? const []),
+      ],
+      footer: (context, query, choose) => _missingLine(context),
+    );
+    if (model == null || !mounted) return;
+    setState(() => _model.text = model);
   }
 
   Future<void> _save() async {
@@ -229,26 +285,26 @@ class _VehicleEditorState extends ConsumerState<VehicleEditor> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Expanded(
-            child: TextFormField(
+            child: PickerField(
               key: const Key('make'),
-              controller: _make,
-              textCapitalization: TextCapitalization.words,
-              decoration: InputDecoration(
-                labelText: l10n.fieldMake,
-                hintText: l10n.makeHint,
-              ),
+              label: l10n.fieldMake,
+              value: _make.text,
+              onTap: _chooseMake,
+              onClear: () => setState(() {
+                _make.clear();
+                _model.clear();
+              }),
             ),
           ),
           const SizedBox(width: Space.m),
           Expanded(
-            child: TextFormField(
+            child: PickerField(
               key: const Key('model'),
-              controller: _model,
-              textCapitalization: TextCapitalization.words,
-              decoration: InputDecoration(
-                labelText: l10n.fieldModel,
-                hintText: l10n.modelHint,
-              ),
+              label: l10n.fieldModel,
+              value: _model.text,
+              disabledText: _make.text.isEmpty ? l10n.chooseMakeFirst : null,
+              onTap: _chooseModel,
+              onClear: () => setState(_model.clear),
             ),
           ),
         ],

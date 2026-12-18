@@ -21,6 +21,29 @@ abstract final class NameSearch {
   static bool matches(String name, String query) =>
       key(name).contains(key(query));
 
+  /// Orders names as people read them: case and accents ignored, and
+  /// numbers by their value, so "106" comes before "1007".
+  static int compare(String a, String b) {
+    final left = _chunks(fold(a));
+    final right = _chunks(fold(b));
+    for (var i = 0; i < left.length && i < right.length; i++) {
+      final x = left[i];
+      final y = right[i];
+      final xNumber = int.tryParse(x);
+      final yNumber = int.tryParse(y);
+      final order = xNumber != null && yNumber != null
+          ? xNumber.compareTo(yNumber)
+          : x.compareTo(y);
+      if (order != 0) return order;
+    }
+    final byLength = left.length.compareTo(right.length);
+    return byLength != 0 ? byLength : a.compareTo(b);
+  }
+
+  static List<String> _chunks(String text) => [
+    for (final match in RegExp(r'\d+|\D+').allMatches(text)) match[0]!,
+  ];
+
   static const _plain = {
     'à': 'a', 'á': 'a', 'â': 'a', 'ã': 'a', 'ä': 'a', 'å': 'a', //
     'ç': 'c', 'è': 'e', 'é': 'e', 'ê': 'e', 'ë': 'e', //

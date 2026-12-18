@@ -86,6 +86,70 @@ void main() {
     expect(find.text('B MW 1234'), findsWidgets);
   });
 
+  testWidgets('spec 0009: make and model come from the list', (tester) async {
+    final app = await pumpRevizo(tester);
+    await tapIn(tester, find.text('Add a car'));
+    await tester.enterText(find.byKey(const Key('plate')), 'GH-456-JK');
+    await tester.enterText(find.byKey(const Key('mileage')), '121500');
+
+    // R3: no model before a make.
+    expect(find.text('Choose the make first'), findsOneWidget);
+    await tapIn(tester, find.byKey(const Key('model')));
+    expect(find.byKey(const Key('pickerSearch')), findsNothing);
+
+    // R2: the search ignores accents.
+    await tapIn(tester, find.byKey(const Key('make')));
+    await tester.enterText(find.byKey(const Key('pickerSearch')), 'citroen');
+    await settle(tester);
+    await tapIn(tester, find.byKey(const Key('pick-Citroën')));
+    await tapIn(tester, find.byKey(const Key('model')));
+    await tester.enterText(find.byKey(const Key('pickerSearch')), 'berl');
+    await settle(tester);
+    await tapIn(tester, find.byKey(const Key('pick-Berlingo')));
+    expect(find.text('Berlingo'), findsOneWidget);
+
+    // R4: another make clears the model.
+    await tapIn(tester, find.byKey(const Key('make')));
+    await tester.enterText(find.byKey(const Key('pickerSearch')), 'peugeot');
+    await settle(tester);
+    await tapIn(tester, find.byKey(const Key('pick-Peugeot')));
+    expect(find.text('Berlingo'), findsNothing);
+    await tapIn(tester, find.byKey(const Key('model')));
+    await tester.enterText(find.byKey(const Key('pickerSearch')), '308');
+    await settle(tester);
+    await tapIn(tester, find.byKey(const Key('pick-308')));
+
+    // R8: a missing make or model opens a feature request.
+    await tapIn(tester, find.byKey(const Key('model')));
+    await tester.enterText(find.byKey(const Key('pickerSearch')), 'zzz');
+    await settle(tester);
+    expect(find.text('No model matches'), findsOneWidget);
+    await tapIn(tester, find.byKey(const Key('missingMakeOrModel')));
+    expect(
+      app.outside.opened.single.queryParameters['title'],
+      'Missing make or model: ',
+    );
+    await tester.tapAt(const Offset(10, 10));
+    await settle(tester);
+
+    await tapIn(tester, find.byKey(const Key('saveVehicle')));
+    final garage = await tester.runAsync(app.repository.loadGarage);
+    final car = garage!.vehicles.single;
+    expect((car.make, car.model), ('Peugeot', '308'));
+  });
+
+  testWidgets('spec 0009, R7: a model typed in v0.1.0 is kept', (tester) async {
+    final app = await pumpRevizo(tester, seed: (r) => r.saveVehicle(clio()));
+    await tapIn(tester, find.text('Clio'));
+    await tapIn(tester, find.byTooltip('Edit'));
+    expect(find.text('Clio IV'), findsOneWidget);
+    await tester.enterText(find.byKey(const Key('mileage')), '81000');
+    await tapIn(tester, find.byKey(const Key('saveVehicle')));
+    final garage = await tester.runAsync(app.repository.loadGarage);
+    final car = garage!.vehicles.single;
+    expect((car.make, car.model, car.mileage), ('Renault', 'Clio IV', 81000));
+  });
+
   testWidgets('spec 0006: a maintenance raises the mileage', (tester) async {
     final app = await pumpRevizo(tester, seed: (r) => r.saveVehicle(clio()));
     await tapIn(tester, find.text('Clio'));
