@@ -52,8 +52,8 @@ fit them, so that the next service, sale or repair starts from facts.
 
 - **Several cars**, each known by its plate (French `AA-123-AA` plates are
   checked and written the same way; other plates are free). The make and
-  model come from a list of 67 makes sold in France, with Other for the
-  rest. Star your favourite: Revizo opens on it.
+  model come from a list of 67 makes sold in France and Europe since 1990,
+  with Other for the rest. Star your favourite: Revizo opens on it.
 - **A page per car**: mileage, last maintenance, distance per year, a chart
   of the mileage over 1 year, 3 years or all, and the history by year.
 - **Log a maintenance in a few taps**: date, mileage, operations from a

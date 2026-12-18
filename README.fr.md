@@ -54,7 +54,8 @@ revente ou la réparation parte de faits.
 - **Plusieurs voitures**, chacune reconnue par sa plaque (les plaques
   françaises `AA-123-AA` sont vérifiées et toujours écrites pareil ; les
   autres sont libres). La marque et le modèle se choisissent dans une
-  liste de 67 marques vendues en France, avec Autre pour le reste. Mettez
+  liste de 67 marques vendues en France et en Europe depuis 1990, avec
+  Autre pour le reste. Mettez
   une étoile à votre favorite : Revizo s'ouvre sur elle.
 - **Une page par voiture** : kilométrage, dernier entretien, distance par
   an, un graphique du kilométrage sur 1 an, 3 ans ou tout, et l'historique
