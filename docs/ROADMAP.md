@@ -12,8 +12,8 @@ changes it, as it will be once the pull request is merged.
   decision of v0.1.0 is the agent's, to review (#25).
 - **Next, maintainer**: merge the specs (#34); review the agent's
   decisions (#25).
-- **Next, agents**: the README at Envelo's level, then the release of
-  v0.2.0.
+- **Next, agents**: the release of v0.2.0. Then the maintainer presents
+  Revizo to testers, with [the launch plan](LAUNCH.md).
 
 ## Statuses
 

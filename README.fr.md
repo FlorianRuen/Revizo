@@ -1,55 +1,159 @@
-# Revizo
+<div align="center">
 
-Français · **[English](README.md)**
+<!-- Le logo est rendu depuis le code de l'appli (app/test_screenshots/brand_test.dart). -->
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/brand/wordmark-dark.png">
+    <img src="docs/brand/wordmark-light.png" height="64" alt="Revizo">
+  </picture>
+</h1>
 
-Revizo est un carnet d'entretien et un carnet de références de pièces pour
-vos voitures. Notez ce qui a été fait, quand et à quel kilométrage, gardez
-les références des pièces de chaque voiture, et ouvrez la recherche d'une
-boutique en un geste.
+**Le carnet d'entretien de vos voitures. Hors ligne, sans compte, sans pistage.**
 
-- **Gratuit et open source** ([GPL-3.0-only](LICENSE)). Sans compte, sans
-  pub, sans pistage, sans statistiques.
-- **Hors ligne** : tout reste sur votre téléphone. Un fichier de sauvegarde
-  le déplace vers un autre.
+<sub><a href="README.md">English</a> · <b>Français</b></sub>
+
+</div>
+
+> [!NOTE]
+> **Revizo est en test et cherche des testeurs.** L'appli Android fait tout
+> ce qui suit. Les écrans et les textes peuvent encore changer d'une version
+> à l'autre. [Installez-la](#installer), notez-y le prochain entretien de
+> votre voiture, et [dites-nous ce que vous en pensez](#donner-son-avis).
+
+<!-- Captures rendues par la CI depuis l'appli (docs/screenshots/README.md). -->
+<table>
+  <tr>
+    <td align="center" valign="top" width="20%">
+      <img src="docs/screenshots/fr/light/garage.png" width="160" alt="Le garage, avec trois voitures"><br>
+      <sub>Vos voitures, la favorite en premier</sub>
+    </td>
+    <td align="center" valign="top" width="20%">
+      <img src="docs/screenshots/fr/light/vehicle.png" width="160" alt="La page d'une voiture, avec son graphique du kilométrage"><br>
+      <sub>Une voiture : kilométrage, graphique, historique</sub>
+    </td>
+    <td align="center" valign="top" width="20%">
+      <img src="docs/screenshots/fr/light/maintenance.png" width="160" alt="Un entretien"><br>
+      <sub>Ce qui a été fait, quand, pour combien</sub>
+    </td>
+    <td align="center" valign="top" width="20%">
+      <img src="docs/screenshots/fr/light/part.png" width="160" alt="Une référence de pièce avec son bouton Acheter"><br>
+      <sub>La bonne pièce, et Acheter</sub>
+    </td>
+    <td align="center" valign="top" width="20%">
+      <img src="docs/screenshots/fr/dark/vehicle.png" width="160" alt="La page d'une voiture en thème sombre">
+    </td>
+  </tr>
+</table>
+
+## Ce que ça fait
+
+Revizo garde ce qui a été fait sur chacune de vos voitures, et les
+références des pièces qui vont dessus, pour que la prochaine révision, la
+revente ou la réparation parte de faits.
+
 - **Plusieurs voitures**, chacune reconnue par sa plaque (les plaques
   françaises `AA-123-AA` sont vérifiées et toujours écrites pareil ; les
-  autres sont libres).
-- **Historique d'entretien** par voiture : date, kilométrage, opérations
-  d'un catalogue avec icônes (vidange, plaquettes, distribution, pneus,
-  contrôle technique…), coût, garage ou fait vous-même, notes. Le
-  kilométrage de la voiture suit.
-- **Références de pièces** par voiture : type, marque, référence, notes
-  (« à partir de 03/2019 »), l'entretien où elle a été posée, et
-  **Acheter**, qui ouvre la recherche d'Oscaro, Autodoc, Mister Auto,
-  Piecesauto24 ou Carter-Cash dans votre navigateur, sans affiliation.
+  autres sont libres). La marque et le modèle se choisissent dans une
+  liste de 67 marques vendues en France et en Europe depuis 1990, avec
+  Autre pour le reste. Mettez
+  une étoile à votre favorite : Revizo s'ouvre sur elle.
+- **Une page par voiture** : kilométrage, dernier entretien, distance par
+  an, un graphique du kilométrage sur 1 an, 3 ans ou tout, et l'historique
+  par année.
+- **Un entretien en quelques gestes** : date, kilométrage, opérations d'un
+  catalogue avec icônes (vidange, plaquettes, distribution, pneus,
+  contrôle technique…), coût, garage ou fait vous-même, notes. Les
+  garages déjà utilisés viennent en premier, puis les enseignes (Norauto,
+  Feu Vert, Speedy…). Le kilométrage de la voiture suit.
+- **Les références de pièces** de chaque voiture : type, marque dans une
+  liste (ou la pièce d'origine), référence, notes (« à partir de
+  03/2019 »), et l'entretien où elle a été montée.
+- **Acheter** ouvre la recherche de cette référence chez Oscaro, Autodoc,
+  Mister Auto, Piecesauto24 ou Carter-Cash, dans votre navigateur. Sans
+  affiliation : Revizo ne gagne rien et n'envoie à la boutique que la
+  référence.
+- **Un fichier de sauvegarde** déplace tout vers un autre téléphone.
 - **Français et anglais**, thèmes clair et sombre.
 
-Android 8.0 ou plus récent.
+## Pourquoi Revizo
+
+Le carnet d'entretien papier se perd, les factures du garage dorment dans
+un tiroir, et la référence du filtre à huile n'est jamais sous la main
+quand il le faut. Revizo garde tout sur votre téléphone, avec quelques
+promesses :
+
+- **Sans compte, sans serveur.** Vos voitures sont enregistrées sur votre
+  téléphone. Il n'y a rien à créer.
+- **Sans pistage.** Pas de statistiques, pas de rapport de plantage, pas de
+  pub. La seule connexion de Revizo sert à chercher une nouvelle version
+  sur GitHub, et seulement si vous dites oui.
+- **Sans abonnement.** Revizo est gratuit, et libre (GPL-3.0) : chacun peut
+  lire le code, vérifier ce qu'il fait et le compiler.
 
 ## Installer
 
-Téléchargez l'APK de votre téléphone dans la
-[dernière version](https://github.com/FlorianRuen/Revizo/releases/latest) :
-`revizo-<version>-arm64-v8a.apk` pour presque tous les téléphones récents,
-ou le `universal` dans le doute. Android demande la première fois
-d'autoriser l'installation depuis votre navigateur.
+Revizo pour Android (8.0 ou plus) est sur
+[GitHub Releases](https://github.com/FlorianRuen/Revizo/releases/latest) :
+prenez `revizo-<version>-arm64-v8a.apk` pour presque tous les téléphones
+récents, ou l'APK `universal` en cas de doute. Android demande la première
+fois d'autoriser l'installation depuis votre navigateur.
 
-Revizo peut chercher les nouvelles versions une fois par jour sur GitHub,
-si vous l'acceptez quand il le demande (sur son dernier écran
-d'introduction, ou dans Réglages → Mises à jour). Il télécharge alors le
-nouvel APK, vérifie son empreinte et le confie à l'installateur d'Android.
-Rien d'autre n'est envoyé.
+Revizo peut chercher une nouvelle version une fois par jour sur GitHub, si
+vous dites oui quand il le demande (sur son dernier écran d'introduction,
+ou dans Réglages → Mises à jour). Il télécharge alors le nouvel APK,
+vérifie sa somme de contrôle et le confie à l'installateur d'Android. Vous
+pouvez aussi suivre les versions avec
+[Obtainium](https://github.com/ImranR98/Obtainium), avec l'adresse de ce
+dépôt.
 
-## Documentation
+## Donner son avis
 
-- [Guide d'utilisation](docs/USER_GUIDE.fr.md)
-- [Feuille de route](docs/ROADMAP.md) et [nouveautés](CHANGELOG.fr.md)
-  (en anglais pour la documentation technique)
-- [Décisions d'architecture](docs/adr/README.md) et
-  [spécifications](docs/specs/README.md)
-- [Contribuer](CONTRIBUTING.md), [publier](docs/RELEASING.md),
-  [sécurité](SECURITY.md)
+Les testeurs sont les bienvenus, en français ou en anglais. Ce qui aide le
+plus, c'est d'utiliser Revizo pour de vrai, avec vos voitures, le temps
+d'un entretien ou deux, puis :
+
+- dire ce qui était flou, ce qui manque ou ce qui n'était pas ce que vous
+  attendiez, avec le
+  [formulaire des testeurs](https://github.com/FlorianRuen/Revizo/issues/new?template=feedback.yml) ;
+- signaler ce qui ne va pas (un plantage, un kilométrage faux, un
+  entretien perdu) avec le
+  [formulaire de bug](https://github.com/FlorianRuen/Revizo/issues/new?template=bug_report.yml) ;
+- demander une marque, un modèle, une marque de pièce ou une boutique qui
+  manque avec le
+  [formulaire de demande](https://github.com/FlorianRuen/Revizo/issues/new?template=feature_request.yml).
+
+Les issues sont publiques : n'y mettez jamais votre vraie plaque ni votre
+VIN. Si Revizo vous plaît, une étoile sur le dépôt aide d'autres personnes
+à le trouver.
+
+## Confidentialité
+
+Tout ce que vous saisissez reste sur votre téléphone, dans le stockage
+propre à l'appli. Revizo n'a ni statistiques, ni télémétrie, ni rapport de
+plantage, ni pub, et n'en aura jamais. Il fait un seul appel réseau, la
+recherche de mise à jour sur GitHub, et seulement après votre accord.
+**Acheter** ouvre la page d'une boutique dans votre navigateur : à partir
+de là, c'est le site de la boutique, plus Revizo. Une sauvegarde est un
+fichier que vous rangez où vous voulez.
+
+## Contribuer
+
+Revizo est écrit en Flutter. Les règles (plaques, kilométrage, catalogue
+des opérations et des pièces, liens des boutiques) sont dans un paquet
+Dart pur avec des tests, chaque fonction commence par une spécification
+écrite, et les captures ci-dessus sont rendues par la CI depuis l'appli.
+La documentation du dépôt est en anglais.
+
+- [Contribuer](CONTRIBUTING.md) : installation, vérifications,
+  traductions, commits
+- [Feuille de route](docs/ROADMAP.md) et
+  [journal des changements](CHANGELOG.fr.md)
+- [Spécifications](docs/specs/README.md) et
+  [décisions d'architecture](docs/adr/README.md)
+- [Guide d'utilisation](docs/USER_GUIDE.fr.md),
+  [publier une version](docs/RELEASING.md), [sécurité](SECURITY.md)
 
 ## Licence
 
-[GPL-3.0-only](LICENSE).
+Revizo est un logiciel libre, publié sous la
+[GNU General Public License v3.0](LICENSE) (`GPL-3.0-only`).
