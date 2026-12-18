@@ -68,6 +68,7 @@ class _VehicleScreenState extends ConsumerState<VehicleScreen> {
     final parts = garage.partsOf(vehicle.id);
     final today = ref.watch(clockProvider)();
     final points = History.mileagePoints(entries, since: _period.since(today));
+    final due = RoadworthinessDue.of(vehicle, entries, today);
     return Scaffold(
       appBar: AppBar(
         title: Text(vehicle.displayName),
@@ -102,7 +103,7 @@ class _VehicleScreenState extends ConsumerState<VehicleScreen> {
       body: ListView(
         padding: const EdgeInsets.only(bottom: Space.xxl),
         children: [
-          _Summary(vehicle: vehicle, entries: entries),
+          _Summary(vehicle: vehicle, entries: entries, due: due),
           _Actions(vehicle: vehicle),
           SectionLabel(l10n.mileageChartTitle),
           _ChartCard(
@@ -125,7 +126,7 @@ class _VehicleScreenState extends ConsumerState<VehicleScreen> {
               ),
             ],
           ),
-          _Details(vehicle: vehicle),
+          _Details(vehicle: vehicle, due: due),
         ],
       ),
     );
@@ -134,10 +135,15 @@ class _VehicleScreenState extends ConsumerState<VehicleScreen> {
 
 /// The plate, the description, the mileage and the key figures (R2).
 class _Summary extends StatelessWidget {
-  const _Summary({required this.vehicle, required this.entries});
+  const _Summary({
+    required this.vehicle,
+    required this.entries,
+    required this.due,
+  });
 
   final Vehicle vehicle;
   final List<MaintenanceEntry> entries;
+  final RoadworthinessDue due;
 
   @override
   Widget build(BuildContext context) {
@@ -168,6 +174,7 @@ class _Summary extends StatelessWidget {
                   ),
                 ],
               ),
+              _Roadworthiness(due),
               const SizedBox(height: Space.l),
               Wrap(
                 spacing: Space.l,
@@ -197,6 +204,55 @@ class _Summary extends StatelessWidget {
             ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// When the next roadworthiness test is due (spec 0014).
+class _Roadworthiness extends StatelessWidget {
+  const _Roadworthiness(this.due);
+
+  final RoadworthinessDue due;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final String text;
+    var color = theme.colorScheme.onSurfaceVariant;
+    switch (due) {
+      case RoadworthinessNotShown() || RoadworthinessUnknown():
+        return const SizedBox.shrink();
+      case RoadworthinessNeedsLastTest():
+        text = l10n.roadworthinessLogLast;
+      case RoadworthinessDate(:final date, :final first, :final state):
+        final day = formatDate(context, date);
+        text = switch (state) {
+          RoadworthinessState.late => l10n.roadworthinessLate(day),
+          _ when first => l10n.roadworthinessFirst(day),
+          _ => l10n.roadworthinessNext(day),
+        };
+        color = switch (state) {
+          RoadworthinessState.ok => color,
+          RoadworthinessState.soon => theme.colorScheme.tertiary,
+          RoadworthinessState.late => theme.colorScheme.error,
+        };
+    }
+    return Padding(
+      key: const Key('roadworthiness'),
+      padding: const EdgeInsets.only(top: Space.s),
+      child: Row(
+        children: [
+          Icon(Icons.fact_check_outlined, color: color),
+          const SizedBox(width: Space.s),
+          Expanded(
+            child: Text(
+              text,
+              style: theme.textTheme.bodyMedium?.copyWith(color: color),
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -404,9 +460,10 @@ class _History extends StatelessWidget {
 
 /// Fuel, first registration and VIN, when one is known (R7).
 class _Details extends StatelessWidget {
-  const _Details({required this.vehicle});
+  const _Details({required this.vehicle, required this.due});
 
   final Vehicle vehicle;
+  final RoadworthinessDue due;
 
   @override
   Widget build(BuildContext context) {
@@ -440,6 +497,14 @@ class _Details extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: Space.s),
                 child: Column(children: details),
+              ),
+            if (due is RoadworthinessUnknown)
+              ListTile(
+                key: const Key('roadworthinessHint'),
+                leading: const Icon(Icons.fact_check_outlined),
+                title: Text(l10n.roadworthinessHint),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => context.push(Routes.editVehicle(vehicle.id)),
               ),
             ListTile(
               key: const Key('lookupOnline'),

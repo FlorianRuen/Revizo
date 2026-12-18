@@ -99,6 +99,14 @@ Tap a car to open its page, one screen that scrolls:
   distance **per year** (from the oldest to the newest entry, once they
   are at least 6 months apart: 52,000 km in March 2022 and 84,200 km in
   March 2026 make 8,090 km per year);
+- for a car with a French plate, the last day for its next
+  **roadworthiness test** (contrôle technique), as the law sets it: the
+  first one before the 4th anniversary of the first registration, then
+  every 2 years after the last test. Tested on 14 May 2025: by
+  13 May 2027. It turns amber 2 months before, and red when it is late. A
+  re-inspection logged within 2 months of a test does not move the date.
+  With no date to count from, Details asks for the first registration
+  date; a car over 4 years old with no test logged asks for its last test;
 - **Add a maintenance** and **Add a part**;
 - **Mileage**: a chart of the mileage at each maintenance, over **1
   year**, **3 years** or **All**. Tap a point to read its date and

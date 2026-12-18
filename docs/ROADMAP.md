@@ -32,9 +32,8 @@ changes it, as it will be once the pull request is merged.
 - **Next, maintainer**: the tests above; then present Revizo to testers
   with [the launch plan](LAUNCH.md) (a social preview image to upload
   first).
-- **Next, agents**: spec 0014 (the roadworthiness test due date, #54),
-  then spec 0015 (generations and engines, #48 and #49), then the
-  release of v0.3.0.
+- **Next, agents**: spec 0015 (generations and engines, #48 and #49),
+  then the release of v0.3.0.
 
 ## Statuses
 
@@ -92,6 +91,7 @@ Released on 2026-12-18 ([v0.2.0](https://github.com/FlorianRuen/Revizo/releases/
 | Shorter add buttons on a car's page | `done` | – (0012, Decisions) | #51 | #52 |
 | Fix: garage search; the garage chosen from a list | `done` | [0011](specs/0011-garage-suggestions.md) | #47 | #56 |
 | See a car online: HistoVec and L'argus | `done` | [0013](specs/0013-car-lookup-links.md) ([ADR 0010](adr/0010-car-lookup-links.md)) | #50 | #58 |
+| Roadworthiness test due date | `done` | [0014](specs/0014-roadworthiness-due-date.md) | #54 | #60 |
 
 ## Later
 

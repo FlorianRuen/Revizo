@@ -108,6 +108,15 @@ Touchez une voiture pour ouvrir sa page, un seul écran qui défile :
   **par an** (du plus ancien au plus récent entretien, dès qu'ils sont
   espacés d'au moins 6 mois : 52 000 km en mars 2022 et 84 200 km en mars
   2026 donnent 8 090 km par an) ;
+- pour une voiture à plaque française, la date limite de son prochain
+  **contrôle technique**, selon la loi : le premier avant le 4e
+  anniversaire de la première immatriculation, puis tous les 2 ans après
+  le dernier contrôle. Contrôlée le 14 mai 2025 : au plus tard le
+  13 mai 2027. La ligne passe en orange 2 mois avant, et en rouge en
+  retard. Une contre-visite notée dans les 2 mois d'un contrôle ne
+  déplace pas la date. Sans date de départ, les Détails demandent la date
+  de première immatriculation ; une voiture de plus de 4 ans sans contrôle
+  noté demande le dernier ;
 - **Ajouter un entretien** et **Ajouter une pièce** ;
 - **Kilométrage** : un graphique du kilométrage à chaque entretien, sur
   **1 an**, **3 ans** ou **Tout**. Touchez un point pour lire sa date et
