@@ -18,12 +18,8 @@ Future<String?> showNamePicker(
   required String searchHint,
   required String noMatch,
   required List<NameGroup> Function(String query) groups,
-  Widget Function(
-    BuildContext context,
-    String query,
-    void Function(String name) choose,
-  )?
-  footer,
+  PickerExtra? header,
+  PickerExtra? footer,
 }) => showModalBottomSheet<String>(
   context: context,
   isScrollControlled: true,
@@ -33,8 +29,18 @@ Future<String?> showNamePicker(
     searchHint: searchHint,
     noMatch: noMatch,
     groups: groups,
+    header: header,
     footer: footer,
   ),
+);
+
+/// A line above or below the groups of [showNamePicker], given what is
+/// typed and `choose`, which closes the sheet with a value. `null` hides
+/// it.
+typedef PickerExtra = Widget? Function(
+  BuildContext context,
+  String query,
+  void Function(String name) choose,
 );
 
 class _NamePicker extends StatefulWidget {
@@ -42,13 +48,15 @@ class _NamePicker extends StatefulWidget {
     required this.searchHint,
     required this.noMatch,
     required this.groups,
+    required this.header,
     required this.footer,
   });
 
   final String searchHint;
   final String noMatch;
   final List<NameGroup> Function(String query) groups;
-  final Widget Function(BuildContext, String, void Function(String))? footer;
+  final PickerExtra? header;
+  final PickerExtra? footer;
 
   @override
   State<_NamePicker> createState() => _NamePickerState();
@@ -65,6 +73,8 @@ class _NamePickerState extends State<_NamePicker> {
       for (final group in widget.groups(_query))
         if (group.names.isNotEmpty) group,
     ];
+    final header = widget.header?.call(context, _query, choose);
+    final footer = widget.footer?.call(context, _query, choose);
     return FractionallySizedBox(
       heightFactor: 0.85,
       child: Padding(
@@ -93,7 +103,8 @@ class _NamePickerState extends State<_NamePicker> {
             Expanded(
               child: ListView(
                 children: [
-                  if (groups.isEmpty)
+                  ?header,
+                  if (groups.isEmpty && header == null)
                     Padding(
                       padding: const EdgeInsets.all(Space.screen),
                       child: Text(
@@ -115,8 +126,7 @@ class _NamePickerState extends State<_NamePicker> {
                         onTap: () => choose(name),
                       ),
                   ],
-                  if (widget.footer != null)
-                    widget.footer!(context, _query, choose),
+                  ?footer,
                   const SizedBox(height: Space.l),
                 ],
               ),

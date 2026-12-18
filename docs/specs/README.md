@@ -97,6 +97,6 @@ Don't:
 | 0007 | [Part references and Buy](0007-part-references.md) | Implemented | v0.1.0, Part references and Buy (#9) |
 | 0008 | [Settings: appearance, shop, backup, updates, About, reset](0008-settings.md) | Implemented | v0.1.0, Settings, backup, About, opt-in update check (#10) |
 | 0009 | [Make and model chosen from a list](0009-makes-and-models.md) | Implemented | v0.2.0, Make and model from a list (#30) |
-| 0010 | [Part brands chosen from a list, or Other](0010-part-brands.md) | Accepted | v0.2.0, Part brands from a list (#31) |
+| 0010 | [Part brands chosen from a list, or Other](0010-part-brands.md) | Implemented | v0.2.0, Part brands from a list (#31) |
 | 0011 | [Garage names suggested](0011-garage-suggestions.md) | Implemented | v0.2.0, Garage suggestions (#32) |
 | 0012 | [The car screen: a dashboard of its maintenance](0012-car-screen.md) | Accepted | v0.2.0, Redesign the car screen (#33) |

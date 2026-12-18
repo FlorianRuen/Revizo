@@ -6,6 +6,7 @@ release notes and the app's "What's new" are built from this file
 
 ## Unreleased
 
+- Choose a part's brand from a list, with the brands for that part first and your car maker's original part; Other lets you type any brand
 - Choose your car's make, then its model, from a list of about 70 makes sold in France and Europe since 1990, with a search that ignores accents
 - The garage name suggests the garages you used before, then the national chains (Feu Vert, Midas, Norauto…); any name can still be typed
 - Buy searches car-parts shops only: Oscaro, Autodoc, Mister Auto (fixed, it opened an error page), Piecesauto24 and Carter-Cash; Amazon and eBay are gone

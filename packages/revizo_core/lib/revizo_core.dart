@@ -12,6 +12,7 @@ export 'src/history.dart';
 export 'src/ids.dart';
 export 'src/mileage.dart';
 export 'src/money.dart';
+export 'src/part_brands.dart';
 export 'src/plate.dart';
 export 'src/search.dart';
 export 'src/shops.dart';

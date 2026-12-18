@@ -121,7 +121,6 @@
   "partEditTitle": "Modifier la pièce",
   "fieldPartType": "Type",
   "fieldBrand": "Marque",
-  "brandHint": "Bosch, Mahle, Valeo…",
   "fieldReference": "Référence",
   "referenceHint": "OC 90",
   "errorReference": "Saisissez la référence.",
@@ -221,5 +220,14 @@
   "searchModel": "Rechercher un modèle",
   "noMakeMatches": "Aucune marque ne correspond",
   "noModelMatches": "Aucun modèle ne correspond",
-  "missingMakeOrModel": "Marque ou modèle manquant ?"
+  "missingMakeOrModel": "Marque ou modèle manquant ?",
+  "brandsForPart": "Pour cette pièce",
+  "brandsUsed": "Déjà utilisées",
+  "brandsAll": "Toutes les marques",
+  "brandOther": "Autre",
+  "searchBrand": "Rechercher une marque",
+  "noBrandMatches": "Aucune marque ne correspond",
+  "errorBrandEmpty": "Saisissez la marque.",
+  "ok": "OK",
+  "brandOriginal": "{make} (pièce d’origine)"
 }

@@ -157,7 +157,11 @@ pièce** demande :
 
 - le **type** ;
 - la **marque** (« Purflux ») et la **référence** (« LS 973 »), telles
-  qu'écrites sur la boîte ou la facture ;
+  qu'écrites sur la boîte ou la facture. La marque se choisit dans une
+  liste : d'abord les marques qui font ce type de pièce, puis celles que
+  vous avez déjà saisies, puis toutes les autres. « Renault (pièce
+  d'origine) » enregistre la marque de votre voiture. **Autre**, en bas,
+  permet de saisir une marque absente de la liste ;
 - des **notes** : « à partir de 03/2019 », la plage de VIN, avant ou
   arrière ;
 - **Posée lors de** : l'entretien où elle a été posée, si vous voulez.

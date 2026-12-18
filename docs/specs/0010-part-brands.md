@@ -1,6 +1,6 @@
 # 0010. Part brands chosen from a list, or Other
 
-- Status: Accepted
+- Status: Implemented
 - Roadmap: v0.2.0, "Part brands from a list" (#31)
 - ADRs: [0003](../adr/0003-data-model.md) (part references)
 - Specs: [0007](0007-part-references.md) (part editor)
@@ -147,6 +147,12 @@ None.
   back under **Already used** (R2).
 - 2026-12-18 (maintainer, #34), Q2: a line for the car maker's original
   part (R6).
+- 2026-12-18 (agent, implementation): a second review against the makers'
+  sites and Oscaro's listings wrote Kleber without an accent, as
+  Michelin does, and added Blue Print, Filtron, Hutchinson, Mannol,
+  Mecafilter and Record, plus brake pads for Champion and bulbs for
+  Hella. Shops' own brands (Norauto, Oscaro) are not listed: Other
+  covers them. **Other** starts with what was typed in the search.
 
 ## Implementation notes
 

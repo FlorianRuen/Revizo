@@ -282,6 +282,72 @@ void main() {
     expect(part.maintenanceId, 'e1');
   });
 
+  testWidgets('spec 0010: part brands from the list, or Other', (tester) async {
+    final app = await pumpRevizo(
+      tester,
+      seed: (r) async {
+        await r.saveVehicle(clio());
+        await r.saveEntry(oilChange());
+      },
+    );
+    await tapIn(tester, find.text('Clio'));
+    await tapIn(tester, find.text('Oil change, Oil filter'));
+    await tapIn(tester, find.byKey(const Key('entryAddPart')));
+    await tester.enterText(find.byKey(const Key('partReference')), '5W30');
+
+    // R2: engine oil brands first; R6: the car maker's line on top.
+    await tapIn(tester, find.byKey(const Key('partBrand')));
+    expect(find.text('FOR THIS PART'), findsOneWidget);
+    expect(find.byKey(const Key('pick-Motul')), findsOneWidget);
+    expect(find.text('Renault (original part)'), findsOneWidget);
+    await tapIn(tester, find.byKey(const Key('brandOriginal')));
+    expect(find.text('Renault'), findsWidgets);
+
+    // R3, R4: Other, empty refused, then a listed brand typed by hand.
+    await tapIn(tester, find.byKey(const Key('partBrand')));
+    await tester.enterText(find.byKey(const Key('pickerSearch')), 'zzz');
+    await settle(tester);
+    expect(find.text('No brand matches'), findsOneWidget);
+    await tapIn(tester, find.byKey(const Key('brandOther')));
+    await tester.enterText(find.byKey(const Key('otherBrand')), '  ');
+    await tapIn(tester, find.byKey(const Key('otherBrandOk')));
+    expect(find.text('Type the brand.'), findsOneWidget);
+    await tester.enterText(find.byKey(const Key('otherBrand')), 'mann filter');
+    await tapIn(tester, find.byKey(const Key('otherBrandOk')));
+    expect(find.text('Mann-Filter'), findsOneWidget);
+
+    await tapIn(tester, find.byKey(const Key('savePart')));
+    final garage = await tester.runAsync(app.repository.loadGarage);
+    expect(garage!.parts.single.brand, 'Mann-Filter');
+  });
+
+  testWidgets('spec 0010: a brand typed with Other comes back', (tester) async {
+    await pumpRevizo(
+      tester,
+      seed: (r) async {
+        await r.saveVehicle(clio());
+        await r.saveEntry(oilChange());
+        await r.savePart(
+          const PartReference(
+            id: 'p9',
+            vehicleId: 'v1',
+            type: CatalogueItem.brakePads,
+            brand: 'Bendix',
+            reference: 'DB1234',
+          ),
+        );
+      },
+    );
+    await tapIn(tester, find.text('Clio'));
+    await tapIn(tester, find.text('Oil change, Oil filter'));
+    await tapIn(tester, find.byKey(const Key('entryAddPart')));
+    await tapIn(tester, find.byKey(const Key('partBrand')));
+    await tester.enterText(find.byKey(const Key('pickerSearch')), 'bend');
+    await settle(tester);
+    expect(find.text('ALREADY USED'), findsOneWidget);
+    expect(find.byKey(const Key('pick-Bendix')), findsOneWidget);
+  });
+
   testWidgets('ADR 0009: a removed shop reads as Oscaro; choose another', (
     tester,
   ) async {
