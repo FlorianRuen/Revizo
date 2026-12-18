@@ -335,10 +335,13 @@ void main() {
     await tapIn(tester, find.byKey(const Key('op-oil_change')));
     await tapIn(tester, find.byKey(const Key('op-oil_filter')));
     await tester.enterText(find.byKey(const Key('entryCost')), '89,90');
+    await tapIn(tester, find.byKey(const Key('entryGarage')));
+    await tapIn(tester, find.byKey(const Key('garageOther')));
     await tester.enterText(
-      find.byKey(const Key('entryGarage')),
+      find.byKey(const Key('otherGarage')),
       'Garage du Centre',
     );
+    await tapIn(tester, find.byKey(const Key('otherGarageOk')));
     await tapIn(tester, find.byKey(const Key('saveEntry')));
 
     expect(find.text('Oil change, Oil filter'), findsOneWidget);
@@ -363,8 +366,10 @@ void main() {
     await tapIn(tester, find.byKey(const Key('addMaintenance')));
     await tapIn(tester, find.byKey(const Key('op-tyres')));
     await tapIn(tester, find.byKey(const Key('entryGarage')));
-    final used = find.byKey(const Key('garageSuggestion-Garage du Centre'));
-    final chain = find.byKey(const Key('garageSuggestion-AD'));
+    final used = find.byKey(const Key('pick-Garage du Centre'));
+    final chain = find.byKey(const Key('pick-AD'));
+    expect(find.text('ALREADY USED'), findsOneWidget);
+    expect(find.text('CHAINS'), findsOneWidget);
     expect(used, findsOneWidget);
     expect(chain, findsOneWidget);
     expect(
@@ -373,11 +378,23 @@ void main() {
       reason: 'R2: the garages used before come first',
     );
 
-    await tester.enterText(find.byKey(const Key('entryGarage')), 'feu');
-    await settle(tester);
+    // #47: with the keyboard open, a search shows its result where it
+    // can be seen and tapped, not behind the bars.
+    tester.view.viewInsets = const FakeViewPadding(bottom: 950);
+    addTearDown(tester.view.resetViewInsets);
+    await tester.enterText(find.byKey(const Key('pickerSearch')), 'feu');
+    await tester.pumpAndSettle();
     expect(used, findsNothing);
-    await tester.tap(find.byKey(const Key('garageSuggestion-Feu Vert')));
+    final feuVert = find.byKey(const Key('pick-Feu Vert'));
+    final keyboardTop =
+        (tester.view.physicalSize.height - 950) / tester.view.devicePixelRatio;
+    final search = tester.getRect(find.byKey(const Key('pickerSearch')));
+    final box = tester.getRect(feuVert);
+    expect(box.top, greaterThanOrEqualTo(search.bottom));
+    expect(box.bottom, lessThanOrEqualTo(keyboardTop));
+    await tester.tap(feuVert);
     await settle(tester);
+    expect(find.text('Feu Vert'), findsOneWidget);
     await tapIn(tester, find.byKey(const Key('saveEntry')));
 
     final garage = await tester.runAsync(app.repository.loadGarage);
@@ -385,6 +402,36 @@ void main() {
       garage!.entries.map((entry) => entry.garageName),
       containsAll(['Garage du Centre', 'Feu Vert']),
     );
+  });
+
+  testWidgets('spec 0011, R5: Other types any garage, a chain is spelt right', (
+    tester,
+  ) async {
+    final app = await pumpRevizo(tester, seed: (r) => r.saveVehicle(clio()));
+    await tapIn(tester, find.text('Clio'));
+    await tapIn(tester, find.byKey(const Key('addMaintenance')));
+    await tapIn(tester, find.byKey(const Key('op-tyres')));
+    await tapIn(tester, find.byKey(const Key('entryGarage')));
+    await tester.enterText(
+      find.byKey(const Key('pickerSearch')),
+      'Garage Émile',
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('No garage matches'), findsOneWidget);
+    await tapIn(tester, find.byKey(const Key('garageOther')));
+    expect(find.byKey(const Key('otherGarage')), findsOneWidget);
+    await tapIn(tester, find.byKey(const Key('otherGarageOk')));
+    expect(find.text('Garage Émile'), findsOneWidget);
+
+    // Clearing, then typing a chain in lower case: stored as the chain.
+    await tapIn(tester, find.byTooltip('Clear'));
+    await tapIn(tester, find.byKey(const Key('entryGarage')));
+    await tapIn(tester, find.byKey(const Key('garageOther')));
+    await tester.enterText(find.byKey(const Key('otherGarage')), 'norauto');
+    await tapIn(tester, find.byKey(const Key('otherGarageOk')));
+    await tapIn(tester, find.byKey(const Key('saveEntry')));
+    final garage = await tester.runAsync(app.repository.loadGarage);
+    expect(garage!.entries.single.garageName, 'Norauto');
   });
 
   testWidgets('spec 0006: a lower mileage is accepted, with a hint', (

@@ -1106,5 +1106,29 @@
         "example": "Clio"
       }
     }
+  },
+  "searchGarage": "Search a garage",
+  "@searchGarage": {
+    "description": "Hint of the search field in the list of garages (#47)."
+  },
+  "noGarageMatches": "No garage matches",
+  "@noGarageMatches": {
+    "description": "Shown in the list of garages when nothing matches the search."
+  },
+  "garagesUsed": "Already used",
+  "@garagesUsed": {
+    "description": "Heading of the garages used before, in the list of garages."
+  },
+  "garageChains": "Chains",
+  "@garageChains": {
+    "description": "Heading of the national chains (Norauto, Feu Vert…), in the list of garages."
+  },
+  "garageOther": "Other",
+  "@garageOther": {
+    "description": "Last line of the list of garages: type any garage name."
+  },
+  "errorGarageEmpty": "Type the garage's name.",
+  "@errorGarageEmpty": {
+    "description": "Error of the Other dialog of the list of garages when nothing is typed."
   }
 }

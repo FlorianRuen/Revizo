@@ -133,10 +133,10 @@ On a car's page, tap **Add a maintenance**:
 - **What was done**: free text, required if you chose no operation.
 - **Cost**, in euros, optional: `89` or `89,90`.
 - **Done by**: **Garage**, with its name if you want, or **Myself**. The
-  name field suggests the garages you used before, most recent first, then
-  the national chains (Feu Vert, Midas, Norauto…). Type `nor` to find
-  Norauto, then add the town if you like: "Norauto Cesson". Any other name
-  can be typed.
+  name opens a list: the garages you used before, most recent first, then
+  the national chains (Feu Vert, Midas, Norauto…). Type `nor` in its search
+  to find Norauto. **Other** lets you type any name, such as "Garage
+  Martin" or "Norauto Cesson".
 - **Notes**.
 
 Example: the Clio is at 80,000 km. You log an oil change and an oil filter

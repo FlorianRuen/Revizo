@@ -90,6 +90,7 @@ Released on 2026-12-18 ([v0.2.0](https://github.com/FlorianRuen/Revizo/releases/
 | Item | Status | Spec | Issue | PR |
 | --- | --- | --- | --- | --- |
 | Shorter add buttons on a car's page | `done` | – (0012, Decisions) | #51 | #52 |
+| Fix: garage search; the garage chosen from a list | `done` | [0011](specs/0011-garage-suggestions.md) | #47 | #56 |
 | See a car online: HistoVec and L'argus | `ready` | [0013](specs/0013-car-lookup-links.md) ([ADR 0010](adr/0010-car-lookup-links.md)) | #50 | – |
 
 ## Later

@@ -64,4 +64,16 @@ abstract final class GarageSuggestions {
           (name: chain, usedBefore: false),
     ];
   }
+
+  /// A name typed with Other (#47), written as a garage used before or a
+  /// chain when it reads as one ("norauto" is stored "Norauto"), else
+  /// trimmed.
+  static String normalize(Iterable<MaintenanceEntry> entries, String typed) {
+    final name = typed.trim();
+    final key = NameSearch.key(name);
+    for (final known in [...usedBefore(entries), ...chains]) {
+      if (NameSearch.key(known) == key) return known;
+    }
+    return name;
+  }
 }

@@ -243,5 +243,11 @@
   "partsCount": "{count, plural, =0{Aucune référence} =1{1 référence} other{{count} références}}",
   "mileageChartDescription": "Kilométrage de {first} le {firstDate} à {last} le {lastDate}",
   "favouriteRemove": "Retirer des favoris",
-  "favouriteMake": "Faire de {name} la favorite"
+  "favouriteMake": "Faire de {name} la favorite",
+  "searchGarage": "Rechercher un garage",
+  "noGarageMatches": "Aucun garage ne correspond",
+  "garagesUsed": "Déjà utilisés",
+  "garageChains": "Enseignes",
+  "garageOther": "Autre",
+  "errorGarageEmpty": "Saisissez le nom du garage."
 }

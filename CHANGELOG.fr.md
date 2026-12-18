@@ -7,6 +7,7 @@ construites depuis ce fichier
 
 ## Pas encore publié
 
+- Le garage d’un entretien se choisit dans une liste, comme la marque et la marque de pièce : les garages déjà utilisés, puis les enseignes, et Autre pour n’importe quel nom ; sa recherche marche avec le clavier ouvert (corrigé)
 ## 0.2.0 (2026-12-18)
 
 une page par voiture avec son graphique du kilométrage, une voiture favorite, et des listes pour les marques, les pièces et les garages

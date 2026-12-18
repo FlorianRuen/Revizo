@@ -6,6 +6,7 @@ release notes and the app's "What's new" are built from this file
 
 ## Unreleased
 
+- The garage of a maintenance is chosen from a list, like the make and the part brand: the garages you used, then the chains, and Other for any name; its search works with the keyboard open (fixed)
 ## 0.2.0 (2026-12-18)
 
 a page per car with its mileage chart, a favourite car, and lists for makes, part brands and garages
