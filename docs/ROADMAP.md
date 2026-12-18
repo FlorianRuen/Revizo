@@ -5,11 +5,11 @@
 _Last updated: 2026-12-18._ Update this section in every pull request that
 changes it, as it will be once the pull request is merged.
 
-- **State**: all of v0.1.0 is merged (#27): domain, storage, every
-  screen, the updater, specs 0001 to 0008, the user guide, rendered
-  screenshots and icons, CI and the release workflow. CI is green on
-  `main`. The release is cut from the merge of the release notes pull
-  request, with the signed tag `v0.1.0` (#11).
+- **State**: v0.1.0 is released
+  ([GitHub release](https://github.com/FlorianRuen/Revizo/releases/tag/v0.1.0)):
+  4 APKs signed with the release key (arm64 certificate checked),
+  `SHA256SUMS`, notes in English and French, signed tag `v0.1.0` on the
+  merge of #28. Every decision in it is the agent's, to review (#25).
 - **Next, maintainer**, in this order:
   1. Install `revizo-0.1.0-arm64-v8a.apk` from the v0.1.0 release (or the
      universal APK) and delete the draft "v0.1.0 debug build".
@@ -27,7 +27,7 @@ changes it, as it will be once the pull request is merged.
   4. Say in #26 which shop links do not open a search for the
      reference.
 - **Next, agents**: fix what the phone test finds (one issue each), then
-  record the release on the roadmap items (`done`, released in v0.1.0).
+  plan v0.2.0 from the `Later` ideas the maintainer picks.
 
 ## Statuses
 
@@ -52,17 +52,17 @@ Rules:
 
 | Item | Status | Spec | Issue | PR |
 | --- | --- | --- | --- | --- |
-| Foundations: workspace, docs, ADRs, CI, release workflow | `in progress` | – | #1 | #27 |
-| Specs of v0.1.0 | `in progress` | 0001 to 0008 | #2 | #27 |
-| Domain (`revizo_core`) | `in progress` | 0005 to 0007 | #3 | #27 |
-| Storage and JSON backups (`revizo_data`) | `in progress` | 0008 | #4 | #27 |
-| Identity: colours, logo, app icon, operation icons | `in progress` | 0003 | #5 | #27 |
-| Intro slides and quick start | `in progress` | 0004 | #6 | #27 |
-| Vehicles | `in progress` | 0005 | #7 | #27 |
-| Maintenance log | `in progress` | 0006 | #8 | #27 |
-| Part references and Buy | `in progress` | 0007 | #9 | #27 |
-| Settings, backup, About, opt-in update check | `in progress` | 0008 | #10 | #27 |
-| Release v0.1.0 | `in progress` | 0002 | #11 | #28 |
+| Foundations: workspace, docs, ADRs, CI, release workflow | `done`, released in v0.1.0 | – | #1 | #27 |
+| Specs of v0.1.0 | `done`, released in v0.1.0 | 0001 to 0008 | #2 | #27 |
+| Domain (`revizo_core`) | `done`, released in v0.1.0 | 0005 to 0007 | #3 | #27 |
+| Storage and JSON backups (`revizo_data`) | `done`, released in v0.1.0 | 0008 | #4 | #27 |
+| Identity: colours, logo, app icon, operation icons | `done`, released in v0.1.0 | 0003 | #5 | #27 |
+| Intro slides and quick start | `done`, released in v0.1.0 | 0004 | #6 | #27 |
+| Vehicles | `done`, released in v0.1.0 | 0005 | #7 | #27 |
+| Maintenance log | `done`, released in v0.1.0 | 0006 | #8 | #27 |
+| Part references and Buy | `done`, released in v0.1.0 | 0007 | #9 | #27 |
+| Settings, backup, About, opt-in update check | `done`, released in v0.1.0 | 0008 | #10 | #27 |
+| Release v0.1.0 | `done`, released in v0.1.0 | 0002 | #11 | #28 |
 
 ## Later
 
