@@ -1,0 +1,216 @@
+# Revizo user guide
+
+[Version française](USER_GUIDE.fr.md)
+
+Revizo is a maintenance log and part-reference book for your cars. You
+note what was done, when and at what mileage; you keep the part numbers
+that fit each car; and you open a shop's search for a part in one tap.
+
+Everything stays on your phone. There is no account, no ads and no
+tracking, and the app works offline.
+
+- [Installing](#installing)
+- [First launch](#first-launch)
+- [Your cars](#your-cars)
+- [Logging a maintenance](#logging-a-maintenance)
+- [Part references and Buy](#part-references-and-buy)
+- [Settings](#settings)
+- [Backup and restore](#backup-and-restore)
+- [Updates](#updates)
+- [Starting again](#starting-again)
+- [Privacy](#privacy)
+- [Reporting a bug](#reporting-a-bug)
+
+## Installing
+
+Revizo is not in a store. Download the APK from the
+[latest release](https://github.com/FlorianRuen/Revizo/releases/latest)
+on GitHub, on your phone:
+
+- `revizo-<version>-arm64-v8a.apk` for almost every phone of the last
+  years;
+- `revizo-<version>-universal.apk` if you are unsure: it works on every
+  phone, and is bigger;
+- `armeabi-v7a` for old 32-bit phones, `x86_64` for emulators.
+
+Open the file. The first time, Android asks you to allow your browser to
+install apps: allow it, then go back. Revizo needs Android 8.0 or later.
+
+## First launch
+
+Four slides show what Revizo does: the history of each car, part
+references, your data staying on your phone, and updates without a store.
+Swipe them or tap **Next**; **Skip** goes straight to the last one.
+
+The last slide asks whether Revizo should **look for new versions once a
+day on GitHub**. **Turn on** or **Not now**: both are fine, and you can
+change it later in **Settings → Updates**. Nothing is sent to GitHub
+before you say yes, and the first check happens at the next launch.
+
+Then **Add your first car**: the plate, a nickname, the make, the model
+and the current mileage. **Save** opens your garage with that car.
+**Later** opens an empty garage; you add a car from there.
+
+The slides are shown once. They come back only after
+[Reset everything](#starting-again).
+
+## Your cars
+
+The garage is the first screen. It lists your cars in the order you added
+them. Each card shows the plate, the name, the make, model and version,
+the mileage, and the date of the last maintenance:
+
+> `[F| AB-123-CD]` **Clio** · Renault Clio 1.0 TCe 90 · 84,200 km ·
+> Last maintenance: 2 March 2026
+
+The name is the nickname; without one, the make and model; without them,
+the plate. The gear at the top opens Settings.
+
+**Add a car** asks for:
+
+- **Plate** and its **format**:
+  - **French**, for plates since 2009, `AA-123-AA`. Type it as you like
+    (`ab123cd`, `AB 123 CD`): Revizo writes it `AB-123-CD`. Plates that are
+    never issued are refused (letters I, O or U, `SS` or `WW`, `000`).
+  - **Other**, for any other plate: a foreign one, or an old French one
+    (`123 ABC 45`). Up to 15 letters, digits, spaces or dashes.
+
+  For a new car, the format follows what you type: a plate that reads as
+  French selects French. Tap a format to keep it. French plates show a
+  blue band with an "F"; other plates show without it.
+- **Nickname**, **Make**, **Model**, **Version** (the engine: "1.0 TCe
+  90"), all optional.
+- **Fuel**, **First registration** and **VIN**, optional. A VIN has 17
+  letters and digits, without I, O or Q.
+- **Mileage**, required: `84200`, `84 200` and `84.200` all read
+  84,200 km.
+
+Two cars cannot have the same plate.
+
+Tap a car to open it: its plate, name, mileage and details at the top,
+then two tabs, **History** and **Parts**. **Edit** changes its details.
+**Delete**, in the menu, deletes the car **with its maintenance and its
+part references**, after a confirmation.
+
+## Logging a maintenance
+
+On a car's **History** tab, tap **Add a maintenance**:
+
+- **Date**: today by default.
+- **Mileage**: the car's current mileage by default.
+- **Operations**: tap the ones done, among oil change, oil filter, air
+  filter, cabin filter, fuel filter, brake pads, brake discs, tyres, shock
+  absorbers, timing belt, battery, spark plugs, air conditioning, coolant,
+  wipers, bulbs, clutch, roadworthiness test and other. Tap again to
+  remove one.
+- **What was done**: free text, required if you chose no operation.
+- **Cost**, in euros, optional: `89` or `89,90`.
+- **Done by**: **Garage**, with its name if you want, or **Myself**.
+- **Notes**.
+
+Example: the Clio is at 80,000 km. You log an oil change and an oil filter
+on 2 March 2026, at 84,200 km, at Garage Martin, for 89 €. The Clio now
+shows 84,200 km.
+
+**The mileage rule.** Saving a maintenance raises the car's mileage when
+the maintenance's is higher. It never lowers it. You can log an old
+invoice (14 May 2024, 61,000 km, timing belt, 650 €): Revizo says the
+mileage is lower than the car's, and saves it; the Clio stays at
+84,200 km. Editing or deleting a maintenance never changes the car's
+mileage either: correct it in the car's **Edit** if needed.
+
+The history is grouped by year, newest first. Each line shows the date,
+mileage, operations with their icons, the text, the cost and who did it.
+Tap one to see everything, the parts fitted during it, and **Add a part**.
+**Delete** keeps the parts fitted then, without the link.
+
+## Part references and Buy
+
+The **Parts** tab lists the references that fit the car, grouped by type:
+oil filter, brake pads, tyres… **Add a part** asks for:
+
+- the **type**;
+- the **brand** ("Purflux") and the **reference** ("LS 973"), as written
+  on the box or the invoice;
+- **notes**: "from 03/2019", the VIN range, front or rear;
+- **Fitted during**: the maintenance where it was fitted, if you want.
+
+On a part, **Buy on Oscaro** opens Oscaro's search for that reference in
+your browser: for `LS 973`, `https://www.oscaro.com/search?q=LS+973`. The
+menu next to it searches Autodoc, Mister Auto, Amazon or eBay instead, or
+**copies the reference**. Revizo earns nothing from these links, and they
+carry nothing but the reference. Choose the shop of the button in
+**Settings → Preferred shop**.
+
+## Settings
+
+The gear on the garage opens Settings:
+
+- **Appearance**: System, Light or Dark.
+- **Language**: System, English or Français.
+- **Preferred shop**: the shop of the **Buy** button. Oscaro by default.
+- **Data and backup**: [backups](#backup-and-restore) and
+  [Reset everything](#starting-again).
+- **Updates**: [see below](#updates).
+- **About**: the version, the licence (GPL-3.0-only), the source code,
+  **Report a bug**, and what Revizo does with your data.
+
+## Backup and restore
+
+Your data is only on your phone. Back it up before you change phones or
+reset it.
+
+- **Settings → Data and backup → Back up** saves one file, for example
+  `revizo-backup-2026-12-17.json`, where you choose: your phone, a cloud
+  drive, a USB key. The file holds your plates and VINs in clear text:
+  keep it somewhere safe.
+- **Restore** reads such a file. Revizo first checks it, then shows what
+  it holds ("2 cars, 14 maintenance entries, 9 part references") and asks
+  to **replace all the cars on this phone**. Restoring does not merge:
+  what was on the phone is replaced.
+
+If the file is not a Revizo backup, comes from a newer Revizo (update the
+app first), or is damaged, Revizo says so and changes nothing.
+
+Theme, language, shop and updates are settings of the phone: they are
+not in the backup.
+
+## Updates
+
+If you turned them on, Revizo asks GitHub once a day, when it starts,
+whether a new version is out. In **Settings → Updates**:
+
+- **Check automatically** turns the daily check on or off.
+- **Check** looks once, now, even with the switch off.
+- When a version is available, **What's new** shows its notes in your
+  language, and **Update** downloads the APK for your phone, checks it,
+  and hands it to Android, which asks you to confirm. Your cars stay.
+
+You can also download a new APK from GitHub Releases yourself and install
+it over the old one.
+
+## Starting again
+
+**Settings → Data and backup → Reset everything** erases, on this phone:
+every car, its maintenance and its parts, and the settings (theme,
+language, shop, your answer about updates). Back up first if you may
+want your data back: there is no undo. Backup files you saved are not
+touched. Revizo then starts as on the first day, with the slides.
+
+## Privacy
+
+- No account, no ads, no analytics, no crash reports.
+- Your data stays on your phone, in the app's private storage.
+- The only network call Revizo makes is the update check, if you turned
+  it on, or when you tap **Check**. It sends nothing else.
+- **Buy** opens your browser on the shop's site, with the reference only:
+  from there, it is the shop's site, under its own rules.
+
+## Reporting a bug
+
+Open an issue on [GitHub](https://github.com/FlorianRuen/Revizo/issues/new/choose),
+with the **Bug report** form: what happened, the steps, and your version
+(in **Settings → About**; **Report a bug** there fills it in). Ideas go in
+the **Feature request** form, and impressions after trying Revizo in
+**Feedback from a tester**. You may write in French or English. Issues
+are public: never write your plate or VIN in them.

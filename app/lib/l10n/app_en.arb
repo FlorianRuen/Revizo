@@ -1,0 +1,967 @@
+{
+  "@@locale": "en",
+  "appTitle": "Revizo",
+  "@appTitle": {
+    "description": "The app's name, shown in the task switcher."
+  },
+  "save": "Save",
+  "@save": {
+    "description": "Button that saves a form."
+  },
+  "cancel": "Cancel",
+  "@cancel": {
+    "description": "Button that closes a form or dialog without changing anything."
+  },
+  "delete": "Delete",
+  "@delete": {
+    "description": "Button or menu item that deletes something."
+  },
+  "edit": "Edit",
+  "@edit": {
+    "description": "Button or menu item that opens the editor."
+  },
+  "notSet": "Not set",
+  "@notSet": {
+    "description": "Value of an optional field left empty."
+  },
+  "optional": "Optional",
+  "@optional": {
+    "description": "Hint of an optional field."
+  },
+  "openLinkFailed": "No app could open the link.",
+  "@openLinkFailed": {
+    "description": "Message when the browser could not be opened."
+  },
+  "itemOilChange": "Oil change",
+  "@itemOilChange": {
+    "description": "Catalogue of operations and part types (spec 0003)."
+  },
+  "itemOilFilter": "Oil filter",
+  "@itemOilFilter": {
+    "description": "Catalogue of operations and part types (spec 0003)."
+  },
+  "itemAirFilter": "Air filter",
+  "@itemAirFilter": {
+    "description": "Catalogue of operations and part types (spec 0003)."
+  },
+  "itemCabinFilter": "Cabin filter",
+  "@itemCabinFilter": {
+    "description": "Catalogue of operations and part types (spec 0003)."
+  },
+  "itemFuelFilter": "Fuel filter",
+  "@itemFuelFilter": {
+    "description": "Catalogue of operations and part types (spec 0003)."
+  },
+  "itemBrakePads": "Brake pads",
+  "@itemBrakePads": {
+    "description": "Catalogue of operations and part types (spec 0003)."
+  },
+  "itemBrakeDiscs": "Brake discs",
+  "@itemBrakeDiscs": {
+    "description": "Catalogue of operations and part types (spec 0003)."
+  },
+  "itemTyres": "Tyres",
+  "@itemTyres": {
+    "description": "Catalogue of operations and part types (spec 0003)."
+  },
+  "itemShockAbsorbers": "Shock absorbers",
+  "@itemShockAbsorbers": {
+    "description": "Catalogue of operations and part types (spec 0003)."
+  },
+  "itemTimingBelt": "Timing belt",
+  "@itemTimingBelt": {
+    "description": "Catalogue of operations and part types (spec 0003)."
+  },
+  "itemBattery": "Battery",
+  "@itemBattery": {
+    "description": "Catalogue of operations and part types (spec 0003)."
+  },
+  "itemSparkPlugs": "Spark plugs",
+  "@itemSparkPlugs": {
+    "description": "Catalogue of operations and part types (spec 0003)."
+  },
+  "itemAirConditioning": "Air conditioning",
+  "@itemAirConditioning": {
+    "description": "Catalogue of operations and part types (spec 0003)."
+  },
+  "itemCoolant": "Coolant",
+  "@itemCoolant": {
+    "description": "Catalogue of operations and part types (spec 0003)."
+  },
+  "itemWipers": "Wipers",
+  "@itemWipers": {
+    "description": "Catalogue of operations and part types (spec 0003)."
+  },
+  "itemBulbs": "Bulbs",
+  "@itemBulbs": {
+    "description": "Catalogue of operations and part types (spec 0003)."
+  },
+  "itemClutch": "Clutch",
+  "@itemClutch": {
+    "description": "Catalogue of operations and part types (spec 0003)."
+  },
+  "itemRoadworthinessTest": "Roadworthiness test",
+  "@itemRoadworthinessTest": {
+    "description": "Catalogue of operations and part types (spec 0003)."
+  },
+  "itemOther": "Other",
+  "@itemOther": {
+    "description": "Catalogue of operations and part types (spec 0003)."
+  },
+  "fuelPetrol": "Petrol",
+  "@fuelPetrol": {
+    "description": "A fuel (spec 0005)."
+  },
+  "fuelDiesel": "Diesel",
+  "@fuelDiesel": {
+    "description": "A fuel (spec 0005)."
+  },
+  "fuelHybrid": "Hybrid",
+  "@fuelHybrid": {
+    "description": "A fuel (spec 0005)."
+  },
+  "fuelPluginHybrid": "Plug-in hybrid",
+  "@fuelPluginHybrid": {
+    "description": "A fuel (spec 0005)."
+  },
+  "fuelElectric": "Electric",
+  "@fuelElectric": {
+    "description": "A fuel (spec 0005)."
+  },
+  "fuelLpg": "LPG",
+  "@fuelLpg": {
+    "description": "A fuel (spec 0005)."
+  },
+  "fuelOther": "Other",
+  "@fuelOther": {
+    "description": "A fuel (spec 0005)."
+  },
+  "introSkip": "Skip",
+  "@introSkip": {
+    "description": "Intro: button that skips the slides (spec 0004)."
+  },
+  "introNext": "Next",
+  "@introNext": {
+    "description": "Intro: button to the next slide."
+  },
+  "introContinue": "Continue",
+  "@introContinue": {
+    "description": "Intro: last slide button, in builds without the updater."
+  },
+  "introGarageTitle": "Every car, its history",
+  "@introGarageTitle": {
+    "description": "Intro slide 1 title."
+  },
+  "introGarageBody": "Note each maintenance with its date and mileage: oil change, brake pads, timing belt, tyres. The car’s mileage follows.",
+  "@introGarageBody": {
+    "description": "Intro slide 1 body."
+  },
+  "introPartsTitle": "The right part, every time",
+  "@introPartsTitle": {
+    "description": "Intro slide 2 title."
+  },
+  "introPartsBody": "Keep the part references that fit each car, and open a shop’s search for them in one tap.",
+  "@introPartsBody": {
+    "description": "Intro slide 2 body."
+  },
+  "introOfflineTitle": "Yours, offline",
+  "@introOfflineTitle": {
+    "description": "Intro slide 3 title."
+  },
+  "introOfflineBody": "No account, no ads, no tracking. Everything stays on this phone; a backup file takes it to another one.",
+  "@introOfflineBody": {
+    "description": "Intro slide 3 body."
+  },
+  "welcomeTitle": "Add your first car",
+  "@welcomeTitle": {
+    "description": "Quick start title (spec 0004)."
+  },
+  "welcomeBody": "Its plate is enough to start. The rest can wait.",
+  "@welcomeBody": {
+    "description": "Quick start text."
+  },
+  "welcomeLater": "Later",
+  "@welcomeLater": {
+    "description": "Quick start: skip adding a car."
+  },
+  "garageTitle": "Garage",
+  "@garageTitle": {
+    "description": "Home screen title (spec 0005)."
+  },
+  "addCar": "Add a car",
+  "@addCar": {
+    "description": "Button that opens the vehicle editor."
+  },
+  "garageEmptyTitle": "No car yet",
+  "@garageEmptyTitle": {
+    "description": "Garage empty state title."
+  },
+  "garageEmptyBody": "Add a car with its plate, then note its maintenance and its parts.",
+  "@garageEmptyBody": {
+    "description": "Garage empty state text."
+  },
+  "lastMaintenance": "Last maintenance: {date}",
+  "@lastMaintenance": {
+    "description": "Garage card: date of the newest entry.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "noMaintenanceYet": "No maintenance yet",
+  "@noMaintenanceYet": {
+    "description": "Garage card and history: the car has no entry."
+  },
+  "settingsTooltip": "Settings",
+  "@settingsTooltip": {
+    "description": "Tooltip of the settings button."
+  },
+  "vehicleNewTitle": "New car",
+  "@vehicleNewTitle": {
+    "description": "Vehicle editor title, adding."
+  },
+  "vehicleEditTitle": "Edit the car",
+  "@vehicleEditTitle": {
+    "description": "Vehicle editor title, editing."
+  },
+  "fieldPlate": "Number plate",
+  "@fieldPlate": {
+    "description": "Field label."
+  },
+  "plateFormatFrench": "French",
+  "@plateFormatFrench": {
+    "description": "Plate format: French SIV (ADR 0008)."
+  },
+  "plateFormatOther": "Other",
+  "@plateFormatOther": {
+    "description": "Plate format: any other."
+  },
+  "plateHintFrench": "AB-123-CD",
+  "@plateHintFrench": {
+    "description": "Example of a French plate."
+  },
+  "plateHintOther": "Foreign or before 2009",
+  "@plateHintOther": {
+    "description": "Hint of the plate field in Other format."
+  },
+  "errorPlateEmpty": "Enter the plate.",
+  "@errorPlateEmpty": {
+    "description": "Plate error."
+  },
+  "errorPlateFrenchShape": "Two letters, three digits, two letters: AB-123-CD. Older or foreign plate? Choose Other.",
+  "@errorPlateFrenchShape": {
+    "description": "Plate error, French format."
+  },
+  "errorPlateNotIssued": "This plate cannot exist: no I, O or U, no SS or WW, no 000.",
+  "@errorPlateNotIssued": {
+    "description": "Plate error: combination never issued."
+  },
+  "errorPlateOtherShape": "Letters, digits, spaces and dashes only, 15 at most.",
+  "@errorPlateOtherShape": {
+    "description": "Plate error, other format."
+  },
+  "errorPlateDuplicate": "Another car already has this plate.",
+  "@errorPlateDuplicate": {
+    "description": "Plate error: duplicate."
+  },
+  "fieldNickname": "Nickname",
+  "@fieldNickname": {
+    "description": "Field label."
+  },
+  "nicknameHint": "The family car",
+  "@nicknameHint": {
+    "description": "Hint of the nickname field."
+  },
+  "fieldMake": "Make",
+  "@fieldMake": {
+    "description": "Car make field."
+  },
+  "makeHint": "Renault",
+  "@makeHint": {
+    "description": "Hint of the make field."
+  },
+  "fieldModel": "Model",
+  "@fieldModel": {
+    "description": "Car model field."
+  },
+  "modelHint": "Clio IV",
+  "@modelHint": {
+    "description": "Hint of the model field."
+  },
+  "fieldVersion": "Engine or trim",
+  "@fieldVersion": {
+    "description": "Field label."
+  },
+  "versionHint": "1.5 dCi 90",
+  "@versionHint": {
+    "description": "Hint of the version field."
+  },
+  "fieldFuel": "Fuel",
+  "@fieldFuel": {
+    "description": "Field label."
+  },
+  "fieldFirstRegistration": "First registration",
+  "@fieldFirstRegistration": {
+    "description": "Field label: date of first registration."
+  },
+  "fieldVin": "VIN",
+  "@fieldVin": {
+    "description": "Field label: vehicle identification number."
+  },
+  "vinHint": "17 characters, field E of the registration certificate",
+  "@vinHint": {
+    "description": "Hint of the VIN field."
+  },
+  "errorVin": "A VIN has 17 letters and digits, without I, O or Q.",
+  "@errorVin": {
+    "description": "VIN error."
+  },
+  "fieldMileage": "Current mileage",
+  "@fieldMileage": {
+    "description": "Field label."
+  },
+  "errorMileage": "Enter a mileage in km, from 0 to 2,000,000.",
+  "@errorMileage": {
+    "description": "Mileage error."
+  },
+  "clearDate": "Clear",
+  "@clearDate": {
+    "description": "Button that empties an optional date."
+  },
+  "tabHistory": "History",
+  "@tabHistory": {
+    "description": "Vehicle screen tab."
+  },
+  "tabParts": "Parts",
+  "@tabParts": {
+    "description": "Vehicle screen tab."
+  },
+  "addMaintenance": "Add a maintenance",
+  "@addMaintenance": {
+    "description": "Button."
+  },
+  "addPart": "Add a part",
+  "@addPart": {
+    "description": "Button."
+  },
+  "vehicleDeleteTitle": "Delete {name}?",
+  "@vehicleDeleteTitle": {
+    "description": "Dialog title.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "vehicleDeleteBody": "Its maintenance history and part references are deleted too. This cannot be undone.",
+  "@vehicleDeleteBody": {
+    "description": "Dialog text."
+  },
+  "vehicleDeleted": "Car deleted",
+  "@vehicleDeleted": {
+    "description": "Message after deleting a car."
+  },
+  "vehicleDetails": "Details",
+  "@vehicleDetails": {
+    "description": "Section title on the vehicle screen."
+  },
+  "historyEmptyBody": "Add the first one: an oil change, a roadworthiness test, new tyres.",
+  "@historyEmptyBody": {
+    "description": "Empty history text."
+  },
+  "partsEmptyTitle": "No part yet",
+  "@partsEmptyTitle": {
+    "description": "Empty parts title."
+  },
+  "partsEmptyBody": "Keep the references that fit this car: oil filter, brake pads, wipers.",
+  "@partsEmptyBody": {
+    "description": "Empty parts text."
+  },
+  "totalCost": "Total known: {amount}",
+  "@totalCost": {
+    "description": "History: sum of the costs entered.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "vehicleNotFound": "This car no longer exists.",
+  "@vehicleNotFound": {
+    "description": "Shown when a deleted car is opened."
+  },
+  "entryNewTitle": "New maintenance",
+  "@entryNewTitle": {
+    "description": "Editor title."
+  },
+  "entryEditTitle": "Edit the maintenance",
+  "@entryEditTitle": {
+    "description": "Editor title."
+  },
+  "fieldDate": "Date",
+  "@fieldDate": {
+    "description": "Field label."
+  },
+  "fieldEntryMileage": "Mileage",
+  "@fieldEntryMileage": {
+    "description": "Field label."
+  },
+  "entryMileageLower": "Lower than the car’s {mileage}: its mileage stays as it is.",
+  "@entryMileageLower": {
+    "description": "Hint when the entry mileage is lower than the car’s.",
+    "placeholders": {
+      "mileage": {
+        "type": "String"
+      }
+    }
+  },
+  "operationsLabel": "Operations",
+  "@operationsLabel": {
+    "description": "Section label above the catalogue chips."
+  },
+  "fieldDescription": "What was done",
+  "@fieldDescription": {
+    "description": "Free text field."
+  },
+  "descriptionHint": "Details, or what is not in the list",
+  "@descriptionHint": {
+    "description": "Hint."
+  },
+  "errorEntryEmpty": "Choose an operation or describe what was done.",
+  "@errorEntryEmpty": {
+    "description": "Error."
+  },
+  "fieldCost": "Cost",
+  "@fieldCost": {
+    "description": "Field label."
+  },
+  "errorCost": "Enter an amount, like 89.90.",
+  "@errorCost": {
+    "description": "Error."
+  },
+  "doneBy": "Done by",
+  "@doneBy": {
+    "description": "Label of the performer choice."
+  },
+  "performerGarage": "A garage",
+  "@performerGarage": {
+    "description": "Performer choice."
+  },
+  "performerMyself": "Myself",
+  "@performerMyself": {
+    "description": "Performer choice."
+  },
+  "fieldGarageName": "Garage name",
+  "@fieldGarageName": {
+    "description": "Field label."
+  },
+  "fieldNotes": "Notes",
+  "@fieldNotes": {
+    "description": "Field label."
+  },
+  "entryNotesHint": "5W30 oil, next in 15,000 km",
+  "@entryNotesHint": {
+    "description": "Hint."
+  },
+  "atGarage": "At {garage}",
+  "@atGarage": {
+    "description": "Entry: who did it, a named garage.",
+    "placeholders": {
+      "garage": {
+        "type": "String"
+      }
+    }
+  },
+  "atAGarage": "At a garage",
+  "@atAGarage": {
+    "description": "Entry: who did it, no name."
+  },
+  "doneMyself": "Done myself",
+  "@doneMyself": {
+    "description": "Entry: who did it."
+  },
+  "partsFitted": "Parts fitted",
+  "@partsFitted": {
+    "description": "Section on the entry screen."
+  },
+  "entryDeleteTitle": "Delete this maintenance?",
+  "@entryDeleteTitle": {
+    "description": "Dialog title."
+  },
+  "entryDeleteBody": "The parts fitted then stay in the car’s parts. The car’s mileage does not change.",
+  "@entryDeleteBody": {
+    "description": "Dialog text."
+  },
+  "entryDeleted": "Maintenance deleted",
+  "@entryDeleted": {
+    "description": "Message."
+  },
+  "entryNotFound": "This maintenance no longer exists.",
+  "@entryNotFound": {
+    "description": "Shown when a deleted entry is opened."
+  },
+  "partNewTitle": "New part",
+  "@partNewTitle": {
+    "description": "Editor title."
+  },
+  "partEditTitle": "Edit the part",
+  "@partEditTitle": {
+    "description": "Editor title."
+  },
+  "fieldPartType": "Type",
+  "@fieldPartType": {
+    "description": "Field label."
+  },
+  "fieldBrand": "Brand",
+  "@fieldBrand": {
+    "description": "Field label: brand of the part."
+  },
+  "brandHint": "Bosch, Mahle, Valeo…",
+  "@brandHint": {
+    "description": "Hint."
+  },
+  "fieldReference": "Reference",
+  "@fieldReference": {
+    "description": "Field label."
+  },
+  "referenceHint": "OC 90",
+  "@referenceHint": {
+    "description": "Hint."
+  },
+  "errorReference": "Enter the reference.",
+  "@errorReference": {
+    "description": "Error."
+  },
+  "partNotesHint": "From 03/2019, VIN from …",
+  "@partNotesHint": {
+    "description": "Hint."
+  },
+  "fieldFittedDuring": "Fitted during",
+  "@fieldFittedDuring": {
+    "description": "Field: the maintenance where the part was fitted."
+  },
+  "fittedNone": "Not linked",
+  "@fittedNone": {
+    "description": "Choice: no maintenance."
+  },
+  "entryOn": "{date} · {mileage}",
+  "@entryOn": {
+    "description": "A maintenance in a list: its date and mileage.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "mileage": {
+        "type": "String"
+      }
+    }
+  },
+  "buyAt": "Buy at {shop}",
+  "@buyAt": {
+    "description": "Button that opens the preferred shop (ADR 0006).",
+    "placeholders": {
+      "shop": {
+        "type": "String"
+      }
+    }
+  },
+  "otherShops": "Other shops",
+  "@otherShops": {
+    "description": "Menu title."
+  },
+  "searchAt": "Search at {shop}",
+  "@searchAt": {
+    "description": "Menu item.",
+    "placeholders": {
+      "shop": {
+        "type": "String"
+      }
+    }
+  },
+  "copyReference": "Copy the reference",
+  "@copyReference": {
+    "description": "Menu item."
+  },
+  "referenceCopied": "Reference copied",
+  "@referenceCopied": {
+    "description": "Message."
+  },
+  "shopsNotice": "Opens in your browser. Revizo earns nothing from these shops and sends them nothing but the reference.",
+  "@shopsNotice": {
+    "description": "Under the Buy button."
+  },
+  "fittedDuringEntry": "Fitted on {date} at {mileage}",
+  "@fittedDuringEntry": {
+    "description": "Part screen: link to the entry.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "mileage": {
+        "type": "String"
+      }
+    }
+  },
+  "partDeleteTitle": "Delete this reference?",
+  "@partDeleteTitle": {
+    "description": "Dialog title."
+  },
+  "partDeleted": "Part deleted",
+  "@partDeleted": {
+    "description": "Message."
+  },
+  "partNotFound": "This part no longer exists.",
+  "@partNotFound": {
+    "description": "Shown when a deleted part is opened."
+  },
+  "settingsTitle": "Settings",
+  "@settingsTitle": {
+    "description": "Settings title (spec 0008)."
+  },
+  "settingsTheme": "Theme",
+  "@settingsTheme": {
+    "description": "Setting."
+  },
+  "themeSystem": "System",
+  "@themeSystem": {
+    "description": "Theme choice."
+  },
+  "themeLight": "Light",
+  "@themeLight": {
+    "description": "Theme choice."
+  },
+  "themeDark": "Dark",
+  "@themeDark": {
+    "description": "Theme choice."
+  },
+  "settingsLanguage": "Language",
+  "@settingsLanguage": {
+    "description": "Setting."
+  },
+  "languageSystem": "Phone’s language",
+  "@languageSystem": {
+    "description": "Language choice."
+  },
+  "settingsShop": "Preferred shop",
+  "@settingsShop": {
+    "description": "Setting."
+  },
+  "settingsShopHint": "Buy opens its search for a part’s reference.",
+  "@settingsShopHint": {
+    "description": "Setting hint."
+  },
+  "settingsData": "Data and backup",
+  "@settingsData": {
+    "description": "Setting row."
+  },
+  "settingsDataHint": "Back up to a file, restore",
+  "@settingsDataHint": {
+    "description": "Setting row hint."
+  },
+  "settingsAbout": "About Revizo",
+  "@settingsAbout": {
+    "description": "Setting row."
+  },
+  "settingsReset": "Reset everything",
+  "@settingsReset": {
+    "description": "Setting row."
+  },
+  "sectionApp": "App",
+  "@sectionApp": {
+    "description": "Settings section."
+  },
+  "sectionData": "Your data",
+  "@sectionData": {
+    "description": "Settings section."
+  },
+  "backupTitle": "Back up",
+  "@backupTitle": {
+    "description": "Section title."
+  },
+  "backupBody": "Saves every car, its maintenance and its parts in one file. Keep it somewhere safe: it contains your plates and VINs.",
+  "@backupBody": {
+    "description": "Section text (ADR 0007)."
+  },
+  "backupAction": "Save a backup",
+  "@backupAction": {
+    "description": "Button."
+  },
+  "backupSaved": "Backup saved",
+  "@backupSaved": {
+    "description": "Message."
+  },
+  "restoreTitle": "Restore",
+  "@restoreTitle": {
+    "description": "Section title."
+  },
+  "restoreBody": "Replaces all the cars on this phone with those of a backup file.",
+  "@restoreBody": {
+    "description": "Section text."
+  },
+  "restoreAction": "Choose a backup file",
+  "@restoreAction": {
+    "description": "Button."
+  },
+  "restoreConfirmTitle": "Replace everything?",
+  "@restoreConfirmTitle": {
+    "description": "Dialog title."
+  },
+  "restoreConfirmBody": "{current, plural, =0{This phone has no car.} =1{The car on this phone is deleted.} other{The {current} cars on this phone are deleted.}} The backup has {backup, plural, =0{no car} =1{1 car} other{{backup} cars}}.",
+  "@restoreConfirmBody": {
+    "description": "Dialog text.",
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "backup": {
+        "type": "int"
+      }
+    }
+  },
+  "restoreConfirm": "Replace",
+  "@restoreConfirm": {
+    "description": "Dialog button."
+  },
+  "restoreDone": "Backup restored",
+  "@restoreDone": {
+    "description": "Message."
+  },
+  "restoreErrorNotBackup": "This file is not a Revizo backup.",
+  "@restoreErrorNotBackup": {
+    "description": "Error."
+  },
+  "restoreErrorNewer": "This backup comes from a newer Revizo. Update the app first.",
+  "@restoreErrorNewer": {
+    "description": "Error."
+  },
+  "restoreErrorInvalid": "This backup is damaged: nothing was changed.",
+  "@restoreErrorInvalid": {
+    "description": "Error."
+  },
+  "fileError": "Could not read or write the file.",
+  "@fileError": {
+    "description": "Error."
+  },
+  "aboutTagline": "Maintenance log and part references for your cars. Free and open source.",
+  "@aboutTagline": {
+    "description": "About text."
+  },
+  "aboutVersion": "Version {version}",
+  "@aboutVersion": {
+    "description": "About.",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "aboutLicense": "Licence: GPL-3.0-only",
+  "@aboutLicense": {
+    "description": "About."
+  },
+  "aboutSource": "Source code",
+  "@aboutSource": {
+    "description": "About link."
+  },
+  "aboutReportBug": "Report a problem",
+  "@aboutReportBug": {
+    "description": "About link."
+  },
+  "aboutSuggest": "Suggest an idea",
+  "@aboutSuggest": {
+    "description": "About link."
+  },
+  "aboutPrivacyTitle": "Privacy",
+  "@aboutPrivacyTitle": {
+    "description": "About section."
+  },
+  "aboutPrivacyBody": "No account, no ads, no tracking, no statistics. Your cars stay on this phone. Revizo connects to the internet only to look for a new version on GitHub, and only if you allowed it.",
+  "@aboutPrivacyBody": {
+    "description": "About section text."
+  },
+  "resetTitle": "Reset everything?",
+  "@resetTitle": {
+    "description": "Dialog title."
+  },
+  "resetBody": "Deletes every car, its maintenance and its parts, and this phone’s settings. This cannot be undone: save a backup first if needed.",
+  "@resetBody": {
+    "description": "Dialog text."
+  },
+  "resetConfirm": "Delete everything",
+  "@resetConfirm": {
+    "description": "Dialog button."
+  },
+  "updateTitle": "Updates",
+  "@updateTitle": {
+    "description": "Settings: title of the in-app updater row (GitHub builds only)."
+  },
+  "updateAutomatic": "Check automatically",
+  "@updateAutomatic": {
+    "description": "Settings, Updates row: switch that turns automatic update checks on or off."
+  },
+  "updateAutomaticHint": "Once a day, on GitHub",
+  "@updateAutomaticHint": {
+    "description": "Settings, Updates row: line under the Check automatically switch."
+  },
+  "updateNotChecked": "Look for a new version on GitHub",
+  "@updateNotChecked": {
+    "description": "Updater tile, before any check since the app started."
+  },
+  "updateCheck": "Check",
+  "@updateCheck": {
+    "description": "Updater tile: button that checks for a new version now."
+  },
+  "updateChecking": "Checking for updates…",
+  "@updateChecking": {
+    "description": "Updater tile, while asking GitHub for the latest release."
+  },
+  "updateUpToDate": "Revizo is up to date",
+  "@updateUpToDate": {
+    "description": "Updater tile: no newer version exists."
+  },
+  "updateAvailable": "Version {version} is available",
+  "@updateAvailable": {
+    "description": "Updater tile: a newer version can be installed.",
+    "placeholders": {
+      "version": {
+        "type": "String",
+        "example": "0.2.0"
+      }
+    }
+  },
+  "updateReleaseNotes": "What’s new",
+  "@updateReleaseNotes": {
+    "description": "Updater: button and dialog title showing the release notes of the new version."
+  },
+  "updateNoReleaseNotes": "No release notes for this version.",
+  "@updateNoReleaseNotes": {
+    "description": "Updater: the release has no notes."
+  },
+  "updateNotesVersion": "Version {version}",
+  "@updateNotesVersion": {
+    "description": "Updater, What's new: heading above each version's notes when the update skips versions.",
+    "placeholders": {
+      "version": {
+        "type": "String",
+        "example": "0.4.0"
+      }
+    }
+  },
+  "updateAction": "Update",
+  "@updateAction": {
+    "description": "Updater: button that downloads and installs the new version. Also the action of the prompt shown at startup."
+  },
+  "updateDownloading": "Downloading version {version}…",
+  "@updateDownloading": {
+    "description": "Updater tile, during the download.",
+    "placeholders": {
+      "version": {
+        "type": "String",
+        "example": "0.2.0"
+      }
+    }
+  },
+  "updateReady": "Version {version} is ready to install",
+  "@updateReady": {
+    "description": "Updater tile: the download is complete and verified.",
+    "placeholders": {
+      "version": {
+        "type": "String",
+        "example": "0.2.0"
+      }
+    }
+  },
+  "updateInstallHint": "Android asks you to confirm the installation.",
+  "@updateInstallHint": {
+    "description": "Updater tile, after the download: what happens next."
+  },
+  "updatePermissionHint": "In the screen that opened, allow Revizo to install apps, then come back and tap Install.",
+  "@updatePermissionHint": {
+    "description": "Updater tile: Android needs the 'install unknown apps' permission for Revizo. 'Install' is the updateInstall button."
+  },
+  "updateInstall": "Install",
+  "@updateInstall": {
+    "description": "Updater tile: button that opens the Android installer for the downloaded version."
+  },
+  "updateCheckFailed": "Could not check for updates",
+  "@updateCheckFailed": {
+    "description": "Updater tile title when the check failed. The reason follows."
+  },
+  "updateFailed": "The update failed",
+  "@updateFailed": {
+    "description": "Updater tile title when the download or installation failed. The reason follows."
+  },
+  "updateRetry": "Retry",
+  "@updateRetry": {
+    "description": "Updater tile: button that retries the step that failed."
+  },
+  "updatePrompt": "Revizo {version} is available.",
+  "@updatePrompt": {
+    "description": "Message shown at startup when a new version is found.",
+    "placeholders": {
+      "version": {
+        "type": "String",
+        "example": "0.2.0"
+      }
+    }
+  },
+  "updateErrorNetwork": "Could not reach GitHub. Check your internet connection and try again.",
+  "@updateErrorNetwork": {
+    "description": "Updater error: no connection or timeout."
+  },
+  "updateErrorRateLimited": "GitHub limits how often updates can be checked. Try again in an hour.",
+  "@updateErrorRateLimited": {
+    "description": "Updater error: GitHub API rate limit reached."
+  },
+  "updateErrorServer": "GitHub answered with an error ({code}). Try again later.",
+  "@updateErrorServer": {
+    "description": "Updater error: unexpected HTTP status from GitHub.",
+    "placeholders": {
+      "code": {
+        "type": "int",
+        "example": "502"
+      }
+    }
+  },
+  "updateErrorInvalidRelease": "This release has no file for your device, or its checksum is missing.",
+  "@updateErrorInvalidRelease": {
+    "description": "Updater error: the release lacks the APK or its SHA-256."
+  },
+  "updateErrorChecksum": "The downloaded file is damaged (its SHA-256 checksum does not match), so it was deleted.",
+  "@updateErrorChecksum": {
+    "description": "Updater error: the downloaded APK failed verification."
+  },
+  "updateErrorStorage": "Could not save the download. Check the free space on your device.",
+  "@updateErrorStorage": {
+    "description": "Updater error: writing the file failed."
+  },
+  "updateErrorInstall": "Could not open the Android installer.",
+  "@updateErrorInstall": {
+    "description": "Updater error: the installer screen could not be opened."
+  },
+  "updateErrorUnknown": "Something unexpected went wrong.",
+  "@updateErrorUnknown": {
+    "description": "Updater error: any other failure."
+  },
+  "introUpdatesTitle": "Free and up to date",
+  "@introUpdatesTitle": {
+    "description": "Intro, last slide title: free, open source and up to date."
+  },
+  "introUpdatesBody": "Revizo is free and open source. It can tell you when a new version is out and install it, no store needed.",
+  "@introUpdatesBody": {
+    "description": "Intro, last slide text. Says Revizo can, not that it does: automatic update checks are off until turned on."
+  },
+  "updatesQuestion": "Look for new versions once a day? Revizo then asks GitHub, where its versions are published, and sends nothing else. They do not go through the store you may have installed it from.",
+  "@updatesQuestion": {
+    "description": "Intro, last slide, in builds with the updater: asks whether to turn automatic update checks on."
+  },
+  "updatesNotNow": "Not now",
+  "@updatesNotNow": {
+    "description": "Intro, last slide: leaves automatic update checks off and leaves the intro."
+  },
+  "updatesTurnOn": "Turn on",
+  "@updatesTurnOn": {
+    "description": "Intro, last slide: turns automatic update checks on (the first check is at the next launch) and leaves the intro."
+  }
+}

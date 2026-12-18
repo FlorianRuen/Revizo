@@ -1,0 +1,39 @@
+name: Feedback from a tester
+description: "You tried Revizo: tell what was clear, unclear or missing"
+labels: [feedback]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for testing Revizo! French or English, as you prefer. Short answers are fine; leave out what you have nothing to say about.
+        **This issue is public**: use a made-up number plate and VIN, never your real ones. Something broken (a crash, lost data)? Use the bug report form instead.
+  - type: input
+    id: version
+    attributes:
+      label: Revizo version
+      description: In Settings → About.
+      placeholder: "0.1.0"
+  - type: input
+    id: use
+    attributes:
+      label: How you used it
+      description: For how long, and for which cars.
+      placeholder: "Two weeks, a 2016 diesel and a 2021 petrol car"
+  - type: textarea
+    id: liked
+    attributes:
+      label: What worked well
+  - type: textarea
+    id: unclear
+    attributes:
+      label: What was unclear, or not what you expected
+      description: A screen, a word, a number you did not understand.
+  - type: textarea
+    id: missing
+    attributes:
+      label: What was missing
+      description: What you wanted to do and could not. Describe your situation rather than the solution.
+  - type: textarea
+    id: other
+    attributes:
+      label: Anything else

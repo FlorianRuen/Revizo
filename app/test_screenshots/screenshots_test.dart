@@ -1,0 +1,257 @@
+// Screenshots of the main screens (spec 0001), compared with the images in
+// docs/screenshots/. See docs/screenshots/README.md to update them.
+import 'dart:io';
+import 'dart:ui' as ui;
+
+import 'package:drift/drift.dart' show DatabaseConnection;
+import 'package:drift/native.dart';
+import 'package:flutter/rendering.dart' show RenderRepaintBoundary;
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:revizo/src/app.dart';
+import 'package:revizo/src/data/providers.dart';
+import 'package:revizo/src/routing/router.dart';
+import 'package:revizo/src/settings/app_settings.dart';
+import 'package:revizo/src/updates/update_controller.dart';
+import 'package:revizo_data/revizo_data.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import '../test/updates/fakes.dart';
+import 'demo_garage.dart';
+
+/// A phone close to a Galaxy S26: 1080 × 2400 pixels at 2.625 (R1).
+const _physicalSize = Size(1080, 2400);
+const _pixelRatio = 2.625;
+const _screenKey = ValueKey('screenshot');
+
+typedef Shot = ({
+  String name,
+  bool withGarage,
+  bool intro,
+  Future<void> Function(Screen screen)? go,
+});
+
+List<Shot> shots() => [
+  for (var slide = 1; slide <= 4; slide++)
+    (
+      name: 'intro-$slide',
+      withGarage: false,
+      intro: true,
+      go: (screen) async {
+        for (var i = 1; i < slide; i++) {
+          await screen.tester.tap(find.byKey(const Key('introNext')));
+          await screen.settle();
+        }
+      },
+    ),
+  (
+    name: 'onboarding-vehicle',
+    withGarage: false,
+    intro: false,
+    go: (screen) async {
+      await screen.go(Routes.welcome);
+      final tester = screen.tester;
+      await tester.enterText(find.byKey(const Key('plate')), 'AB-123-CD');
+      await tester.enterText(find.byKey(const Key('nickname')), 'Clio');
+      await tester.enterText(find.byKey(const Key('make')), 'Renault');
+      await tester.enterText(find.byKey(const Key('model')), 'Clio');
+      await tester.enterText(find.byKey(const Key('mileage')), '84200');
+      FocusManager.instance.primaryFocus?.unfocus();
+      await screen.settle();
+    },
+  ),
+  (name: 'garage', withGarage: true, intro: false, go: null),
+  (
+    name: 'vehicle-history',
+    withGarage: true,
+    intro: false,
+    go: (screen) => screen.go(Routes.vehicle(clioId)),
+  ),
+  (
+    name: 'vehicle-parts',
+    withGarage: true,
+    intro: false,
+    go: (screen) async {
+      await screen.go(Routes.vehicle(clioId));
+      await screen.tester.tap(find.byType(Tab).last);
+      await screen.settle();
+    },
+  ),
+  (
+    name: 'maintenance-editor',
+    withGarage: true,
+    intro: false,
+    go: (screen) async {
+      await screen.go(Routes.newEntry(clioId));
+      final tester = screen.tester;
+      await tester.tap(find.byKey(const Key('op-oil_change')));
+      await tester.tap(find.byKey(const Key('op-oil_filter')));
+      await tester.enterText(find.byKey(const Key('entryCost')), '89');
+      FocusManager.instance.primaryFocus?.unfocus();
+      await screen.settle();
+    },
+  ),
+  (
+    name: 'maintenance',
+    withGarage: true,
+    intro: false,
+    go: (screen) => screen.go(Routes.entry(oilChangeId)),
+  ),
+  (
+    name: 'part',
+    withGarage: true,
+    intro: false,
+    go: (screen) => screen.go(Routes.part(oilFilterPartId)),
+  ),
+  (
+    name: 'settings',
+    withGarage: true,
+    intro: false,
+    go: (screen) => screen.go(Routes.settings),
+  ),
+  (
+    name: 'data-backup',
+    withGarage: true,
+    intro: false,
+    go: (screen) => screen.go(Routes.data),
+  ),
+  (
+    name: 'about',
+    withGarage: true,
+    intro: false,
+    go: (screen) => screen.go(Routes.about),
+  ),
+];
+
+class Screen {
+  Screen(this.tester);
+
+  final WidgetTester tester;
+
+  Future<void> settle() async {
+    for (var i = 0; i < 5; i++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 20)),
+      );
+      await tester.pumpAndSettle();
+    }
+  }
+
+  Future<void> go(String location) async {
+    GoRouter.of(tester.element(find.byType(Navigator).first)).go(location);
+    await settle();
+  }
+
+  /// The whole screen in physical pixels.
+  Future<ui.Image> capture() async {
+    final boundary = tester.renderObject<RenderRepaintBoundary>(
+      find.byKey(_screenKey),
+    );
+    final image = await tester.runAsync<ui.Image>(
+      () => boundary.toImage(pixelRatio: _pixelRatio),
+    );
+    addTearDown(image!.dispose);
+    return image;
+  }
+}
+
+Future<Screen> pumpRevizoScreen(
+  WidgetTester tester,
+  String language,
+  Brightness brightness, {
+  required bool withGarage,
+  required bool intro,
+}) async {
+  tester.view
+    ..physicalSize = _physicalSize
+    ..devicePixelRatio = _pixelRatio;
+  final phone = Locale(language, language == 'fr' ? 'FR' : 'GB');
+  tester.platformDispatcher
+    ..platformBrightnessTestValue = brightness
+    ..localeTestValue = phone
+    ..localesTestValue = [phone];
+  addTearDown(tester.view.reset);
+  addTearDown(tester.platformDispatcher.clearAllTestValues);
+  debugDisableShadows = false;
+  addTearDown(() => debugDisableShadows = true);
+
+  // A test outside test/, which the analyzer does not know.
+  // ignore: invalid_use_of_visible_for_testing_member
+  SharedPreferences.setMockInitialValues({
+    'settings.locale': language,
+    'intro.seen': !intro,
+  });
+  final preferences = await SharedPreferences.getInstance();
+  final database = RevizoDatabase(
+    DatabaseConnection(
+      NativeDatabase.memory(),
+      closeStreamsSynchronously: true,
+    ),
+  );
+  if (withGarage) {
+    await tester.runAsync(() => createDemoGarage(GarageRepository(database)));
+  }
+  addTearDown(() => tester.runAsync(database.close));
+  final updates = Directory.systemTemp.createTempSync('revizo_updates');
+  addTearDown(() => updates.deleteSync(recursive: true));
+
+  await tester.pumpWidget(
+    RepaintBoundary(
+      key: _screenKey,
+      child: ProviderScope(
+        overrides: [
+          sharedPreferencesProvider.overrideWithValue(preferences),
+          databaseProvider.overrideWithValue(database),
+          clockProvider.overrideWithValue(() => demoToday),
+          // Settings shows the update check, without any network access;
+          // slide 4 asks the update question.
+          updaterEnabledProvider.overrideWithValue(true),
+          currentVersionProvider.overrideWithValue('0.1.0'),
+          updateHttpClientProvider.overrideWithValue(
+            fakeGithub(releaseJson('0.1.0')),
+          ),
+          updatePlatformProvider.overrideWithValue(
+            FakeUpdatePlatform(directory: updates),
+          ),
+          updateClockProvider.overrideWithValue(
+            () => DateTime(2026, 12, 12, 9),
+          ),
+        ],
+        child: const RevizoApp(),
+      ),
+    ),
+  );
+  final screen = Screen(tester);
+  await screen.settle();
+  return screen;
+}
+
+void main() {
+  for (final language in ['en', 'fr']) {
+    for (final brightness in Brightness.values) {
+      group('$language ${brightness.name}', () {
+        for (final shot in shots()) {
+          testWidgets(shot.name, (tester) async {
+            final screen = await pumpRevizoScreen(
+              tester,
+              language,
+              brightness,
+              withGarage: shot.withGarage,
+              intro: shot.intro,
+            );
+            await shot.go?.call(screen);
+            await expectLater(
+              await screen.capture(),
+              matchesGoldenFile(
+                '../../docs/screenshots/$language/${brightness.name}/'
+                '${shot.name}.png',
+              ),
+            );
+          });
+        }
+      });
+    }
+  }
+}

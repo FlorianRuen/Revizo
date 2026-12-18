@@ -1,0 +1,14 @@
+# What's new
+
+What changed in each version of Revizo, for the people who use it. The
+release notes and the app's "What's new" are built from this file
+([spec 0002](docs/specs/0002-release-notes-changelog.md)).
+
+## Unreleased
+
+- Keep every car of the household in one garage: French plates (`AB-123-CD`) are checked and formatted, other plates are free; nickname, make, model, version, fuel, first registration, VIN and mileage.
+- Log each maintenance: date, mileage, operations from a list of 19 (oil change, filters, brakes, tyres, timing belt, roadworthiness test…) or your own words, cost, garage or done yourself, notes. The history is grouped by year with its total, and a higher mileage updates the car's.
+- Keep the part references that fit your car (brand, reference, notes, the maintenance they were fitted at) and tap Buy to search one at Oscaro, or Autodoc, Mister Auto, Amazon or eBay, in your browser. Revizo earns nothing from these shops.
+- Back up the whole garage to one file and restore it on another phone.
+- Light and dark themes, English and French, a short intro and a quick start to add your first car.
+- If you turn it on, Revizo looks for a new version on GitHub once a day and installs it; it never contacts anything else.

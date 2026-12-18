@@ -1,0 +1,13 @@
+# Pub workspace: one dependency resolution for the app and its packages.
+# Run `flutter pub get` here, at the root.
+name: revizo_workspace
+publish_to: none
+
+environment:
+  sdk: ^3.14.0
+
+workspace:
+  - app
+  - packages/revizo_core
+  - packages/revizo_data
+  - tool

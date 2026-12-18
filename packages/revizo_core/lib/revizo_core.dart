@@ -1,0 +1,15 @@
+/// Revizo's domain: vehicles and number plates, maintenance, part
+/// references and shops, independent of Flutter and of storage.
+library;
+
+export 'src/calendar_date.dart';
+export 'src/catalogue.dart';
+export 'src/entities.dart';
+export 'src/fuel.dart';
+export 'src/history.dart';
+export 'src/ids.dart';
+export 'src/mileage.dart';
+export 'src/money.dart';
+export 'src/plate.dart';
+export 'src/shops.dart';
+export 'src/vin.dart';

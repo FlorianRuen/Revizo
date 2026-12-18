@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Deep petrol, behind the icon's foreground (spec 0003). -->
+    <color name="ic_launcher_background">#0D3B44</color>
+    <!-- The app's background in the light theme (spec 0003). -->
+    <color name="launch_background">#F3F1EC</color>
+</resources>

@@ -1,0 +1,145 @@
+import 'calendar_date.dart';
+import 'catalogue.dart';
+import 'fuel.dart';
+import 'money.dart';
+import 'plate.dart';
+
+/// A car (spec 0005).
+final class Vehicle {
+  const Vehicle({
+    required this.id,
+    required this.plate,
+    required this.mileage,
+    this.nickname = '',
+    this.make = '',
+    this.model = '',
+    this.version = '',
+    this.fuel,
+    this.firstRegistration,
+    this.vin = '',
+  });
+
+  final String id;
+  final Plate plate;
+
+  /// Current mileage, in km (ADR 0002).
+  final int mileage;
+  final String nickname;
+  final String make;
+  final String model;
+
+  /// Engine or trim: "1.5 dCi 90".
+  final String version;
+  final Fuel? fuel;
+  final CalendarDate? firstRegistration;
+
+  /// Normalised VIN, or empty.
+  final String vin;
+
+  /// The name shown first: the nickname, else make and model, else the
+  /// plate.
+  String get displayName {
+    if (nickname.trim().isNotEmpty) return nickname.trim();
+    final makeModel = '$make $model'.trim();
+    return makeModel.isNotEmpty ? makeModel : plate.value;
+  }
+
+  /// Make, model and version, as far as known: "Renault Clio 1.5 dCi 90".
+  String get description =>
+      [make, model, version].where((part) => part.trim().isNotEmpty).join(' ');
+
+  Vehicle copyWith({int? mileage}) => Vehicle(
+    id: id,
+    plate: plate,
+    mileage: mileage ?? this.mileage,
+    nickname: nickname,
+    make: make,
+    model: model,
+    version: version,
+    fuel: fuel,
+    firstRegistration: firstRegistration,
+    vin: vin,
+  );
+}
+
+/// Who did a maintenance.
+enum Performer {
+  garage('garage'),
+  myself('myself');
+
+  const Performer(this.key);
+
+  /// Stable name, stored in the database and in backups.
+  final String key;
+
+  static Performer fromKey(String key) => values.firstWhere(
+    (performer) => performer.key == key,
+    orElse: () => Performer.garage,
+  );
+}
+
+/// A maintenance done on a car (spec 0006).
+final class MaintenanceEntry {
+  const MaintenanceEntry({
+    required this.id,
+    required this.vehicleId,
+    required this.date,
+    required this.mileage,
+    this.operations = const [],
+    this.description = '',
+    this.cost,
+    this.performer = Performer.garage,
+    this.garageName = '',
+    this.notes = '',
+  });
+
+  final String id;
+  final String vehicleId;
+  final CalendarDate date;
+
+  /// The car's mileage on that day, in km.
+  final int mileage;
+
+  /// Operations from the catalogue, in the order chosen, without
+  /// duplicates.
+  final List<CatalogueItem> operations;
+
+  /// Free text: what is not in the catalogue, or details.
+  final String description;
+  final Money? cost;
+  final Performer performer;
+
+  /// The garage's name, when [performer] is a garage. May be empty.
+  final String garageName;
+  final String notes;
+
+  /// Whether the entry says what was done: an operation or a text.
+  bool get hasContent => operations.isNotEmpty || description.trim().isNotEmpty;
+}
+
+/// A part reference that fits a car (spec 0007).
+final class PartReference {
+  const PartReference({
+    required this.id,
+    required this.vehicleId,
+    required this.type,
+    required this.reference,
+    this.brand = '',
+    this.notes = '',
+    this.maintenanceId,
+  });
+
+  final String id;
+  final String vehicleId;
+  final CatalogueItem type;
+
+  /// The reference as typed, trimmed: "OC 90", "0 986 494 096".
+  final String reference;
+  final String brand;
+
+  /// "From 03/2019, VIN from …".
+  final String notes;
+
+  /// The maintenance during which it was fitted, if known.
+  final String? maintenanceId;
+}
