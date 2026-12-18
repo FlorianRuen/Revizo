@@ -93,7 +93,7 @@ List<Shot> shots() => [
   ),
   (name: 'garage', withGarage: true, intro: false, go: null),
   (
-    name: 'vehicle-history',
+    name: 'vehicle',
     withGarage: true,
     intro: false,
     go: (screen) => screen.go(Routes.vehicle(clioId)),
@@ -102,11 +102,7 @@ List<Shot> shots() => [
     name: 'vehicle-parts',
     withGarage: true,
     intro: false,
-    go: (screen) async {
-      await screen.go(Routes.vehicle(clioId));
-      await screen.tester.tap(find.byType(Tab).last);
-      await screen.settle();
-    },
+    go: (screen) => screen.go(Routes.vehicleParts(clioId)),
   ),
   (
     name: 'maintenance-editor',

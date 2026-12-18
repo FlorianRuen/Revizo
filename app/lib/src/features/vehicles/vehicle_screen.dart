@@ -1,8 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:revizo_core/revizo_core.dart';
-import 'package:revizo_data/revizo_data.dart';
 
 import '../../../l10n/app_localizations.dart';
 import '../../catalogue/catalogue_visuals.dart';
@@ -14,35 +14,21 @@ import '../../widgets/common.dart';
 import '../../widgets/plate_badge.dart';
 import '../maintenance/entry_tile.dart';
 import '../parts/part_tile.dart';
+import 'mileage_chart.dart';
 
-/// A car: its details, its history and its parts (specs 0005 to 0007).
+/// A car's dashboard: its figures, how its mileage grew, its history
+/// (spec 0012). The parts are on their own page.
 class VehicleScreen extends ConsumerStatefulWidget {
-  const VehicleScreen({
-    super.key,
-    required this.vehicleId,
-    this.initialTab = 0,
-  });
+  const VehicleScreen({super.key, required this.vehicleId});
 
   final String vehicleId;
-  final int initialTab;
 
   @override
   ConsumerState<VehicleScreen> createState() => _VehicleScreenState();
 }
 
-class _VehicleScreenState extends ConsumerState<VehicleScreen>
-    with SingleTickerProviderStateMixin {
-  late final _tabs = TabController(
-    length: 2,
-    vsync: this,
-    initialIndex: widget.initialTab,
-  )..addListener(() => setState(() {}));
-
-  @override
-  void dispose() {
-    _tabs.dispose();
-    super.dispose();
-  }
+class _VehicleScreenState extends ConsumerState<VehicleScreen> {
+  MileagePeriod _period = MileagePeriod.all;
 
   Future<void> _delete(Vehicle vehicle) async {
     final l10n = AppLocalizations.of(context);
@@ -69,7 +55,8 @@ class _VehicleScreenState extends ConsumerState<VehicleScreen>
     if (vehicle == null) return GoneScreen(l10n.vehicleNotFound);
     final entries = garage.timelineOf(vehicle.id);
     final parts = garage.partsOf(vehicle.id);
-    final onHistory = _tabs.index == 0;
+    final today = ref.watch(clockProvider)();
+    final points = History.mileagePoints(entries, since: _period.since(today));
     return Scaffold(
       appBar: AppBar(
         title: Text(vehicle.displayName),
@@ -89,70 +76,53 @@ class _VehicleScreenState extends ConsumerState<VehicleScreen>
           ),
         ],
       ),
-      floatingActionButton: FloatingActionButton.extended(
-        key: const Key('vehicleFab'),
-        onPressed: () => context.push(
-          onHistory ? Routes.newEntry(vehicle.id) : Routes.newPart(vehicle.id),
-        ),
-        icon: const Icon(Icons.add),
-        label: Text(onHistory ? l10n.addMaintenance : l10n.addPart),
-      ),
-      body: NestedScrollView(
-        headerSliverBuilder: (context, scrolled) => [
-          SliverToBoxAdapter(child: _Header(vehicle: vehicle)),
-          SliverPersistentHeader(
-            pinned: true,
-            delegate: _TabBarDelegate(
-              TabBar(
-                controller: _tabs,
-                tabs: [
-                  Tab(text: l10n.tabHistory),
-                  Tab(text: l10n.tabParts),
-                ],
-              ),
-              Theme.of(context).colorScheme.surface,
-            ),
+      body: ListView(
+        padding: const EdgeInsets.only(bottom: Space.xxl),
+        children: [
+          _Summary(vehicle: vehicle, entries: entries),
+          _Actions(vehicle: vehicle),
+          SectionLabel(l10n.mileageChartTitle),
+          _ChartCard(
+            points: points,
+            period: _period,
+            onPeriod: (period) => setState(() => _period = period),
           ),
+          SectionLabel(l10n.tabHistory),
+          _History(entries: entries),
+          SectionLabel(l10n.tabParts),
+          GroupCard(
+            children: [
+              ListTile(
+                key: const Key('partsRow'),
+                leading: const Icon(Icons.inventory_2_outlined),
+                title: Text(l10n.tabParts),
+                subtitle: Text(l10n.partsCount(parts.length)),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => context.push(Routes.vehicleParts(vehicle.id)),
+              ),
+            ],
+          ),
+          _Details(vehicle: vehicle),
         ],
-        body: TabBarView(
-          controller: _tabs,
-          children: [
-            _History(vehicle: vehicle, entries: entries),
-            _Parts(garage: garage, parts: parts),
-          ],
-        ),
       ),
     );
   }
 }
 
-class _Header extends StatelessWidget {
-  const _Header({required this.vehicle});
+/// The plate, the description, the mileage and the key figures (R2).
+class _Summary extends StatelessWidget {
+  const _Summary({required this.vehicle, required this.entries});
 
   final Vehicle vehicle;
+  final List<MaintenanceEntry> entries;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
-    final details = [
-      if (vehicle.fuel != null)
-        DetailRow(label: l10n.fieldFuel, value: vehicle.fuel!.label(l10n)),
-      if (vehicle.firstRegistration != null)
-        DetailRow(
-          label: l10n.fieldFirstRegistration,
-          value: formatDate(context, vehicle.firstRegistration!),
-        ),
-      if (vehicle.vin.isNotEmpty)
-        DetailRow(label: l10n.fieldVin, value: vehicle.vin),
-    ];
+    final perYear = History.kmPerYear(entries);
     return Padding(
-      padding: const EdgeInsets.fromLTRB(
-        Space.screen,
-        0,
-        Space.screen,
-        Space.m,
-      ),
+      padding: const EdgeInsets.symmetric(horizontal: Space.screen),
       child: Card(
         child: Padding(
           padding: const EdgeInsets.all(Space.l),
@@ -175,21 +145,32 @@ class _Header extends StatelessWidget {
                   ),
                 ],
               ),
-              if (details.isNotEmpty) ...[
-                const SizedBox(height: Space.s),
-                Theme(
-                  data: theme.copyWith(dividerColor: Colors.transparent),
-                  child: ExpansionTile(
-                    tilePadding: EdgeInsets.zero,
-                    childrenPadding: EdgeInsets.zero,
-                    title: Text(
-                      l10n.vehicleDetails,
-                      style: theme.textTheme.labelLarge,
-                    ),
-                    children: [for (final row in details) row],
+              const SizedBox(height: Space.l),
+              Wrap(
+                spacing: Space.l,
+                runSpacing: Space.m,
+                children: [
+                  _Figure(
+                    key: const Key('figureLast'),
+                    value: entries.isEmpty
+                        ? l10n.figureNone
+                        : formatDate(context, entries.first.date),
+                    label: l10n.figureLastMaintenance,
                   ),
-                ),
-              ],
+                  _Figure(
+                    key: const Key('figureEntries'),
+                    value: '${entries.length}',
+                    label: l10n.figureEntries,
+                  ),
+                  _Figure(
+                    key: const Key('figurePerYear'),
+                    value: perYear == null
+                        ? '–'
+                        : formatMileage(context, perYear),
+                    label: l10n.figurePerYear,
+                  ),
+                ],
+              ),
             ],
           ),
         ),
@@ -198,34 +179,155 @@ class _Header extends StatelessWidget {
   }
 }
 
-class _TabBarDelegate extends SliverPersistentHeaderDelegate {
-  _TabBarDelegate(this.tabBar, this.background);
+class _Figure extends StatelessWidget {
+  const _Figure({super.key, required this.value, required this.label});
 
-  final TabBar tabBar;
-  final Color background;
-
-  @override
-  double get minExtent => tabBar.preferredSize.height;
+  final String value;
+  final String label;
 
   @override
-  double get maxExtent => tabBar.preferredSize.height;
-
-  @override
-  Widget build(
-    BuildContext context,
-    double shrinkOffset,
-    bool overlapsContent,
-  ) => ColoredBox(color: background, child: tabBar);
-
-  @override
-  bool shouldRebuild(_TabBarDelegate oldDelegate) =>
-      oldDelegate.tabBar != tabBar || oldDelegate.background != background;
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return ConstrainedBox(
+      constraints: const BoxConstraints(minWidth: 88),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(value, style: theme.textTheme.titleMedium),
+          Text(
+            label,
+            style: theme.textTheme.bodySmall?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 }
 
-class _History extends StatelessWidget {
-  const _History({required this.vehicle, required this.entries});
+/// Add a maintenance, add a part (R3). They stack when they do not fit.
+class _Actions extends StatelessWidget {
+  const _Actions({required this.vehicle});
 
   final Vehicle vehicle;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final maintenance = FilledButton.icon(
+      key: const Key('addMaintenance'),
+      onPressed: () => context.push(Routes.newEntry(vehicle.id)),
+      icon: const Icon(Icons.add),
+      label: Text(l10n.addMaintenance),
+    );
+    final part = FilledButton.tonalIcon(
+      key: const Key('addPart'),
+      onPressed: () => context.push(Routes.newPart(vehicle.id)),
+      icon: const Icon(Icons.add),
+      label: Text(l10n.addPart),
+    );
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(
+        Space.screen,
+        Space.l,
+        Space.screen,
+        0,
+      ),
+      child: LayoutBuilder(
+        builder: (context, constraints) =>
+            constraints.maxWidth < 360 ||
+                MediaQuery.textScalerOf(context).scale(1) > 1.3
+            ? Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  maintenance,
+                  const SizedBox(height: Space.s),
+                  part,
+                ],
+              )
+            : Row(
+                children: [
+                  Expanded(child: maintenance),
+                  const SizedBox(width: Space.s),
+                  Expanded(child: part),
+                ],
+              ),
+      ),
+    );
+  }
+}
+
+/// The mileage chart with its period switcher (R4).
+class _ChartCard extends StatelessWidget {
+  const _ChartCard({
+    required this.points,
+    required this.period,
+    required this.onPeriod,
+  });
+
+  final List<MileagePoint> points;
+  final MileagePeriod period;
+  final ValueChanged<MileagePeriod> onPeriod;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    return GroupCard(
+      children: [
+        Padding(
+          padding: const EdgeInsets.all(Space.l),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              SegmentedButton<MileagePeriod>(
+                key: const Key('chartPeriod'),
+                showSelectedIcon: false,
+                segments: [
+                  ButtonSegment(
+                    value: MileagePeriod.oneYear,
+                    label: Text(l10n.periodOneYear),
+                  ),
+                  ButtonSegment(
+                    value: MileagePeriod.threeYears,
+                    label: Text(l10n.periodThreeYears),
+                  ),
+                  ButtonSegment(
+                    value: MileagePeriod.all,
+                    label: Text(l10n.periodAll),
+                  ),
+                ],
+                selected: {period},
+                onSelectionChanged: (selection) => onPeriod(selection.single),
+              ),
+              const SizedBox(height: Space.s),
+              if (points.length < 2)
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: Space.xl),
+                  child: Text(
+                    l10n.mileageChartEmpty,
+                    key: const Key('chartEmpty'),
+                    textAlign: TextAlign.center,
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      color: theme.colorScheme.onSurfaceVariant,
+                    ),
+                  ),
+                )
+              else
+                MileageChart(points: points),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// The car's entries grouped by year, newest first (R5).
+class _History extends StatelessWidget {
+  const _History({required this.entries});
+
   final List<MaintenanceEntry> entries;
 
   @override
@@ -233,18 +335,35 @@ class _History extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     if (entries.isEmpty) {
-      return EmptyState(
-        icon: Icons.build_circle_outlined,
-        title: l10n.noMaintenanceYet,
-        body: l10n.historyEmptyBody,
+      return GroupCard(
+        children: [
+          ListTile(
+            key: const Key('historyEmpty'),
+            leading: const Icon(Icons.build_circle_outlined),
+            title: Text(l10n.noMaintenanceYet),
+            subtitle: Text(l10n.historyEmptyBody),
+          ),
+        ],
       );
     }
-    final total = History.totalCost(entries);
-    return ListView(
-      padding: const EdgeInsets.only(bottom: 96),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        for (final group in History.byYear(entries)) ...[
-          SectionLabel('${group.year}'),
+        for (final (index, group) in History.byYear(entries).indexed) ...[
+          Padding(
+            padding: EdgeInsets.fromLTRB(
+              Space.screen + Space.xs,
+              index == 0 ? 0 : Space.l,
+              Space.screen,
+              Space.xs,
+            ),
+            child: Text(
+              '${group.year}',
+              style: theme.textTheme.titleSmall?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
+            ),
+          ),
           GroupCard(
             children: [
               for (final (index, entry) in group.entries.indexed) ...[
@@ -255,26 +374,87 @@ class _History extends StatelessWidget {
             ],
           ),
         ],
-        if (total != null)
-          Padding(
-            padding: const EdgeInsets.all(Space.screen),
-            child: Text(
-              l10n.totalCost(formatMoney(context, total)),
-              style: theme.textTheme.bodyMedium?.copyWith(
-                color: theme.colorScheme.onSurfaceVariant,
-              ),
-              textAlign: TextAlign.end,
-            ),
-          ),
       ],
     );
   }
 }
 
-class _Parts extends StatelessWidget {
-  const _Parts({required this.garage, required this.parts});
+/// Fuel, first registration and VIN, when one is known (R7).
+class _Details extends StatelessWidget {
+  const _Details({required this.vehicle});
 
-  final Garage garage;
+  final Vehicle vehicle;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final details = [
+      if (vehicle.fuel != null)
+        DetailRow(label: l10n.fieldFuel, value: vehicle.fuel!.label(l10n)),
+      if (vehicle.firstRegistration != null)
+        DetailRow(
+          label: l10n.fieldFirstRegistration,
+          value: formatDate(context, vehicle.firstRegistration!),
+        ),
+      if (vehicle.vin.isNotEmpty)
+        GestureDetector(
+          key: const Key('vin'),
+          onLongPress: () async {
+            await Clipboard.setData(ClipboardData(text: vehicle.vin));
+            if (context.mounted) showMessage(context, l10n.vinCopied);
+          },
+          child: DetailRow(label: l10n.fieldVin, value: vehicle.vin),
+        ),
+    ];
+    if (details.isEmpty) return const SizedBox.shrink();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        SectionLabel(l10n.vehicleDetails),
+        GroupCard(
+          children: [
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: Space.s),
+              child: Column(children: details),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+/// The car's part references, grouped by type (spec 0012, R8).
+class VehiclePartsScreen extends ConsumerWidget {
+  const VehiclePartsScreen({super.key, required this.vehicleId});
+
+  final String vehicleId;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final garage = ref.watch(garageProvider).value;
+    final vehicle = garage?.vehicle(vehicleId);
+    if (garage == null) {
+      return const Scaffold(body: Center(child: CircularProgressIndicator()));
+    }
+    if (vehicle == null) return GoneScreen(l10n.vehicleNotFound);
+    return Scaffold(
+      appBar: AppBar(title: Text('${l10n.tabParts} · ${vehicle.displayName}')),
+      floatingActionButton: FloatingActionButton.extended(
+        key: const Key('partsAdd'),
+        onPressed: () => context.push(Routes.newPart(vehicle.id)),
+        icon: const Icon(Icons.add),
+        label: Text(l10n.addPart),
+      ),
+      body: _Parts(parts: garage.partsOf(vehicle.id)),
+    );
+  }
+}
+
+class _Parts extends StatelessWidget {
+  const _Parts({required this.parts});
+
   final List<PartReference> parts;
 
   @override

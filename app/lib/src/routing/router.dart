@@ -27,6 +27,7 @@ abstract final class Routes {
 
   static String vehicle(String id) => '/vehicle/$id';
   static String editVehicle(String id) => '/vehicle/$id/edit';
+  static String vehicleParts(String id) => '/vehicle/$id/parts';
   static String newEntry(String vehicleId) => '/vehicle/$vehicleId/entry/new';
   static String newPart(String vehicleId, {String? entryId}) =>
       '/vehicle/$vehicleId/part/new${entryId == null ? '' : '?entry=$entryId'}';
@@ -95,6 +96,11 @@ GoRouter buildRouter(WidgetRef ref) {
                 path: 'edit',
                 builder: (context, state) =>
                     VehicleEditor(vehicleId: state.pathParameters['id']),
+              ),
+              GoRoute(
+                path: 'parts',
+                builder: (context, state) =>
+                    VehiclePartsScreen(vehicleId: state.pathParameters['id']!),
               ),
               GoRoute(
                 path: 'entry/new',

@@ -1025,5 +1025,72 @@
         "example": "Renault"
       }
     }
+  },
+  "figureLastMaintenance": "Last maintenance",
+  "@figureLastMaintenance": {
+    "description": "Label of a key figure on the car screen: the date of the latest maintenance."
+  },
+  "figureNone": "None",
+  "@figureNone": {
+    "description": "Value of \"Last maintenance\" when the car has no maintenance."
+  },
+  "figureEntries": "Maintenance",
+  "@figureEntries": {
+    "description": "Label of a key figure on the car screen: the number of maintenance entries."
+  },
+  "figurePerYear": "Per year",
+  "@figurePerYear": {
+    "description": "Label of a key figure on the car screen: the average distance per year."
+  },
+  "mileageChartTitle": "Mileage",
+  "@mileageChartTitle": {
+    "description": "Heading of the mileage chart on the car screen."
+  },
+  "periodOneYear": "1 year",
+  "@periodOneYear": {
+    "description": "Period of the mileage chart."
+  },
+  "periodThreeYears": "3 years",
+  "@periodThreeYears": {
+    "description": "Period of the mileage chart."
+  },
+  "periodAll": "All",
+  "@periodAll": {
+    "description": "Period of the mileage chart: the whole history."
+  },
+  "mileageChartEmpty": "The chart appears after two maintenance entries.",
+  "@mileageChartEmpty": {
+    "description": "Shown instead of the mileage chart when the period has fewer than two entries."
+  },
+  "vinCopied": "VIN copied",
+  "@vinCopied": {
+    "description": "Shown after a long press on the VIN."
+  },
+  "partsCount": "{count, plural, =0{No reference} =1{1 reference} other{{count} references}}",
+  "@partsCount": {
+    "description": "Under \"Parts\" on the car screen: how many part references the car has.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "mileageChartDescription": "Mileage from {first} on {firstDate} to {last} on {lastDate}",
+  "@mileageChartDescription": {
+    "description": "What a screen reader says about the mileage chart.",
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "firstDate": {
+        "type": "String"
+      },
+      "last": {
+        "type": "String"
+      },
+      "lastDate": {
+        "type": "String"
+      }
+    }
   }
 }

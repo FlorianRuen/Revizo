@@ -6,6 +6,7 @@ release notes and the app's "What's new" are built from this file
 
 ## Unreleased
 
+- A car's page is now one screen: its mileage, last maintenance, distance per year, a chart of the mileage over 1 year, 3 years or all, its history, and two buttons to add a maintenance or a part; the parts have their own page
 - Choose a part's brand from a list, with the brands for that part first and your car maker's original part; Other lets you type any brand
 - Choose your car's make, then its model, from a list of about 70 makes sold in France and Europe since 1990, with a search that ignores accents
 - The garage name suggests the garages you used before, then the national chains (Feu Vert, Midas, Norauto…); any name can still be typed

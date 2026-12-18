@@ -229,5 +229,17 @@
   "noBrandMatches": "Aucune marque ne correspond",
   "errorBrandEmpty": "Saisissez la marque.",
   "ok": "OK",
-  "brandOriginal": "{make} (pièce d’origine)"
+  "brandOriginal": "{make} (pièce d’origine)",
+  "figureLastMaintenance": "Dernier entretien",
+  "figureNone": "Aucun",
+  "figureEntries": "Entretiens",
+  "figurePerYear": "Par an",
+  "mileageChartTitle": "Kilométrage",
+  "periodOneYear": "1 an",
+  "periodThreeYears": "3 ans",
+  "periodAll": "Tout",
+  "mileageChartEmpty": "Le graphique apparaît après deux entretiens.",
+  "vinCopied": "VIN copié",
+  "partsCount": "{count, plural, =0{Aucune référence} =1{1 référence} other{{count} références}}",
+  "mileageChartDescription": "Kilométrage de {first} le {firstDate} à {last} le {lastDate}"
 }

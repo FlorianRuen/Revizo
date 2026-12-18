@@ -216,6 +216,12 @@ None.
 - 2026-12-18 (maintainer, #34), Q3: the first car added is the
   favourite, and a star on each card of the garage changes it in one
   tap (R12, R13).
+- 2026-12-18 (agent, first implementation PR): the history on the car
+  screen leaves out v0.1.0's "Total known" line, since the car screen
+  shows no costs (Non-goals); each entry still shows its own cost. The
+  details are a card titled "Details", always open. "Per year" is not
+  shown when the mileage went down between the oldest and the newest
+  entry.
 
 ## Implementation notes
 

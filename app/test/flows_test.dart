@@ -150,11 +150,78 @@ void main() {
     expect((car.make, car.model, car.mileage), ('Renault', 'Clio IV', 81000));
   });
 
+  testWidgets('spec 0012: the car screen is a dashboard', (tester) async {
+    MaintenanceEntry at(String id, CalendarDate date, int mileage) =>
+        MaintenanceEntry(
+          id: id,
+          vehicleId: 'v1',
+          date: date,
+          mileage: mileage,
+          operations: const [CatalogueItem.tyres],
+        );
+    await pumpRevizo(
+      tester,
+      seed: (r) async {
+        await r.saveVehicle(clio());
+        await r.saveEntry(at('e0', CalendarDate(2022, 3, 10), 52000));
+        await r.saveEntry(oilChange());
+        await r.savePart(oilFilter());
+      },
+    );
+    await tapIn(tester, find.text('Clio'));
+
+    // AC1: no tabs, no floating button.
+    expect(find.byType(TabBar), findsNothing);
+    expect(find.byType(FloatingActionButton), findsNothing);
+
+    // AC2, R2, R9: the key figures.
+    final figures = [
+      find.descendant(
+        of: find.byKey(const Key('figureEntries')),
+        matching: find.text('2'),
+      ),
+      find.descendant(
+        of: find.byKey(const Key('figurePerYear')),
+        matching: find.text('8,090\u00A0km'),
+      ),
+      find.descendant(
+        of: find.byKey(const Key('figureLast')),
+        matching: find.text('Mar 2, 2026'),
+      ),
+    ];
+    for (final figure in figures) {
+      expect(figure, findsOneWidget);
+    }
+
+    // AC3, R4: two points in All, fewer than two in 1 year.
+    expect(find.byKey(const Key('mileageChart')), findsOneWidget);
+    await tapIn(tester, find.text('1 year'));
+    expect(find.byKey(const Key('chartEmpty')), findsOneWidget);
+    await tapIn(tester, find.text('All'));
+    expect(find.byKey(const Key('mileageChart')), findsOneWidget);
+
+    // AC4, R6, R8: the parts row opens the parts page.
+    expect(find.text('1 reference'), findsOneWidget);
+    await tapIn(tester, find.byKey(const Key('partsRow')));
+    expect(find.text('Mahle · OC 90'), findsOneWidget);
+    expect(find.byKey(const Key('partsAdd')), findsOneWidget);
+  });
+
+  testWidgets('spec 0012: a new car shows its empty states', (tester) async {
+    await pumpRevizo(tester, seed: (r) => r.saveVehicle(clio()));
+    await tapIn(tester, find.text('Clio'));
+    expect(find.text('None'), findsOneWidget);
+    expect(find.text('–'), findsOneWidget);
+    expect(find.byKey(const Key('chartEmpty')), findsOneWidget);
+    expect(find.byKey(const Key('historyEmpty')), findsOneWidget);
+    expect(find.byKey(const Key('addPart')), findsOneWidget);
+  });
+
   testWidgets('spec 0006: a maintenance raises the mileage', (tester) async {
     final app = await pumpRevizo(tester, seed: (r) => r.saveVehicle(clio()));
     await tapIn(tester, find.text('Clio'));
     expect(find.text('No maintenance yet'), findsOneWidget);
-    await tapIn(tester, find.byKey(const Key('vehicleFab')));
+    await tapIn(tester, find.byKey(const Key('addMaintenance')));
 
     await tapIn(tester, find.byKey(const Key('saveEntry')));
     expect(
@@ -191,7 +258,7 @@ void main() {
       },
     );
     await tapIn(tester, find.text('Clio'));
-    await tapIn(tester, find.byKey(const Key('vehicleFab')));
+    await tapIn(tester, find.byKey(const Key('addMaintenance')));
     await tapIn(tester, find.byKey(const Key('op-tyres')));
     await tapIn(tester, find.byKey(const Key('entryGarage')));
     final used = find.byKey(const Key('garageSuggestion-Garage du Centre'));
@@ -223,7 +290,7 @@ void main() {
   ) async {
     final app = await pumpRevizo(tester, seed: (r) => r.saveVehicle(clio()));
     await tapIn(tester, find.text('Clio'));
-    await tapIn(tester, find.byKey(const Key('vehicleFab')));
+    await tapIn(tester, find.byKey(const Key('addMaintenance')));
     await tester.enterText(find.byKey(const Key('entryMileage')), '70000');
     await tester.pumpAndSettle();
     expect(find.textContaining('its mileage stays as it is'), findsOneWidget);
@@ -248,7 +315,7 @@ void main() {
       },
     );
     await tapIn(tester, find.text('Clio'));
-    await tapIn(tester, find.text('Parts'));
+    await tapIn(tester, find.byKey(const Key('partsRow')));
     await tapIn(tester, find.text('Mahle · OC 90'));
     expect(find.textContaining('Fitted on'), findsOneWidget);
 
@@ -369,7 +436,7 @@ void main() {
     await tester.pageBack();
     await settle(tester);
     await tapIn(tester, find.text('Clio'));
-    await tapIn(tester, find.text('Parts'));
+    await tapIn(tester, find.byKey(const Key('partsRow')));
     await tapIn(tester, find.text('Mahle · OC 90'));
     await tapIn(tester, find.byKey(const Key('buy')));
     expect(

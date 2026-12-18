@@ -153,6 +153,7 @@ None.
 - 2026-12-17: not a required check in v0.1.0 (R7); the README gallery and
   store screenshots come later (Non-goals).
 - 2026-12-18: implemented in #27, rendered on the build machine; CI's first run may need its artifact committed (fonts).
+- 2026-12-18 (spec 0012): `vehicle-history.png` is replaced by `vehicle.png`, the car's dashboard; `vehicle-parts.png` shows the parts page. Specs 0009 and 0010 add `vehicle-model-picker.png` and `part-brand-picker.png`.
 
 ## Implementation notes
 

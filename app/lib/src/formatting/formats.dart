@@ -45,3 +45,7 @@ String formatDate(BuildContext context, CalendarDate date) =>
 /// "March 2026" / "mars 2026".
 String formatMonthYear(BuildContext context, CalendarDate date) =>
     DateFormat.yMMMM(_locale(context)).format(_asDateTime(date));
+
+/// "Mar 2026" / "mars 2026", for chart axes.
+String formatShortMonthYear(BuildContext context, CalendarDate date) =>
+    DateFormat.yMMM(_locale(context)).format(_asDateTime(date));
