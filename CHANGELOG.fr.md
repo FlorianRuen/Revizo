@@ -7,6 +7,8 @@ construites depuis ce fichier
 
 ## Pas encore publié
 
+- Acheter cherche uniquement chez des spécialistes de la pièce auto : Oscaro, Autodoc, Mister Auto (corrigé, il ouvrait une page d’erreur), Piecesauto24 et Carter-Cash ; Amazon et eBay disparaissent
+
 ## 0.1.0 (2026-12-18)
 
 un carnet d’entretien et les références de pièces de vos voitures

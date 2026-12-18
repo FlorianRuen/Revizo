@@ -9,7 +9,7 @@ Ce qu'elle fait :
 - Un historique d'entretien par voiture : date, kilométrage, opérations choisies dans un catalogue avec icônes (vidange, plaquettes de frein, courroie de distribution, pneus, contrôle technique…), ce qui a été fait, coût, garage ou fait vous-même, notes.
 - Le kilométrage de la voiture suit : un entretien à 84 200 km l'augmente, une vieille facture ne le baisse jamais.
 - Les références de pièces de chaque voiture : type, marque, référence, notes comme « à partir de 03/2019 », et l'entretien où la pièce a été posée.
-- Acheter : ouvre la recherche d'Oscaro, Autodoc, Mister Auto, Amazon ou eBay pour la référence dans votre navigateur. Aucune affiliation, rien d'autre que la référence dans le lien. Ou copiez la référence.
+- Acheter : ouvre la recherche d'Oscaro, Autodoc, Mister Auto, Piecesauto24 ou Carter-Cash pour la référence dans votre navigateur. Aucune affiliation, rien d'autre que la référence dans le lien. Ou copiez la référence.
 - Des sauvegardes dans un fichier que vous gardez, et la restauration sur un autre téléphone.
 - Thèmes clair et sombre, français et anglais.
 

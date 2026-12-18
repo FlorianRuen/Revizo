@@ -6,6 +6,8 @@ release notes and the app's "What's new" are built from this file
 
 ## Unreleased
 
+- Buy searches car-parts shops only: Oscaro, Autodoc, Mister Auto (fixed, it opened an error page), Piecesauto24 and Carter-Cash; Amazon and eBay are gone
+
 ## 0.1.0 (2026-12-18)
 
 a maintenance log and part references for your cars

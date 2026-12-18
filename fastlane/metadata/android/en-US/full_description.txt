@@ -9,7 +9,7 @@ What it does:
 - A maintenance history per car: date, mileage, operations chosen from a catalogue with icons (oil change, brake pads, timing belt, tyres, roadworthiness test…), what was done, cost, garage or done yourself, notes.
 - The car's mileage follows: a maintenance at 84,200 km raises it, an old invoice never lowers it.
 - Part references per car: type, brand, reference, notes such as "from 03/2019", and the maintenance where the part was fitted.
-- Buy: opens the search of Oscaro, Autodoc, Mister Auto, Amazon or eBay for the reference in your browser. No affiliation, nothing but the reference in the link. Or copy the reference.
+- Buy: opens the search of Oscaro, Autodoc, Mister Auto, Piecesauto24 or Carter-Cash for the reference in your browser. No affiliation, nothing but the reference in the link. Or copy the reference.
 - Backups to one file you keep, and restore from it on another phone.
 - Light and dark themes, French and English.
 

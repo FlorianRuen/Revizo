@@ -21,7 +21,7 @@ boutique en un geste.
 - **Références de pièces** par voiture : type, marque, référence, notes
   (« à partir de 03/2019 »), l'entretien où elle a été posée, et
   **Acheter**, qui ouvre la recherche d'Oscaro, Autodoc, Mister Auto,
-  Amazon ou eBay dans votre navigateur, sans affiliation.
+  Piecesauto24 ou Carter-Cash dans votre navigateur, sans affiliation.
 - **Français et anglais**, thèmes clair et sombre.
 
 Android 8.0 ou plus récent.

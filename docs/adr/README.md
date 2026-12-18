@@ -15,9 +15,10 @@ after testing**. Each says so in its status.
 | [0003](0003-data-model.md) | Vehicles, maintenance entries and part references in a local SQLite database | Accepted |
 | [0004](0004-distribution-and-updates.md) | GitHub Releases, and an in-app update check only once the person agreed | Accepted |
 | [0005](0005-license.md) | GPL-3.0-only | Accepted |
-| [0006](0006-shop-links.md) | "Buy" opens a shop's search in the browser, with url_launcher, no affiliation | Accepted |
+| [0006](0006-shop-links.md) | "Buy" opens a shop's search in the browser, with url_launcher, no affiliation | Accepted, list of shops superseded by 0009 |
 | [0007](0007-json-backups.md) | Backups are one JSON file, and restoring replaces everything | Accepted |
 | [0008](0008-number-plates.md) | French plates validated and normalised, other plates free; no lookup by plate | Accepted |
+| [0009](0009-shop-list.md) | Buy offers car-parts specialists only | Accepted |
 
 To add one, copy [TEMPLATE.md](TEMPLATE.md) and take the next number. What
 a single feature does goes in a [spec](../specs/README.md) instead.

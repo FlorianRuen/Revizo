@@ -137,7 +137,7 @@ oil filter, brake pads, tyres… **Add a part** asks for:
 
 On a part, **Buy on Oscaro** opens Oscaro's search for that reference in
 your browser: for `LS 973`, `https://www.oscaro.com/search?q=LS+973`. The
-menu next to it searches Autodoc, Mister Auto, Amazon or eBay instead, or
+menu next to it searches Autodoc, Mister Auto, Piecesauto24 or Carter-Cash instead, or
 **copies the reference**. Revizo earns nothing from these links, and they
 carry nothing but the reference. Choose the shop of the button in
 **Settings → Preferred shop**.

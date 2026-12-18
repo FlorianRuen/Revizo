@@ -44,16 +44,28 @@ void main() {
       );
       expect(
         PartShop.misterAuto.searchUri('W 712/75').toString(),
-        'https://www.mister-auto.com/nwsearch/?q=W+712%2F75',
+        'https://www.mister-auto.com/rechercher/?q=W+712%2F75',
       );
       expect(
-        PartShop.amazon.searchUri('OC90').toString(),
-        'https://www.amazon.fr/s?k=OC90',
+        PartShop.piecesAuto24.searchUri('LS933').toString(),
+        'https://www.piecesauto24.com/rechercher?keyword=LS933',
       );
       expect(
-        PartShop.ebay.searchUri('OC90').toString(),
-        'https://www.ebay.fr/sch/i.html?_nkw=OC90',
+        PartShop.carterCash.searchUri('A1231').toString(),
+        'https://www.carter-cash.com/recherche?query=A1231',
       );
+    });
+
+    test('a shop removed by ADR 0009 reads as the default', () {
+      expect(PartShop.fromKey('amazon'), PartShop.oscaro);
+      expect(PartShop.fromKey('ebay'), PartShop.oscaro);
+      expect(PartShop.values.map((shop) => shop.displayName), [
+        'Oscaro',
+        'Autodoc',
+        'Mister Auto',
+        'Piecesauto24',
+        'Carter-Cash',
+      ]);
     });
 
     test('every link is https, without tracking parameters', () {

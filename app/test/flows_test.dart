@@ -180,6 +180,36 @@ void main() {
     expect(part.maintenanceId, 'e1');
   });
 
+  testWidgets('ADR 0009: a removed shop reads as Oscaro; choose another', (
+    tester,
+  ) async {
+    final app = await pumpRevizo(
+      tester,
+      prefs: {'settings.shop': 'amazon'},
+      seed: (r) async {
+        await r.saveVehicle(clio());
+        await r.saveEntry(oilChange());
+        await r.savePart(oilFilter());
+      },
+    );
+    await tapIn(tester, find.byTooltip('Settings'));
+    expect(find.text('Oscaro'), findsOneWidget);
+    await tapIn(tester, find.byKey(const Key('shop')));
+    await tapIn(tester, find.byKey(const Key('shop-carter_cash')));
+    expect(find.text('Carter-Cash'), findsOneWidget);
+
+    await tester.pageBack();
+    await settle(tester);
+    await tapIn(tester, find.text('Clio'));
+    await tapIn(tester, find.text('Parts'));
+    await tapIn(tester, find.text('Mahle · OC 90'));
+    await tapIn(tester, find.byKey(const Key('buy')));
+    expect(
+      app.outside.opened.single.toString(),
+      'https://www.carter-cash.com/recherche?query=OC+90',
+    );
+  });
+
   testWidgets('spec 0008: back up, then restore', (tester) async {
     final app = await pumpRevizo(
       tester,

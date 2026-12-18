@@ -1,6 +1,6 @@
 # 0006. "Buy" opens a shop's search in the browser, with url_launcher, no affiliation
 
-- Status: Accepted (agent's decision, to review after testing)
+- Status: Accepted (agent's decision, to review after testing); its list of shops is superseded by [0009](0009-shop-list.md)
 - Date: 2026-12-17
 
 ## Context
