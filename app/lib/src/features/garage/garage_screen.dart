@@ -98,11 +98,9 @@ class GarageScreen extends ConsumerWidget {
           ),
         ),
         final garage => ListView.separated(
-          padding: const EdgeInsets.fromLTRB(
-            Space.screen,
-            Space.s,
-            Space.screen,
-            96,
+          padding: withBottomInset(
+            context,
+            const EdgeInsets.fromLTRB(Space.screen, Space.s, Space.screen, 96),
           ),
           itemCount: vehicles.length,
           separatorBuilder: (context, index) => const SizedBox(height: Space.m),

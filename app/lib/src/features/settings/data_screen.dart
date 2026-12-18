@@ -148,7 +148,10 @@ class DataScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(title: Text(l10n.settingsData)),
       body: ListView(
-        padding: const EdgeInsets.symmetric(vertical: Space.s),
+        padding: withBottomInset(
+          context,
+          const EdgeInsets.symmetric(vertical: Space.s),
+        ),
         children: [
           GroupCard(
             children: [

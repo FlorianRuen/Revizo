@@ -27,7 +27,10 @@ class AboutScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(title: Text(l10n.settingsAbout)),
       body: ListView(
-        padding: const EdgeInsets.only(bottom: Space.xxl),
+        padding: withBottomInset(
+          context,
+          const EdgeInsets.only(bottom: Space.xxl),
+        ),
         children: [
           const SizedBox(height: Space.l),
           const Center(child: RevizoLogo(size: 88)),
