@@ -24,7 +24,7 @@ Future<void> createDemoGarage(GarageRepository repository) async {
       mileage: 84200,
       nickname: 'Clio',
       make: 'Renault',
-      model: 'Clio',
+      model: 'Clio IV',
       version: '1.0 TCe 90',
       fuel: Fuel.petrol,
       firstRegistration: CalendarDate(2019, 5, 14),

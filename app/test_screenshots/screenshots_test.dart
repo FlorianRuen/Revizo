@@ -142,6 +142,19 @@ List<Shot> shots() => [
     },
   ),
   (
+    name: 'engine-picker',
+    withGarage: true,
+    intro: false,
+    go: (screen) async {
+      await screen.go(Routes.editVehicle(clioId));
+      final tester = screen.tester;
+      await tester.ensureVisible(find.byKey(const Key('version')));
+      await screen.settle();
+      await tester.tap(find.byKey(const Key('version')));
+      await screen.settle();
+    },
+  ),
+  (
     name: 'garage-picker',
     withGarage: true,
     intro: false,

@@ -11,8 +11,8 @@ changes it, as it will be once the pull request is merged.
   roadworthiness test due date, the generations of the most common models,
   See it online (HistoVec, L'argus), the garage chosen from a list, the
   shorter add buttons, and the fix for lists hidden under the navigation
-  bar. Engines from a list (#49) are blocked: ADEME's data does not fit
-  (spec 0015).
+  bar. Engines from a list (#49, spec 0015) were added after the release,
+  on `main`, for the next one.
 - **To test on a phone** (maintainer): update from 0.2.0 through the
   in-app updater, or install `revizo-0.3.0-arm64-v8a.apk`, then check:
   - the end of a car's page (Details, See it online) scrolls above the
@@ -30,9 +30,11 @@ changes it, as it will be once the pull request is merged.
   - the buttons **+ Maintenance** and **+ Part** on one line.
 - **Decisions to review** (maintainer): the agent's choices of v0.3.0
   (#63), v0.2.0 (#44) and v0.1.0 (#25); the per-car choice for the
-  roadworthiness test (#59); engines (#49); licence-free cars (#37).
+  roadworthiness test (#59); licence-free cars (#37).
 - **Next, maintainer**: the tests above and #57; then the decisions;
   then present Revizo to testers with [the launch plan](LAUNCH.md).
+- **Next, maintainer**: say whether to release the engines now as
+  v0.3.1, or with v0.4.0.
 - **Next, agents**: wait for the maintainer's answers; then v0.4.0
   (milestone `v0.4.0`: reminders #13, and whatever the answers bring).
 
@@ -94,7 +96,7 @@ Released on 2026-12-18 ([v0.2.0](https://github.com/FlorianRuen/Revizo/releases/
 | See a car online: HistoVec and L'argus | `done`, released in v0.3.0 | [0013](specs/0013-car-lookup-links.md) ([ADR 0010](adr/0010-car-lookup-links.md)) | #50 | #58 |
 | Roadworthiness test due date | `done`, released in v0.3.0 | [0014](specs/0014-roadworthiness-due-date.md) | #54 | #60 |
 | Model generations, with their years | `done`, released in v0.3.0 | [0015](specs/0015-generations-and-engines.md) | #48 | #61 |
-| Engines from a list | `blocked`: ADEME's data does not fit, see spec 0015 | [0015](specs/0015-generations-and-engines.md) | #49 | – |
+| Engines from a list, per generation | `done` | [0015](specs/0015-generations-and-engines.md) | #49 | #65 |
 | Fix: lists hidden under the navigation bar | `done`, released in v0.3.0 | – | #46 | #55 |
 | Release v0.3.0 | `done`, released in v0.3.0 | 0002 | – | #62, #64 |
 

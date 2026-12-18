@@ -1,4 +1,6 @@
+import 'car_engines.dart';
 import 'car_generations.dart';
+import 'fuel.dart';
 import 'search.dart';
 
 /// A generation of a model family, with its years (spec 0015).
@@ -14,6 +16,15 @@ final class CarGeneration {
 
   /// "2006–2014", or "2019–" while it is still sold.
   String get years => '$from–${to ?? ''}';
+}
+
+/// An engine of a generation, from ADEME's open data (spec 0015).
+final class CarEngine {
+  const CarEngine(this.name, this.fuel);
+
+  /// "1.5 dCi 90 ch".
+  final String name;
+  final Fuel fuel;
 }
 
 /// A make and its model families (spec 0009).
@@ -66,6 +77,10 @@ final class CarMake {
     }
     return null;
   }
+
+  /// The engines of the generation [model], or none (spec 0015, R8).
+  List<CarEngine> enginesOf(String model) =>
+      carEngines[name]?[model] ?? const [];
 
   /// The family of [model], a family or a generation of this make, or
   /// `null` when it is not in the list (spec 0015, R5).

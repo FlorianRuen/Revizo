@@ -1,11 +1,15 @@
 name: revizo_tool
-description: "Scripts run by Revizo's workflows: the release notes built from the changelogs (spec 0002). Not part of the app."
+description: "Scripts for Revizo's maintainers and workflows: the release notes built from the changelogs (spec 0002), the engine list built from ADEME's open data (spec 0015). Not part of the app."
 publish_to: none
 version: 0.1.0
 resolution: workspace
 
 environment:
   sdk: ^3.14.0
+
+dependencies:
+  revizo_core:
+    path: ../packages/revizo_core
 
 dev_dependencies:
   lints: ^6.1.0

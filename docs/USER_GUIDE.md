@@ -85,7 +85,11 @@ the plate. The gear at the top opens Settings.
   generation with its years: type `corsa` for Corsa A (1982–1993) to
   Corsa F (2019–), and pick yours by its year. Changing the make clears
   the model. The body ("SW", "Estate") goes in **Version**, and the
-  generation too when the list has none. A make or model is missing?
+  generation too when the list has none. For a generation sold from 2012
+  on (Clio IV, 208 I, Golf VII…), **Version** is a list of its engines,
+  by fuel, from ADEME's open data: tap "dCi 90 ch" and **Fuel** becomes
+  Diesel. **Other** types any version, **Engine missing?** asks for one
+  on GitHub, and a version you typed before stays. A make or model is missing?
   **Make or model missing?** at the bottom of the list asks for it on
   GitHub.
 - **Fuel**, **First registration** and **VIN**, optional. A VIN has 17

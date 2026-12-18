@@ -1229,5 +1229,21 @@
   "carActionPart": "Part",
   "@carActionPart": {
     "description": "Label of the button that adds a part reference on a car's page, after a + icon. Its tooltip and screen reader label is addPart."
+  },
+  "searchEngine": "Search an engine",
+  "@searchEngine": {
+    "description": "Search field of the engine list of a car (spec 0015, R8)."
+  },
+  "noEngineMatches": "No engine matches",
+  "@noEngineMatches": {
+    "description": "Engine list: nothing matches the search."
+  },
+  "versionOther": "Other",
+  "@versionOther": {
+    "description": "Engine list: type any version (spec 0015, R9)."
+  },
+  "missingEngine": "Engine missing?",
+  "@missingEngine": {
+    "description": "Engine list: opens a feature request on GitHub (spec 0015, R9)."
   }
 }
