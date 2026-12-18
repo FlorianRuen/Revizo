@@ -5,7 +5,7 @@ Everything stays on your phone. There is no account, no ads, no analytics and no
 What it does:
 
 - Several cars, each known by its plate. French plates (AB-123-CD) are checked and always written the same way; other plates are free.
-- Each car's details: make and model from a list of 67 makes, with the generation and its years for the most common models (Corsa D, 2006–2014), engine, fuel, first registration, VIN and mileage. Star your favourite: Revizo opens on it.
+- Each car's details: make and model from a list of 67 makes, with the generation and its years for the most common models (Corsa D, 2006–2014), the engine from a list for generations sold from 2012 on (it fills the fuel), fuel, first registration, VIN and mileage. Star your favourite: Revizo opens on it.
 - A page per car: mileage, last maintenance, distance per year, the last day for the next roadworthiness test (French rule), a chart of the mileage over 1 year, 3 years or all, and the history by year.
 - See it online: opens HistoVec, or L'argus' technical sheet or price guide for the car's make and model, in your browser. Only the make and model are in the link, never the plate.
 - A maintenance history per car: date, mileage, operations chosen from a catalogue with icons (oil change, brake pads, timing belt, tyres, roadworthiness test…), what was done, cost, garage or done yourself (the garages you used come first, then the chains), notes.
