@@ -223,6 +223,27 @@ void main() {
     expect(find.byKey(const Key('chartEmpty')), findsOneWidget);
     expect(find.byKey(const Key('historyEmpty')), findsOneWidget);
     expect(find.byKey(const Key('addPart')), findsOneWidget);
+
+    // #51: short labels after the + icon; the whole action stays for
+    // screen readers and in the tooltip.
+    final semantics = tester.ensureSemantics();
+    expect(
+      find.descendant(
+        of: find.byKey(const Key('addMaintenance')),
+        matching: find.text('Maintenance'),
+      ),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(
+        of: find.byKey(const Key('addPart')),
+        matching: find.text('Part'),
+      ),
+      findsOneWidget,
+    );
+    expect(find.bySemanticsLabel('Add a maintenance'), findsOneWidget);
+    expect(find.bySemanticsLabel('Add a part'), findsOneWidget);
+    semantics.dispose();
   });
 
   group('spec 0012: the favourite car', () {

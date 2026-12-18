@@ -265,5 +265,7 @@
   "roadworthinessNext": "Prochain contrôle technique au plus tard le {date}",
   "roadworthinessLate": "Contrôle technique en retard : à faire au plus tard le {date}",
   "roadworthinessLogLast": "Ajoutez votre dernier contrôle technique pour connaître la date du prochain",
-  "roadworthinessHint": "Ajoutez la date de première immatriculation pour connaître l’échéance du contrôle technique"
+  "roadworthinessHint": "Ajoutez la date de première immatriculation pour connaître l’échéance du contrôle technique",
+  "carActionMaintenance": "Entretien",
+  "carActionPart": "Pièce"
 }

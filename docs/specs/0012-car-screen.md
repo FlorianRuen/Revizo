@@ -235,6 +235,10 @@ None.
   première"). R13 alone would leave it without one. Removing the
   favourite is remembered as a choice ("no favourite"), so it does not
   come back.
+- 2026-12-18 (maintainer, #51): the two buttons of R3 read **+ Maintenance**
+  and **+ Part** (**+ Entretien**, **+ Pièce**), since the + icon already
+  says "add"; they fit on one line. Screen readers and the tooltip keep
+  "Add a maintenance" and "Add a part".
 
 ## Implementation notes
 
