@@ -9,18 +9,56 @@ import '../../brand/revizo_mark.dart';
 import '../../data/providers.dart';
 import '../../formatting/formats.dart';
 import '../../routing/router.dart';
+import '../../settings/app_settings.dart';
+import '../../settings/favourite.dart';
 import '../../theme/tokens.dart';
 import '../../widgets/common.dart';
 import '../../widgets/plate_badge.dart';
 
-/// Home: the cars, in the order they were added (spec 0005).
+/// Home: the cars, the favourite first, then in the order they were added
+/// (specs 0005 and 0012).
 class GarageScreen extends ConsumerWidget {
   const GarageScreen({super.key});
+
+  /// At launch, opens the favourite car above the garage, so that Back
+  /// leads here (spec 0012, R11).
+  void _openFavouriteAtLaunch(
+    BuildContext context,
+    WidgetRef ref,
+    Garage garage,
+  ) {
+    final settings = ref.read(appSettingsProvider);
+    final firstFavourite =
+        !settings.favouriteChosen && garage.vehicles.isNotEmpty;
+    if (!ref.read(openFavouriteAtLaunchProvider) && !firstFavourite) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      if (!context.mounted) return;
+      // A garage that never had a favourite, such as one from v0.1.0:
+      // its first car becomes it (spec 0012, Decisions).
+      if (firstFavourite && !ref.read(appSettingsProvider).favouriteChosen) {
+        await ref
+            .read(appSettingsProvider.notifier)
+            .setFavourite(garage.vehicles.first.id);
+      }
+      if (!context.mounted || !ref.read(openFavouriteAtLaunchProvider)) {
+        return;
+      }
+      ref.read(openFavouriteAtLaunchProvider.notifier).done();
+      final favourite = ref.read(favouriteVehicleProvider);
+      if (favourite != null) await context.push(Routes.vehicle(favourite));
+    });
+  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final garage = ref.watch(garageProvider).value;
+    final favourite = ref.watch(favouriteVehicleProvider);
+    if (garage != null) _openFavouriteAtLaunch(context, ref, garage);
+    final vehicles = [
+      ...?garage?.vehicles.where((vehicle) => vehicle.id == favourite),
+      ...?garage?.vehicles.where((vehicle) => vehicle.id != favourite),
+    ];
     return Scaffold(
       appBar: AppBar(
         titleSpacing: Space.screen,
@@ -66,13 +104,19 @@ class GarageScreen extends ConsumerWidget {
             Space.screen,
             96,
           ),
-          itemCount: garage.vehicles.length,
+          itemCount: vehicles.length,
           separatorBuilder: (context, index) => const SizedBox(height: Space.m),
           itemBuilder: (context, index) {
-            final vehicle = garage.vehicles[index];
+            final vehicle = vehicles[index];
+            final isFavourite = vehicle.id == favourite;
             return VehicleCard(
               vehicle: vehicle,
               last: garage.timelineOf(vehicle.id).firstOrNull,
+              favourite: isFavourite,
+              // R12: one tap, without opening the car.
+              onStar: () => ref
+                  .read(appSettingsProvider.notifier)
+                  .setFavourite(isFavourite ? null : vehicle.id),
             );
           },
         ),
@@ -84,10 +128,20 @@ class GarageScreen extends ConsumerWidget {
 /// A car in the garage: plate, name, description, mileage, last
 /// maintenance.
 class VehicleCard extends StatelessWidget {
-  const VehicleCard({super.key, required this.vehicle, this.last});
+  const VehicleCard({
+    super.key,
+    required this.vehicle,
+    this.last,
+    this.favourite = false,
+    this.onStar,
+  });
 
   final Vehicle vehicle;
   final MaintenanceEntry? last;
+
+  /// Whether this is the favourite car: a filled star (spec 0012, R12).
+  final bool favourite;
+  final VoidCallback? onStar;
 
   @override
   Widget build(BuildContext context) {
@@ -117,6 +171,13 @@ class VehicleCard extends StatelessWidget {
                   ),
                   const SizedBox(width: Space.s),
                   PlateBadge(vehicle.plate),
+                  if (onStar != null)
+                    FavouriteStar(
+                      key: Key('star-${vehicle.id}'),
+                      name: vehicle.displayName,
+                      favourite: favourite,
+                      onPressed: onStar!,
+                    ),
                 ],
               ),
               if (description.isNotEmpty &&
@@ -150,6 +211,34 @@ class VehicleCard extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// The star of the favourite car: filled on it, outlined on the others
+/// (spec 0012, R10 and R12).
+class FavouriteStar extends StatelessWidget {
+  const FavouriteStar({
+    super.key,
+    required this.name,
+    required this.favourite,
+    required this.onPressed,
+  });
+
+  final String name;
+  final bool favourite;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    return IconButton(
+      tooltip: favourite ? l10n.favouriteRemove : l10n.favouriteMake(name),
+      isSelected: favourite,
+      icon: const Icon(Icons.star_outline),
+      selectedIcon: Icon(Icons.star, color: theme.colorScheme.tertiary),
+      onPressed: onPressed,
     );
   }
 }

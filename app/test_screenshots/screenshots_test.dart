@@ -14,6 +14,7 @@ import 'package:revizo/src/app.dart';
 import 'package:revizo/src/data/providers.dart';
 import 'package:revizo/src/routing/router.dart';
 import 'package:revizo/src/settings/app_settings.dart';
+import 'package:revizo/src/settings/favourite.dart';
 import 'package:revizo/src/updates/update_controller.dart';
 import 'package:revizo_data/revizo_data.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -217,6 +218,8 @@ Future<Screen> pumpRevizoScreen(
   SharedPreferences.setMockInitialValues({
     'settings.locale': language,
     'intro.seen': !intro,
+    // The Clio is the favourite: its star shows (spec 0012).
+    if (withGarage) 'settings.favouriteVehicle': clioId,
   });
   final preferences = await SharedPreferences.getInstance();
   final database = RevizoDatabase(
@@ -240,6 +243,8 @@ Future<Screen> pumpRevizoScreen(
           sharedPreferencesProvider.overrideWithValue(preferences),
           databaseProvider.overrideWithValue(database),
           clockProvider.overrideWithValue(() => demoToday),
+          // Each screen is reached directly, not through the launch.
+          openFavouriteAtLaunchProvider.overrideWith(_StayOnGarage.new),
           // Settings shows the update check, without any network access;
           // slide 4 asks the update question.
           updaterEnabledProvider.overrideWithValue(true),
@@ -289,4 +294,11 @@ void main() {
       });
     }
   }
+}
+
+/// The favourite car is not opened at launch in screenshots: each scene
+/// goes to its own screen.
+class _StayOnGarage extends OpenFavouriteAtLaunch {
+  @override
+  bool build() => false;
 }
