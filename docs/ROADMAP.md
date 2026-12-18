@@ -8,13 +8,15 @@ changes it, as it will be once the pull request is merged.
 - **State**: all of v0.1.0 is built, in one pull request, #27: domain,
   storage, every screen, the updater, specs 0001 to 0008, the user guide,
   rendered screenshots and icons. Every check of CI passes locally (149
-  tests, the analyzer, the format, the generated code, the screenshots). **It is not merged and not released**: the
-  agent's GitHub token cannot push workflow files, so CI, the release
-  workflow and the required checks do not exist on GitHub yet (#24). The
-  workflows wait in `.github/workflows.pending/`.
+  tests, the analyzer, the format, the generated code, the screenshots).
+  The workflows (CI, changelog check, release) are installed by #27
+  itself, once the token got the `workflow` scope (#24). **It is not
+  merged and not released yet.**
 - **Next, maintainer**, in this order:
-  1. Unblock CI (#24): move the workflows into place with a token that has
-     the `workflow` scope, as `.github/workflows.pending/README.md` says.
+  1. Add the signing secrets (`REVIZO_KEYSTORE_BASE64`,
+     `REVIZO_KEYSTORE_PASSWORD`, `REVIZO_KEY_ALIAS`, `REVIZO_KEY_PASSWORD`,
+     [RELEASING.md](RELEASING.md)) and make `Format, analyze, test` and
+     `Build Android` required checks on `main`.
   2. Install the debug APK attached to the draft release
      "v0.1.0 debug build" (linked in #24) and try, on the phone:
      - the intro (Skip, then the update question) and the quick start with
