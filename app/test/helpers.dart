@@ -1,0 +1,136 @@
+import 'dart:typed_data';
+
+import 'package:drift/drift.dart' show DatabaseConnection, driftRuntimeOptions;
+import 'package:drift/native.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:revizo/src/app.dart';
+import 'package:revizo/src/data/providers.dart';
+import 'package:revizo/src/features/settings/data_screen.dart';
+import 'package:revizo/src/links/links.dart';
+import 'package:revizo/src/settings/app_settings.dart';
+import 'package:revizo_core/revizo_core.dart';
+import 'package:revizo_data/revizo_data.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+/// What a test app did with the outside world.
+class Outside {
+  final opened = <Uri>[];
+  Uint8List? saved;
+  String? savedName;
+  Uint8List? toPick;
+}
+
+/// The app with an in-memory database, on 17 December 2026. The intro is
+/// seen unless [introSeen] is false.
+Future<({RevizoDatabase db, GarageRepository repository, Outside outside})>
+pumpRevizo(
+  WidgetTester tester, {
+  bool introSeen = true,
+  Map<String, Object> prefs = const {},
+  Future<void> Function(GarageRepository repository)? seed,
+  List<Override> overrides = const [],
+}) async {
+  SharedPreferences.setMockInitialValues({
+    if (introSeen) 'intro.seen': true,
+    'settings.locale': 'en',
+    ...prefs,
+  });
+  driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
+  final db = RevizoDatabase(
+    DatabaseConnection(
+      NativeDatabase.memory(),
+      closeStreamsSynchronously: true,
+    ),
+  );
+  final repository = GarageRepository(db);
+  if (seed != null) await tester.runAsync(() => seed(repository));
+  final outside = Outside();
+  final preferences = await SharedPreferences.getInstance();
+  tester.view.physicalSize = const Size(1080, 2400);
+  tester.view.devicePixelRatio = 2.75;
+  addTearDown(tester.view.reset);
+  await tester.pumpWidget(
+    ProviderScope(
+      overrides: [
+        sharedPreferencesProvider.overrideWithValue(preferences),
+        databaseProvider.overrideWithValue(db),
+        clockProvider.overrideWithValue(() => CalendarDate(2026, 12, 17)),
+        openLinkProvider.overrideWithValue((uri) async {
+          outside.opened.add(uri);
+          return true;
+        }),
+        saveFileProvider.overrideWithValue(({
+          required title,
+          required fileName,
+          required bytes,
+        }) async {
+          outside
+            ..saved = bytes
+            ..savedName = fileName;
+          return true;
+        }),
+        pickFileProvider.overrideWithValue(
+          ({required title}) async => outside.toPick,
+        ),
+        ...overrides,
+      ],
+      child: const RevizoApp(),
+    ),
+  );
+  addTearDown(() => tester.runAsync(db.close));
+  await settle(tester);
+  return (db: db, repository: repository, outside: outside);
+}
+
+/// Lets drift's streams deliver, then the frames settle.
+Future<void> settle(WidgetTester tester) async {
+  for (var i = 0; i < 5; i++) {
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 20)),
+    );
+    await tester.pumpAndSettle();
+  }
+}
+
+Plate french(String plate) => Plate.parse(plate, PlateFormat.french).plate!;
+
+Vehicle clio({int mileage = 80000}) => Vehicle(
+  id: 'v1',
+  plate: french('AB-123-CD'),
+  mileage: mileage,
+  nickname: 'Clio',
+  make: 'Renault',
+  model: 'Clio IV',
+  version: '1.5 dCi 90',
+  fuel: Fuel.diesel,
+);
+
+MaintenanceEntry oilChange() => MaintenanceEntry(
+  id: 'e1',
+  vehicleId: 'v1',
+  date: CalendarDate(2026, 3, 2),
+  mileage: 84200,
+  operations: const [CatalogueItem.oilChange, CatalogueItem.oilFilter],
+  cost: Money(8900, Currency.eur),
+  garageName: 'Garage du Centre',
+);
+
+PartReference oilFilter() => const PartReference(
+  id: 'p1',
+  vehicleId: 'v1',
+  type: CatalogueItem.oilFilter,
+  brand: 'Mahle',
+  reference: 'OC 90',
+  maintenanceId: 'e1',
+);
+
+/// Taps [finder] after scrolling it into view.
+Future<void> tapIn(WidgetTester tester, Finder finder) async {
+  await tester.ensureVisible(finder);
+  await tester.pumpAndSettle();
+  await tester.tap(finder);
+  await settle(tester);
+}

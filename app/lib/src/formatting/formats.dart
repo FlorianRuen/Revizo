@@ -1,0 +1,47 @@
+import 'package:flutter/widgets.dart';
+import 'package:intl/intl.dart';
+import 'package:revizo_core/revizo_core.dart';
+
+String _locale(BuildContext context) =>
+    Localizations.localeOf(context).toLanguageTag();
+
+// French groups thousands with a narrow no-break space (U+202F), which the
+// fallback font draws almost without width: a no-break space keeps the gap.
+String _spaces(String text) => text.replaceAll('\u202F', '\u00A0');
+
+/// "84,200 km" / "84 200 km".
+String formatMileage(BuildContext context, int kilometres) =>
+    '${_spaces(NumberFormat.decimalPattern(_locale(context)).format(kilometres))}\u00A0km';
+
+/// A mileage as typed in a field: "84200" grouped as the language does.
+String formatMileageInput(BuildContext context, int kilometres) =>
+    _spaces(NumberFormat.decimalPattern(_locale(context)).format(kilometres));
+
+/// "€89.90" / "89,90 €".
+String formatMoney(BuildContext context, Money money) => _spaces(
+  NumberFormat.simpleCurrency(
+    locale: _locale(context),
+    name: money.currency.code,
+    decimalDigits: money.currency.decimals,
+  ).format(money.minor / money.currency.minorPerMajor),
+);
+
+/// A cost as typed in a field: "89,90" / "89.90".
+String formatMoneyInput(BuildContext context, Money money) {
+  final format = NumberFormat.decimalPatternDigits(
+    locale: _locale(context),
+    decimalDigits: money.currency.decimals,
+  );
+  return _spaces(format.format(money.minor / money.currency.minorPerMajor));
+}
+
+DateTime _asDateTime(CalendarDate date) =>
+    DateTime(date.year, date.month, date.day);
+
+/// "Mar 2, 2026" / "2 mars 2026".
+String formatDate(BuildContext context, CalendarDate date) =>
+    DateFormat.yMMMd(_locale(context)).format(_asDateTime(date));
+
+/// "March 2026" / "mars 2026".
+String formatMonthYear(BuildContext context, CalendarDate date) =>
+    DateFormat.yMMMM(_locale(context)).format(_asDateTime(date));

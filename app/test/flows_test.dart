@@ -1,0 +1,203 @@
+import 'dart:typed_data';
+
+import 'dart:convert';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:revizo_core/revizo_core.dart';
+import 'package:revizo_data/revizo_data.dart';
+
+import 'helpers.dart';
+
+void main() {
+  testWidgets('spec 0004: intro, then the quick start adds the first car', (
+    tester,
+  ) async {
+    final app = await pumpRevizo(tester, introSeen: false);
+    expect(find.text('Every car, its history'), findsOneWidget);
+    await tapIn(tester, find.byKey(const Key('introSkip')));
+    expect(find.text('Add your first car'), findsOneWidget);
+
+    await tester.enterText(find.byKey(const Key('plate')), 'ab123cd');
+    await tester.enterText(find.byKey(const Key('nickname')), 'Clio');
+    await tester.enterText(find.byKey(const Key('mileage')), '80 000');
+    await tapIn(tester, find.byKey(const Key('saveVehicle')));
+
+    expect(find.text('Garage'), findsOneWidget);
+    expect(find.text('Clio'), findsOneWidget);
+    expect(find.text('AB-123-CD'), findsOneWidget);
+    expect(find.text('80,000\u00A0km'), findsOneWidget);
+    final garage = await tester.runAsync(app.repository.loadGarage);
+    expect(garage!.vehicles.single.plate.format, PlateFormat.french);
+  });
+
+  testWidgets('spec 0004: Later opens the empty garage', (tester) async {
+    await pumpRevizo(tester, introSeen: false);
+    await tapIn(tester, find.byKey(const Key('introSkip')));
+    await tapIn(tester, find.text('Later'));
+    expect(find.text('No car yet'), findsOneWidget);
+  });
+
+  testWidgets('spec 0005: plates are checked, duplicates refused', (
+    tester,
+  ) async {
+    await pumpRevizo(tester, seed: (r) => r.saveVehicle(clio()));
+    await tapIn(tester, find.text('Add a car'));
+    await tester.enterText(find.byKey(const Key('plate')), 'AB-000-CD');
+    await tester.enterText(find.byKey(const Key('mileage')), '1000');
+    await tapIn(tester, find.byKey(const Key('saveVehicle')));
+    expect(find.textContaining('cannot exist'), findsOneWidget);
+
+    await tester.enterText(find.byKey(const Key('plate')), 'ab 123 cd');
+    await tapIn(tester, find.byKey(const Key('saveVehicle')));
+    expect(find.text('Another car already has this plate.'), findsOneWidget);
+
+    await tapIn(tester, find.text('Other'));
+    await tester.enterText(find.byKey(const Key('plate')), 'b mw 1234');
+    await tapIn(tester, find.byKey(const Key('saveVehicle')));
+    expect(find.text('B MW 1234'), findsWidgets);
+  });
+
+  testWidgets('spec 0006: a maintenance raises the mileage', (tester) async {
+    final app = await pumpRevizo(tester, seed: (r) => r.saveVehicle(clio()));
+    await tapIn(tester, find.text('Clio'));
+    expect(find.text('No maintenance yet'), findsOneWidget);
+    await tapIn(tester, find.byKey(const Key('vehicleFab')));
+
+    await tapIn(tester, find.byKey(const Key('saveEntry')));
+    expect(
+      find.text('Choose an operation or describe what was done.'),
+      findsOneWidget,
+    );
+
+    await tester.enterText(find.byKey(const Key('entryMileage')), '84 200');
+    await tapIn(tester, find.byKey(const Key('op-oil_change')));
+    await tapIn(tester, find.byKey(const Key('op-oil_filter')));
+    await tester.enterText(find.byKey(const Key('entryCost')), '89,90');
+    await tester.enterText(
+      find.byKey(const Key('entryGarage')),
+      'Garage du Centre',
+    );
+    await tapIn(tester, find.byKey(const Key('saveEntry')));
+
+    expect(find.text('Oil change, Oil filter'), findsOneWidget);
+    expect(find.text('84,200\u00A0km'), findsOneWidget);
+    expect(find.text('At Garage du Centre'), findsOneWidget);
+    final garage = await tester.runAsync(app.repository.loadGarage);
+    expect(garage!.vehicle('v1')!.mileage, 84200);
+    expect(garage.entries.single.cost, Money(8990, Currency.eur));
+  });
+
+  testWidgets('spec 0006: a lower mileage is accepted, with a hint', (
+    tester,
+  ) async {
+    final app = await pumpRevizo(tester, seed: (r) => r.saveVehicle(clio()));
+    await tapIn(tester, find.text('Clio'));
+    await tapIn(tester, find.byKey(const Key('vehicleFab')));
+    await tester.enterText(find.byKey(const Key('entryMileage')), '70000');
+    await tester.pumpAndSettle();
+    expect(find.textContaining('its mileage stays as it is'), findsOneWidget);
+    await tester.enterText(
+      find.byKey(const Key('entryDescription')),
+      'Old invoice',
+    );
+    await tapIn(tester, find.byKey(const Key('saveEntry')));
+    final garage = await tester.runAsync(app.repository.loadGarage);
+    expect(garage!.vehicle('v1')!.mileage, 80000);
+  });
+
+  testWidgets('spec 0007: Buy opens the preferred shop, others in the menu', (
+    tester,
+  ) async {
+    final app = await pumpRevizo(
+      tester,
+      seed: (r) async {
+        await r.saveVehicle(clio());
+        await r.saveEntry(oilChange());
+        await r.savePart(oilFilter());
+      },
+    );
+    await tapIn(tester, find.text('Clio'));
+    await tapIn(tester, find.text('Parts'));
+    await tapIn(tester, find.text('Mahle · OC 90'));
+    expect(find.textContaining('Fitted on'), findsOneWidget);
+
+    await tapIn(tester, find.byKey(const Key('buy')));
+    expect(
+      app.outside.opened.single.toString(),
+      'https://www.oscaro.com/search?q=OC+90',
+    );
+
+    await tapIn(tester, find.byKey(const Key('otherShops')));
+    await tapIn(tester, find.text('Search at Autodoc'));
+    expect(app.outside.opened.last.host, 'www.auto-doc.fr');
+  });
+
+  testWidgets('spec 0007: add a part from a maintenance', (tester) async {
+    final app = await pumpRevizo(
+      tester,
+      seed: (r) async {
+        await r.saveVehicle(clio());
+        await r.saveEntry(oilChange());
+      },
+    );
+    await tapIn(tester, find.text('Clio'));
+    await tapIn(tester, find.text('Oil change, Oil filter'));
+    await tapIn(tester, find.byKey(const Key('entryAddPart')));
+    await tester.enterText(find.byKey(const Key('partReference')), 'OC 90');
+    await tapIn(tester, find.byKey(const Key('savePart')));
+    final garage = await tester.runAsync(app.repository.loadGarage);
+    final part = garage!.parts.single;
+    expect(part.type, CatalogueItem.oilChange);
+    expect(part.maintenanceId, 'e1');
+  });
+
+  testWidgets('spec 0008: back up, then restore', (tester) async {
+    final app = await pumpRevizo(
+      tester,
+      seed: (r) async {
+        await r.saveVehicle(clio());
+        await r.saveEntry(oilChange());
+      },
+    );
+    await tapIn(tester, find.byTooltip('Settings'));
+    await tapIn(tester, find.text('Data and backup'));
+    await tapIn(tester, find.byKey(const Key('backup')));
+    expect(app.outside.savedName, 'revizo-backup-2026-12-17.json');
+    final json = utf8.decode(app.outside.saved!);
+    expect(BackupCodec.decode(json).entries, hasLength(1));
+
+    app.outside.toPick = app.outside.saved;
+    await tapIn(tester, find.byKey(const Key('restore')));
+    expect(find.text('Replace everything?'), findsOneWidget);
+    await tapIn(tester, find.text('Replace'));
+    final garage = await tester.runAsync(app.repository.loadGarage);
+    expect(garage!.vehicles.single.plate.value, 'AB-123-CD');
+
+    app.outside.toPick = Uint8List.fromList(utf8.encode('{"format":"x"}'));
+    await tapIn(tester, find.byKey(const Key('restore')));
+    expect(find.text('This file is not a Revizo backup.'), findsOneWidget);
+  });
+
+  testWidgets('spec 0008: Reset everything erases and brings the intro back', (
+    tester,
+  ) async {
+    final app = await pumpRevizo(tester, seed: (r) => r.saveVehicle(clio()));
+    await tapIn(tester, find.byTooltip('Settings'));
+    await tapIn(tester, find.byKey(const Key('reset')));
+    await tapIn(tester, find.text('Delete everything'));
+    expect(find.text('Every car, its history'), findsOneWidget);
+    final garage = await tester.runAsync(app.repository.loadGarage);
+    expect(garage!.vehicles, isEmpty);
+  });
+
+  testWidgets('French: mileage and labels', (tester) async {
+    await pumpRevizo(
+      tester,
+      prefs: {'settings.locale': 'fr'},
+      seed: (r) => r.saveVehicle(clio()),
+    );
+    expect(find.text('80\u00A0000\u00A0km'), findsOneWidget);
+    expect(find.text('Ajouter une voiture'), findsOneWidget);
+  });
+}

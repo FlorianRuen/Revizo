@@ -85,12 +85,14 @@ final class Plate {
   factory Plate.stored(String value, PlateFormat format) =>
       Plate._(value, format);
 
-  /// The format a typed plate most likely has: French when it reads as
-  /// one, other otherwise.
+  /// The format a typed plate most likely has: French when it has the
+  /// French shape, even with letters never issued (a typo the French check
+  /// then explains), other otherwise.
   static PlateFormat guessFormat(String input) =>
-      parse(input, PlateFormat.french).plate != null
-      ? PlateFormat.french
-      : PlateFormat.other;
+      switch (parse(input, PlateFormat.french).error) {
+        null || PlateError.frenchNotIssued => PlateFormat.french,
+        _ => PlateFormat.other,
+      };
 
   /// The key two plates are compared by: no spaces or dashes.
   String get comparable => value.replaceAll(RegExp(r'[\s-]'), '');

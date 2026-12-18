@@ -66,6 +66,9 @@ void main() {
   test('guessFormat reads French plates as French', () {
     expect(Plate.guessFormat('ab123cd'), PlateFormat.french);
     expect(Plate.guessFormat('123 ABC 45'), PlateFormat.other);
+    // The French shape with a typo stays French, to be explained.
+    expect(Plate.guessFormat('AB-000-CD'), PlateFormat.french);
+    expect(Plate.guessFormat('AB-123-OU'), PlateFormat.french);
   });
 
   test('formats round-trip by key', () {
