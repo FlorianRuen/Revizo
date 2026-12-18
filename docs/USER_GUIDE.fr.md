@@ -101,16 +101,31 @@ plaque. La roue dentée en haut ouvre les Réglages.
 
 Deux voitures ne peuvent pas avoir la même plaque.
 
-Touchez une voiture pour l'ouvrir : sa plaque, son nom, son kilométrage et
-ses détails en haut, puis deux onglets, **Historique** et **Pièces**.
-**Modifier** change ses détails. **Supprimer**, dans le menu, supprime la
+Touchez une voiture pour ouvrir sa page, un seul écran qui défile :
+
+- la plaque, la description, le kilométrage, et trois chiffres : la date
+  du **dernier entretien**, le nombre d'**entretiens** et la distance
+  **par an** (du plus ancien au plus récent entretien, dès qu'ils sont
+  espacés d'au moins 6 mois : 52 000 km en mars 2022 et 84 200 km en mars
+  2026 donnent 8 090 km par an) ;
+- **Ajouter un entretien** et **Ajouter une pièce** ;
+- **Kilométrage** : un graphique du kilométrage à chaque entretien, sur
+  **1 an**, **3 ans** ou **Tout**. Touchez un point pour lire sa date et
+  son kilométrage. Il faut deux entretiens dans la période ;
+- l'**Historique**, rangé par année ;
+- **Pièces**, avec le nombre de références, qui ouvre les pièces de la
+  voiture ;
+- **Détails** : énergie, première immatriculation et VIN. Un appui long
+  sur le VIN le copie.
+
+Le kilométrage de la voiture est celui de son dernier entretien, ou celui
+saisi dans ses détails. **Modifier** change ses détails. **Supprimer**, dans le menu, supprime la
 voiture **avec ses entretiens et ses références de pièces**, après
 confirmation.
 
 ## Noter un entretien
 
-Dans l'onglet **Historique** d'une voiture, touchez **Ajouter un
-entretien** :
+Sur la page d'une voiture, touchez **Ajouter un entretien** :
 
 - **Date** : aujourd'hui par défaut.
 - **Kilométrage** : celui de la voiture par défaut.
@@ -151,7 +166,7 @@ pièces posées lors de cet entretien et **Ajouter une pièce**.
 
 ## Références de pièces et Acheter
 
-L'onglet **Pièces** liste les références qui vont sur la voiture, rangées
+La page **Pièces** d'une voiture liste les références qui vont dessus, rangées
 par type : filtre à huile, plaquettes de frein, pneus… **Ajouter une
 pièce** demande :
 

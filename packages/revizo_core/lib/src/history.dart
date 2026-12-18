@@ -1,3 +1,4 @@
+import 'calendar_date.dart';
 import 'catalogue.dart';
 import 'entities.dart';
 import 'money.dart';
@@ -46,4 +47,49 @@ abstract final class History {
         (year: key, entries: value),
     ];
   }
+
+  /// The car's mileage at each entry, oldest first, from [since] on when
+  /// given (spec 0012, R4).
+  static List<MileagePoint> mileagePoints(
+    Iterable<MaintenanceEntry> entries, {
+    CalendarDate? since,
+  }) => [
+    for (final entry in timeline(entries).reversed)
+      if (since == null || entry.date >= since)
+        (date: entry.date, mileage: entry.mileage),
+  ];
+
+  /// The average distance per year between the oldest and the newest
+  /// entry, rounded to the nearest 10 km, or `null` without two entries
+  /// at least 6 months apart, or when the mileage went down (spec 0012,
+  /// R9).
+  static int? kmPerYear(Iterable<MaintenanceEntry> entries) {
+    final points = mileagePoints(entries);
+    if (points.length < 2) return null;
+    final first = points.first;
+    final last = points.last;
+    final days = first.date.daysUntil(last.date);
+    if (first.date.addMonths(6) > last.date) return null;
+    final distance = last.mileage - first.mileage;
+    if (distance < 0) return null;
+    final perYear = distance * 365.25 / days;
+    return (perYear / 10).round() * 10;
+  }
+}
+
+/// A car's mileage on a day, a point of the mileage chart (spec 0012).
+typedef MileagePoint = ({CalendarDate date, int mileage});
+
+/// The periods of the mileage chart (spec 0012, R4).
+enum MileagePeriod {
+  oneYear,
+  threeYears,
+  all;
+
+  /// The first day shown, counted back from [today]; `null` for [all].
+  CalendarDate? since(CalendarDate today) => switch (this) {
+    oneYear => today.addMonths(-12),
+    threeYears => today.addMonths(-36),
+    all => null,
+  };
 }

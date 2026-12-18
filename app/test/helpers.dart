@@ -129,6 +129,11 @@ PartReference oilFilter() => const PartReference(
 
 /// Taps [finder] after scrolling it into view.
 Future<void> tapIn(WidgetTester tester, Finder finder) async {
+  // A lazy list builds only what is near the screen: scroll to it first.
+  final scrollable = find.byType(Scrollable);
+  if (finder.evaluate().isEmpty && scrollable.evaluate().isNotEmpty) {
+    await tester.scrollUntilVisible(finder, 200, scrollable: scrollable.first);
+  }
   await tester.ensureVisible(finder);
   await tester.pumpAndSettle();
   await tester.tap(finder);

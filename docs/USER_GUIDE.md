@@ -92,14 +92,30 @@ the plate. The gear at the top opens Settings.
 
 Two cars cannot have the same plate.
 
-Tap a car to open it: its plate, name, mileage and details at the top,
-then two tabs, **History** and **Parts**. **Edit** changes its details.
+Tap a car to open its page, one screen that scrolls:
+
+- the plate, the description, the mileage, and three figures: the date of
+  the **last maintenance**, the number of **maintenance** entries, and the
+  distance **per year** (from the oldest to the newest entry, once they
+  are at least 6 months apart: 52,000 km in March 2022 and 84,200 km in
+  March 2026 make 8,090 km per year);
+- **Add a maintenance** and **Add a part**;
+- **Mileage**: a chart of the mileage at each maintenance, over **1
+  year**, **3 years** or **All**. Tap a point to read its date and
+  mileage. It needs two entries in the period;
+- the **History**, grouped by year;
+- **Parts**, with the number of references, which opens the car's parts;
+- **Details**: fuel, first registration and VIN. A long press on the VIN
+  copies it.
+
+The car's mileage is the one of its latest maintenance, or the one typed
+in the car's details. **Edit** changes its details.
 **Delete**, in the menu, deletes the car **with its maintenance and its
 part references**, after a confirmation.
 
 ## Logging a maintenance
 
-On a car's **History** tab, tap **Add a maintenance**:
+On a car's page, tap **Add a maintenance**:
 
 - **Date**: today by default.
 - **Mileage**: the car's current mileage by default.
@@ -135,7 +151,7 @@ Tap one to see everything, the parts fitted during it, and **Add a part**.
 
 ## Part references and Buy
 
-The **Parts** tab lists the references that fit the car, grouped by type:
+A car's **Parts** page lists the references that fit it, grouped by type:
 oil filter, brake pads, tyres… **Add a part** asks for:
 
 - the **type**;
