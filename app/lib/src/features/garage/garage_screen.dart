@@ -137,19 +137,14 @@ class VehicleCard extends StatelessWidget {
                     formatMileage(context, vehicle.mileage),
                     style: theme.textTheme.titleMedium,
                   ),
-                  const Spacer(),
-                  Flexible(
-                    child: Text(
-                      last == null
-                          ? l10n.noMaintenanceYet
-                          : l10n.lastMaintenance(
-                              formatDate(context, last!.date),
-                            ),
-                      style: muted,
-                      textAlign: TextAlign.end,
-                    ),
-                  ),
                 ],
+              ),
+              const SizedBox(height: Space.xs),
+              Text(
+                last == null
+                    ? l10n.noMaintenanceYet
+                    : l10n.lastMaintenance(formatDate(context, last!.date)),
+                style: muted,
               ),
             ],
           ),

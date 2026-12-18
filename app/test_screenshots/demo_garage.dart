@@ -1,0 +1,149 @@
+// The made-up garage of the screenshots (spec 0001, R2): no real person,
+// plates and VIN invented.
+import 'package:revizo_core/revizo_core.dart';
+import 'package:revizo_data/revizo_data.dart';
+
+/// "Today" in every screenshot (R3).
+final demoToday = CalendarDate(2026, 12, 12);
+
+// IDs sort in the order the cars were added, as real UUIDs v7 do.
+const clioId = 'demo-1-clio';
+const oilChangeId = 'demo-oil-2026';
+const oilFilterPartId = 'demo-part-oil';
+
+Plate _plate(String text, PlateFormat format) =>
+    Plate.parse(text, format).plate!;
+
+Money _eur(int euros) => Money(euros * 100, Currency.eur);
+
+Future<void> createDemoGarage(GarageRepository repository) async {
+  await repository.saveVehicle(
+    Vehicle(
+      id: clioId,
+      plate: _plate('AB-123-CD', PlateFormat.french),
+      mileage: 84200,
+      nickname: 'Clio',
+      make: 'Renault',
+      model: 'Clio',
+      version: '1.0 TCe 90',
+      fuel: Fuel.petrol,
+      firstRegistration: CalendarDate(2019, 5, 14),
+      vin: 'VF1RJA00X12345678',
+    ),
+  );
+  await repository.saveVehicle(
+    Vehicle(
+      id: 'demo-2-308',
+      plate: _plate('GH-456-JK', PlateFormat.french),
+      mileage: 121500,
+      make: 'Peugeot',
+      model: '308 SW',
+      version: '1.5 BlueHDi 130',
+      fuel: Fuel.diesel,
+    ),
+  );
+  await repository.saveVehicle(
+    Vehicle(
+      id: 'demo-3-nl',
+      plate: _plate('52-XKL-7', PlateFormat.other),
+      mileage: 37800,
+      make: 'Volkswagen',
+      model: 'Polo',
+      fuel: Fuel.petrol,
+    ),
+  );
+  final entries = [
+    MaintenanceEntry(
+      id: oilChangeId,
+      vehicleId: clioId,
+      date: CalendarDate(2026, 3, 2),
+      mileage: 84200,
+      operations: const [CatalogueItem.oilChange, CatalogueItem.oilFilter],
+      cost: _eur(89),
+      garageName: 'Garage Martin',
+    ),
+    MaintenanceEntry(
+      id: 'demo-wipers-2026',
+      vehicleId: clioId,
+      date: CalendarDate(2026, 1, 18),
+      mileage: 81900,
+      operations: const [CatalogueItem.wipers],
+      cost: _eur(24),
+      performer: Performer.myself,
+    ),
+    MaintenanceEntry(
+      id: 'demo-ct-2025',
+      vehicleId: clioId,
+      date: CalendarDate(2025, 5, 6),
+      mileage: 72300,
+      operations: const [CatalogueItem.roadworthinessTest],
+      cost: _eur(78),
+      garageName: 'Contrôle Auto Sud',
+    ),
+    MaintenanceEntry(
+      id: 'demo-brakes-2025',
+      vehicleId: clioId,
+      date: CalendarDate(2025, 2, 11),
+      mileage: 69800,
+      operations: const [CatalogueItem.brakePads, CatalogueItem.brakeDiscs],
+      cost: _eur(312),
+      garageName: 'Garage Martin',
+    ),
+    MaintenanceEntry(
+      id: 'demo-belt-2024',
+      vehicleId: clioId,
+      date: CalendarDate(2024, 5, 14),
+      mileage: 61000,
+      operations: const [CatalogueItem.timingBelt],
+      cost: _eur(650),
+      garageName: 'Garage Martin',
+    ),
+    MaintenanceEntry(
+      id: 'demo-308-oil',
+      vehicleId: 'demo-2-308',
+      date: CalendarDate(2026, 10, 3),
+      mileage: 120400,
+      operations: const [CatalogueItem.oilChange],
+      cost: _eur(115),
+    ),
+  ];
+  for (final entry in entries) {
+    await repository.saveEntry(entry);
+  }
+  final parts = [
+    const PartReference(
+      id: oilFilterPartId,
+      vehicleId: clioId,
+      type: CatalogueItem.oilFilter,
+      brand: 'Purflux',
+      reference: 'LS 973',
+      notes: 'With the seal',
+      maintenanceId: oilChangeId,
+    ),
+    const PartReference(
+      id: 'demo-part-pads',
+      vehicleId: clioId,
+      type: CatalogueItem.brakePads,
+      brand: 'Bosch',
+      reference: '0 986 494 096',
+      maintenanceId: 'demo-brakes-2025',
+    ),
+    const PartReference(
+      id: 'demo-part-wipers',
+      vehicleId: clioId,
+      type: CatalogueItem.wipers,
+      brand: 'Valeo',
+      reference: '577 856',
+    ),
+    const PartReference(
+      id: 'demo-part-air',
+      vehicleId: clioId,
+      type: CatalogueItem.airFilter,
+      brand: 'Mann-Filter',
+      reference: 'C 25 011',
+    ),
+  ];
+  for (final part in parts) {
+    await repository.savePart(part);
+  }
+}
