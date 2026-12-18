@@ -32,8 +32,9 @@ changes it, as it will be once the pull request is merged.
 - **Next, maintainer**: the tests above; then present Revizo to testers
   with [the launch plan](LAUNCH.md) (a social preview image to upload
   first).
-- **Next, agents**: nothing planned for v0.3.0 yet; the answers to #44,
-  #25 and #37, and the testers' feedback, will fill it.
+- **Next, agents**: build spec 0013 (See a car online, #50). The bugs
+  #46 and #47, and the answers to #44, #25, #37, #48 and #49, fill the
+  rest of v0.3.0.
 
 ## Statuses
 
@@ -83,6 +84,13 @@ Released on 2026-12-18 ([v0.2.0](https://github.com/FlorianRuen/Revizo/releases/
 | Redesign the car screen | `done`, released in v0.2.0 | [0012](specs/0012-car-screen.md) | #33 | #40, #41 |
 | README and launch plan | `done`, released in v0.2.0 | – | – | #42 |
 | Release v0.2.0 | `done`, released in v0.2.0 | 0002 | – | #43, #45 |
+
+## v0.3.0: more from the tests
+
+| Item | Status | Spec | Issue | PR |
+| --- | --- | --- | --- | --- |
+| Shorter add buttons on a car's page | `done` | – (0012, Decisions) | #51 | #52 |
+| See a car online: HistoVec and L'argus | `ready` | [0013](specs/0013-car-lookup-links.md) ([ADR 0010](adr/0010-car-lookup-links.md)) | #50 | – |
 
 ## Later
 

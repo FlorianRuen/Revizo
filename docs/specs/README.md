@@ -100,3 +100,4 @@ Don't:
 | 0010 | [Part brands chosen from a list, or Other](0010-part-brands.md) | Implemented | v0.2.0, Part brands from a list (#31) |
 | 0011 | [Garage names suggested](0011-garage-suggestions.md) | Implemented | v0.2.0, Garage suggestions (#32) |
 | 0012 | [The car screen: a dashboard of its maintenance](0012-car-screen.md) | Implemented | v0.2.0, Redesign the car screen (#33) |
+| 0013 | [See a car online: HistoVec and L'argus](0013-car-lookup-links.md) | Accepted | v0.3.0, See a car online (#50) |
