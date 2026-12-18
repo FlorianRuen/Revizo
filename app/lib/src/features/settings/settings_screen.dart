@@ -26,7 +26,10 @@ class SettingsScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(title: Text(l10n.settingsTitle)),
       body: ListView(
-        padding: const EdgeInsets.only(bottom: Space.xxl),
+        padding: withBottomInset(
+          context,
+          const EdgeInsets.only(bottom: Space.xxl),
+        ),
         children: [
           SectionLabel(l10n.sectionApp),
           GroupCard(

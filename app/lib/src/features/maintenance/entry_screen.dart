@@ -69,7 +69,10 @@ class EntryScreen extends ConsumerWidget {
         ],
       ),
       body: ListView(
-        padding: const EdgeInsets.only(bottom: Space.xxl),
+        padding: withBottomInset(
+          context,
+          const EdgeInsets.only(bottom: Space.xxl),
+        ),
         children: [
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: Space.screen),

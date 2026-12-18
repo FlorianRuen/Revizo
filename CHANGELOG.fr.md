@@ -12,6 +12,7 @@ construites depuis ce fichier
 - La page d’une voiture montre la date limite de son prochain contrôle technique, d’après sa première immatriculation et les contrôles notés, en orange 2 mois avant et en rouge en retard
 - Choisissez la génération de votre voiture, avec ses années, pour les modèles les plus courants : Corsa A à Corsa F, Clio I à Clio VI, Golf III à Golf VIII…
 - Les boutons de la page d’une voiture sont plus courts, + Entretien et + Pièce, et tiennent sur une ligne
+- Corrigé : la fin de la page d’une voiture, et d’autres écrans, restait cachée sous la barre de navigation d’Android et ne pouvait pas être atteinte
 
 ## 0.2.0 (2026-12-18)
 

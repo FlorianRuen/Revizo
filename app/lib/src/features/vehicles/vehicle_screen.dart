@@ -101,7 +101,10 @@ class _VehicleScreenState extends ConsumerState<VehicleScreen> {
         ],
       ),
       body: ListView(
-        padding: const EdgeInsets.only(bottom: Space.xxl),
+        padding: withBottomInset(
+          context,
+          const EdgeInsets.only(bottom: Space.xxl),
+        ),
         children: [
           _Summary(vehicle: vehicle, entries: entries, due: due),
           _Actions(vehicle: vehicle),
@@ -601,7 +604,7 @@ class _Parts extends StatelessWidget {
       byType.putIfAbsent(part.type, () => []).add(part);
     }
     return ListView(
-      padding: const EdgeInsets.only(bottom: 96),
+      padding: withBottomInset(context, const EdgeInsets.only(bottom: 96)),
       children: [
         for (final MapEntry(key: type, value: group) in byType.entries) ...[
           SectionLabel(type.label(l10n)),

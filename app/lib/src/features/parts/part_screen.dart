@@ -92,7 +92,7 @@ class PartScreen extends ConsumerWidget {
         ],
       ),
       body: ListView(
-        padding: const EdgeInsets.all(Space.screen),
+        padding: withBottomInset(context, const EdgeInsets.all(Space.screen)),
         children: [
           Row(
             children: [

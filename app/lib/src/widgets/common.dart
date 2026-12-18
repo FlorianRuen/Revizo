@@ -218,3 +218,9 @@ class SectionLabelInline extends StatelessWidget {
     );
   }
 }
+
+/// [padding] plus the system's bottom inset: Android draws its navigation
+/// bar over the app, and a list given its own padding no longer adds it
+/// (#46).
+EdgeInsets withBottomInset(BuildContext context, EdgeInsets padding) =>
+    padding + EdgeInsets.only(bottom: MediaQuery.paddingOf(context).bottom);
