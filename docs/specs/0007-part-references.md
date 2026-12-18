@@ -157,6 +157,7 @@ None.
   that people know where it goes before tapping.
 - 2026-12-17: Add a part from an entry does not guess the type from the
   entry's operations.
+- 2026-12-18 (maintainer, #26): the shops are now those of [ADR 0009](../adr/0009-shop-list.md), car-parts specialists only; the table of R6 is kept for history.
 - 2026-12-18: implemented in #27. Adding a part from a maintenance suggests its first part type (the spec said no guess): to review in #25. The string keys and some wordings differ; the ARB files are the reference.
 
 ## Implementation notes

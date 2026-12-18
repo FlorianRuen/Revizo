@@ -1,4 +1,5 @@
-/// Online shops whose search a part reference opens (ADR 0006). No
+/// Online shops whose search a part reference opens (ADR 0006, list of
+/// ADR 0009). No
 /// affiliation, no tracking: the address is the shop's public search with
 /// the reference, and nothing else.
 enum PartShop {
@@ -7,11 +8,21 @@ enum PartShop {
   misterAuto(
     'mister_auto',
     'Mister Auto',
-    'https://www.mister-auto.com/nwsearch/',
+    'https://www.mister-auto.com/rechercher/',
     'q',
   ),
-  amazon('amazon', 'Amazon', 'https://www.amazon.fr/s', 'k'),
-  ebay('ebay', 'eBay', 'https://www.ebay.fr/sch/i.html', '_nkw');
+  piecesAuto24(
+    'piecesauto24',
+    'Piecesauto24',
+    'https://www.piecesauto24.com/rechercher',
+    'keyword',
+  ),
+  carterCash(
+    'carter_cash',
+    'Carter-Cash',
+    'https://www.carter-cash.com/recherche',
+    'query',
+  );
 
   const PartShop(this.key, this.displayName, this._search, this._parameter);
 

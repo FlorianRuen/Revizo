@@ -18,7 +18,7 @@ each car, and open a shop's search for a part in one tap.
   mileage follows.
 - **Part references** per car: type, brand, reference, notes ("from
   03/2019"), the maintenance where it was fitted, and **Buy**, which opens
-  the search of Oscaro, Autodoc, Mister Auto, Amazon or eBay in your
+  the search of Oscaro, Autodoc, Mister Auto, Piecesauto24 or Carter-Cash in your
   browser, without affiliation.
 - **French and English**, light and dark themes.
 

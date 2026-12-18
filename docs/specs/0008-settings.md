@@ -195,6 +195,7 @@ None.
 
 ## Decisions
 
+- 2026-12-18 (#26): the shops are those of ADR 0009. Preferred shop shows the chosen shop under its name and opens a dialog listing the shops, with the hint; a dropdown was too wide for "Piecesauto24" and squeezed the hint onto four lines.
 - 2026-12-17: Reset everything sits at the bottom of Data and backup, as
   in Envelo, with a single dialog and nothing to type (R10).
 - 2026-12-17: the restore dialog is shown even on an empty garage (R4).

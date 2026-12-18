@@ -86,24 +86,15 @@ class SettingsScreen extends ConsumerWidget {
               ),
               const Divider(indent: Space.l, endIndent: Space.l),
               ListTile(
+                key: const Key('shop'),
                 leading: const Icon(Icons.storefront_outlined),
                 title: Text(l10n.settingsShop),
-                subtitle: Text(l10n.settingsShopHint),
-                trailing: DropdownButton<PartShop>(
-                  key: const Key('shop'),
-                  value: settings.shop,
-                  underline: const SizedBox.shrink(),
-                  items: [
-                    for (final shop in PartShop.values)
-                      DropdownMenuItem(
-                        value: shop,
-                        child: Text(shop.displayName),
-                      ),
-                  ],
-                  onChanged: (shop) {
-                    if (shop != null) controller.setShop(shop);
-                  },
-                ),
+                subtitle: Text(settings.shop.displayName),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () async {
+                  final shop = await _chooseShop(context, settings.shop);
+                  if (shop != null) await controller.setShop(shop);
+                },
               ),
             ],
           ),
@@ -140,4 +131,36 @@ class SettingsScreen extends ConsumerWidget {
       ),
     );
   }
+}
+
+/// The list of shops, with the one Buy opens selected (ADR 0009).
+Future<PartShop?> _chooseShop(BuildContext context, PartShop current) {
+  final l10n = AppLocalizations.of(context);
+  return showDialog<PartShop>(
+    context: context,
+    builder: (context) => SimpleDialog(
+      title: Text(l10n.settingsShop),
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(24, 0, 24, 8),
+          child: Text(l10n.settingsShopHint),
+        ),
+        RadioGroup<PartShop>(
+          groupValue: current,
+          onChanged: (shop) => Navigator.of(context).pop(shop),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              for (final shop in PartShop.values)
+                RadioListTile<PartShop>(
+                  key: Key('shop-${shop.key}'),
+                  value: shop,
+                  title: Text(shop.displayName),
+                ),
+            ],
+          ),
+        ),
+      ],
+    ),
+  );
 }

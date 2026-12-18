@@ -156,7 +156,8 @@ pièce** demande :
 Sur une pièce, **Acheter sur Oscaro** ouvre la recherche d'Oscaro pour
 cette référence dans votre navigateur : pour `LS 973`,
 `https://www.oscaro.com/search?q=LS+973`. Le menu à côté cherche plutôt
-sur Autodoc, Mister Auto, Amazon ou eBay, ou **copie la référence**.
+sur Autodoc, Mister Auto, Piecesauto24 ou Carter-Cash, ou **copie la
+référence**.
 Revizo ne gagne rien sur ces liens, et ils ne contiennent que la
 référence. Choisissez la boutique du bouton dans **Réglages → Boutique
 préférée**.
