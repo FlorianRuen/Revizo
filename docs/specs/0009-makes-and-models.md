@@ -51,7 +51,8 @@ the same names every time.
   for each make its model families ("Clio", "Golf", "308"), not
   generations ("Clio IV") nor body styles ("308 SW"), with the
   generations and body styles going in **Version**. A make or a model
-  that is missing is added in a later release.
+  that is missing is added in a later release. (Spec 0015 adds the
+  generations of the most common families to the list.)
 - **R7.** A car whose make or model is not in the list (created with
   v0.1.0, or restored from a backup) keeps it: the garage, the car's
   screen and the editor show it as it is. In the editor, the field shows

@@ -12,7 +12,8 @@ typedef NameGroup = ({String? title, List<String> names});
 /// 0009 and 0010). Returns the name chosen, or `null` when closed.
 ///
 /// [groups] gives the groups for what is typed. [footer] is shown below
-/// them, with `choose` to close the sheet with a value.
+/// them, with `choose` to close the sheet with a value. [label] writes a
+/// name as shown, "Corsa D (2006–2014)"; the name itself is returned.
 Future<String?> showNamePicker(
   BuildContext context, {
   required String searchHint,
@@ -20,6 +21,7 @@ Future<String?> showNamePicker(
   required List<NameGroup> Function(String query) groups,
   PickerExtra? header,
   PickerExtra? footer,
+  String Function(String name)? label,
 }) => showModalBottomSheet<String>(
   context: context,
   isScrollControlled: true,
@@ -31,6 +33,7 @@ Future<String?> showNamePicker(
     groups: groups,
     header: header,
     footer: footer,
+    label: label,
   ),
 );
 
@@ -50,6 +53,7 @@ class _NamePicker extends StatefulWidget {
     required this.groups,
     required this.header,
     required this.footer,
+    required this.label,
   });
 
   final String searchHint;
@@ -57,6 +61,7 @@ class _NamePicker extends StatefulWidget {
   final List<NameGroup> Function(String query) groups;
   final PickerExtra? header;
   final PickerExtra? footer;
+  final String Function(String name)? label;
 
   @override
   State<_NamePicker> createState() => _NamePickerState();
@@ -122,7 +127,7 @@ class _NamePickerState extends State<_NamePicker> {
                         contentPadding: const EdgeInsets.symmetric(
                           horizontal: Space.screen,
                         ),
-                        title: Text(name),
+                        title: Text(widget.label?.call(name) ?? name),
                         onTap: () => choose(name),
                       ),
                   ],

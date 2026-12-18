@@ -152,8 +152,8 @@ class _VehicleEditorState extends ConsumerState<VehicleEditor> {
     setState(() {
       if (make != _make.text) {
         // R4: another make clears the model, unless it has the same one.
-        final models = CarMakes.named(make)?.models ?? const [];
-        if (!models.contains(_model.text)) _model.clear();
+        final listed = CarMakes.named(make);
+        if (listed?.familyOf(_model.text) == null) _model.clear();
       }
       _make.text = make;
     });
@@ -167,9 +167,14 @@ class _VehicleEditorState extends ConsumerState<VehicleEditor> {
       searchHint: l10n.searchModel,
       noMatch: l10n.noModelMatches,
       groups: (query) => [
-        (title: null, names: make?.modelsMatching(query) ?? const []),
+        (title: null, names: make?.choicesMatching(query) ?? const []),
       ],
       footer: (context, query, choose) => _missingLine(context),
+      // Spec 0015, R1: a generation shows its years.
+      label: (name) => switch (make?.generation(name)) {
+        final generation? => '$name (${generation.years})',
+        null => name,
+      },
     );
     if (model == null || !mounted) return;
     setState(() => _model.text = model);

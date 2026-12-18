@@ -4,6 +4,7 @@ library;
 
 export 'src/calendar_date.dart';
 export 'src/car_lookup.dart';
+export 'src/car_generations.dart';
 export 'src/car_makes.dart';
 export 'src/catalogue.dart';
 export 'src/entities.dart';

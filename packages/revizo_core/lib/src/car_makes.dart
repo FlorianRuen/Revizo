@@ -1,4 +1,20 @@
+import 'car_generations.dart';
 import 'search.dart';
+
+/// A generation of a model family, with its years (spec 0015).
+final class CarGeneration {
+  const CarGeneration(this.name, this.from, this.to);
+
+  /// "Corsa D".
+  final String name;
+  final int from;
+
+  /// `null` while it is still sold.
+  final int? to;
+
+  /// "2006–2014", or "2019–" while it is still sold.
+  String get years => '$from–${to ?? ''}';
+}
 
 /// A make and its model families (spec 0009).
 final class CarMake {
@@ -6,15 +22,60 @@ final class CarMake {
 
   final String name;
 
-  /// As written in the list; [sorted] orders them.
+  /// The model families, as written in the list; [sorted] orders them.
   final List<String> models;
 
   /// This make with its models in reading order ([NameSearch.compare]).
   CarMake sorted() => CarMake(name, [...models]..sort(NameSearch.compare));
 
-  /// The models whose name contains [query] (R2).
+  /// The families whose name contains [query] (R2).
   List<String> modelsMatching(String query) =>
       models.where((model) => NameSearch.matches(model, query)).toList();
+
+  /// The generations of [family], oldest first, or none (spec 0015).
+  List<CarGeneration> generationsOf(String family) =>
+      carGenerations[name]?[family] ?? const [];
+
+  /// The names to choose a model from: each family, or its generations
+  /// when they are known (spec 0015, R1).
+  List<String> get choices => [
+    for (final family in models) ..._choicesOf(family),
+  ];
+
+  /// The [choices] that contain [query], or whose family does: "corsa"
+  /// finds every Corsa (spec 0015, R2).
+  List<String> choicesMatching(String query) => [
+    for (final family in models)
+      for (final name in _choicesOf(family))
+        if (NameSearch.matches(family, query) ||
+            NameSearch.matches(name, query))
+          name,
+  ];
+
+  List<String> _choicesOf(String family) => switch (generationsOf(family)) {
+    [] => [family],
+    final generations => [for (final g in generations) g.name],
+  };
+
+  /// The generation named [model], or `null`.
+  CarGeneration? generation(String model) {
+    for (final family in models) {
+      for (final g in generationsOf(family)) {
+        if (g.name == model) return g;
+      }
+    }
+    return null;
+  }
+
+  /// The family of [model], a family or a generation of this make, or
+  /// `null` when it is not in the list (spec 0015, R5).
+  String? familyOf(String model) {
+    if (models.contains(model)) return model;
+    for (final family in models) {
+      if (generationsOf(family).any((g) => g.name == model)) return family;
+    }
+    return null;
+  }
 }
 
 /// The list of makes and models (spec 0009).

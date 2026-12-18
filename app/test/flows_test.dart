@@ -105,19 +105,22 @@ void main() {
     await tapIn(tester, find.byKey(const Key('model')));
     await tester.enterText(find.byKey(const Key('pickerSearch')), 'berl');
     await settle(tester);
-    await tapIn(tester, find.byKey(const Key('pick-Berlingo')));
-    expect(find.text('Berlingo'), findsOneWidget);
+    // Spec 0015, R1: the generations, with their years.
+    expect(find.text('Berlingo III (2018–)'), findsOneWidget);
+    await tapIn(tester, find.byKey(const Key('pick-Berlingo III')));
+    expect(find.text('Berlingo III'), findsOneWidget);
 
     // R4: another make clears the model.
     await tapIn(tester, find.byKey(const Key('make')));
     await tester.enterText(find.byKey(const Key('pickerSearch')), 'peugeot');
     await settle(tester);
     await tapIn(tester, find.byKey(const Key('pick-Peugeot')));
-    expect(find.text('Berlingo'), findsNothing);
+    expect(find.text('Berlingo III'), findsNothing);
     await tapIn(tester, find.byKey(const Key('model')));
     await tester.enterText(find.byKey(const Key('pickerSearch')), '308');
     await settle(tester);
-    await tapIn(tester, find.byKey(const Key('pick-308')));
+    expect(find.text('308 II (2013–2021)'), findsOneWidget);
+    await tapIn(tester, find.byKey(const Key('pick-308 II')));
 
     // R8: a missing make or model opens a feature request.
     await tapIn(tester, find.byKey(const Key('model')));
@@ -135,7 +138,7 @@ void main() {
     await tapIn(tester, find.byKey(const Key('saveVehicle')));
     final garage = await tester.runAsync(app.repository.loadGarage);
     final car = garage!.vehicles.single;
-    expect((car.make, car.model), ('Peugeot', '308'));
+    expect((car.make, car.model), ('Peugeot', '308 II'));
   });
 
   testWidgets('spec 0009, R7: a model typed in v0.1.0 is kept', (tester) async {
