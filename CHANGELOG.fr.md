@@ -7,6 +7,7 @@ construites depuis ce fichier
 
 ## Pas encore publié
 
+- Mettez une étoile à votre voiture favorite : Revizo s’ouvre sur elle, et elle vient en premier dans le garage ; la première voiture ajoutée est la favorite
 - La page d’une voiture tient en un écran : son kilométrage, son dernier entretien, sa distance par an, un graphique du kilométrage sur 1 an, 3 ans ou tout, son historique, et deux boutons pour ajouter un entretien ou une pièce ; les pièces ont leur propre page
 - Choisissez la marque d’une pièce dans une liste, avec d’abord les marques de ce type de pièce et la pièce d’origine du constructeur ; Autre permet de saisir n’importe quelle marque
 - Choisissez la marque de votre voiture, puis son modèle, dans une liste d’environ 70 marques vendues en France et en Europe depuis 1990, avec une recherche qui ignore les accents

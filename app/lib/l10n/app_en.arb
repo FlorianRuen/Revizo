@@ -1092,5 +1092,19 @@
         "type": "String"
       }
     }
+  },
+  "favouriteRemove": "Remove from favourite",
+  "@favouriteRemove": {
+    "description": "Tooltip of the filled star of the favourite car."
+  },
+  "favouriteMake": "Make {name} the favourite",
+  "@favouriteMake": {
+    "description": "Tooltip of the outlined star of a car: makes it the favourite, which the app opens on.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Clio"
+      }
+    }
   }
 }

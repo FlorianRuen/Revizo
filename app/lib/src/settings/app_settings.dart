@@ -12,6 +12,7 @@ class AppSettings {
     this.locale,
     this.shop = PartShop.preferredByDefault,
     this.introSeen = false,
+    this.favouriteVehicle,
   });
 
   final ThemeMode themeMode;
@@ -25,16 +26,25 @@ class AppSettings {
   /// Whether the intro slides were seen on this phone (spec 0004).
   final bool introSeen;
 
+  /// The ID of the favourite car, which the app opens on (spec 0012,
+  /// R10). May name a car that no longer exists: see
+  /// `favouriteVehicleProvider`.
+  final String? favouriteVehicle;
+
   AppSettings copyWith({
     ThemeMode? themeMode,
     Locale? Function()? locale,
     PartShop? shop,
     bool? introSeen,
+    String? Function()? favouriteVehicle,
   }) => AppSettings(
     themeMode: themeMode ?? this.themeMode,
     locale: locale != null ? locale() : this.locale,
     shop: shop ?? this.shop,
     introSeen: introSeen ?? this.introSeen,
+    favouriteVehicle: favouriteVehicle != null
+        ? favouriteVehicle()
+        : this.favouriteVehicle,
   );
 }
 
@@ -54,9 +64,10 @@ class AppSettingsController extends Notifier<AppSettings> {
   static const localeKey = 'settings.locale';
   static const shopKey = 'settings.shop';
   static const introKey = 'intro.seen';
+  static const favouriteKey = 'settings.favouriteVehicle';
 
   /// Every key of this controller, erased by Reset everything.
-  static const keys = [themeKey, localeKey, shopKey, introKey];
+  static const keys = [themeKey, localeKey, shopKey, introKey, favouriteKey];
 
   SharedPreferences get _prefs => ref.read(sharedPreferencesProvider);
 
@@ -69,6 +80,7 @@ class AppSettingsController extends Notifier<AppSettings> {
       locale: localeTag == null ? null : Locale(localeTag),
       shop: PartShop.fromKey(_prefs.getString(shopKey)),
       introSeen: _prefs.getBool(introKey) ?? false,
+      favouriteVehicle: _prefs.getString(favouriteKey),
     );
   }
 
@@ -90,6 +102,17 @@ class AppSettingsController extends Notifier<AppSettings> {
   Future<void> setShop(PartShop shop) async {
     state = state.copyWith(shop: shop);
     await _prefs.setString(shopKey, shop.key);
+  }
+
+  /// Makes [vehicleId] the favourite car, or none with `null` (spec 0012,
+  /// R10).
+  Future<void> setFavourite(String? vehicleId) async {
+    state = state.copyWith(favouriteVehicle: () => vehicleId);
+    if (vehicleId == null) {
+      await _prefs.remove(favouriteKey);
+    } else {
+      await _prefs.setString(favouriteKey, vehicleId);
+    }
   }
 
   Future<void> markIntroSeen() async {

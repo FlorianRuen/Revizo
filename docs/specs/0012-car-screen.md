@@ -1,6 +1,6 @@
 # 0012. The car screen: a dashboard of its maintenance
 
-- Status: Accepted
+- Status: Implemented
 - Roadmap: v0.2.0, "Redesign the car screen" (#33)
 - ADRs: [0002](../adr/0002-units-money-dates-mileage.md) (mileage, dates), [0003](../adr/0003-data-model.md) (computed values)
 - Specs: [0003](0003-identity.md) (identity), [0005](0005-vehicles.md) (R1, R9 to R11), [0006](0006-maintenance.md) (history), [0007](0007-part-references.md) (parts)
@@ -222,6 +222,13 @@ None.
   details are a card titled "Details", always open. "Per year" is not
   shown when the mileage went down between the oldest and the newest
   entry.
+- 2026-12-18 (agent, second implementation PR): the stars' tooltips are
+  `favouriteMake` ("Make Clio the favourite") and `favouriteRemove`; the
+  table's `favouriteAdd` and `favouriteTooltip` were not needed. The
+  filled star is amber (the theme's tertiary colour). The app opens on
+  the favourite only when the intro was already done at launch, so the
+  quick start still ends on the garage. Reset everything forgets the
+  favourite with the other device settings.
 
 ## Implementation notes
 

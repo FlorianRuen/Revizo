@@ -12,8 +12,8 @@ changes it, as it will be once the pull request is merged.
   decision of v0.1.0 is the agent's, to review (#25).
 - **Next, maintainer**: merge the specs (#34); review the agent's
   decisions (#25).
-- **Next, agents**: the favourite car (spec 0012, second pull request),
-  then the README and the release of v0.2.0.
+- **Next, agents**: the README at Envelo's level, then the release of
+  v0.2.0.
 
 ## Statuses
 
@@ -58,7 +58,7 @@ Rules:
 | Garage suggestions | `done` | [0011](specs/0011-garage-suggestions.md) | #32 | #36 |
 | Make and model from a list | `done` | [0009](specs/0009-makes-and-models.md) | #30 | #38 |
 | Part brands from a list | `done` | [0010](specs/0010-part-brands.md) | #31 | #39 |
-| Redesign the car screen | `in progress`: the screen and the parts page done, the favourite car next | [0012](specs/0012-car-screen.md) | #33 | #40 |
+| Redesign the car screen | `done` | [0012](specs/0012-car-screen.md) | #33 | #40, #41 |
 
 ## Later
 

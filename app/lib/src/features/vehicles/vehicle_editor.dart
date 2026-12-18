@@ -10,6 +10,7 @@ import '../../catalogue/catalogue_visuals.dart';
 import '../../data/providers.dart';
 import '../../formatting/formats.dart';
 import '../../routing/router.dart';
+import '../../settings/app_settings.dart';
 import '../../links/links.dart';
 import '../../theme/tokens.dart';
 import '../../widgets/name_picker.dart';
@@ -191,6 +192,9 @@ class _VehicleEditorState extends ConsumerState<VehicleEditor> {
       vin: Vin.normalize(_vin.text),
     );
     setState(() => _saving = true);
+    final first =
+        _editing == null &&
+        (ref.read(garageProvider).value?.vehicles.isEmpty ?? false);
     try {
       await ref.read(repositoryProvider).saveVehicle(vehicle);
     } on DuplicatePlateException {
@@ -200,6 +204,10 @@ class _VehicleEditorState extends ConsumerState<VehicleEditor> {
       });
       _form.currentState!.validate();
       return;
+    }
+    // Spec 0012, R13: the first car added becomes the favourite.
+    if (first) {
+      await ref.read(appSettingsProvider.notifier).setFavourite(vehicle.id);
     }
     if (!mounted) return;
     if (widget.welcome) {

@@ -119,7 +119,13 @@ Touchez une voiture pour ouvrir sa page, un seul écran qui défile :
   sur le VIN le copie.
 
 Le kilométrage de la voiture est celui de son dernier entretien, ou celui
-saisi dans ses détails. **Modifier** change ses détails. **Supprimer**, dans le menu, supprime la
+saisi dans ses détails. **Modifier** change ses détails.
+
+**La voiture favorite.** L'étoile, sur la page d'une voiture ou sur sa
+carte dans le garage, en fait la favorite : Revizo s'ouvre sur elle, et
+Retour mène au garage, où elle vient en premier. Une seule voiture est
+favorite ; touchez à nouveau son étoile pour n'en avoir aucune. La
+première voiture ajoutée est la favorite. **Supprimer**, dans le menu, supprime la
 voiture **avec ses entretiens et ses références de pièces**, après
 confirmation.
 

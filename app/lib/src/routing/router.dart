@@ -15,6 +15,7 @@ import '../features/vehicles/vehicle_editor.dart';
 import '../features/vehicles/vehicle_screen.dart';
 import '../data/providers.dart';
 import '../settings/app_settings.dart';
+import '../settings/favourite.dart';
 
 abstract final class Routes {
   static const intro = '/intro';
@@ -41,6 +42,8 @@ abstract final class Routes {
 /// leads to it (spec 0004).
 GoRouter buildRouter(WidgetRef ref) {
   final introSeen = ValueNotifier(ref.read(appSettingsProvider).introSeen);
+  // Decided at launch, before the intro can change it (spec 0012, R11).
+  ref.read(openFavouriteAtLaunchProvider);
   ref.listenManual(
     appSettingsProvider.select((settings) => settings.introSeen),
     (previous, next) => introSeen.value = next,

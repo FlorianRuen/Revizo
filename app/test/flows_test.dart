@@ -1,14 +1,14 @@
-import 'dart:typed_data';
-
 import 'dart:convert';
+import 'dart:typed_data';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:revizo/src/features/garage/garage_screen.dart';
+import 'package:revizo/src/features/vehicles/vehicle_screen.dart';
+import 'package:revizo/src/updates/updates.dart';
 import 'package:revizo_core/revizo_core.dart';
 import 'package:revizo_data/revizo_data.dart';
-
-import 'package:revizo/src/updates/updates.dart';
 
 import 'helpers.dart';
 
@@ -215,6 +215,86 @@ void main() {
     expect(find.byKey(const Key('chartEmpty')), findsOneWidget);
     expect(find.byKey(const Key('historyEmpty')), findsOneWidget);
     expect(find.byKey(const Key('addPart')), findsOneWidget);
+  });
+
+  group('spec 0012: the favourite car', () {
+    final peugeot = Vehicle(
+      id: 'v2',
+      plate: french('GH-456-JK'),
+      mileage: 121500,
+      make: 'Peugeot',
+      model: '308',
+    );
+    Future<void> twoCars(GarageRepository r) async {
+      await r.saveVehicle(clio());
+      await r.saveVehicle(peugeot);
+    }
+
+    testWidgets('AC6, R12: a star in the garage, the favourite first', (
+      tester,
+    ) async {
+      await pumpRevizo(tester, seed: twoCars);
+      double top(String text) => tester.getTopLeft(find.text(text)).dy;
+      expect(top('Clio'), lessThan(top('Peugeot 308')));
+
+      await tapIn(tester, find.byKey(const Key('star-v2')));
+      expect(find.byTooltip('Remove from favourite'), findsOneWidget);
+      expect(find.byTooltip('Make Clio the favourite'), findsOneWidget);
+      expect(top('Peugeot 308'), lessThan(top('Clio')));
+      expect(find.byType(GarageScreen), findsOneWidget);
+      expect(find.byKey(const Key('vehicleStar')), findsNothing);
+
+      // R10: only one favourite.
+      await tapIn(tester, find.byKey(const Key('star-v1')));
+      expect(find.byTooltip('Remove from favourite'), findsOneWidget);
+      expect(top('Clio'), lessThan(top('Peugeot 308')));
+    });
+
+    testWidgets('AC5, R11: the app opens on the favourite, Back to garage', (
+      tester,
+    ) async {
+      await pumpRevizo(
+        tester,
+        seed: twoCars,
+        prefs: {'settings.favouriteVehicle': 'v2'},
+      );
+      expect(find.byType(VehicleScreen), findsOneWidget);
+      expect(find.text('121,500\u00A0km'), findsOneWidget);
+      await tester.pageBack();
+      await settle(tester);
+      expect(find.byType(GarageScreen), findsOneWidget);
+      expect(find.byType(VehicleScreen), findsNothing);
+    });
+
+    testWidgets('R13: a favourite that no longer exists is none', (
+      tester,
+    ) async {
+      await pumpRevizo(
+        tester,
+        seed: twoCars,
+        prefs: {'settings.favouriteVehicle': 'gone'},
+      );
+      expect(find.byType(VehicleScreen), findsNothing);
+      expect(find.byTooltip('Remove from favourite'), findsNothing);
+    });
+
+    testWidgets('AC7, R13: the first car added is the favourite', (
+      tester,
+    ) async {
+      await pumpRevizo(tester);
+      await tapIn(tester, find.text('Add a car'));
+      await tester.enterText(find.byKey(const Key('plate')), 'GH-456-JK');
+      await tester.enterText(find.byKey(const Key('mileage')), '121500');
+      await tapIn(tester, find.byKey(const Key('saveVehicle')));
+      expect(find.byKey(const Key('vehicleStar')), findsOneWidget);
+      expect(find.byTooltip('Remove from favourite'), findsOneWidget);
+
+      // Deleting it leaves no favourite.
+      await tapIn(tester, find.byType(PopupMenuButton<void>));
+      await tapIn(tester, find.text('Delete'));
+      await tapIn(tester, find.text('Delete').last);
+      expect(find.byType(GarageScreen), findsOneWidget);
+    });
   });
 
   testWidgets('spec 0006: a maintenance raises the mileage', (tester) async {

@@ -9,9 +9,12 @@ import '../../catalogue/catalogue_visuals.dart';
 import '../../data/providers.dart';
 import '../../formatting/formats.dart';
 import '../../routing/router.dart';
+import '../../settings/app_settings.dart';
+import '../../settings/favourite.dart';
 import '../../theme/tokens.dart';
 import '../../widgets/common.dart';
 import '../../widgets/plate_badge.dart';
+import '../garage/garage_screen.dart';
 import '../maintenance/entry_tile.dart';
 import '../parts/part_tile.dart';
 import 'mileage_chart.dart';
@@ -39,8 +42,15 @@ class _VehicleScreenState extends ConsumerState<VehicleScreen> {
     );
     if (!confirmed || !mounted) return;
     final messenger = ScaffoldMessenger.of(context);
+    final repository = ref.read(repositoryProvider);
+    final settings = ref.read(appSettingsProvider.notifier);
+    // R13: deleting the favourite leaves none.
+    if (ref.read(appSettingsProvider).favouriteVehicle == vehicle.id) {
+      await settings.setFavourite(null);
+    }
+    if (!mounted) return;
     context.pop();
-    await ref.read(repositoryProvider).deleteVehicle(vehicle.id);
+    await repository.deleteVehicle(vehicle.id);
     messenger.showSnackBar(SnackBar(content: Text(l10n.vehicleDeleted)));
   }
 
@@ -61,6 +71,18 @@ class _VehicleScreenState extends ConsumerState<VehicleScreen> {
       appBar: AppBar(
         title: Text(vehicle.displayName),
         actions: [
+          FavouriteStar(
+            key: const Key('vehicleStar'),
+            name: vehicle.displayName,
+            favourite: ref.watch(favouriteVehicleProvider) == vehicle.id,
+            onPressed: () => ref
+                .read(appSettingsProvider.notifier)
+                .setFavourite(
+                  ref.read(favouriteVehicleProvider) == vehicle.id
+                      ? null
+                      : vehicle.id,
+                ),
+          ),
           IconButton(
             tooltip: l10n.edit,
             icon: const Icon(Icons.edit_outlined),
