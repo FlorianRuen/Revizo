@@ -18,6 +18,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 /// What a test app did with the outside world.
 class Outside {
   final opened = <Uri>[];
+
+  /// False: no app can open a link.
+  bool canOpen = true;
   Uint8List? saved;
   String? savedName;
   Uint8List? toPick;
@@ -66,6 +69,7 @@ pumpRevizo(
         databaseProvider.overrideWithValue(db),
         clockProvider.overrideWithValue(() => CalendarDate(2026, 12, 17)),
         openLinkProvider.overrideWithValue((uri) async {
+          if (!outside.canOpen) return false;
           outside.opened.add(uri);
           return true;
         }),
@@ -137,12 +141,26 @@ PartReference oilFilter() => const PartReference(
 /// Taps [finder] after scrolling it into view.
 Future<void> tapIn(WidgetTester tester, Finder finder) async {
   // A lazy list builds only what is near the screen: scroll to it first.
-  final scrollable = find.byType(Scrollable);
+  // Only a vertical list of the screen in front, not one of the page
+  // behind it.
+  final scrollable = find
+      .byWidgetPredicate(
+        (widget) =>
+            widget is Scrollable &&
+            axisDirectionToAxis(widget.axisDirection) == Axis.vertical,
+      )
+      .hitTestable();
   if (finder.evaluate().isEmpty && scrollable.evaluate().isNotEmpty) {
-    await tester.scrollUntilVisible(finder, 200, scrollable: scrollable.first);
+    await tester.scrollUntilVisible(finder, 200, scrollable: scrollable.last);
   }
-  await tester.ensureVisible(finder);
-  await tester.pumpAndSettle();
+  // Only when it is off screen: ensureVisible brings it to the top, which
+  // scrolls a page that the test then reads.
+  final rect = tester.getRect(finder);
+  final height = tester.view.physicalSize.height / tester.view.devicePixelRatio;
+  if (rect.top < 0 || rect.bottom > height) {
+    await tester.ensureVisible(finder);
+    await tester.pumpAndSettle();
+  }
   await tester.tap(finder);
   await settle(tester);
 }

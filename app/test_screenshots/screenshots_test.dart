@@ -151,6 +151,19 @@ List<Shot> shots() => [
       await tester.ensureVisible(find.byKey(const Key('entryGarage')));
       await screen.settle();
       await tester.tap(find.byKey(const Key('entryGarage')));
+    name: 'car-lookup',
+    withGarage: true,
+    intro: false,
+    go: (screen) async {
+      await screen.go(Routes.vehicle(clioId));
+      final tester = screen.tester;
+      await tester.scrollUntilVisible(
+        find.byKey(const Key('lookupOnline')),
+        300,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await screen.settle();
+      await tester.tap(find.byKey(const Key('lookupOnline')));
       await screen.settle();
     },
   ),

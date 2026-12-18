@@ -116,7 +116,15 @@ Touchez une voiture pour ouvrir sa page, un seul écran qui défile :
 - **Pièces**, avec le nombre de références, qui ouvre les pièces de la
   voiture ;
 - **Détails** : énergie, première immatriculation et VIN. Un appui long
-  sur le VIN le copie.
+  sur le VIN le copie. **Voir en ligne** ouvre, dans votre navigateur :
+  - **HistoVec**, le service de l'État où le propriétaire obtient
+    l'historique de la voiture et ses contrôles techniques, avec la carte
+    grise ;
+  - **L'argus** : la fiche technique (motorisations, caractéristiques) ou
+    la cote de la marque et du modèle de la voiture.
+
+  Ces sites ne reçoivent que la marque et le modèle, jamais votre plaque,
+  et Revizo ne gagne rien.
 
 Le kilométrage de la voiture est celui de son dernier entretien, ou celui
 saisi dans ses détails. **Modifier** change ses détails.

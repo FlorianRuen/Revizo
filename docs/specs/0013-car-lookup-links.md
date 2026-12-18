@@ -1,6 +1,6 @@
 # 0013. See a car online: HistoVec and L'argus
 
-- Status: Accepted
+- Status: Implemented
 - Roadmap: v0.3.0, "See a car online: HistoVec and L'argus"
 - ADRs: [0006](../adr/0006-shop-links.md), [0010](../adr/0010-car-lookup-links.md)
 - Specs: [0009](0009-makes-and-models.md) (makes and models), [0012](0012-car-screen.md) (the car's page, R7)
@@ -58,8 +58,7 @@ for the car themselves.
   above). The subtitles then drop the car: "Engines and specifications",
   "Car values".
 - **R5.** Choosing one closes the sheet and opens the browser (ADR 0006).
-  If no app can open it, the message of Buy shows: "Could not open the
-  link".
+  If no app can open it, the message of Buy shows: "No app could open the link.".
 - **R6.** Nothing else goes in the addresses: no plate, no VIN, no
   mileage, no nickname, no tracking parameter (ADR 0010).
 
@@ -115,17 +114,17 @@ end), and the note in small text.
 
 ## Acceptance criteria
 
-- [ ] **AC1.** On a car's page, Details ends with **See it online**, even
+- [x] **AC1.** On a car's page, Details ends with **See it online**, even
   for a car with only a plate (R1).
-- [ ] **AC2.** The sheet lists HistoVec, the technical sheet and the price
+- [x] **AC2.** The sheet lists HistoVec, the technical sheet and the price
   guide, with the note (R2).
-- [ ] **AC3.** For a Renault Clio, the addresses are those of the
+- [x] **AC3.** For a Renault Clio, the addresses are those of the
   examples; for Citroën C3, the make is URL-encoded (R3).
-- [ ] **AC4.** A model typed with Other opens the make's page; no make
+- [x] **AC4.** A model typed with Other opens the make's page; no make
   opens the general pages (R4).
-- [ ] **AC5.** No address contains the plate or the VIN (R6), checked in
+- [x] **AC5.** No address contains the plate or the VIN (R6), checked in
   `revizo_core` tests.
-- [ ] **AC6.** When the link cannot open, "Could not open the link" shows
+- [x] **AC6.** When the link cannot open, "No app could open the link." shows
   (R5).
 
 ## Open questions
@@ -143,6 +142,12 @@ None.
 - 2026-12-18 (agent): the row's title, subtitle, icons and note; the
   fallbacks of R4; the menu is a bottom sheet, like the pickers of spec
   0009.
+- 2026-12-18 (agent, implementation): the message of R5 is Buy's own
+  text, "No app could open the link." (`openLinkFailed`), not a new one.
+  The table of corrected L'argus names starts empty: no name could be
+  checked without opening L'argus, which ADR 0010 rules out for agents.
+  The sample below is checked by the maintainer on a phone after the
+  release (#57).
 
 ## Implementation notes
 
