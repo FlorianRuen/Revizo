@@ -38,8 +38,10 @@ changes it, as it will be once the pull request is merged.
   roadworthiness test (#59); licence-free cars (#37).
 - **Next, maintainer**: the tests above and #57; then the decisions;
   then present Revizo to testers with [the launch plan](LAUNCH.md).
-- **Next, agents**: wait for the maintainer's answers; then v0.4.0
-  (milestone `v0.4.0`: reminders #13, and whatever the answers bring).
+- **Next, agents**: v0.4.0 (milestone `v0.4.0`): L'argus for old cars
+  (#69, done), then specs 0016 (roadworthiness test section, #70) and
+  0017 (reminders, #13), the repository's presentation (#71), and the
+  release.
 
 ## Statuses
 
@@ -103,12 +105,21 @@ Released on 2026-12-18 ([v0.2.0](https://github.com/FlorianRuen/Revizo/releases/
 | Fix: lists hidden under the navigation bar | `done`, released in v0.3.0 | – | #46 | #55 |
 | Release v0.3.0 | `done`, released in v0.3.0 | 0002 | – | #62, #64 |
 
+## v0.4.0: reminders and the roadworthiness test
+
+| Item | Status | Spec | Issue | PR |
+| --- | --- | --- | --- | --- |
+| See it online: no L'argus for cars over 15 years old | `done` | [0013](specs/0013-car-lookup-links.md), R7 | #69 | #72 |
+| Roadworthiness test section | `to spec` | 0016 | #70 | – |
+| Reminders and notifications | `to spec` | 0017 (and an ADR) | #13 | – |
+| Present the repository: screenshot gallery, badges | `ready`, no spec needed | – | #71 | – |
+| Release v0.4.0 | `to spec` | 0002 | – | – |
+
 ## Later
 
 Ideas, not planned (milestone `Later`). The maintainer chooses.
 
 - Look up a car by its plate (#12)
-- Reminders by mileage or date (#13)
 - Photos of invoices (#14)
 - PDF export of a car's history (#15)
 - iOS (#16), desktop and web (#17)

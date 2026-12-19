@@ -7,6 +7,8 @@ construites depuis ce fichier
 
 ## Pas encore publié
 
+- Voir en ligne ne propose plus L'argus pour une voiture de plus de 15 ans, que L'argus ne couvre pas, et dit pourquoi
+
 ## 0.3.1 (2026-12-18)
 
 la motorisation de votre voiture, dans une liste

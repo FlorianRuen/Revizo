@@ -1,3 +1,4 @@
+import 'calendar_date.dart';
 import 'car_makes.dart';
 
 /// The pages a car's page opens in the browser to see the car online
@@ -14,6 +15,19 @@ abstract final class CarLookup {
   static final argusPrices = Uri.parse(
     'https://www.largus.fr/cote/voitures-particulieres.html',
   );
+
+  /// How old a car L'argus still covers, in years (R7).
+  static const argusMaxAge = 15;
+
+  /// Whether L'argus covers a car first registered on [firstRegistration]
+  /// [today]: not once it is more than 15 years old, that is from the day
+  /// after its 15th anniversary. An unknown date is covered (R7).
+  static bool argusCovers({
+    required CalendarDate? firstRegistration,
+    required CalendarDate today,
+  }) =>
+      firstRegistration == null ||
+      today <= firstRegistration.addMonths(12 * argusMaxAge);
 
   /// Names that L'argus writes differently from the list of spec 0009,
   /// list name to L'argus' name (R3). Filled when people report a wrong

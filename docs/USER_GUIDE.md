@@ -126,7 +126,8 @@ Tap a car to open its page, one screen that scrolls:
     history and its roadworthiness tests, with the registration
     certificate;
   - **L'argus**: the technical sheet (engines, specifications) or the
-    price guide of the car's make and model.
+    price guide of the car's make and model. L'argus covers cars up to
+    15 years old: for an older car, a line says so instead.
 
   These sites receive only the make and model, never your plate, and
   Revizo earns nothing.

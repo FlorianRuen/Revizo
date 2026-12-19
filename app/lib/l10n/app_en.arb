@@ -1245,5 +1245,15 @@
   "missingEngine": "Engine missing?",
   "@missingEngine": {
     "description": "Engine list: opens a feature request on GitHub (spec 0015, R9)."
+  },
+  "lookupArgusTooOld": "L'argus covers cars up to 15 years old: yours was first registered in {year}.",
+  "@lookupArgusTooOld": {
+    "description": "See it online sheet: why L'argus is not offered for a car over 15 years old (spec 0013, R7).",
+    "placeholders": {
+      "year": {
+        "type": "String",
+        "example": "2009"
+      }
+    }
   }
 }

@@ -139,7 +139,9 @@ Touchez une voiture pour ouvrir sa page, un seul écran qui défile :
     l'historique de la voiture et ses contrôles techniques, avec la carte
     grise ;
   - **L'argus** : la fiche technique (motorisations, caractéristiques) ou
-    la cote de la marque et du modèle de la voiture.
+    la cote de la marque et du modèle de la voiture. L'argus ne couvre que
+    les voitures de 15 ans au plus : pour une voiture plus ancienne, une
+    ligne le dit à la place.
 
   Ces sites ne reçoivent que la marque et le modèle, jamais votre plaque,
   et Revizo ne gagne rien.
