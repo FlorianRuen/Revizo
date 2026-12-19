@@ -1,0 +1,127 @@
+name: Screenshots on main
+
+# Issue #71. When the screens change on main, renders them again and opens
+# a pull request with the new images of docs/screenshots and of the store
+# listing (fastlane/metadata/android/*/images/phoneScreenshots).
+#
+# The commit is made with GitHub's API, not with git, so GitHub signs it:
+# main accepts only signed commits. A pull request opened with the
+# workflow's token does not start CI on its own: close and reopen it to run
+# the checks. GitHub opens it only when the repository allows Actions to
+# create pull requests (Settings > Actions > General); otherwise the run
+# pushes the branch and its summary links to it.
+on:
+  push:
+    branches: [main]
+    paths:
+      - app/**
+      - packages/**
+      - pubspec.lock
+      - .github/workflows/screenshots.yml
+  workflow_dispatch:
+
+concurrency:
+  group: screenshots-main
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+  pull-requests: write
+
+env:
+  FLUTTER_VERSION: 3.50.3
+  BRANCH: chore/update-screenshots
+
+jobs:
+  update:
+    name: Update the screenshots
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - name: Get dependencies, as locked
+        run: flutter pub get --enforce-lockfile
+      - name: Generate translations
+        working-directory: app
+        run: flutter gen-l10n
+      - name: Render the screenshots
+        working-directory: app
+        run: flutter test test_screenshots --update-goldens
+      - name: Copy the store screenshots
+        # The same six screens as the README, in light, in each language.
+        run: |
+          for pair in en-US:en fr-FR:fr; do
+            dir="fastlane/metadata/android/${pair%%:*}/images/phoneScreenshots"
+            mkdir -p "$dir"
+            i=1
+            for name in garage vehicle next-maintenance maintenance part reminders; do
+              cp "docs/screenshots/${pair##*:}/light/$name.png" "$dir/${i}_$name.png"
+              i=$((i + 1))
+            done
+          done
+      - name: Open or update the pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          paths=(docs/screenshots fastlane/metadata/android/en-US/images/phoneScreenshots fastlane/metadata/android/fr-FR/images/phoneScreenshots)
+          mapfile -t changed < <(git status --porcelain --untracked-files=all -- "${paths[@]}" | cut -c4-)
+          if [ ${#changed[@]} -eq 0 ]; then
+            echo "The screenshots are up to date." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          repo="$GITHUB_REPOSITORY"
+          head=$(git rev-parse HEAD)
+          base_tree=$(gh api "repos/$repo/git/commits/$head" -q .tree.sha)
+          entries='[]'
+          for file in "${changed[@]}"; do
+            blob=$(jq -n --rawfile content <(base64 -w0 "$file") \
+              '{content: $content, encoding: "base64"}' \
+              | gh api "repos/$repo/git/blobs" --input - -q .sha)
+            entries=$(jq -c --arg path "$file" --arg sha "$blob" \
+              '. + [{path: $path, mode: "100644", type: "blob", sha: $sha}]' <<< "$entries")
+          done
+          tree=$(jq -n --arg base "$base_tree" --argjson tree "$entries" \
+            '{base_tree: $base, tree: $tree}' \
+            | gh api "repos/$repo/git/trees" --input - -q .sha)
+          commit=$(jq -n --arg tree "$tree" --arg parent "$head" \
+            --arg message "docs: update the screenshots" \
+            '{message: $message, tree: $tree, parents: [$parent]}' \
+            | gh api "repos/$repo/git/commits" --input - -q .sha)
+          if gh api "repos/$repo/git/ref/heads/$BRANCH" > /dev/null 2>&1; then
+            gh api -X PATCH "repos/$repo/git/refs/heads/$BRANCH" \
+              -f sha="$commit" -F force=true > /dev/null
+          else
+            gh api "repos/$repo/git/refs" \
+              -f ref="refs/heads/$BRANCH" -f sha="$commit" > /dev/null
+          fi
+
+          list=$(printf -- '- `%s`\n' "${changed[@]}")
+          number=$(gh pr list --head "$BRANCH" --state open --json number -q '.[0].number')
+          if [ -n "$number" ]; then
+            echo "Pull request #$number updated with ${#changed[@]} images." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          body=$(printf '%s\n\n%s\n\n%s\n' \
+            "The screens changed on main (${head:0:7}): these images are rendered again by the app's code (spec 0001)." \
+            "$list" \
+            "Opened by GitHub Actions, so CI does not run on it on its own: close and reopen this pull request to run the checks, then merge it.")
+          if url=$(gh pr create --base main --head "$BRANCH" \
+            --title "docs: update the screenshots" --body "$body" \
+            --label "no changelog" 2>&1); then
+            echo "Opened $url" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "::warning title=Pull request not opened::$url"
+            {
+              echo "The new screenshots are on the branch \`$BRANCH\`, but GitHub refused to open the pull request:"
+              echo
+              echo "    $url"
+              echo
+              echo "Open it from $GITHUB_SERVER_URL/$repo/compare/main...$BRANCH, or allow Actions to create pull requests (Settings > Actions > General)."
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi

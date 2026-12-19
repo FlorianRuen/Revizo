@@ -12,6 +12,14 @@
 
 <sub><a href="README.md">English</a> · <b>Français</b></sub>
 
+<p>
+  <a href="https://github.com/FlorianRuen/Revizo/releases/latest"><img src="https://img.shields.io/github/v/release/FlorianRuen/Revizo?label=release" alt="Latest release"></a>
+  <a href="https://github.com/FlorianRuen/Revizo/actions/workflows/ci.yml?query=branch%3Amain"><img src="https://github.com/FlorianRuen/Revizo/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0--only-blue" alt="License: GPL-3.0-only"></a>
+</p>
+
+<p><a href="https://github.com/FlorianRuen/Revizo/releases/latest"><b>⬇ Télécharger la dernière APK pour Android</b></a></p>
+
 </div>
 
 > [!NOTE]
@@ -23,27 +31,43 @@
 <!-- Captures rendues par la CI depuis l'appli (docs/screenshots/README.md). -->
 <table>
   <tr>
-    <td align="center" valign="top" width="20%">
-      <img src="docs/screenshots/fr/light/garage.png" width="160" alt="Le garage, avec trois voitures"><br>
+    <td align="center" valign="top" width="25%">
+      <img src="docs/screenshots/fr/light/garage.png" width="180" alt="Le garage, avec trois voitures"><br>
       <sub>Vos voitures, la favorite en premier</sub>
     </td>
-    <td align="center" valign="top" width="20%">
-      <img src="docs/screenshots/fr/light/vehicle.png" width="160" alt="La page d'une voiture, avec son graphique du kilométrage"><br>
-      <sub>Une voiture : kilométrage, graphique, historique</sub>
+    <td align="center" valign="top" width="25%">
+      <img src="docs/screenshots/fr/light/vehicle.png" width="180" alt="La page d'une voiture, avec son kilométrage et son contrôle technique"><br>
+      <sub>Une voiture en un coup d'œil</sub>
     </td>
-    <td align="center" valign="top" width="20%">
-      <img src="docs/screenshots/fr/light/maintenance.png" width="160" alt="Un entretien"><br>
+    <td align="center" valign="top" width="25%">
+      <img src="docs/screenshots/fr/light/next-maintenance.png" width="180" alt="Les prochains entretiens d'une voiture"><br>
+      <sub>Ce qui arrive, et quand</sub>
+    </td>
+    <td align="center" valign="top" width="25%">
+      <img src="docs/screenshots/fr/light/maintenance.png" width="180" alt="Un entretien"><br>
       <sub>Ce qui a été fait, quand, pour combien</sub>
     </td>
-    <td align="center" valign="top" width="20%">
-      <img src="docs/screenshots/fr/light/part.png" width="160" alt="Une référence de pièce avec son bouton Acheter"><br>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="25%">
+      <img src="docs/screenshots/fr/dark/part.png" width="180" alt="Une référence de pièce avec son bouton Acheter"><br>
       <sub>La bonne pièce, et Acheter</sub>
     </td>
-    <td align="center" valign="top" width="20%">
-      <img src="docs/screenshots/fr/dark/vehicle.png" width="160" alt="La page d'une voiture en thème sombre">
+    <td align="center" valign="top" width="25%">
+      <img src="docs/screenshots/fr/dark/reminders.png" width="180" alt="Les réglages des rappels"><br>
+      <sub>Des rappels avant l'échéance</sub>
+    </td>
+    <td align="center" valign="top" width="25%">
+      <img src="docs/screenshots/fr/dark/vehicle-parts.png" width="180" alt="Les références de pièces d'une voiture"><br>
+      <sub>Les pièces qui vont dessus</sub>
+    </td>
+    <td align="center" valign="top" width="25%">
+      <img src="docs/screenshots/fr/dark/car-lookup.png" width="180" alt="HistoVec et L'argus pour la voiture"><br>
+      <sub>La voiture, en ligne</sub>
     </td>
   </tr>
 </table>
+<p align="center"><sub>Thème clair en haut · thème sombre en bas</sub></p>
 
 ## Ce que ça fait
 
@@ -72,6 +96,14 @@ revente ou la réparation parte de faits.
   Mister Auto, Piecesauto24 ou Carter-Cash, dans votre navigateur. Sans
   affiliation : Revizo ne gagne rien et n'envoie à la boutique que la
   référence.
+- **Le contrôle technique** : chaque contrôle avec son résultat
+  (favorable, ou défavorable avec une contre-visite sous 2 mois), et la
+  date limite du prochain selon la règle française.
+- **Prochains entretiens et rappels** : quand chaque opération est de
+  nouveau due, par date ou kilométrage (« Avant le 2 mars 2027 ou
+  99 200 km »), avec des intervalles modifiables par voiture. Activez les
+  notifications pour être prévenu 3 mois, 1 mois et 1 semaine avant, ou
+  quand vous voulez. Votre téléphone les prévoit : rien n'est envoyé.
 - **Un fichier de sauvegarde** déplace tout vers un autre téléphone.
 - **Français et anglais**, thèmes clair et sombre.
 

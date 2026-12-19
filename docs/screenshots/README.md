@@ -22,6 +22,18 @@ The screens changed. Look at the difference, then:
 Commit CI's images rather than images rendered on your computer: fonts are
 drawn slightly differently from one system to another.
 
+## When main is out of date
+
+A pull request can be merged with its screenshots out of date: the check is
+not required. After each push to `main` that touches the app, the
+**Screenshots on main** workflow (`.github/workflows/screenshots.yml`)
+renders them again. When they changed, it pushes the new images, with the
+store copies in `fastlane/metadata/android/*/images/phoneScreenshots`
+(garage, vehicle, next-maintenance, maintenance, part, reminders, light),
+to the branch `chore/update-screenshots`, and opens a pull request
+"docs: update the screenshots". CI does not run on a pull request opened by
+a workflow: close and reopen it to run the checks, then merge it.
+
 ## Looking at a change locally
 
 ```sh
