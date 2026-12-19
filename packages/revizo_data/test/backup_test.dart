@@ -20,11 +20,11 @@ void main() {
     expect(BackupCodec.encode(read, exportedAt: today), text);
     final json = jsonDecode(text) as Map<String, Object?>;
     expect(json['format'], 'revizo-backup');
-    expect(json['version'], 3);
+    expect(json['version'], 4);
     expect(json['exportedAt'], '2026-12-17');
   });
 
-  // Spec 0016: version 2 carries the result of a roadworthiness test.
+  // Spec 0019: version 4 carries the tests apart.
   final inspection = MaintenanceEntry(
     id: 'e2',
     vehicleId: 'v1',
@@ -34,38 +34,95 @@ void main() {
     garageName: 'Autosur',
     testResult: RoadworthinessResult.failedMajor,
   );
+  final tests = [
+    RoadworthinessTest(
+      id: 't1',
+      vehicleId: 'v1',
+      date: CalendarDate(2026, 5, 14),
+      mileage: 84200,
+      result: RoadworthinessResult.failedMajor,
+      centre: 'Autosur',
+      location: 'Lyon 3e',
+      cost: Money(7800, Currency.eur),
+      notes: 'Wiper',
+    ),
+    RoadworthinessTest(
+      id: 't2',
+      vehicleId: 'v1',
+      date: CalendarDate(2026, 6, 20),
+      mileage: 84900,
+      reinspectionOf: 't1',
+    ),
+  ];
 
-  test('spec 0016: a test result round-trips; none for other entries', () {
+  test('spec 0019: tests and re-inspections round-trip', () {
     final text = BackupCodec.encode(
-      Garage(vehicles: [clio()], entries: [oilChange(), inspection]),
+      Garage(vehicles: [clio()], entries: [oilChange()], tests: tests),
       exportedAt: today,
     );
     final read = BackupCodec.decode(text);
+    expect(BackupCodec.encode(read, exportedAt: today), text);
+    final first = read.test('t1')!;
     expect(
-      read.entries.map((e) => e.testResult),
-      containsAll([null, RoadworthinessResult.failedMajor]),
+      (first.result, first.centre, first.location, first.cost, first.notes),
+      (
+        RoadworthinessResult.failedMajor,
+        'Autosur',
+        'Lyon 3e',
+        Money(7800, Currency.eur),
+        'Wiper',
+      ),
     );
-    final entries =
-        (jsonDecode(text) as Map<String, Object?>)['maintenance']!
-            as List<Object?>;
-    expect([
-      for (final e in entries) (e! as Map<String, Object?>)['testResult'],
-    ], containsAll([null, 'failedMajor']));
+    expect(read.test('t2')!.reinspectionOf, 't1');
   });
 
-  test('spec 0016: a version 1 file restores, with no result', () {
+  test('spec 0019: a re-inspection of an unknown test is refused', () {
     final text = BackupCodec.encode(
-      Garage(vehicles: [clio()], entries: [inspection]),
+      Garage(vehicles: [clio()], tests: [tests.last]),
+      exportedAt: today,
+    );
+    expect(
+      () => BackupCodec.decode(text),
+      throwsA(
+        isA<BackupException>().having(
+          (e) => e.error,
+          'error',
+          BackupError.invalid,
+        ),
+      ),
+    );
+  });
+
+  test('spec 0019, R7: a version 3 file converts its tests', () {
+    final text = BackupCodec.encode(
+      Garage(
+        vehicles: [clio()],
+        entries: [inspection],
+        parts: [
+          PartReference(
+            id: 'p1',
+            vehicleId: 'v1',
+            type: CatalogueItem.wipers,
+            reference: 'A123',
+            maintenanceId: 'e2',
+          ),
+        ],
+      ),
       exportedAt: today,
     );
     final data = jsonDecode(text) as Map<String, Object?>;
-    data['version'] = 1;
-    for (final e in data['maintenance']! as List<Object?>) {
-      (e! as Map<String, Object?>).remove('testResult');
-    }
+    data['version'] = 3;
+    data.remove('tests');
+    final entry = (data['maintenance']! as List<Object?>).single!;
+    (entry as Map<String, Object?>)['testResult'] = 'failedMajor';
     final read = BackupCodec.decode(jsonEncode(data));
-    expect(read.entries.single.testResult, isNull);
-    expect(read.entries.single.garageName, 'Autosur');
+    expect(read.entries, isEmpty);
+    final test = read.tests.single;
+    expect(
+      (test.id, test.result, test.centre),
+      ('e2', RoadworthinessResult.failedMajor, 'Autosur'),
+    );
+    expect(read.parts.single.maintenanceId, isNull);
   });
 
   test('spec 0018: reminders round-trip; a version 2 file converts its '
@@ -158,7 +215,7 @@ void main() {
   });
 
   test('refuses a newer version', () {
-    expect(errorOf(json()..['version'] = 4), BackupError.newerVersion);
+    expect(errorOf(json()..['version'] = 5), BackupError.newerVersion);
   });
 
   test('refuses invalid records and broken links', () {

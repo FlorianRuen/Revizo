@@ -35,8 +35,9 @@ abstract final class BackupCodec {
   /// 2 since v0.4.0: `testResult` on maintenance entries (spec 0016) and
   /// `intervals` (spec 0017). 3 since v0.5.0 (spec 0018): no `intervals`,
   /// `remindEveryMonths` and `remindEveryKm` on entries,
-  /// `remindRoadworthiness` on cars.
-  static const version = 3;
+  /// `remindRoadworthiness` on cars. 4 since v0.5.0 (spec 0019): `tests`,
+  /// and no `testResult` on entries.
+  static const version = 4;
 
   /// The suggested file name for a backup made on [date].
   static String fileName(CalendarDate date) => 'revizo-backup-$date.json';
@@ -76,15 +77,23 @@ abstract final class BackupCodec {
               'performer': entry.performer.key,
               'garageName': entry.garageName,
               'notes': entry.notes,
-              'testResult': entry.isRoadworthinessTest
-                  ? entry.testResult?.key
-                  : null,
-              'remindEveryMonths': entry.isRoadworthinessTest
-                  ? null
-                  : entry.reminder?.months,
-              'remindEveryKm': entry.isRoadworthinessTest
-                  ? null
-                  : entry.reminder?.km,
+              'remindEveryMonths': entry.reminder?.months,
+              'remindEveryKm': entry.reminder?.km,
+            },
+        ],
+        'tests': [
+          for (final test in garage.tests)
+            {
+              'id': test.id,
+              'vehicleId': test.vehicleId,
+              'date': test.date.toString(),
+              'mileage': test.mileage,
+              'result': test.result.key,
+              'centre': test.centre,
+              'location': test.location,
+              'costCents': test.cost?.minor,
+              'notes': test.notes,
+              'reinspectionOf': test.reinspectionOf,
             },
         ],
         'parts': [
@@ -131,12 +140,44 @@ abstract final class BackupCodec {
       for (final (i, item) in reader.list(json, 'maintenance').indexed)
         reader.entry(item, 'maintenance[$i]', vehicleIds),
     ];
+    // Spec 0019, R7: before version 4, tests were maintenance entries.
+    final split = RoadworthinessTests.fromEntries(entries);
+    final tests = [
+      ...split.tests,
+      if (json['tests'] != null)
+        for (final (i, item) in reader.list(json, 'tests').indexed)
+          reader.test(item, 'tests[$i]', vehicleIds),
+    ];
+    final testIds = reader.unique(tests.map((t) => t.id), 'tests');
+    for (final (i, test) in tests.indexed) {
+      final of = test.reinspectionOf;
+      if (of != null && (!testIds.contains(of) || of == test.id)) {
+        reader.fail('tests[$i].reinspectionOf');
+      }
+    }
     final entryIds = reader.unique(entries.map((e) => e.id), 'maintenance');
+    final kept = {for (final entry in split.entries) entry.id};
     final parts = [
       for (final (i, item) in reader.list(json, 'parts').indexed)
         reader.part(item, 'parts[$i]', vehicleIds, entryIds),
     ];
     reader.unique(parts.map((p) => p.id), 'parts');
+    // Parts fitted during a test that is no longer a maintenance lose the
+    // link (R7).
+    final linkedParts = [
+      for (final part in parts)
+        if (part.maintenanceId == null || kept.contains(part.maintenanceId))
+          part
+        else
+          PartReference(
+            id: part.id,
+            vehicleId: part.vehicleId,
+            type: part.type,
+            reference: part.reference,
+            brand: part.brand,
+            notes: part.notes,
+          ),
+    ];
     // Spec 0017: version 2 files only; spec 0018, R11: they become
     // reminders.
     final intervals = [
@@ -152,18 +193,21 @@ abstract final class BackupCodec {
     return Garage(
       vehicles: vehicles,
       entries: [
-        for (final entry in entries)
+        for (final entry in split.entries)
           if (converted[entry.id] case final reminder?)
             entry.withReminder(reminder)
           else
             entry,
       ],
-      parts: parts,
+      parts: linkedParts,
+      tests: tests,
     );
   }
 }
 
 class _Reader {
+  Never fail(String where) => _fail(where);
+
   Never _fail(String where) =>
       throw BackupException(BackupError.invalid, where);
 
@@ -305,6 +349,30 @@ class _Reader {
       item: CatalogueItem.fromKey(_text(map, 'item', where)),
       enabled: enabled,
       interval: enabled ? ServiceInterval(km: km, months: months) : null,
+    );
+  }
+
+  RoadworthinessTest test(Object? item, String where, Set<String> vehicles) {
+    final map = _map(item, where);
+    final vehicleId = _id(map, 'vehicleId', where);
+    if (!vehicles.contains(vehicleId)) _fail('$where.vehicleId');
+    final cost = map['costCents'];
+    if (cost != null && (cost is! int || cost < 0)) _fail('$where.costCents');
+    final result = RoadworthinessResult.fromKey(_text(map, 'result', where));
+    if (result == null) _fail('$where.result');
+    final of = map['reinspectionOf'];
+    if (of != null && of is! String) _fail('$where.reinspectionOf');
+    return RoadworthinessTest(
+      id: _id(map, 'id', where),
+      vehicleId: vehicleId,
+      date: _date(map, 'date', where) ?? _fail('$where.date'),
+      mileage: _mileage(map, where),
+      result: result,
+      centre: _text(map, 'centre', where),
+      location: _text(map, 'location', where),
+      cost: cost == null ? null : Money(cost as int, Currency.eur),
+      notes: _text(map, 'notes', where),
+      reinspectionOf: of as String?,
     );
   }
 

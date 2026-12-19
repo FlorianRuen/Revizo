@@ -2222,6 +2222,617 @@ class PartReferencesCompanion extends UpdateCompanion<PartRow> {
   }
 }
 
+class $TestVisitsTable extends TestVisits
+    with TableInfo<$TestVisitsTable, TestRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $TestVisitsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _vehicleIdMeta = const VerificationMeta(
+    'vehicleId',
+  );
+  @override
+  late final GeneratedColumn<String> vehicleId = GeneratedColumn<String>(
+    'vehicle_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES vehicles (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _dateMeta = const VerificationMeta('date');
+  @override
+  late final GeneratedColumn<String> date = GeneratedColumn<String>(
+    'date',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _mileageMeta = const VerificationMeta(
+    'mileage',
+  );
+  @override
+  late final GeneratedColumn<int> mileage = GeneratedColumn<int>(
+    'mileage',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _resultMeta = const VerificationMeta('result');
+  @override
+  late final GeneratedColumn<String> result = GeneratedColumn<String>(
+    'result',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _centreMeta = const VerificationMeta('centre');
+  @override
+  late final GeneratedColumn<String> centre = GeneratedColumn<String>(
+    'centre',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  static const VerificationMeta _locationMeta = const VerificationMeta(
+    'location',
+  );
+  @override
+  late final GeneratedColumn<String> location = GeneratedColumn<String>(
+    'location',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  static const VerificationMeta _costCentsMeta = const VerificationMeta(
+    'costCents',
+  );
+  @override
+  late final GeneratedColumn<int> costCents = GeneratedColumn<int>(
+    'cost_cents',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _notesMeta = const VerificationMeta('notes');
+  @override
+  late final GeneratedColumn<String> notes = GeneratedColumn<String>(
+    'notes',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  static const VerificationMeta _reinspectionOfMeta = const VerificationMeta(
+    'reinspectionOf',
+  );
+  @override
+  late final GeneratedColumn<String> reinspectionOf = GeneratedColumn<String>(
+    'reinspection_of',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES roadworthiness_tests (id) ON DELETE CASCADE',
+    ),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    vehicleId,
+    date,
+    mileage,
+    result,
+    centre,
+    location,
+    costCents,
+    notes,
+    reinspectionOf,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'roadworthiness_tests';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<TestRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('vehicle_id')) {
+      context.handle(
+        _vehicleIdMeta,
+        vehicleId.isAcceptableOrUnknown(data['vehicle_id']!, _vehicleIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_vehicleIdMeta);
+    }
+    if (data.containsKey('date')) {
+      context.handle(
+        _dateMeta,
+        date.isAcceptableOrUnknown(data['date']!, _dateMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_dateMeta);
+    }
+    if (data.containsKey('mileage')) {
+      context.handle(
+        _mileageMeta,
+        mileage.isAcceptableOrUnknown(data['mileage']!, _mileageMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_mileageMeta);
+    }
+    if (data.containsKey('result')) {
+      context.handle(
+        _resultMeta,
+        result.isAcceptableOrUnknown(data['result']!, _resultMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_resultMeta);
+    }
+    if (data.containsKey('centre')) {
+      context.handle(
+        _centreMeta,
+        centre.isAcceptableOrUnknown(data['centre']!, _centreMeta),
+      );
+    }
+    if (data.containsKey('location')) {
+      context.handle(
+        _locationMeta,
+        location.isAcceptableOrUnknown(data['location']!, _locationMeta),
+      );
+    }
+    if (data.containsKey('cost_cents')) {
+      context.handle(
+        _costCentsMeta,
+        costCents.isAcceptableOrUnknown(data['cost_cents']!, _costCentsMeta),
+      );
+    }
+    if (data.containsKey('notes')) {
+      context.handle(
+        _notesMeta,
+        notes.isAcceptableOrUnknown(data['notes']!, _notesMeta),
+      );
+    }
+    if (data.containsKey('reinspection_of')) {
+      context.handle(
+        _reinspectionOfMeta,
+        reinspectionOf.isAcceptableOrUnknown(
+          data['reinspection_of']!,
+          _reinspectionOfMeta,
+        ),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  TestRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return TestRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      vehicleId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}vehicle_id'],
+      )!,
+      date: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}date'],
+      )!,
+      mileage: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}mileage'],
+      )!,
+      result: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}result'],
+      )!,
+      centre: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}centre'],
+      )!,
+      location: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}location'],
+      )!,
+      costCents: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}cost_cents'],
+      ),
+      notes: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}notes'],
+      )!,
+      reinspectionOf: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}reinspection_of'],
+      ),
+    );
+  }
+
+  @override
+  $TestVisitsTable createAlias(String alias) {
+    return $TestVisitsTable(attachedDatabase, alias);
+  }
+}
+
+class TestRow extends DataClass implements Insertable<TestRow> {
+  final String id;
+  final String vehicleId;
+  final String date;
+  final int mileage;
+  final String result;
+  final String centre;
+  final String location;
+  final int? costCents;
+  final String notes;
+
+  /// The failed test this re-inspection belongs to; null for a test.
+  final String? reinspectionOf;
+  const TestRow({
+    required this.id,
+    required this.vehicleId,
+    required this.date,
+    required this.mileage,
+    required this.result,
+    required this.centre,
+    required this.location,
+    this.costCents,
+    required this.notes,
+    this.reinspectionOf,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['vehicle_id'] = Variable<String>(vehicleId);
+    map['date'] = Variable<String>(date);
+    map['mileage'] = Variable<int>(mileage);
+    map['result'] = Variable<String>(result);
+    map['centre'] = Variable<String>(centre);
+    map['location'] = Variable<String>(location);
+    if (!nullToAbsent || costCents != null) {
+      map['cost_cents'] = Variable<int>(costCents);
+    }
+    map['notes'] = Variable<String>(notes);
+    if (!nullToAbsent || reinspectionOf != null) {
+      map['reinspection_of'] = Variable<String>(reinspectionOf);
+    }
+    return map;
+  }
+
+  TestVisitsCompanion toCompanion(bool nullToAbsent) {
+    return TestVisitsCompanion(
+      id: Value(id),
+      vehicleId: Value(vehicleId),
+      date: Value(date),
+      mileage: Value(mileage),
+      result: Value(result),
+      centre: Value(centre),
+      location: Value(location),
+      costCents: costCents == null && nullToAbsent
+          ? const Value.absent()
+          : Value(costCents),
+      notes: Value(notes),
+      reinspectionOf: reinspectionOf == null && nullToAbsent
+          ? const Value.absent()
+          : Value(reinspectionOf),
+    );
+  }
+
+  factory TestRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return TestRow(
+      id: serializer.fromJson<String>(json['id']),
+      vehicleId: serializer.fromJson<String>(json['vehicleId']),
+      date: serializer.fromJson<String>(json['date']),
+      mileage: serializer.fromJson<int>(json['mileage']),
+      result: serializer.fromJson<String>(json['result']),
+      centre: serializer.fromJson<String>(json['centre']),
+      location: serializer.fromJson<String>(json['location']),
+      costCents: serializer.fromJson<int?>(json['costCents']),
+      notes: serializer.fromJson<String>(json['notes']),
+      reinspectionOf: serializer.fromJson<String?>(json['reinspectionOf']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'vehicleId': serializer.toJson<String>(vehicleId),
+      'date': serializer.toJson<String>(date),
+      'mileage': serializer.toJson<int>(mileage),
+      'result': serializer.toJson<String>(result),
+      'centre': serializer.toJson<String>(centre),
+      'location': serializer.toJson<String>(location),
+      'costCents': serializer.toJson<int?>(costCents),
+      'notes': serializer.toJson<String>(notes),
+      'reinspectionOf': serializer.toJson<String?>(reinspectionOf),
+    };
+  }
+
+  TestRow copyWith({
+    String? id,
+    String? vehicleId,
+    String? date,
+    int? mileage,
+    String? result,
+    String? centre,
+    String? location,
+    Value<int?> costCents = const Value.absent(),
+    String? notes,
+    Value<String?> reinspectionOf = const Value.absent(),
+  }) => TestRow(
+    id: id ?? this.id,
+    vehicleId: vehicleId ?? this.vehicleId,
+    date: date ?? this.date,
+    mileage: mileage ?? this.mileage,
+    result: result ?? this.result,
+    centre: centre ?? this.centre,
+    location: location ?? this.location,
+    costCents: costCents.present ? costCents.value : this.costCents,
+    notes: notes ?? this.notes,
+    reinspectionOf: reinspectionOf.present
+        ? reinspectionOf.value
+        : this.reinspectionOf,
+  );
+  TestRow copyWithCompanion(TestVisitsCompanion data) {
+    return TestRow(
+      id: data.id.present ? data.id.value : this.id,
+      vehicleId: data.vehicleId.present ? data.vehicleId.value : this.vehicleId,
+      date: data.date.present ? data.date.value : this.date,
+      mileage: data.mileage.present ? data.mileage.value : this.mileage,
+      result: data.result.present ? data.result.value : this.result,
+      centre: data.centre.present ? data.centre.value : this.centre,
+      location: data.location.present ? data.location.value : this.location,
+      costCents: data.costCents.present ? data.costCents.value : this.costCents,
+      notes: data.notes.present ? data.notes.value : this.notes,
+      reinspectionOf: data.reinspectionOf.present
+          ? data.reinspectionOf.value
+          : this.reinspectionOf,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('TestRow(')
+          ..write('id: $id, ')
+          ..write('vehicleId: $vehicleId, ')
+          ..write('date: $date, ')
+          ..write('mileage: $mileage, ')
+          ..write('result: $result, ')
+          ..write('centre: $centre, ')
+          ..write('location: $location, ')
+          ..write('costCents: $costCents, ')
+          ..write('notes: $notes, ')
+          ..write('reinspectionOf: $reinspectionOf')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    vehicleId,
+    date,
+    mileage,
+    result,
+    centre,
+    location,
+    costCents,
+    notes,
+    reinspectionOf,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is TestRow &&
+          other.id == this.id &&
+          other.vehicleId == this.vehicleId &&
+          other.date == this.date &&
+          other.mileage == this.mileage &&
+          other.result == this.result &&
+          other.centre == this.centre &&
+          other.location == this.location &&
+          other.costCents == this.costCents &&
+          other.notes == this.notes &&
+          other.reinspectionOf == this.reinspectionOf);
+}
+
+class TestVisitsCompanion extends UpdateCompanion<TestRow> {
+  final Value<String> id;
+  final Value<String> vehicleId;
+  final Value<String> date;
+  final Value<int> mileage;
+  final Value<String> result;
+  final Value<String> centre;
+  final Value<String> location;
+  final Value<int?> costCents;
+  final Value<String> notes;
+  final Value<String?> reinspectionOf;
+  final Value<int> rowid;
+  const TestVisitsCompanion({
+    this.id = const Value.absent(),
+    this.vehicleId = const Value.absent(),
+    this.date = const Value.absent(),
+    this.mileage = const Value.absent(),
+    this.result = const Value.absent(),
+    this.centre = const Value.absent(),
+    this.location = const Value.absent(),
+    this.costCents = const Value.absent(),
+    this.notes = const Value.absent(),
+    this.reinspectionOf = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  TestVisitsCompanion.insert({
+    required String id,
+    required String vehicleId,
+    required String date,
+    required int mileage,
+    required String result,
+    this.centre = const Value.absent(),
+    this.location = const Value.absent(),
+    this.costCents = const Value.absent(),
+    this.notes = const Value.absent(),
+    this.reinspectionOf = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       vehicleId = Value(vehicleId),
+       date = Value(date),
+       mileage = Value(mileage),
+       result = Value(result);
+  static Insertable<TestRow> custom({
+    Expression<String>? id,
+    Expression<String>? vehicleId,
+    Expression<String>? date,
+    Expression<int>? mileage,
+    Expression<String>? result,
+    Expression<String>? centre,
+    Expression<String>? location,
+    Expression<int>? costCents,
+    Expression<String>? notes,
+    Expression<String>? reinspectionOf,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (vehicleId != null) 'vehicle_id': vehicleId,
+      if (date != null) 'date': date,
+      if (mileage != null) 'mileage': mileage,
+      if (result != null) 'result': result,
+      if (centre != null) 'centre': centre,
+      if (location != null) 'location': location,
+      if (costCents != null) 'cost_cents': costCents,
+      if (notes != null) 'notes': notes,
+      if (reinspectionOf != null) 'reinspection_of': reinspectionOf,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  TestVisitsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? vehicleId,
+    Value<String>? date,
+    Value<int>? mileage,
+    Value<String>? result,
+    Value<String>? centre,
+    Value<String>? location,
+    Value<int?>? costCents,
+    Value<String>? notes,
+    Value<String?>? reinspectionOf,
+    Value<int>? rowid,
+  }) {
+    return TestVisitsCompanion(
+      id: id ?? this.id,
+      vehicleId: vehicleId ?? this.vehicleId,
+      date: date ?? this.date,
+      mileage: mileage ?? this.mileage,
+      result: result ?? this.result,
+      centre: centre ?? this.centre,
+      location: location ?? this.location,
+      costCents: costCents ?? this.costCents,
+      notes: notes ?? this.notes,
+      reinspectionOf: reinspectionOf ?? this.reinspectionOf,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (vehicleId.present) {
+      map['vehicle_id'] = Variable<String>(vehicleId.value);
+    }
+    if (date.present) {
+      map['date'] = Variable<String>(date.value);
+    }
+    if (mileage.present) {
+      map['mileage'] = Variable<int>(mileage.value);
+    }
+    if (result.present) {
+      map['result'] = Variable<String>(result.value);
+    }
+    if (centre.present) {
+      map['centre'] = Variable<String>(centre.value);
+    }
+    if (location.present) {
+      map['location'] = Variable<String>(location.value);
+    }
+    if (costCents.present) {
+      map['cost_cents'] = Variable<int>(costCents.value);
+    }
+    if (notes.present) {
+      map['notes'] = Variable<String>(notes.value);
+    }
+    if (reinspectionOf.present) {
+      map['reinspection_of'] = Variable<String>(reinspectionOf.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('TestVisitsCompanion(')
+          ..write('id: $id, ')
+          ..write('vehicleId: $vehicleId, ')
+          ..write('date: $date, ')
+          ..write('mileage: $mileage, ')
+          ..write('result: $result, ')
+          ..write('centre: $centre, ')
+          ..write('location: $location, ')
+          ..write('costCents: $costCents, ')
+          ..write('notes: $notes, ')
+          ..write('reinspectionOf: $reinspectionOf, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$RevizoDatabase extends GeneratedDatabase {
   _$RevizoDatabase(QueryExecutor e) : super(e);
   $RevizoDatabaseManager get managers => $RevizoDatabaseManager(this);
@@ -2231,6 +2842,7 @@ abstract class _$RevizoDatabase extends GeneratedDatabase {
   late final $MaintenanceOperationsTable maintenanceOperations =
       $MaintenanceOperationsTable(this);
   late final $PartReferencesTable partReferences = $PartReferencesTable(this);
+  late final $TestVisitsTable testVisits = $TestVisitsTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -2240,6 +2852,7 @@ abstract class _$RevizoDatabase extends GeneratedDatabase {
     maintenanceEntries,
     maintenanceOperations,
     partReferences,
+    testVisits,
   ];
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([
@@ -2270,6 +2883,20 @@ abstract class _$RevizoDatabase extends GeneratedDatabase {
         limitUpdateKind: UpdateKind.delete,
       ),
       result: [TableUpdate('part_references', kind: UpdateKind.update)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'vehicles',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('roadworthiness_tests', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'roadworthiness_tests',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('roadworthiness_tests', kind: UpdateKind.delete)],
     ),
   ]);
 }
@@ -2346,6 +2973,24 @@ final class $$VehiclesTableReferences
     ).filter((f) => f.vehicleId.id.sqlEquals($_itemColumn<String>('id')!));
 
     final cache = $_typedResult.readTableOrNull(_partReferencesRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<$TestVisitsTable, List<TestRow>>
+  _testVisitsRefsTable(_$RevizoDatabase db) => MultiTypedResultKey.fromTable(
+    db.testVisits,
+    aliasName: 'vehicles__id__roadworthiness_tests__vehicle_id',
+  );
+
+  $$TestVisitsTableProcessedTableManager get testVisitsRefs {
+    final manager = $$TestVisitsTableTableManager(
+      $_db,
+      $_db.testVisits,
+    ).filter((f) => f.vehicleId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_testVisitsRefsTable($_db));
     return ProcessedTableManager(
       manager.$state.copyWith(prefetchedData: cache),
     );
@@ -2467,6 +3112,31 @@ class $$VehiclesTableFilterComposer
           }) => $$PartReferencesTableFilterComposer(
             $db: $db,
             $table: $db.partReferences,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> testVisitsRefs(
+    Expression<bool> Function($$TestVisitsTableFilterComposer f) f,
+  ) {
+    final $$TestVisitsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.testVisits,
+      getReferencedColumn: (t) => t.vehicleId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$TestVisitsTableFilterComposer(
+            $db: $db,
+            $table: $db.testVisits,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -2656,6 +3326,31 @@ class $$VehiclesTableAnnotationComposer
     );
     return f(composer);
   }
+
+  Expression<T> testVisitsRefs<T extends Object>(
+    Expression<T> Function($$TestVisitsTableAnnotationComposer a) f,
+  ) {
+    final $$TestVisitsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.testVisits,
+      getReferencedColumn: (t) => t.vehicleId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$TestVisitsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.testVisits,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
 }
 
 class $$VehiclesTableTableManager
@@ -2674,6 +3369,7 @@ class $$VehiclesTableTableManager
           PrefetchHooks Function({
             bool maintenanceEntriesRefs,
             bool partReferencesRefs,
+            bool testVisitsRefs,
           })
         > {
   $$VehiclesTableTableManager(_$RevizoDatabase db, $VehiclesTable table)
@@ -2760,12 +3456,17 @@ class $$VehiclesTableTableManager
               )
               .toList(),
           prefetchHooksCallback:
-              ({maintenanceEntriesRefs = false, partReferencesRefs = false}) {
+              ({
+                maintenanceEntriesRefs = false,
+                partReferencesRefs = false,
+                testVisitsRefs = false,
+              }) {
                 return PrefetchHooks(
                   db: db,
                   explicitlyWatchedTables: [
                     if (maintenanceEntriesRefs) db.maintenanceEntries,
                     if (partReferencesRefs) db.partReferences,
+                    if (testVisitsRefs) db.testVisits,
                   ],
                   addJoins: null,
                   getPrefetchedDataCallback: (items) async {
@@ -2810,6 +3511,26 @@ class $$VehiclesTableTableManager
                           referencedColumn: 'vehicle_id',
                           typedResults: items,
                         ),
+                      if (testVisitsRefs)
+                        await $_getPrefetchedDataByColumns<
+                          VehicleRow,
+                          $VehiclesTable,
+                          TestRow,
+                          $TestVisitsTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$VehiclesTableReferences
+                              ._testVisitsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$VehiclesTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).testVisitsRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'vehicle_id',
+                          typedResults: items,
+                        ),
                     ];
                   },
                 );
@@ -2833,6 +3554,7 @@ typedef $$VehiclesTableProcessedTableManager =
       PrefetchHooks Function({
         bool maintenanceEntriesRefs,
         bool partReferencesRefs,
+        bool testVisitsRefs,
       })
     >;
 typedef $$MaintenanceEntriesTableCreateCompanionBuilder =
@@ -4252,6 +4974,500 @@ typedef $$PartReferencesTableProcessedTableManager =
       PartRow,
       PrefetchHooks Function({bool vehicleId, bool maintenanceId})
     >;
+typedef $$TestVisitsTableCreateCompanionBuilder = TestVisitsCompanion Function({
+  required String id,
+  required String vehicleId,
+  required String date,
+  required int mileage,
+  required String result,
+  Value<String> centre,
+  Value<String> location,
+  Value<int?> costCents,
+  Value<String> notes,
+  Value<String?> reinspectionOf,
+  Value<int> rowid,
+});
+typedef $$TestVisitsTableUpdateCompanionBuilder = TestVisitsCompanion Function({
+  Value<String> id,
+  Value<String> vehicleId,
+  Value<String> date,
+  Value<int> mileage,
+  Value<String> result,
+  Value<String> centre,
+  Value<String> location,
+  Value<int?> costCents,
+  Value<String> notes,
+  Value<String?> reinspectionOf,
+  Value<int> rowid,
+});
+
+final class $$TestVisitsTableReferences
+    extends BaseReferences<_$RevizoDatabase, $TestVisitsTable, TestRow> {
+  $$TestVisitsTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static $VehiclesTable _vehicleIdTable(_$RevizoDatabase db) =>
+      db.vehicles.createAlias('roadworthiness_tests__vehicle_id__vehicles__id');
+
+  $$VehiclesTableProcessedTableManager get vehicleId {
+    final $_column = $_itemColumn<String>('vehicle_id')!;
+
+    final manager = $$VehiclesTableTableManager(
+      $_db,
+      $_db.vehicles,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_vehicleIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static $TestVisitsTable _reinspectionOfTable(_$RevizoDatabase db) =>
+      db.testVisits.createAlias(
+        'roadworthiness_tests__reinspection_of__roadworthiness_tests__id',
+      );
+
+  $$TestVisitsTableProcessedTableManager? get reinspectionOf {
+    final $_column = $_itemColumn<String>('reinspection_of');
+    if ($_column == null) return null;
+    final manager = $$TestVisitsTableTableManager(
+      $_db,
+      $_db.testVisits,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_reinspectionOfTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$TestVisitsTableFilterComposer
+    extends Composer<_$RevizoDatabase, $TestVisitsTable> {
+  $$TestVisitsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get date => $composableBuilder(
+    column: $table.date,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get mileage => $composableBuilder(
+    column: $table.mileage,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get result => $composableBuilder(
+    column: $table.result,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get centre => $composableBuilder(
+    column: $table.centre,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get location => $composableBuilder(
+    column: $table.location,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get costCents => $composableBuilder(
+    column: $table.costCents,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get notes => $composableBuilder(
+    column: $table.notes,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$VehiclesTableFilterComposer get vehicleId {
+    final $$VehiclesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.vehicleId,
+      referencedTable: $db.vehicles,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$VehiclesTableFilterComposer(
+            $db: $db,
+            $table: $db.vehicles,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$TestVisitsTableFilterComposer get reinspectionOf {
+    final $$TestVisitsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.reinspectionOf,
+      referencedTable: $db.testVisits,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$TestVisitsTableFilterComposer(
+            $db: $db,
+            $table: $db.testVisits,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$TestVisitsTableOrderingComposer
+    extends Composer<_$RevizoDatabase, $TestVisitsTable> {
+  $$TestVisitsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get date => $composableBuilder(
+    column: $table.date,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get mileage => $composableBuilder(
+    column: $table.mileage,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get result => $composableBuilder(
+    column: $table.result,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get centre => $composableBuilder(
+    column: $table.centre,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get location => $composableBuilder(
+    column: $table.location,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get costCents => $composableBuilder(
+    column: $table.costCents,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get notes => $composableBuilder(
+    column: $table.notes,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$VehiclesTableOrderingComposer get vehicleId {
+    final $$VehiclesTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.vehicleId,
+      referencedTable: $db.vehicles,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$VehiclesTableOrderingComposer(
+            $db: $db,
+            $table: $db.vehicles,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$TestVisitsTableOrderingComposer get reinspectionOf {
+    final $$TestVisitsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.reinspectionOf,
+      referencedTable: $db.testVisits,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$TestVisitsTableOrderingComposer(
+            $db: $db,
+            $table: $db.testVisits,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$TestVisitsTableAnnotationComposer
+    extends Composer<_$RevizoDatabase, $TestVisitsTable> {
+  $$TestVisitsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get date =>
+      $composableBuilder(column: $table.date, builder: (column) => column);
+
+  GeneratedColumn<int> get mileage =>
+      $composableBuilder(column: $table.mileage, builder: (column) => column);
+
+  GeneratedColumn<String> get result =>
+      $composableBuilder(column: $table.result, builder: (column) => column);
+
+  GeneratedColumn<String> get centre =>
+      $composableBuilder(column: $table.centre, builder: (column) => column);
+
+  GeneratedColumn<String> get location =>
+      $composableBuilder(column: $table.location, builder: (column) => column);
+
+  GeneratedColumn<int> get costCents =>
+      $composableBuilder(column: $table.costCents, builder: (column) => column);
+
+  GeneratedColumn<String> get notes =>
+      $composableBuilder(column: $table.notes, builder: (column) => column);
+
+  $$VehiclesTableAnnotationComposer get vehicleId {
+    final $$VehiclesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.vehicleId,
+      referencedTable: $db.vehicles,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$VehiclesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.vehicles,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$TestVisitsTableAnnotationComposer get reinspectionOf {
+    final $$TestVisitsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.reinspectionOf,
+      referencedTable: $db.testVisits,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$TestVisitsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.testVisits,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$TestVisitsTableTableManager
+    extends
+        RootTableManager<
+          _$RevizoDatabase,
+          $TestVisitsTable,
+          TestRow,
+          $$TestVisitsTableFilterComposer,
+          $$TestVisitsTableOrderingComposer,
+          $$TestVisitsTableAnnotationComposer,
+          $$TestVisitsTableCreateCompanionBuilder,
+          $$TestVisitsTableUpdateCompanionBuilder,
+          (TestRow, $$TestVisitsTableReferences),
+          TestRow,
+          PrefetchHooks Function({bool vehicleId, bool reinspectionOf})
+        > {
+  $$TestVisitsTableTableManager(_$RevizoDatabase db, $TestVisitsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$TestVisitsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$TestVisitsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$TestVisitsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> vehicleId = const Value.absent(),
+                Value<String> date = const Value.absent(),
+                Value<int> mileage = const Value.absent(),
+                Value<String> result = const Value.absent(),
+                Value<String> centre = const Value.absent(),
+                Value<String> location = const Value.absent(),
+                Value<int?> costCents = const Value.absent(),
+                Value<String> notes = const Value.absent(),
+                Value<String?> reinspectionOf = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => TestVisitsCompanion(
+                id: id,
+                vehicleId: vehicleId,
+                date: date,
+                mileage: mileage,
+                result: result,
+                centre: centre,
+                location: location,
+                costCents: costCents,
+                notes: notes,
+                reinspectionOf: reinspectionOf,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String vehicleId,
+                required String date,
+                required int mileage,
+                required String result,
+                Value<String> centre = const Value.absent(),
+                Value<String> location = const Value.absent(),
+                Value<int?> costCents = const Value.absent(),
+                Value<String> notes = const Value.absent(),
+                Value<String?> reinspectionOf = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => TestVisitsCompanion.insert(
+                id: id,
+                vehicleId: vehicleId,
+                date: date,
+                mileage: mileage,
+                result: result,
+                centre: centre,
+                location: location,
+                costCents: costCents,
+                notes: notes,
+                reinspectionOf: reinspectionOf,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$TestVisitsTable, TestRow>(table),
+                  $$TestVisitsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({vehicleId = false, reinspectionOf = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (vehicleId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.vehicleId,
+                        referencedTable: $$TestVisitsTableReferences
+                            ._vehicleIdTable(db),
+                        referencedColumn: $$TestVisitsTableReferences
+                            ._vehicleIdTable(db)
+                            .id,
+                      ) as T;
+                    }
+                    if (reinspectionOf) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.reinspectionOf,
+                        referencedTable: $$TestVisitsTableReferences
+                            ._reinspectionOfTable(db),
+                        referencedColumn: $$TestVisitsTableReferences
+                            ._reinspectionOfTable(db)
+                            .id,
+                      ) as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$TestVisitsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$RevizoDatabase,
+      $TestVisitsTable,
+      TestRow,
+      $$TestVisitsTableFilterComposer,
+      $$TestVisitsTableOrderingComposer,
+      $$TestVisitsTableAnnotationComposer,
+      $$TestVisitsTableCreateCompanionBuilder,
+      $$TestVisitsTableUpdateCompanionBuilder,
+      (TestRow, $$TestVisitsTableReferences),
+      TestRow,
+      PrefetchHooks Function({bool vehicleId, bool reinspectionOf})
+    >;
 
 class $RevizoDatabaseManager {
   final _$RevizoDatabase _db;
@@ -4264,4 +5480,6 @@ class $RevizoDatabaseManager {
       $$MaintenanceOperationsTableTableManager(_db, _db.maintenanceOperations);
   $$PartReferencesTableTableManager get partReferences =>
       $$PartReferencesTableTableManager(_db, _db.partReferences);
+  $$TestVisitsTableTableManager get testVisits =>
+      $$TestVisitsTableTableManager(_db, _db.testVisits);
 }

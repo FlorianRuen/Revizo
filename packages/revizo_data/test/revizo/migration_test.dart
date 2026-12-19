@@ -214,4 +214,105 @@ void main() {
     expect(vehicle.read<bool>('remind_roadworthiness'), isFalse);
     await db.close();
   });
+
+  // Spec 0019, R7: tests become their own record.
+  test('migration from v4 to v5 moves the tests apart', () async {
+    final schema = await verifier.schemaAt(4);
+    void run(String sql) => schema.rawDatabase.execute(sql);
+    run(
+      "INSERT INTO vehicles (id, plate, plate_key, plate_format, mileage) "
+      "VALUES ('v1', 'AB-123-CD', 'AB123CD', 'french', 84200)",
+    );
+    for (final (id, date, mileage, cost, garage, result, items) in [
+      (
+        'ct',
+        '2026-05-14',
+        80000,
+        'NULL',
+        'Autosur',
+        "'failedMajor'",
+        ['roadworthiness_test'],
+      ),
+      ('ct2', '2026-07-01', 80500, 'NULL', '', 'NULL', ['roadworthiness_test']),
+      (
+        'mixed',
+        '2025-05-14',
+        76000,
+        '9500',
+        'Autosur',
+        'NULL',
+        ['roadworthiness_test', 'wipers'],
+      ),
+      ('oil', '2026-03-02', 84200, '8900', '', 'NULL', ['oil_change']),
+    ]) {
+      run(
+        'INSERT INTO maintenance_entries (id, vehicle_id, date, mileage, '
+        'cost_cents, performer, garage_name, test_result) VALUES '
+        "('$id', 'v1', '$date', $mileage, $cost, "
+        "'${garage.isEmpty ? 'myself' : 'garage'}', '$garage', $result)",
+      );
+      for (final (position, item) in items.indexed) {
+        run(
+          'INSERT INTO maintenance_operations (entry_id, position, item) '
+          "VALUES ('$id', $position, '$item')",
+        );
+      }
+    }
+    run(
+      'INSERT INTO part_references (id, vehicle_id, type, reference, '
+      "maintenance_id) VALUES ('p1', 'v1', 'wipers', 'A123', 'ct')",
+    );
+
+    final db = RevizoDatabase(schema.newConnection());
+    await verifier.migrateAndValidate(db, 5);
+    final tests = await db
+        .customSelect(
+          'SELECT id, result, centre, cost_cents, reinspection_of '
+          'FROM roadworthiness_tests ORDER BY id',
+        )
+        .get();
+    expect(
+      [
+        for (final row in tests)
+          (
+            row.read<String>('id'),
+            row.read<String>('result'),
+            row.read<String>('centre'),
+            row.read<int?>('cost_cents'),
+            row.read<String?>('reinspection_of'),
+          ),
+      ],
+      [
+        ('ct', 'failedMajor', 'Autosur', null, null),
+        ('ct2', 'passed', '', null, 'ct'),
+        ('mixed', 'passed', 'Autosur', 9500, null),
+      ],
+    );
+    final entries = await db
+        .customSelect(
+          'SELECT id, cost_cents FROM maintenance_entries ORDER BY id',
+        )
+        .get();
+    expect(
+      [
+        for (final row in entries)
+          (row.read<String>('id'), row.read<int?>('cost_cents')),
+      ],
+      [('mixed', null), ('oil', 8900)],
+    );
+    final operations = await db
+        .customSelect(
+          "SELECT item FROM maintenance_operations WHERE entry_id = 'mixed'",
+        )
+        .get();
+    expect(
+      [for (final row in operations) row.read<String>('item')],
+      ['wipers'],
+    );
+    final part = await db
+        .customSelect('SELECT maintenance_id FROM part_references')
+        .getSingle();
+    expect(part.read<String?>('maintenance_id'), equals(null));
+    await db.close();
+  });
 }
