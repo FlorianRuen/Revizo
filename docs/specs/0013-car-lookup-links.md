@@ -61,6 +61,13 @@ for the car themselves.
   If no app can open it, the message of Buy shows: "No app could open the link.".
 - **R6.** Nothing else goes in the addresses: no plate, no VIN, no
   mileage, no nickname, no tracking parameter (ADR 0010).
+- **R7.** L'argus covers cars up to 15 years old (#69). When the car's
+  first registration is more than 15 years ago (from the day after its
+  15th anniversary), the sheet does not offer the two L'argus choices and
+  shows instead: "L'argus covers cars up to 15 years old: yours was first
+  registered in 2009." The row's subtitle is then "HistoVec". When the
+  first registration is unknown, nothing changes. Computed each time from
+  today's date, never stored.
 
 ### Examples
 
@@ -72,6 +79,10 @@ for the car themselves.
   `https://www.largus.fr/fiche-technique/Peugeot.html`.
 - A car with only a plate: the card shows only **See it online**, and
   both L'argus choices open their general pages.
+- Today 2026-12-19: a Clio first registered on 2011-12-19 still has
+  L'argus (15 years to the day); one registered on 2011-12-18, or on
+  2009-03-02, has only HistoVec and the line of R7. One registered on
+  29 February 2012 keeps L'argus until 28 February 2027.
 
 ## Data
 
@@ -99,6 +110,7 @@ end), and the note in small text.
 | `lookupArgusPrice` | L'argus: price guide | L'argus : cote |
 | `lookupArgusPriceDetail` | Value of your {car} | Valeur de votre {car} |
 | `lookupArgusPriceAny` | Car values | Cotes des voitures |
+| `lookupArgusTooOld` | L'argus covers cars up to 15 years old: yours was first registered in {year}. | L'argus ne couvre que les voitures de 15 ans au plus : la vôtre a été immatriculée en {year}. |
 | `lookupNotice` | Opens in your browser. These sites receive only the make and model, never your plate, and Revizo earns nothing. | S'ouvre dans votre navigateur. Ces sites ne reçoivent que la marque et le modèle, jamais votre plaque, et Revizo ne gagne rien. |
 
 `{car}` is the make and model, "Renault Clio".
@@ -126,6 +138,9 @@ end), and the note in small text.
   `revizo_core` tests.
 - [x] **AC6.** When the link cannot open, "No app could open the link." shows
   (R5).
+- [x] **AC7.** A car over 15 years old has no L'argus choice, and shows the
+  line of R7; one 15 years old to the day keeps them; the 29 February
+  case and an unknown date are tested in `revizo_core` (R7).
 
 ## Open questions
 
@@ -148,6 +163,13 @@ None.
   checked without opening L'argus, which ADR 0010 rules out for agents.
   The sample below is checked by the maintainer on a phone after the
   release (#57).
+
+- 2026-12-19 (maintainer, after testing v0.3.1, #69): L'argus does not
+  work for cars over 15 years old; hide it for them.
+- 2026-12-19 (agent, #69): both L'argus choices are hidden, the
+  technical sheet too, since the maintainer reported L'argus as a whole.
+  "Over 15 years" starts the day after the 15th anniversary. The line
+  names the year of first registration, so the person sees why.
 
 ## Implementation notes
 

@@ -6,6 +6,8 @@ release notes and the app's "What's new" are built from this file
 
 ## Unreleased
 
+- See it online no longer offers L'argus for a car over 15 years old, which L'argus does not cover, and says why
+
 ## 0.3.1 (2026-12-18)
 
 the engine of your car, from a list

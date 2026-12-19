@@ -271,5 +271,6 @@
   "searchEngine": "Rechercher une motorisation",
   "noEngineMatches": "Aucune motorisation ne correspond",
   "versionOther": "Autre",
-  "missingEngine": "Motorisation manquante ?"
+  "missingEngine": "Motorisation manquante ?",
+  "lookupArgusTooOld": "L'argus ne couvre que les voitures de 15 ans au plus : la vôtre a été immatriculée en {year}."
 }

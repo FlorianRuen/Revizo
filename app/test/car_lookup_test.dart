@@ -5,13 +5,18 @@ import 'package:revizo_core/revizo_core.dart';
 import 'helpers.dart';
 
 void main() {
-  Vehicle car({String make = 'Renault', String model = 'Clio'}) => Vehicle(
+  Vehicle car({
+    String make = 'Renault',
+    String model = 'Clio',
+    CalendarDate? registered,
+  }) => Vehicle(
     id: 'v1',
     plate: french('AB-123-CD'),
     mileage: 80000,
     nickname: 'Clio',
     make: make,
     model: model,
+    firstRegistration: registered,
   );
 
   Future<void> openSheet(WidgetTester tester) async {
@@ -87,5 +92,48 @@ void main() {
     await openSheet(tester);
     await tapIn(tester, find.byKey(const Key('lookup-histovec')));
     expect(find.text('No app could open the link.'), findsOneWidget);
+  });
+
+  testWidgets('spec 0013, R7: no L\'argus for a car over 15 years old', (
+    tester,
+  ) async {
+    // Today is 2026-12-17 in tests.
+    final app = await pumpRevizo(
+      tester,
+      seed: (r) => r.saveVehicle(
+        car(model: 'Clio II', registered: CalendarDate(2009, 3, 2)),
+      ),
+    );
+    await tapIn(tester, find.text('Clio'));
+    final row = find.byKey(const Key('lookupOnline'));
+    await tester.scrollUntilVisible(row, 200);
+    await settle(tester);
+    expect(
+      find.descendant(of: row, matching: find.text('HistoVec')),
+      findsOneWidget,
+    );
+    await tapIn(tester, row);
+    expect(find.byKey(const Key('lookup-argusSheet')), findsNothing);
+    expect(find.byKey(const Key('lookup-argusPrice')), findsNothing);
+    expect(
+      find.text(
+        "L'argus covers cars up to 15 years old: yours was first registered in 2009.",
+      ),
+      findsOneWidget,
+    );
+    await tapIn(tester, find.byKey(const Key('lookup-histovec')));
+    expect(app.outside.opened.single, CarLookup.histovec);
+  });
+
+  testWidgets('spec 0013, R7: 15 years old to the day, L\'argus stays', (
+    tester,
+  ) async {
+    await pumpRevizo(
+      tester,
+      seed: (r) => r.saveVehicle(car(registered: CalendarDate(2011, 12, 17))),
+    );
+    await openSheet(tester);
+    expect(find.byKey(const Key('lookup-argusPrice')), findsOneWidget);
+    expect(find.byKey(const Key('lookup-argusTooOld')), findsNothing);
   });
 }

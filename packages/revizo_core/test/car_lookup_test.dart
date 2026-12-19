@@ -75,5 +75,33 @@ void main() {
         expect(uri.scheme, 'https');
       }
     });
+
+    test('R7: L\'argus covers a car up to its 15th anniversary', () {
+      bool covers(CalendarDate? registered, CalendarDate today) =>
+          CarLookup.argusCovers(firstRegistration: registered, today: today);
+      final registered = CalendarDate(2011, 12, 19);
+      expect(covers(registered, CalendarDate(2026, 12, 18)), isTrue);
+      expect(covers(registered, CalendarDate(2026, 12, 19)), isTrue);
+      expect(covers(registered, CalendarDate(2026, 12, 20)), isFalse);
+      expect(
+        covers(CalendarDate(2009, 3, 2), CalendarDate(2026, 12, 19)),
+        isFalse,
+      );
+      expect(
+        covers(CalendarDate(2019, 6, 1), CalendarDate(2026, 12, 19)),
+        isTrue,
+      );
+      // 29 February: the anniversary falls on the 28th.
+      expect(
+        covers(CalendarDate(2012, 2, 29), CalendarDate(2027, 2, 28)),
+        isTrue,
+      );
+      expect(
+        covers(CalendarDate(2012, 2, 29), CalendarDate(2027, 3, 1)),
+        isFalse,
+      );
+      // Unknown date: covered.
+      expect(covers(null, CalendarDate(2026, 12, 19)), isTrue);
+    });
   });
 }

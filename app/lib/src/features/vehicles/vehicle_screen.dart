@@ -129,7 +129,7 @@ class _VehicleScreenState extends ConsumerState<VehicleScreen> {
               ),
             ],
           ),
-          _Details(vehicle: vehicle, due: due),
+          _Details(vehicle: vehicle, due: due, today: today),
         ],
       ),
     );
@@ -495,10 +495,15 @@ class _History extends StatelessWidget {
 
 /// Fuel, first registration and VIN, when one is known (R7).
 class _Details extends StatelessWidget {
-  const _Details({required this.vehicle, required this.due});
+  const _Details({
+    required this.vehicle,
+    required this.due,
+    required this.today,
+  });
 
   final Vehicle vehicle;
   final RoadworthinessDue due;
+  final CalendarDate today;
 
   @override
   Widget build(BuildContext context) {
@@ -545,7 +550,15 @@ class _Details extends StatelessWidget {
               key: const Key('lookupOnline'),
               leading: const Icon(Icons.travel_explore),
               title: Text(l10n.lookupTitle),
-              subtitle: Text(l10n.lookupSites),
+              // R7: no L'argus for a car over 15 years old.
+              subtitle: Text(
+                CarLookup.argusCovers(
+                      firstRegistration: vehicle.firstRegistration,
+                      today: today,
+                    )
+                    ? l10n.lookupSites
+                    : l10n.lookupHistovec,
+              ),
               trailing: const Icon(Icons.chevron_right),
               onTap: () => showCarLookup(context, vehicle),
             ),

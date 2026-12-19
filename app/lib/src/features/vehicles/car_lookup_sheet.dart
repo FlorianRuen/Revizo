@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:revizo_core/revizo_core.dart';
 
 import '../../../l10n/app_localizations.dart';
+import '../../data/providers.dart';
 import '../../links/links.dart';
 import '../../theme/tokens.dart';
 import '../../widgets/common.dart';
@@ -12,7 +13,14 @@ import '../../widgets/common.dart';
 /// and model.
 Future<void> showCarLookup(BuildContext context, Vehicle vehicle) async {
   final l10n = AppLocalizations.of(context);
-  final openLink = ProviderScope.containerOf(context).read(openLinkProvider);
+  final container = ProviderScope.containerOf(context);
+  final openLink = container.read(openLinkProvider);
+  // R7: no L'argus for a car over 15 years old.
+  final registered = vehicle.firstRegistration;
+  final argus = CarLookup.argusCovers(
+    firstRegistration: registered,
+    today: container.read(clockProvider)(),
+  );
   final make = vehicle.make.trim();
   final model = vehicle.model.trim();
   final listedMake = CarMakes.named(make);
@@ -64,26 +72,42 @@ Future<void> showCarLookup(BuildContext context, Vehicle vehicle) async {
                 detail: l10n.lookupHistovecDetail,
                 target: CarLookup.histovec,
               ),
-              choice(
-                key: const Key('lookup-argusSheet'),
-                icon: Icons.description_outlined,
-                title: l10n.lookupArgusSheet,
-                detail: listedMake == null
-                    ? l10n.lookupArgusSheetAny
-                    : l10n.lookupArgusSheetDetail(
-                        listedModel ? car : listedMake.name,
-                      ),
-                target: CarLookup.argusSheet(make: make, model: model),
-              ),
-              choice(
-                key: const Key('lookup-argusPrice'),
-                icon: Icons.euro,
-                title: l10n.lookupArgusPrice,
-                detail: listedModel
-                    ? l10n.lookupArgusPriceDetail(car)
-                    : l10n.lookupArgusPriceAny,
-                target: CarLookup.argusPrice(make: make, model: model),
-              ),
+              if (!argus)
+                Padding(
+                  key: const Key('lookup-argusTooOld'),
+                  padding: const EdgeInsets.fromLTRB(
+                    Space.screen,
+                    Space.s,
+                    Space.screen,
+                    0,
+                  ),
+                  child: Text(
+                    l10n.lookupArgusTooOld('${registered!.year}'),
+                    style: theme.textTheme.bodyMedium,
+                  ),
+                ),
+              if (argus) ...[
+                choice(
+                  key: const Key('lookup-argusSheet'),
+                  icon: Icons.description_outlined,
+                  title: l10n.lookupArgusSheet,
+                  detail: listedMake == null
+                      ? l10n.lookupArgusSheetAny
+                      : l10n.lookupArgusSheetDetail(
+                          listedModel ? car : listedMake.name,
+                        ),
+                  target: CarLookup.argusSheet(make: make, model: model),
+                ),
+                choice(
+                  key: const Key('lookup-argusPrice'),
+                  icon: Icons.euro,
+                  title: l10n.lookupArgusPrice,
+                  detail: listedModel
+                      ? l10n.lookupArgusPriceDetail(car)
+                      : l10n.lookupArgusPriceAny,
+                  target: CarLookup.argusPrice(make: make, model: model),
+                ),
+              ],
               Padding(
                 padding: const EdgeInsets.fromLTRB(
                   Space.screen,
