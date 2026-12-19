@@ -45,8 +45,9 @@ changes it, as it will be once the pull request is merged.
   All are in milestone `v0.5.0`.
 - **Next, maintainer**: the phone tests above, then the decisions; then
   present Revizo to testers with [the launch plan](LAUNCH.md).
-- **Next, agents**: nothing planned for v0.5.0 yet. Wait for the answers
-  above, or for the maintainer to pick items from [Later](#later).
+- **Next, agents**: build spec 0018 (#82): maintenance reminders asked
+  for when logging a maintenance, the roadworthiness test reminder per
+  car, and the Reminders page listing them.
 
 ## Statuses
 
@@ -119,6 +120,13 @@ Released on 2026-12-18 ([v0.2.0](https://github.com/FlorianRuen/Revizo/releases/
 | Reminders and notifications | `done`, released in v0.4.0 | [0017](specs/0017-reminders.md) ([ADR 0011](adr/0011-local-notifications.md)) | #13 | #74 |
 | Present the repository: screenshot gallery, badges | `done`, released in v0.4.0, no spec needed | – | #71 | #75 |
 | Release v0.4.0 | `done`, released 2026-12-19 | 0002 | – | #77 |
+
+## v0.5.0: reminders asked for
+
+| Item | Status | Spec | Issue | PR |
+| --- | --- | --- | --- | --- |
+| Settings: Reminders in the App card | `done` | [0017](specs/0017-reminders.md), R7 | #80 | #81 |
+| Reminders asked for, per maintenance and per car | `ready` | [0018](specs/0018-reminders-opt-in.md) | #82 | – |
 
 ## Later
 

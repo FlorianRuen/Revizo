@@ -1,6 +1,6 @@
 # 0017. Reminders: next maintenance and roadworthiness test
 
-- Status: Implemented
+- Status: Implemented; R1, R5, R6 and R8 to R10 replaced by [0018](0018-reminders-opt-in.md)
 - Roadmap: v0.4.0, "Reminders and notifications"
 - ADRs: [0002](../adr/0002-units-money-dates-mileage.md) (dates, mileage), [0003](../adr/0003-data-model.md) (data model), [0007](../adr/0007-json-backups.md) (backups), [0011](../adr/0011-local-notifications.md) (notifications)
 - Specs: [0012](0012-car-screen.md) (the car's page, distance per year), [0014](0014-roadworthiness-due-date.md) and [0016](0016-roadworthiness-tests.md) (the roadworthiness test), [0008](0008-settings.md) (Settings)
