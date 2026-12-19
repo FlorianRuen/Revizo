@@ -101,11 +101,8 @@ class SettingsScreen extends ConsumerWidget {
                   if (shop != null) await controller.setShop(shop);
                 },
               ),
-            ],
-          ),
-          // Spec 0017, R7.
-          GroupCard(
-            children: [
+              // Spec 0017, R7: a preference of the app, in its card (#80).
+              const Divider(indent: Space.l, endIndent: Space.l),
               ListTile(
                 key: const Key('reminders'),
                 leading: const Icon(Icons.notifications_outlined),

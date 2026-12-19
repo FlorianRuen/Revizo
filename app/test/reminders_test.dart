@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:revizo/src/notifications/reminder_scheduler.dart';
+import 'package:revizo/src/widgets/common.dart';
 import 'package:revizo_core/revizo_core.dart';
 import 'package:revizo_data/revizo_data.dart';
 
@@ -151,6 +152,19 @@ void main() {
     await tapIn(tester, find.byKey(const Key('reminderCar-v1')));
     await settle(tester);
     expect(notifications.scheduled, isEmpty);
+  });
+
+  testWidgets('R7: the Reminders row is in the App card (#80)', (tester) async {
+    await pumpRevizo(tester, seed: seed);
+    await tapIn(tester, find.byTooltip('Settings'));
+    final card = find.ancestor(
+      of: find.byKey(const Key('shop')),
+      matching: find.byType(GroupCard),
+    );
+    expect(
+      find.descendant(of: card, matching: find.byKey(const Key('reminders'))),
+      findsOneWidget,
+    );
   });
 
   testWidgets('R7: refused, the page says so and opens the settings', (

@@ -6,6 +6,8 @@ release notes and the app's "What's new" are built from this file
 
 ## Unreleased
 
+- Fixed: in Settings, the Reminders row is now part of the App card, under Preferred shop, instead of a separate card stuck to it
+
 ## 0.4.0 (2026-12-19)
 
 reminders before a maintenance or the roadworthiness test, and a section for your tests

@@ -78,7 +78,7 @@ page is open. People want a notification some time before: 3 months,
 
 ### Notifications
 
-- **R7.** Settings has a **Reminders** row, opening a page. Its main
+- **R7.** Settings has a **Reminders** row, the last of the App card, opening a page. Its main
   switch, **Notifications**, is off at first. Turning it on asks Android
   for the permission (Android 13 and later), with a line before it:
   "Revizo will notify you before a maintenance or a roadworthiness test is
@@ -211,6 +211,9 @@ None.
   shows it in red.
 - 2026-12-19 (agent): per-car switches and delays are settings of the
   phone, not in backups; intervals are car data, in backups.
+- 2026-12-19 (maintainer, #80): the **Reminders** row is the last row of
+  the App card, after **Preferred shop**, with a separator; not a card of
+  its own.
 
 ## Implementation notes
 
