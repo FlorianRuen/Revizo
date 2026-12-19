@@ -1255,5 +1255,61 @@
         "example": "2009"
       }
     }
+  },
+  "testsTitle": "Roadworthiness test",
+  "@testsTitle": {
+    "description": "Car page: title of the section of roadworthiness tests (spec 0016, R1)."
+  },
+  "testsEmpty": "No test logged yet.",
+  "@testsEmpty": {
+    "description": "Roadworthiness test section with no test (spec 0016, R1)."
+  },
+  "testsLog": "Log a test",
+  "@testsLog": {
+    "description": "Roadworthiness test section: button opening a new maintenance with the test (spec 0016, R2)."
+  },
+  "testResult": "Result",
+  "@testResult": {
+    "description": "Maintenance editor and page: the result of a roadworthiness test (spec 0016, R3)."
+  },
+  "testResultNone": "Not said",
+  "@testResultNone": {
+    "description": "Result of a roadworthiness test: not given (tests logged before v0.4.0)."
+  },
+  "testResultPassed": "Passed",
+  "@testResultPassed": {
+    "description": "Result of a roadworthiness test: favorable (A)."
+  },
+  "testResultFailedMajor": "Failed: major defects",
+  "@testResultFailedMajor": {
+    "description": "Result of a roadworthiness test: défavorable pour défaillances majeures (S)."
+  },
+  "testResultFailedCritical": "Failed: critical defects",
+  "@testResultFailedCritical": {
+    "description": "Result of a roadworthiness test: défavorable pour défaillances critiques (R)."
+  },
+  "roadworthinessReinspection": "Re-inspection by {date}",
+  "@roadworthinessReinspection": {
+    "description": "Car summary: last day for the re-inspection of a failed test (spec 0016, R4).",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "example": "13 Jul 2026"
+      }
+    }
+  },
+  "roadworthinessReinspectionLate": "Re-inspection overdue: due by {date}",
+  "@roadworthinessReinspectionLate": {
+    "description": "Car summary, in red: the re-inspection is late (spec 0016, R4).",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "example": "13 Jul 2026"
+      }
+    }
+  },
+  "roadworthinessCritical": "Critical defects: do not drive until repaired",
+  "@roadworthinessCritical": {
+    "description": "Car summary, in red, after a test failed with critical defects (spec 0016, R6)."
   }
 }

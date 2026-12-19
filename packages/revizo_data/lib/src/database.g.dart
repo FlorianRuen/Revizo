@@ -812,6 +812,17 @@ class $MaintenanceEntriesTable extends MaintenanceEntries
     requiredDuringInsert: false,
     defaultValue: const Constant(''),
   );
+  static const VerificationMeta _testResultMeta = const VerificationMeta(
+    'testResult',
+  );
+  @override
+  late final GeneratedColumn<String> testResult = GeneratedColumn<String>(
+    'test_result',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -823,6 +834,7 @@ class $MaintenanceEntriesTable extends MaintenanceEntries
     performer,
     garageName,
     notes,
+    testResult,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -900,6 +912,12 @@ class $MaintenanceEntriesTable extends MaintenanceEntries
         notes.isAcceptableOrUnknown(data['notes']!, _notesMeta),
       );
     }
+    if (data.containsKey('test_result')) {
+      context.handle(
+        _testResultMeta,
+        testResult.isAcceptableOrUnknown(data['test_result']!, _testResultMeta),
+      );
+    }
     return context;
   }
 
@@ -945,6 +963,10 @@ class $MaintenanceEntriesTable extends MaintenanceEntries
         DriftSqlType.string,
         data['${effectivePrefix}notes'],
       )!,
+      testResult: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}test_result'],
+      ),
     );
   }
 
@@ -964,6 +986,9 @@ class MaintenanceRow extends DataClass implements Insertable<MaintenanceRow> {
   final String performer;
   final String garageName;
   final String notes;
+
+  /// The result of a roadworthiness test, by its key; schema 2 (spec 0016).
+  final String? testResult;
   const MaintenanceRow({
     required this.id,
     required this.vehicleId,
@@ -974,6 +999,7 @@ class MaintenanceRow extends DataClass implements Insertable<MaintenanceRow> {
     required this.performer,
     required this.garageName,
     required this.notes,
+    this.testResult,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -989,6 +1015,9 @@ class MaintenanceRow extends DataClass implements Insertable<MaintenanceRow> {
     map['performer'] = Variable<String>(performer);
     map['garage_name'] = Variable<String>(garageName);
     map['notes'] = Variable<String>(notes);
+    if (!nullToAbsent || testResult != null) {
+      map['test_result'] = Variable<String>(testResult);
+    }
     return map;
   }
 
@@ -1005,6 +1034,9 @@ class MaintenanceRow extends DataClass implements Insertable<MaintenanceRow> {
       performer: Value(performer),
       garageName: Value(garageName),
       notes: Value(notes),
+      testResult: testResult == null && nullToAbsent
+          ? const Value.absent()
+          : Value(testResult),
     );
   }
 
@@ -1023,6 +1055,7 @@ class MaintenanceRow extends DataClass implements Insertable<MaintenanceRow> {
       performer: serializer.fromJson<String>(json['performer']),
       garageName: serializer.fromJson<String>(json['garageName']),
       notes: serializer.fromJson<String>(json['notes']),
+      testResult: serializer.fromJson<String?>(json['testResult']),
     );
   }
   @override
@@ -1038,6 +1071,7 @@ class MaintenanceRow extends DataClass implements Insertable<MaintenanceRow> {
       'performer': serializer.toJson<String>(performer),
       'garageName': serializer.toJson<String>(garageName),
       'notes': serializer.toJson<String>(notes),
+      'testResult': serializer.toJson<String?>(testResult),
     };
   }
 
@@ -1051,6 +1085,7 @@ class MaintenanceRow extends DataClass implements Insertable<MaintenanceRow> {
     String? performer,
     String? garageName,
     String? notes,
+    Value<String?> testResult = const Value.absent(),
   }) => MaintenanceRow(
     id: id ?? this.id,
     vehicleId: vehicleId ?? this.vehicleId,
@@ -1061,6 +1096,7 @@ class MaintenanceRow extends DataClass implements Insertable<MaintenanceRow> {
     performer: performer ?? this.performer,
     garageName: garageName ?? this.garageName,
     notes: notes ?? this.notes,
+    testResult: testResult.present ? testResult.value : this.testResult,
   );
   MaintenanceRow copyWithCompanion(MaintenanceEntriesCompanion data) {
     return MaintenanceRow(
@@ -1077,6 +1113,9 @@ class MaintenanceRow extends DataClass implements Insertable<MaintenanceRow> {
           ? data.garageName.value
           : this.garageName,
       notes: data.notes.present ? data.notes.value : this.notes,
+      testResult: data.testResult.present
+          ? data.testResult.value
+          : this.testResult,
     );
   }
 
@@ -1091,7 +1130,8 @@ class MaintenanceRow extends DataClass implements Insertable<MaintenanceRow> {
           ..write('costCents: $costCents, ')
           ..write('performer: $performer, ')
           ..write('garageName: $garageName, ')
-          ..write('notes: $notes')
+          ..write('notes: $notes, ')
+          ..write('testResult: $testResult')
           ..write(')'))
         .toString();
   }
@@ -1107,6 +1147,7 @@ class MaintenanceRow extends DataClass implements Insertable<MaintenanceRow> {
     performer,
     garageName,
     notes,
+    testResult,
   );
   @override
   bool operator ==(Object other) =>
@@ -1120,7 +1161,8 @@ class MaintenanceRow extends DataClass implements Insertable<MaintenanceRow> {
           other.costCents == this.costCents &&
           other.performer == this.performer &&
           other.garageName == this.garageName &&
-          other.notes == this.notes);
+          other.notes == this.notes &&
+          other.testResult == this.testResult);
 }
 
 class MaintenanceEntriesCompanion extends UpdateCompanion<MaintenanceRow> {
@@ -1133,6 +1175,7 @@ class MaintenanceEntriesCompanion extends UpdateCompanion<MaintenanceRow> {
   final Value<String> performer;
   final Value<String> garageName;
   final Value<String> notes;
+  final Value<String?> testResult;
   final Value<int> rowid;
   const MaintenanceEntriesCompanion({
     this.id = const Value.absent(),
@@ -1144,6 +1187,7 @@ class MaintenanceEntriesCompanion extends UpdateCompanion<MaintenanceRow> {
     this.performer = const Value.absent(),
     this.garageName = const Value.absent(),
     this.notes = const Value.absent(),
+    this.testResult = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   MaintenanceEntriesCompanion.insert({
@@ -1156,6 +1200,7 @@ class MaintenanceEntriesCompanion extends UpdateCompanion<MaintenanceRow> {
     required String performer,
     this.garageName = const Value.absent(),
     this.notes = const Value.absent(),
+    this.testResult = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id),
        vehicleId = Value(vehicleId),
@@ -1172,6 +1217,7 @@ class MaintenanceEntriesCompanion extends UpdateCompanion<MaintenanceRow> {
     Expression<String>? performer,
     Expression<String>? garageName,
     Expression<String>? notes,
+    Expression<String>? testResult,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -1184,6 +1230,7 @@ class MaintenanceEntriesCompanion extends UpdateCompanion<MaintenanceRow> {
       if (performer != null) 'performer': performer,
       if (garageName != null) 'garage_name': garageName,
       if (notes != null) 'notes': notes,
+      if (testResult != null) 'test_result': testResult,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -1198,6 +1245,7 @@ class MaintenanceEntriesCompanion extends UpdateCompanion<MaintenanceRow> {
     Value<String>? performer,
     Value<String>? garageName,
     Value<String>? notes,
+    Value<String?>? testResult,
     Value<int>? rowid,
   }) {
     return MaintenanceEntriesCompanion(
@@ -1210,6 +1258,7 @@ class MaintenanceEntriesCompanion extends UpdateCompanion<MaintenanceRow> {
       performer: performer ?? this.performer,
       garageName: garageName ?? this.garageName,
       notes: notes ?? this.notes,
+      testResult: testResult ?? this.testResult,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -1244,6 +1293,9 @@ class MaintenanceEntriesCompanion extends UpdateCompanion<MaintenanceRow> {
     if (notes.present) {
       map['notes'] = Variable<String>(notes.value);
     }
+    if (testResult.present) {
+      map['test_result'] = Variable<String>(testResult.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -1262,6 +1314,7 @@ class MaintenanceEntriesCompanion extends UpdateCompanion<MaintenanceRow> {
           ..write('performer: $performer, ')
           ..write('garageName: $garageName, ')
           ..write('notes: $notes, ')
+          ..write('testResult: $testResult, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -2599,6 +2652,7 @@ typedef $$MaintenanceEntriesTableCreateCompanionBuilder =
       required String performer,
       Value<String> garageName,
       Value<String> notes,
+      Value<String?> testResult,
       Value<int> rowid,
     });
 typedef $$MaintenanceEntriesTableUpdateCompanionBuilder =
@@ -2612,6 +2666,7 @@ typedef $$MaintenanceEntriesTableUpdateCompanionBuilder =
       Value<String> performer,
       Value<String> garageName,
       Value<String> notes,
+      Value<String?> testResult,
       Value<int> rowid,
     });
 
@@ -2733,6 +2788,11 @@ class $$MaintenanceEntriesTableFilterComposer
 
   ColumnFilters<String> get notes => $composableBuilder(
     column: $table.notes,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get testResult => $composableBuilder(
+    column: $table.testResult,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -2860,6 +2920,11 @@ class $$MaintenanceEntriesTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get testResult => $composableBuilder(
+    column: $table.testResult,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   $$VehiclesTableOrderingComposer get vehicleId {
     final $$VehiclesTableOrderingComposer composer = $composerBuilder(
       composer: this,
@@ -2920,6 +2985,11 @@ class $$MaintenanceEntriesTableAnnotationComposer
 
   GeneratedColumn<String> get notes =>
       $composableBuilder(column: $table.notes, builder: (column) => column);
+
+  GeneratedColumn<String> get testResult => $composableBuilder(
+    column: $table.testResult,
+    builder: (column) => column,
+  );
 
   $$VehiclesTableAnnotationComposer get vehicleId {
     final $$VehiclesTableAnnotationComposer composer = $composerBuilder(
@@ -3042,6 +3112,7 @@ class $$MaintenanceEntriesTableTableManager
                 Value<String> performer = const Value.absent(),
                 Value<String> garageName = const Value.absent(),
                 Value<String> notes = const Value.absent(),
+                Value<String?> testResult = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => MaintenanceEntriesCompanion(
                 id: id,
@@ -3053,6 +3124,7 @@ class $$MaintenanceEntriesTableTableManager
                 performer: performer,
                 garageName: garageName,
                 notes: notes,
+                testResult: testResult,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -3066,6 +3138,7 @@ class $$MaintenanceEntriesTableTableManager
                 required String performer,
                 Value<String> garageName = const Value.absent(),
                 Value<String> notes = const Value.absent(),
+                Value<String?> testResult = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => MaintenanceEntriesCompanion.insert(
                 id: id,
@@ -3077,6 +3150,7 @@ class $$MaintenanceEntriesTableTableManager
                 performer: performer,
                 garageName: garageName,
                 notes: notes,
+                testResult: testResult,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0

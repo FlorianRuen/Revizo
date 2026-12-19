@@ -272,5 +272,16 @@
   "noEngineMatches": "Aucune motorisation ne correspond",
   "versionOther": "Autre",
   "missingEngine": "Motorisation manquante ?",
-  "lookupArgusTooOld": "L'argus ne couvre que les voitures de 15 ans au plus : la vôtre a été immatriculée en {year}."
+  "lookupArgusTooOld": "L'argus ne couvre que les voitures de 15 ans au plus : la vôtre a été immatriculée en {year}.",
+  "testsTitle": "Contrôle technique",
+  "testsEmpty": "Aucun contrôle enregistré.",
+  "testsLog": "Enregistrer un contrôle",
+  "testResult": "Résultat",
+  "testResultNone": "Non précisé",
+  "testResultPassed": "Favorable",
+  "testResultFailedMajor": "Défavorable : défaillances majeures",
+  "testResultFailedCritical": "Défavorable : défaillances critiques",
+  "roadworthinessReinspection": "Contre-visite avant le {date}",
+  "roadworthinessReinspectionLate": "Contre-visite en retard : avant le {date}",
+  "roadworthinessCritical": "Défaillances critiques : ne roulez pas avant réparation"
 }

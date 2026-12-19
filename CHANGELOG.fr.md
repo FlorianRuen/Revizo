@@ -7,6 +7,7 @@ construites depuis ce fichier
 
 ## Pas encore publié
 
+- Une section Contrôle technique sur la page d'une voiture liste vos contrôles et en enregistre un d'une touche, avec son résultat ; après un contrôle défavorable, la voiture donne la date de la contre-visite, et une alerte pour les défaillances critiques
 - Voir en ligne ne propose plus L'argus pour une voiture de plus de 15 ans, que L'argus ne couvre pas, et dit pourquoi
 
 ## 0.3.1 (2026-12-18)

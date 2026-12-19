@@ -78,6 +78,29 @@ enum Performer {
   );
 }
 
+/// The result of a roadworthiness test (spec 0016): the three results of
+/// the French law.
+enum RoadworthinessResult {
+  passed('passed'),
+  failedMajor('failedMajor'),
+  failedCritical('failedCritical');
+
+  const RoadworthinessResult(this.key);
+
+  /// Stable name, stored in the database and in backups.
+  final String key;
+
+  bool get failed => this != passed;
+
+  /// `null` for an empty or unknown key.
+  static RoadworthinessResult? fromKey(String? key) {
+    for (final result in values) {
+      if (result.key == key) return result;
+    }
+    return null;
+  }
+}
+
 /// A maintenance done on a car (spec 0006).
 final class MaintenanceEntry {
   const MaintenanceEntry({
@@ -91,6 +114,7 @@ final class MaintenanceEntry {
     this.performer = Performer.garage,
     this.garageName = '',
     this.notes = '',
+    this.testResult,
   });
 
   final String id;
@@ -112,6 +136,14 @@ final class MaintenanceEntry {
   /// The garage's name, when [performer] is a garage. May be empty.
   final String garageName;
   final String notes;
+
+  /// The result of the roadworthiness test, when the entry is one and it
+  /// was said (spec 0016). `null` counts as passed (R7).
+  final RoadworthinessResult? testResult;
+
+  /// Whether the entry is a roadworthiness test (spec 0014).
+  bool get isRoadworthinessTest =>
+      operations.contains(CatalogueItem.roadworthinessTest);
 
   /// Whether the entry says what was done: an operation or a text.
   bool get hasContent => operations.isNotEmpty || description.trim().isNotEmpty;

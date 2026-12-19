@@ -14,10 +14,18 @@ import 'garage_name_field.dart';
 /// Adds a maintenance to a car, or edits one (spec 0006). Give
 /// [vehicleId] to add, [entryId] to edit.
 class EntryEditor extends ConsumerStatefulWidget {
-  const EntryEditor({super.key, this.vehicleId, this.entryId});
+  const EntryEditor({
+    super.key,
+    this.vehicleId,
+    this.entryId,
+    this.test = false,
+  });
 
   final String? vehicleId;
   final String? entryId;
+
+  /// A new roadworthiness test, passed (spec 0016, R2).
+  final bool test;
 
   @override
   ConsumerState<EntryEditor> createState() => _EntryEditorState();
@@ -33,6 +41,7 @@ class _EntryEditorState extends ConsumerState<EntryEditor> {
   final _operations = <CatalogueItem>[];
   late CalendarDate _date;
   Performer _performer = Performer.garage;
+  RoadworthinessResult? _testResult;
   Vehicle? _vehicle;
   MaintenanceEntry? _editing;
   bool _loaded = false;
@@ -62,8 +71,13 @@ class _EntryEditorState extends ConsumerState<EntryEditor> {
       _performer = entry.performer;
       _garage.text = entry.garageName;
       _notes.text = entry.notes;
+      _testResult = entry.testResult;
     } else if (_vehicle != null) {
       _mileage.text = formatMileageInput(context, _vehicle!.mileage);
+    }
+    if (entry == null && widget.test) {
+      _operations.add(CatalogueItem.roadworthinessTest);
+      _testResult = RoadworthinessResult.passed;
     }
     _mileage.addListener(() => setState(() {}));
   }
@@ -115,6 +129,9 @@ class _EntryEditorState extends ConsumerState<EntryEditor> {
       performer: _performer,
       garageName: _performer == Performer.garage ? _garage.text.trim() : '',
       notes: _notes.text.trim(),
+      testResult: _operations.contains(CatalogueItem.roadworthinessTest)
+          ? _testResult
+          : null,
     );
     setState(() => _saving = true);
     await ref.read(repositoryProvider).saveEntry(entry);
@@ -217,11 +234,41 @@ class _EntryEditorState extends ConsumerState<EntryEditor> {
                           } else {
                             _operations.remove(item);
                           }
+                          // Spec 0016, R3: a new test is passed by default.
+                          if (item == CatalogueItem.roadworthinessTest) {
+                            _testResult = selected && _editing == null
+                                ? RoadworthinessResult.passed
+                                : selected
+                                ? _testResult
+                                : null;
+                          }
                           _showEmptyError = false;
                         }),
                       ),
                   ],
                 ),
+                if (_operations.contains(CatalogueItem.roadworthinessTest)) ...[
+                  const SizedBox(height: Space.l),
+                  // Spec 0016, R3.
+                  DropdownButtonFormField<RoadworthinessResult?>(
+                    key: const Key('testResult'),
+                    initialValue: _testResult,
+                    isExpanded: true,
+                    decoration: InputDecoration(labelText: l10n.testResult),
+                    items: [
+                      DropdownMenuItem(
+                        value: null,
+                        child: Text(l10n.testResultNone),
+                      ),
+                      for (final result in RoadworthinessResult.values)
+                        DropdownMenuItem(
+                          value: result,
+                          child: Text(result.label(l10n)),
+                        ),
+                    ],
+                    onChanged: (result) => setState(() => _testResult = result),
+                  ),
+                ],
                 const SizedBox(height: Space.l),
                 TextFormField(
                   key: const Key('entryDescription'),

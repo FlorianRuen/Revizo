@@ -108,6 +108,8 @@ class _VehicleScreenState extends ConsumerState<VehicleScreen> {
         children: [
           _Summary(vehicle: vehicle, entries: entries, due: due),
           _Actions(vehicle: vehicle),
+          SectionLabel(l10n.testsTitle),
+          _Tests(vehicle: vehicle, entries: entries),
           SectionLabel(l10n.mileageChartTitle),
           _ChartCard(
             points: points,
@@ -212,6 +214,54 @@ class _Summary extends StatelessWidget {
   }
 }
 
+/// The roadworthiness tests logged, newest first, and a button to log one
+/// (spec 0016, R1, R2).
+class _Tests extends StatelessWidget {
+  const _Tests({required this.vehicle, required this.entries});
+
+  final Vehicle vehicle;
+  final List<MaintenanceEntry> entries;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final tests = [
+      for (final entry in entries)
+        if (entry.isRoadworthinessTest) entry,
+    ]..sort((a, b) => b.date.compareTo(a.date));
+    return GroupCard(
+      children: [
+        if (tests.isEmpty)
+          ListTile(
+            key: const Key('testsEmpty'),
+            leading: const Icon(Icons.fact_check_outlined),
+            title: Text(l10n.testsEmpty),
+          ),
+        for (final test in tests)
+          ListTile(
+            key: Key('test-${test.id}'),
+            leading: const Icon(Icons.fact_check_outlined),
+            title: Text(formatDate(context, test.date)),
+            subtitle: Text(
+              [
+                formatMileage(context, test.mileage),
+                if (test.testResult != null) test.testResult!.label(l10n),
+              ].join(' · '),
+            ),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => context.push(Routes.entry(test.id)),
+          ),
+        ListTile(
+          key: const Key('testsLog'),
+          leading: const Icon(Icons.add),
+          title: Text(l10n.testsLog),
+          onTap: () => context.push(Routes.newTest(vehicle.id)),
+        ),
+      ],
+    );
+  }
+}
+
 /// When the next roadworthiness test is due (spec 0014).
 class _Roadworthiness extends StatelessWidget {
   const _Roadworthiness(this.due);
@@ -224,14 +274,26 @@ class _Roadworthiness extends StatelessWidget {
     final theme = Theme.of(context);
     final String text;
     var color = theme.colorScheme.onSurfaceVariant;
+    var critical = false;
     switch (due) {
       case RoadworthinessNotShown() || RoadworthinessUnknown():
         return const SizedBox.shrink();
       case RoadworthinessNeedsLastTest():
         text = l10n.roadworthinessLogLast;
-      case RoadworthinessDate(:final date, :final first, :final state):
+      case RoadworthinessDate(
+        :final date,
+        :final first,
+        :final state,
+        :final reinspection,
+        critical: final isCritical,
+      ):
         final day = formatDate(context, date);
+        critical = isCritical;
         text = switch (state) {
+          // Spec 0016, R4.
+          RoadworthinessState.late when reinspection =>
+            l10n.roadworthinessReinspectionLate(day),
+          _ when reinspection => l10n.roadworthinessReinspection(day),
           RoadworthinessState.late => l10n.roadworthinessLate(day),
           _ when first => l10n.roadworthinessFirst(day),
           _ => l10n.roadworthinessNext(day),
@@ -242,12 +304,12 @@ class _Roadworthiness extends StatelessWidget {
           RoadworthinessState.late => theme.colorScheme.error,
         };
     }
-    return Padding(
-      key: const Key('roadworthiness'),
+    Widget line(Key key, IconData icon, String text, Color color) => Padding(
+      key: key,
       padding: const EdgeInsets.only(top: Space.s),
       child: Row(
         children: [
-          Icon(Icons.fact_check_outlined, color: color),
+          Icon(icon, color: color),
           const SizedBox(width: Space.s),
           Expanded(
             child: Text(
@@ -257,6 +319,26 @@ class _Roadworthiness extends StatelessWidget {
           ),
         ],
       ),
+    );
+    final dueLine = line(
+      const Key('roadworthiness'),
+      Icons.fact_check_outlined,
+      text,
+      color,
+    );
+    if (!critical) return dueLine;
+    // Spec 0016, R6.
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        dueLine,
+        line(
+          const Key('roadworthinessCritical'),
+          Icons.warning_amber_rounded,
+          l10n.roadworthinessCritical,
+          theme.colorScheme.error,
+        ),
+      ],
     );
   }
 }

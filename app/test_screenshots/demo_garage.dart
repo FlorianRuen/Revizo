@@ -79,6 +79,7 @@ Future<void> createDemoGarage(GarageRepository repository) async {
       operations: const [CatalogueItem.roadworthinessTest],
       cost: _eur(78),
       garageName: 'Contrôle Auto Sud',
+      testResult: RoadworthinessResult.passed,
     ),
     MaintenanceEntry(
       id: 'demo-brakes-2025',

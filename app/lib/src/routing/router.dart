@@ -30,6 +30,10 @@ abstract final class Routes {
   static String editVehicle(String id) => '/vehicle/$id/edit';
   static String vehicleParts(String id) => '/vehicle/$id/parts';
   static String newEntry(String vehicleId) => '/vehicle/$vehicleId/entry/new';
+
+  /// A new roadworthiness test, passed (spec 0016, R2).
+  static String newTest(String vehicleId) =>
+      '/vehicle/$vehicleId/entry/new?test=1';
   static String newPart(String vehicleId, {String? entryId}) =>
       '/vehicle/$vehicleId/part/new${entryId == null ? '' : '?entry=$entryId'}';
   static String entry(String id) => '/entry/$id';
@@ -107,8 +111,10 @@ GoRouter buildRouter(WidgetRef ref) {
               ),
               GoRoute(
                 path: 'entry/new',
-                builder: (context, state) =>
-                    EntryEditor(vehicleId: state.pathParameters['id']!),
+                builder: (context, state) => EntryEditor(
+                  vehicleId: state.pathParameters['id']!,
+                  test: state.uri.queryParameters['test'] == '1',
+                ),
               ),
               GoRoute(
                 path: 'part/new',

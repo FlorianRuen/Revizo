@@ -1,5 +1,4 @@
 import 'calendar_date.dart';
-import 'catalogue.dart';
 import 'entities.dart';
 import 'plate.dart';
 
@@ -23,13 +22,28 @@ sealed class RoadworthinessDue {
     if (registered != null && registered.year < 1960) {
       return const RoadworthinessNotShown();
     }
-    final last = lastTest(entries);
-    if (last != null) {
-      // R2: valid 2 years, until the day before.
+    final tests = _lastTestAndReinspections(entries);
+    if (tests != null) {
+      final (counted, reinspections) = tests;
+      // Spec 0016, R4, R7: a test with no result counts as passed.
+      bool passed(MaintenanceEntry test) => !(test.testResult?.failed ?? false);
+      if (passed(counted) || reinspections.any(passed)) {
+        // R2: valid 2 years from the counted test, until the day before.
+        return RoadworthinessDate(
+          counted.date.addMonths(24).addDays(-1),
+          today,
+          first: false,
+        );
+      }
+      // Spec 0016, R4, R5: the re-inspection, within 2 months of the test.
+      final latest = reinspections.isEmpty ? counted : reinspections.last;
       return RoadworthinessDate(
-        last.addMonths(24).addDays(-1),
+        _reinspectionDeadline(counted.date),
         today,
         first: false,
+        reinspection: true,
+        // R6: until a re-inspection passes, as long as the latest says so.
+        critical: latest.testResult == RoadworthinessResult.failedCritical,
       );
     }
     if (registered == null) return const RoadworthinessUnknown();
@@ -42,21 +56,33 @@ sealed class RoadworthinessDue {
   /// The date of the last test that counts (R2, R3): a test within the
   /// 2 months after a counted one is its re-inspection (contre-visite)
   /// and does not move the date. `null` when none is logged.
-  static CalendarDate? lastTest(Iterable<MaintenanceEntry> entries) {
-    final dates = [
+  static CalendarDate? lastTest(Iterable<MaintenanceEntry> entries) =>
+      _lastTestAndReinspections(entries)?.$1.date;
+
+  /// The last counted test, and the tests of its 2 months, oldest first.
+  static (MaintenanceEntry, List<MaintenanceEntry>)? _lastTestAndReinspections(
+    Iterable<MaintenanceEntry> entries,
+  ) {
+    final tests = [
       for (final entry in entries)
-        if (entry.operations.contains(CatalogueItem.roadworthinessTest))
-          entry.date,
-    ]..sort();
-    CalendarDate? counted;
-    for (final date in dates) {
-      if (counted != null && date <= counted.addMonths(2).addDays(-1)) {
+        if (entry.isRoadworthinessTest) entry,
+    ]..sort((a, b) => a.date.compareTo(b.date));
+    MaintenanceEntry? counted;
+    var reinspections = <MaintenanceEntry>[];
+    for (final test in tests) {
+      if (counted != null && test.date <= _reinspectionDeadline(counted.date)) {
+        reinspections.add(test);
         continue;
       }
-      counted = date;
+      counted = test;
+      reinspections = [];
     }
-    return counted;
+    return counted == null ? null : (counted, reinspections);
   }
+
+  /// The last day of the 2 months after a test (R3; spec 0016, R4).
+  static CalendarDate _reinspectionDeadline(CalendarDate test) =>
+      test.addMonths(2).addDays(-1);
 }
 
 /// Not shown: a plate that is not French, or a car from before 1960.
@@ -88,17 +114,28 @@ enum RoadworthinessState {
 
 /// The last day to have the test done.
 final class RoadworthinessDate extends RoadworthinessDue {
-  RoadworthinessDate(this.date, CalendarDate today, {required this.first})
-    : state = today > date
-          ? RoadworthinessState.late
-          : today >= date.addMonths(-2)
-          ? RoadworthinessState.soon
-          : RoadworthinessState.ok;
+  RoadworthinessDate(
+    this.date,
+    CalendarDate today, {
+    required this.first,
+    this.reinspection = false,
+    this.critical = false,
+  }) : state = today > date
+           ? RoadworthinessState.late
+           : today >= date.addMonths(-2)
+           ? RoadworthinessState.soon
+           : RoadworthinessState.ok;
 
   final CalendarDate date;
 
   /// The first test of the car, counted from its first registration.
   final bool first;
+
+  /// The re-inspection of a failed test (spec 0016, R4).
+  final bool reinspection;
+
+  /// The failed test found critical defects: not to be driven (R6).
+  final bool critical;
 
   final RoadworthinessState state;
 }
