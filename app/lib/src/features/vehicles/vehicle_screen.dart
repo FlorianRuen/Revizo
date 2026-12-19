@@ -66,10 +66,16 @@ class _VehicleScreenState extends ConsumerState<VehicleScreen> {
     }
     if (vehicle == null) return GoneScreen(l10n.vehicleNotFound);
     final entries = garage.timelineOf(vehicle.id);
+    final tests = garage.testsOf(vehicle.id);
     final parts = garage.partsOf(vehicle.id);
     final today = ref.watch(clockProvider)();
-    final points = History.mileagePoints(entries, since: _period.since(today));
-    final due = RoadworthinessDue.of(vehicle, entries, today);
+    // Spec 0019, R4: the tests are mileage readings too.
+    final points = History.mileagePoints(
+      entries,
+      tests: tests,
+      since: _period.since(today),
+    );
+    final due = RoadworthinessDue.of(vehicle, tests, today);
     return Scaffold(
       appBar: AppBar(
         title: Text(vehicle.displayName),
@@ -107,12 +113,17 @@ class _VehicleScreenState extends ConsumerState<VehicleScreen> {
           const EdgeInsets.only(bottom: Space.xxl),
         ),
         children: [
-          _Summary(vehicle: vehicle, entries: entries, due: due),
+          _Summary(vehicle: vehicle, entries: entries, tests: tests, due: due),
           _Actions(vehicle: vehicle),
           SectionLabel(l10n.testsTitle),
-          _Tests(vehicle: vehicle, entries: entries),
+          _Tests(vehicle: vehicle, tests: tests, today: today),
           SectionLabel(l10n.nextMaintenance),
-          NextMaintenance(vehicle: vehicle, entries: entries, today: today),
+          NextMaintenance(
+            vehicle: vehicle,
+            entries: entries,
+            tests: tests,
+            today: today,
+          ),
           SectionLabel(l10n.mileageChartTitle),
           _ChartCard(
             points: points,
@@ -146,18 +157,20 @@ class _Summary extends StatelessWidget {
   const _Summary({
     required this.vehicle,
     required this.entries,
+    required this.tests,
     required this.due,
   });
 
   final Vehicle vehicle;
   final List<MaintenanceEntry> entries;
+  final List<RoadworthinessTest> tests;
   final RoadworthinessDue due;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
-    final perYear = History.kmPerYear(entries);
+    final perYear = History.kmPerYear(entries, tests: tests);
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: Space.screen),
       child: Card(
@@ -217,51 +230,157 @@ class _Summary extends StatelessWidget {
   }
 }
 
-/// The roadworthiness tests logged, newest first, and a button to log one
-/// (spec 0016, R1, R2).
+/// The roadworthiness tests, newest first, each with its re-inspections
+/// and status, and a button to log one (spec 0019, R2).
 class _Tests extends StatelessWidget {
-  const _Tests({required this.vehicle, required this.entries});
+  const _Tests({
+    required this.vehicle,
+    required this.tests,
+    required this.today,
+  });
 
   final Vehicle vehicle;
-  final List<MaintenanceEntry> entries;
+  final List<RoadworthinessTest> tests;
+  final CalendarDate today;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final tests = [
-      for (final entry in entries)
-        if (entry.isRoadworthinessTest) entry,
-    ]..sort((a, b) => b.date.compareTo(a.date));
-    return GroupCard(
-      children: [
-        if (tests.isEmpty)
-          ListTile(
-            key: const Key('testsEmpty'),
-            leading: const Icon(Icons.fact_check_outlined),
-            title: Text(l10n.testsEmpty),
-          ),
-        for (final test in tests)
-          ListTile(
-            key: Key('test-${test.id}'),
-            leading: const Icon(Icons.fact_check_outlined),
-            title: Text(formatDate(context, test.date)),
-            subtitle: Text(
-              [
-                formatMileage(context, test.mileage),
-                if (test.testResult != null) test.testResult!.label(l10n),
-              ].join(' · '),
-            ),
-            trailing: const Icon(Icons.chevron_right),
-            onTap: () => context.push(Routes.entry(test.id)),
-          ),
-        ListTile(
-          key: const Key('testsLog'),
-          leading: const Icon(Icons.add),
-          title: Text(l10n.testsLog),
-          onTap: () => context.push(Routes.newTest(vehicle.id)),
-        ),
-      ],
+    final theme = Theme.of(context);
+    final counted =
+        [
+          for (final test in tests)
+            if (!test.isReinspection) test,
+        ]..sort((a, b) {
+          final byDate = b.date.compareTo(a.date);
+          return byDate != 0 ? byDate : b.id.compareTo(a.id);
+        });
+    Widget visit(RoadworthinessTest test, {bool indented = false}) => ListTile(
+      key: Key('test-${test.id}'),
+      contentPadding: EdgeInsetsDirectional.only(
+        start: indented ? Space.xxl : Space.l,
+        end: Space.l,
+      ),
+      leading: Icon(
+        indented ? Icons.subdirectory_arrow_right : Icons.fact_check_outlined,
+      ),
+      title: Text(
+        [
+          if (indented) l10n.reinspectionNew,
+          formatDate(context, test.date),
+          formatMileage(context, test.mileage),
+        ].join(' · '),
+      ),
+      subtitle: Text(
+        [
+          test.result.label(l10n),
+          if (test.centre.isNotEmpty) test.centre,
+        ].join(' · '),
+        style: test.result.failed
+            ? TextStyle(color: theme.colorScheme.error)
+            : null,
+      ),
+      trailing: const Icon(Icons.chevron_right),
+      onTap: () => context.push(Routes.test(test.id)),
     );
+    Widget status(Key key, IconData icon, String text, Color color) => Padding(
+      key: key,
+      padding: const EdgeInsetsDirectional.only(
+        start: Space.xxl,
+        end: Space.l,
+        bottom: Space.s,
+      ),
+      child: Row(
+        children: [
+          Icon(icon, size: 20, color: color),
+          const SizedBox(width: Space.s),
+          Expanded(
+            child: Text(
+              text,
+              style: theme.textTheme.bodyMedium?.copyWith(color: color),
+            ),
+          ),
+        ],
+      ),
+    );
+    final children = <Widget>[
+      if (counted.isEmpty)
+        ListTile(
+          key: const Key('testsEmpty'),
+          leading: const Icon(Icons.fact_check_outlined),
+          title: Text(l10n.testsEmpty),
+        ),
+    ];
+    for (final test in counted) {
+      children.add(visit(test));
+      if (!test.result.failed) continue;
+      final reinspections = RoadworthinessDue.reinspectionsOf(test, tests);
+      for (final reinspection in reinspections) {
+        children.add(visit(reinspection, indented: true));
+      }
+      final passed = [
+        for (final reinspection in reinspections)
+          if (!reinspection.result.failed) reinspection,
+      ];
+      if (passed.isNotEmpty) {
+        children.add(
+          status(
+            Key('reinspectionPassed-${test.id}'),
+            Icons.check_circle_outline,
+            l10n.reinspectionPassedOn(formatDate(context, passed.first.date)),
+            theme.colorScheme.onSurfaceVariant,
+          ),
+        );
+        continue;
+      }
+      // Only the last test's re-inspection is still due.
+      if (test.id != counted.first.id) continue;
+      final deadline = RoadworthinessDue.reinspectionDeadline(test.date);
+      final day = formatDate(context, deadline);
+      final late = today > deadline;
+      children.add(
+        status(
+          Key('reinspectionDue-${test.id}'),
+          Icons.event_outlined,
+          late
+              ? l10n.roadworthinessReinspectionLate(day)
+              : l10n.roadworthinessReinspection(day),
+          late ? theme.colorScheme.error : theme.colorScheme.tertiary,
+        ),
+      );
+      final latest = reinspections.isEmpty ? test : reinspections.last;
+      if (latest.result == RoadworthinessResult.failedCritical) {
+        children.add(
+          status(
+            Key('reinspectionCritical-${test.id}'),
+            Icons.warning_amber_rounded,
+            l10n.roadworthinessCritical,
+            theme.colorScheme.error,
+          ),
+        );
+      }
+      children.add(
+        ListTile(
+          key: Key('reinspectionLog-${test.id}'),
+          contentPadding: const EdgeInsetsDirectional.only(
+            start: Space.xxl,
+            end: Space.l,
+          ),
+          leading: const Icon(Icons.add),
+          title: Text(l10n.reinspectionLog),
+          onTap: () => context.push(Routes.newTest(vehicle.id, of: test.id)),
+        ),
+      );
+    }
+    children.add(
+      ListTile(
+        key: const Key('testsLog'),
+        leading: const Icon(Icons.add),
+        title: Text(l10n.testsLog),
+        onTap: () => context.push(Routes.newTest(vehicle.id)),
+      ),
+    );
+    return GroupCard(children: children);
   }
 }
 

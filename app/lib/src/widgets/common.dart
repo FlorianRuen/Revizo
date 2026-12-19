@@ -117,7 +117,7 @@ Future<bool> confirmDelete(
     context: context,
     builder: (context) => AlertDialog(
       title: Text(title),
-      content: Text(body),
+      content: body.isEmpty ? null : Text(body),
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context, false),

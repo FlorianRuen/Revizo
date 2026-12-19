@@ -1272,10 +1272,6 @@
   "@testResult": {
     "description": "Maintenance editor and page: the result of a roadworthiness test (spec 0016, R3)."
   },
-  "testResultNone": "Not said",
-  "@testResultNone": {
-    "description": "Result of a roadworthiness test: not given (tests logged before v0.4.0)."
-  },
   "testResultPassed": "Passed",
   "@testResultPassed": {
     "description": "Result of a roadworthiness test: favorable (A)."
@@ -1484,5 +1480,55 @@
   "remindersNone": "No reminder yet. Turn one on when you log a maintenance or in a car's editor.",
   "@remindersNone": {
     "description": "Reminders page when no reminder is set"
+  },
+  "testNew": "New roadworthiness test",
+  "@testNew": {
+    "description": "Title of the editor of a new roadworthiness test (spec 0019)"
+  },
+  "testEdit": "Roadworthiness test",
+  "@testEdit": {
+    "description": "Title of the editor of a roadworthiness test already logged (spec 0019)"
+  },
+  "reinspectionNew": "Re-inspection",
+  "@reinspectionNew": {
+    "description": "Title of the editor of a re-inspection (contre-visite) of a failed test (spec 0019)"
+  },
+  "testCentre": "Test centre",
+  "@testCentre": {
+    "description": "Optional field: the name of the roadworthiness test centre (spec 0019)"
+  },
+  "testLocation": "Location",
+  "@testLocation": {
+    "description": "Optional field: where the test centre is (spec 0019)"
+  },
+  "testLocationHint": "Town or address",
+  "@testLocationHint": {
+    "description": "Hint of the location field of a roadworthiness test (spec 0019)"
+  },
+  "reinspectionLog": "Log the re-inspection",
+  "@reinspectionLog": {
+    "description": "Button under a failed roadworthiness test to log its re-inspection (spec 0019)"
+  },
+  "reinspectionPassedOn": "Re-inspection passed on {date}",
+  "@reinspectionPassedOn": {
+    "description": "Status of a failed test whose re-inspection passed (spec 0019)",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "example": "4 Jul 2026"
+      }
+    }
+  },
+  "testDeleteConfirm": "Delete this test and its re-inspections?",
+  "@testDeleteConfirm": {
+    "description": "Confirmation before deleting a roadworthiness test (spec 0019)"
+  },
+  "reinspectionDeleteConfirm": "Delete this re-inspection?",
+  "@reinspectionDeleteConfirm": {
+    "description": "Confirmation before deleting a re-inspection (spec 0019)"
+  },
+  "testNotFound": "This test no longer exists.",
+  "@testNotFound": {
+    "description": "Shown when a roadworthiness test was deleted while open (spec 0019)"
   }
 }

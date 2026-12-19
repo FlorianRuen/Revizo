@@ -128,6 +128,7 @@ class ReminderScheduler {
     final planned = ReminderPlanner.plan(
       vehicles: garage.vehicles,
       entries: garage.entries,
+      tests: garage.tests,
       testDelays: settings.delays,
       today: today,
     );

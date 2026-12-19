@@ -34,13 +34,12 @@ void main() {
         reminder: const ServiceInterval(km: 15000, months: 12),
       ),
     );
-    await repository.saveEntry(
-      MaintenanceEntry(
+    await repository.saveTest(
+      RoadworthinessTest(
         id: 'ct',
         vehicleId: 'v1',
         date: CalendarDate(2025, 5, 14),
         mileage: 76000,
-        operations: const [CatalogueItem.roadworthinessTest],
       ),
     );
   }
@@ -208,10 +207,12 @@ void main() {
     await tester.ensureVisible(find.byKey(const Key('remindTest')));
     await settle(tester);
     await tapIn(tester, find.byKey(const Key('remindTest')));
-    await save(tester);
+    await tester.ensureVisible(find.byKey(const Key('saveTest')));
+    await tapIn(tester, find.byKey(const Key('saveTest')));
     final garage = await tester.runAsync(app.repository.loadGarage);
     expect(garage!.vehicle('v1')!.remindRoadworthiness, isTrue);
-    expect(garage.entries.single.reminder, isNull);
+    expect(garage.tests, hasLength(1));
+    expect(garage.entries, isEmpty);
   });
 
   testWidgets('0018 R7 to R10: on, the reminders are scheduled at 9:00', (

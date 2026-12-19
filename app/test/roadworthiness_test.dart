@@ -18,13 +18,8 @@ void main() {
     firstRegistration: registered,
   );
 
-  MaintenanceEntry inspection(CalendarDate date) => MaintenanceEntry(
-    id: 'e1',
-    vehicleId: 'v1',
-    date: date,
-    mileage: 78000,
-    operations: const [CatalogueItem.roadworthinessTest],
-  );
+  RoadworthinessTest inspection(CalendarDate date) =>
+      RoadworthinessTest(id: 'e1', vehicleId: 'v1', date: date, mileage: 78000);
 
   Future<void> openCar(
     WidgetTester tester, {
@@ -36,7 +31,7 @@ void main() {
       tester,
       seed: (r) async {
         await r.saveVehicle(car(plate: plate, registered: registered));
-        if (tested != null) await r.saveEntry(inspection(tested));
+        if (tested != null) await r.saveTest(inspection(tested));
       },
     );
     await tapIn(tester, find.text('Clio'));

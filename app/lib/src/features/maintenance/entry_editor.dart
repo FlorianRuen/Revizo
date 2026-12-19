@@ -15,18 +15,10 @@ import 'garage_name_field.dart';
 /// Adds a maintenance to a car, or edits one (spec 0006). Give
 /// [vehicleId] to add, [entryId] to edit.
 class EntryEditor extends ConsumerStatefulWidget {
-  const EntryEditor({
-    super.key,
-    this.vehicleId,
-    this.entryId,
-    this.test = false,
-  });
+  const EntryEditor({super.key, this.vehicleId, this.entryId});
 
   final String? vehicleId;
   final String? entryId;
-
-  /// A new roadworthiness test, passed (spec 0016, R2).
-  final bool test;
 
   @override
   ConsumerState<EntryEditor> createState() => _EntryEditorState();
@@ -49,12 +41,8 @@ class _EntryEditorState extends ConsumerState<EntryEditor> {
   /// Touched by the person: the operations no longer change it (R3).
   bool _remindTouched = false;
   bool _showReminderError = false;
-
-  /// Spec 0018, R6: the car's roadworthiness test reminder.
-  bool _remindTest = false;
   late CalendarDate _date;
   Performer _performer = Performer.garage;
-  RoadworthinessResult? _testResult;
   Vehicle? _vehicle;
   MaintenanceEntry? _editing;
   bool _loaded = false;
@@ -84,18 +72,12 @@ class _EntryEditorState extends ConsumerState<EntryEditor> {
       _performer = entry.performer;
       _garage.text = entry.garageName;
       _notes.text = entry.notes;
-      _testResult = entry.testResult;
       _remind = entry.reminder != null;
       _remindTouched = true;
       ReminderFields.fill(context, _remindMonths, _remindKm, entry.reminder);
     } else if (_vehicle != null) {
       _mileage.text = formatMileageInput(context, _vehicle!.mileage);
     }
-    if (entry == null && widget.test) {
-      _operations.add(CatalogueItem.roadworthinessTest);
-      _testResult = RoadworthinessResult.passed;
-    }
-    _remindTest = _vehicle?.remindRoadworthiness ?? false;
     _mileage.addListener(() => setState(() {}));
   }
 
@@ -163,11 +145,10 @@ class _EntryEditorState extends ConsumerState<EntryEditor> {
 
   Future<void> _save() async {
     final empty = _operations.isEmpty && _description.text.trim().isEmpty;
-    final isTest = _operations.contains(CatalogueItem.roadworthinessTest);
-    final reminder = _remind && !isTest
+    final reminder = _remind
         ? ReminderFields.read(_remindMonths, _remindKm)
         : null;
-    final reminderMissing = _remind && !isTest && reminder == null;
+    final reminderMissing = _remind && reminder == null;
     setState(() {
       _showEmptyError = empty;
       _showReminderError = reminderMissing;
@@ -190,19 +171,11 @@ class _EntryEditorState extends ConsumerState<EntryEditor> {
       performer: _performer,
       garageName: _performer == Performer.garage ? _garage.text.trim() : '',
       notes: _notes.text.trim(),
-      testResult: isTest ? _testResult : null,
       reminder: reminder,
     );
     setState(() => _saving = true);
     final repository = ref.read(repositoryProvider);
     await repository.saveEntry(entry);
-    // R6: the same setting as in the car's editor.
-    if (isTest && _remindTest != vehicle.remindRoadworthiness) {
-      final saved = ref.read(garageProvider).value?.vehicle(vehicle.id);
-      await repository.saveVehicle(
-        (saved ?? vehicle).copyWith(remindRoadworthiness: _remindTest),
-      );
-    }
     if (mounted) context.pop();
   }
 
@@ -284,68 +257,33 @@ class _EntryEditorState extends ConsumerState<EntryEditor> {
                   spacing: Space.s,
                   runSpacing: Space.s,
                   children: [
+                    // Spec 0019, R6: a test is not a maintenance.
                     for (final item in CatalogueItem.values)
-                      FilterChip(
-                        key: Key('op-${item.key}'),
-                        avatar: Icon(
-                          item.icon,
-                          size: 18,
-                          color: _operations.contains(item)
-                              ? theme.colorScheme.onPrimary
-                              : theme.colorScheme.onSurfaceVariant,
+                      if (item != CatalogueItem.roadworthinessTest)
+                        FilterChip(
+                          key: Key('op-${item.key}'),
+                          avatar: Icon(
+                            item.icon,
+                            size: 18,
+                            color: _operations.contains(item)
+                                ? theme.colorScheme.onPrimary
+                                : theme.colorScheme.onSurfaceVariant,
+                          ),
+                          label: Text(item.label(l10n)),
+                          selected: _operations.contains(item),
+                          onSelected: (selected) => setState(() {
+                            if (selected) {
+                              _operations.add(item);
+                            } else {
+                              _operations.remove(item);
+                            }
+                            _showEmptyError = false;
+                            _operationsChanged();
+                          }),
                         ),
-                        label: Text(item.label(l10n)),
-                        selected: _operations.contains(item),
-                        onSelected: (selected) => setState(() {
-                          if (selected) {
-                            _operations.add(item);
-                          } else {
-                            _operations.remove(item);
-                          }
-                          // Spec 0016, R3: a new test is passed by default.
-                          if (item == CatalogueItem.roadworthinessTest) {
-                            _testResult = selected && _editing == null
-                                ? RoadworthinessResult.passed
-                                : selected
-                                ? _testResult
-                                : null;
-                          }
-                          _showEmptyError = false;
-                          _operationsChanged();
-                        }),
-                      ),
                   ],
                 ),
-                if (_operations.contains(CatalogueItem.roadworthinessTest)) ...[
-                  const SizedBox(height: Space.l),
-                  // Spec 0016, R3.
-                  DropdownButtonFormField<RoadworthinessResult?>(
-                    key: const Key('testResult'),
-                    initialValue: _testResult,
-                    isExpanded: true,
-                    decoration: InputDecoration(labelText: l10n.testResult),
-                    items: [
-                      DropdownMenuItem(
-                        value: null,
-                        child: Text(l10n.testResultNone),
-                      ),
-                      for (final result in RoadworthinessResult.values)
-                        DropdownMenuItem(
-                          value: result,
-                          child: Text(result.label(l10n)),
-                        ),
-                    ],
-                    onChanged: (result) => setState(() => _testResult = result),
-                  ),
-                  const SizedBox(height: Space.s),
-                  SwitchListTile(
-                    key: const Key('remindTest'),
-                    contentPadding: EdgeInsets.zero,
-                    title: Text(l10n.remindRoadworthiness),
-                    value: _remindTest,
-                    onChanged: (on) => setState(() => _remindTest = on),
-                  ),
-                ] else if (_operations.isNotEmpty ||
+                if (_operations.isNotEmpty ||
                     _description.text.trim().isNotEmpty) ...[
                   const SizedBox(height: Space.s),
                   // Spec 0018, R1.

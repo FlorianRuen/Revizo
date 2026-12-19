@@ -1,6 +1,6 @@
 # 0019. The roadworthiness test, its own record
 
-- Status: Accepted
+- Status: Implemented
 - Roadmap: v0.5.0, "Roadworthiness test as its own record"
 - ADRs: [0002](../adr/0002-units-money-dates-mileage.md) (dates, mileage, money), [0003](../adr/0003-data-model.md) (data model), [0007](../adr/0007-json-backups.md) (backups)
 - Specs: replaces R1 to R3 and R7 of [0016](0016-roadworthiness-tests.md) and R2's "a test is an entry with the operation" and R3 of [0014](0014-roadworthiness-due-date.md); keeps their other rules. See also [0018](0018-reminders-opt-in.md) R6, [0006](0006-maintenance-log.md) (history), [0012](0012-car-screen.md) (car page, chart)
@@ -111,6 +111,8 @@ reminders.
 | `reinspectionLog` | Log the re-inspection | Enregistrer la contre-visite |
 | `reinspectionPassedOn` | Re-inspection passed on {date} | Contre-visite favorable le {date} |
 | `testDeleteConfirm` | Delete this test and its re-inspections? | Supprimer ce contrôle et ses contre-visites ? |
+| `reinspectionDeleteConfirm` | Delete this re-inspection? | Supprimer cette contre-visite ? |
+| `testNotFound` | This test no longer exists. | Ce contrôle n’existe plus. |
 
 The existing texts of spec 0016 (results, "Re-inspection by…",
 "Critical defects…", "Log a test", "No test logged yet") are kept.
@@ -144,6 +146,10 @@ None.
 - 2026-12-19 (maintainer, #86): a test is its own record; centre, cost,
   and the centre's location optional; its mileage counts for the car and
   the chart; the re-inspection a separate visit; no trace in the history.
+- 2026-12-19 (agent, while building): the result is chosen with radio
+  buttons (always one: "Not said" goes); the reminder switch is in the
+  editor of a re-inspection too; only the last test's re-inspection can
+  still be due; the deletion asks with its own text for a re-inspection.
 - 2026-12-19 (agent): a test with no result said (from v0.4) counts as
   Passed (as spec 0016, R7); on conversion, an entry with other operations
   stays a maintenance and its cost goes to the test; a test within 2

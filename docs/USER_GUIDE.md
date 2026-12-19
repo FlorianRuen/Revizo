@@ -111,7 +111,7 @@ Tap a car to open its page, one screen that scrolls:
   first one before the 4th anniversary of the first registration, then
   every 2 years after the last test. Tested on 14 May 2025: by
   13 May 2027. It turns amber 2 months before, and red when it is late. A
-  re-inspection logged within 2 months of a test does not move the date.
+  re-inspection does not move the date.
   With no date to count from, Details asks for the first registration
   date; a car over 4 years old with no test logged asks for its last test.
   After a failed test, the line shows the re-inspection's date, 2 months
@@ -119,10 +119,17 @@ Tap a car to open its page, one screen that scrolls:
   With critical defects, a red line says not to drive until repaired;
 - **+ Maintenance** and **+ Part**, to add one;
 - **Roadworthiness test**: the tests logged, newest first, with their
-  result. **Log a test** opens a new maintenance with the test chosen and
-  **Result** set to Passed; change it to Failed: major defects or Failed:
-  critical defects when needed. Tests logged before v0.4.0 have no result
-  and count as passed;
+  result and test centre. A test is not a maintenance: it is not in the
+  history and has no parts fitted. **Log a test** asks for the date, the
+  mileage, the **Result** (Passed, Failed: major defects, Failed: critical
+  defects), and if you want the **Test centre**, its **Location**, the
+  **Cost** and **Notes**. Its mileage raises the car's and is a point of
+  the chart. Under a failed test: "Re-inspection by 13 Jul 2026" and
+  **Log the re-inspection**, which opens the same form with the centre
+  filled in; once one passes, "Re-inspection passed on 4 Jul 2026". Tap a
+  test to change it, or delete it from its menu (its re-inspections go
+  with it). Tests logged as maintenance before v0.5.0 moved here, with
+  their date, mileage, result, cost and garage as centre;
 - **Next maintenance**: the reminders you asked for, soonest first. When
   you log a maintenance, turn on **Remind me of the next one** and say
   how often: **Every … months** and/or **Every … km**, filled with a
@@ -170,7 +177,7 @@ On a car's page, tap **+ Maintenance**:
 - **Operations**: tap the ones done, among oil change, oil filter, air
   filter, cabin filter, fuel filter, brake pads, brake discs, tyres, shock
   absorbers, timing belt, battery, spark plugs, air conditioning, coolant,
-  wipers, bulbs, clutch, roadworthiness test and other. Tap again to
+  wipers, bulbs, clutch and other. Tap again to
   remove one.
 - **What was done**: free text, required if you chose no operation.
 - **Cost**, in euros, optional: `89` or `89,90`.

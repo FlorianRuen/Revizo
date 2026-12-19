@@ -23,11 +23,15 @@ class NextMaintenance extends ConsumerWidget {
     super.key,
     required this.vehicle,
     required this.entries,
+    this.tests = const [],
     required this.today,
   });
 
   final Vehicle vehicle;
   final List<MaintenanceEntry> entries;
+
+  /// Mileage readings too (spec 0019, R4).
+  final List<RoadworthinessTest> tests;
   final CalendarDate today;
 
   @override
@@ -35,7 +39,7 @@ class NextMaintenance extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final locale = Localizations.localeOf(context).toLanguageTag();
-    final dues = MaintenanceDue.of(vehicle, entries, today);
+    final dues = MaintenanceDue.of(vehicle, entries, today, tests: tests);
     return GroupCard(
       children: [
         if (dues.isEmpty)

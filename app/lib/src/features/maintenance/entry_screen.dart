@@ -91,11 +91,6 @@ class EntryScreen extends ConsumerWidget {
                   style: theme.textTheme.headlineMedium,
                 ),
                 Text(entryPerformer(entry, l10n)),
-                if (entry.isRoadworthinessTest && entry.testResult != null)
-                  Text(
-                    key: const Key('entryTestResult'),
-                    '${l10n.testResult}: ${entry.testResult!.label(l10n)}',
-                  ),
                 if (entry.cost != null)
                   Text(
                     formatMoney(context, entry.cost!),

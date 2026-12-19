@@ -106,4 +106,4 @@ Don't:
 | 0016 | [Roadworthiness tests and their result](0016-roadworthiness-tests.md) | Implemented | v0.4.0, Roadworthiness test section (#70) |
 | 0017 | [Reminders: next maintenance and roadworthiness test](0017-reminders.md) | Implemented, partly replaced by 0018 | v0.4.0, Reminders and notifications (#13) |
 | 0018 | [Reminders asked for: per maintenance and per car](0018-reminders-opt-in.md) | Implemented | v0.5.0, Reminders asked for (#82) |
-| 0019 | [The roadworthiness test, its own record](0019-roadworthiness-record.md) | Accepted | v0.5.0, Roadworthiness test as its own record (#86) |
+| 0019 | [The roadworthiness test, its own record](0019-roadworthiness-record.md) | Implemented | v0.5.0, Roadworthiness test as its own record (#86) |

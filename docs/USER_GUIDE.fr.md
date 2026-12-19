@@ -122,8 +122,7 @@ Touchez une voiture pour ouvrir sa page, un seul écran qui défile :
   anniversaire de la première immatriculation, puis tous les 2 ans après
   le dernier contrôle. Contrôlée le 14 mai 2025 : au plus tard le
   13 mai 2027. La ligne passe en orange 2 mois avant, et en rouge en
-  retard. Une contre-visite notée dans les 2 mois d'un contrôle ne
-  déplace pas la date. Sans date de départ, les Détails demandent la date
+  retard. Une contre-visite ne déplace pas la date. Sans date de départ, les Détails demandent la date
   de première immatriculation ; une voiture de plus de 4 ans sans contrôle
   noté demande le dernier. Après un contrôle défavorable, la ligne donne
   la date de la contre-visite, 2 mois après le contrôle : défavorable le
@@ -132,11 +131,20 @@ Touchez une voiture pour ouvrir sa page, un seul écran qui défile :
   réparation ;
 - **+ Entretien** et **+ Pièce**, pour en ajouter un ou une ;
 - **Contrôle technique** : les contrôles notés, du plus récent au plus
-  ancien, avec leur résultat. **Enregistrer un contrôle** ouvre un nouvel
-  entretien avec le contrôle choisi et le **Résultat** à Favorable ;
-  changez-le en Défavorable : défaillances majeures ou critiques si
-  besoin. Les contrôles notés avant la v0.4.0 n'ont pas de résultat et
-  comptent comme favorables ;
+  ancien, avec leur résultat et leur centre. Un contrôle n'est pas un
+  entretien : il n'est pas dans l'historique et n'a pas de pièces posées.
+  **Enregistrer un contrôle** demande la date, le kilométrage, le
+  **Résultat** (Favorable, Défavorable : défaillances majeures,
+  Défavorable : défaillances critiques) et, si vous voulez, le **Centre de
+  contrôle**, son **Lieu**, le **Coût** et des **Notes**. Son kilométrage
+  fait monter celui de la voiture et compte dans le graphique. Sous un
+  contrôle défavorable : « Contre-visite avant le 13 juil. 2026 » et
+  **Enregistrer la contre-visite**, qui ouvre le même formulaire avec le
+  centre déjà rempli ; une fois favorable, « Contre-visite favorable le
+  4 juil. 2026 ». Touchez un contrôle pour le modifier, ou supprimez-le
+  depuis son menu (ses contre-visites partent avec lui). Les contrôles
+  notés comme entretiens avant la v0.5.0 ont été déplacés ici, avec leur
+  date, kilométrage, résultat, coût et garage comme centre ;
 - **Prochains entretiens** : les rappels que vous avez demandés, du plus
   proche au plus lointain. En notant un entretien, activez **Me rappeler
   le prochain** et dites tous les combien : **Tous les … mois** et/ou
@@ -189,8 +197,7 @@ Sur la page d'une voiture, touchez **+ Entretien** :
   filtre à huile, filtre à air, filtre d'habitacle, filtre à carburant,
   plaquettes de frein, disques de frein, pneus, amortisseurs, courroie de
   distribution, batterie, bougies, climatisation, liquide de
-  refroidissement, essuie-glaces, ampoules, embrayage, contrôle technique
-  et autre. Touchez-la à nouveau pour la retirer.
+  refroidissement, essuie-glaces, ampoules, embrayage et autre. Touchez-la à nouveau pour la retirer.
 - **Ce qui a été fait** : texte libre, obligatoire si vous n'avez choisi
   aucune opération.
 - **Coût**, en euros, facultatif : `89` ou `89,90`.

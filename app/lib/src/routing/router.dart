@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../features/garage/garage_screen.dart';
 import '../features/intro/intro_screen.dart';
 import '../features/maintenance/entry_editor.dart';
+import '../features/roadworthiness/test_editor.dart';
 import '../features/maintenance/entry_screen.dart';
 import '../features/parts/part_editor.dart';
 import '../features/parts/part_screen.dart';
@@ -33,9 +34,11 @@ abstract final class Routes {
   static String vehicleParts(String id) => '/vehicle/$id/parts';
   static String newEntry(String vehicleId) => '/vehicle/$vehicleId/entry/new';
 
-  /// A new roadworthiness test, passed (spec 0016, R2).
-  static String newTest(String vehicleId) =>
-      '/vehicle/$vehicleId/entry/new?test=1';
+  /// A new roadworthiness test, or the re-inspection of the failed test
+  /// [of] (spec 0019, R3).
+  static String newTest(String vehicleId, {String? of}) =>
+      '/vehicle/$vehicleId/test/new${of == null ? '' : '?of=$of'}';
+  static String test(String id) => '/test/$id';
   static String newPart(String vehicleId, {String? entryId}) =>
       '/vehicle/$vehicleId/part/new${entryId == null ? '' : '?entry=$entryId'}';
   static String entry(String id) => '/entry/$id';
@@ -117,9 +120,14 @@ GoRouter buildRouter(WidgetRef ref) {
               ),
               GoRoute(
                 path: 'entry/new',
-                builder: (context, state) => EntryEditor(
+                builder: (context, state) =>
+                    EntryEditor(vehicleId: state.pathParameters['id']!),
+              ),
+              GoRoute(
+                path: 'test/new',
+                builder: (context, state) => TestEditor(
                   vehicleId: state.pathParameters['id']!,
-                  test: state.uri.queryParameters['test'] == '1',
+                  reinspectionOf: state.uri.queryParameters['of'],
                 ),
               ),
               GoRoute(
@@ -142,6 +150,11 @@ GoRouter buildRouter(WidgetRef ref) {
                     EntryEditor(entryId: state.pathParameters['id']),
               ),
             ],
+          ),
+          GoRoute(
+            path: 'test/:id',
+            builder: (context, state) =>
+                TestEditor(testId: state.pathParameters['id']),
           ),
           GoRoute(
             path: 'part/:id',
