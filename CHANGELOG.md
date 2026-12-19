@@ -6,9 +6,15 @@ release notes and the app's "What's new" are built from this file
 
 ## Unreleased
 
+## 0.4.0 (2026-12-19)
+
+reminders before a maintenance or the roadworthiness test, and a section for your tests
+
 - Reminders: a car's page shows when each maintenance is next due, by date or mileage, with intervals you can change; turn on notifications in Settings to be told 3 months, 1 month and 1 week before, or when you choose, and before the roadworthiness test
 - A Roadworthiness test section on a car's page lists your tests and logs one in a tap, with its result; after a failed test, the car shows the re-inspection's date, and a warning for critical defects
 - See it online no longer offers L'argus for a car over 15 years old, which L'argus does not cover, and says why
+
+Your cars, their history and their parts do not change. The roadworthiness tests you logged before have no result and count as passed. Reminders stay off until you turn them on in Settings → Reminders.
 
 ## 0.3.1 (2026-12-18)
 
