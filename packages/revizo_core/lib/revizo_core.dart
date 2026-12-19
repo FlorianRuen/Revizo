@@ -17,6 +17,7 @@ export 'src/mileage.dart';
 export 'src/money.dart';
 export 'src/part_brands.dart';
 export 'src/plate.dart';
+export 'src/reminders.dart';
 export 'src/roadworthiness.dart';
 export 'src/search.dart';
 export 'src/shops.dart';

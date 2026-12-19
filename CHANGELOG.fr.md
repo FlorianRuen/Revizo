@@ -7,6 +7,7 @@ construites depuis ce fichier
 
 ## Pas encore publié
 
+- Rappels : la page d'une voiture montre quand chaque entretien est de nouveau dû, par date ou kilométrage, avec des intervalles modifiables ; activez les notifications dans les Réglages pour être prévenu 3 mois, 1 mois et 1 semaine avant, ou quand vous voulez, et avant le contrôle technique
 - Une section Contrôle technique sur la page d'une voiture liste vos contrôles et en enregistre un d'une touche, avec son résultat ; après un contrôle défavorable, la voiture donne la date de la contre-visite, et une alerte pour les défaillances critiques
 - Voir en ligne ne propose plus L'argus pour une voiture de plus de 15 ans, que L'argus ne couvre pas, et dit pourquoi
 

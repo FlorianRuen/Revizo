@@ -197,6 +197,12 @@ void main() {
     }
 
     // AC3, R4: two points in All, fewer than two in 1 year.
+    // The tests and next maintenance come first (specs 0016, 0017).
+    await tester.scrollUntilVisible(
+      find.byKey(const Key('mileageChart')),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
     expect(find.byKey(const Key('mileageChart')), findsOneWidget);
     await tapIn(tester, find.text('1 year'));
     expect(find.byKey(const Key('chartEmpty')), findsOneWidget);
@@ -220,6 +226,11 @@ void main() {
     await tapIn(tester, find.text('Clio'));
     expect(find.text('None'), findsOneWidget);
     expect(find.text('–'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.byKey(const Key('historyEmpty')),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
     expect(find.byKey(const Key('chartEmpty')), findsOneWidget);
     expect(find.byKey(const Key('historyEmpty')), findsOneWidget);
     expect(find.byKey(const Key('addPart')), findsOneWidget);
@@ -351,7 +362,12 @@ void main() {
   testWidgets('spec 0006: a maintenance raises the mileage', (tester) async {
     final app = await pumpRevizo(tester, seed: (r) => r.saveVehicle(clio()));
     await tapIn(tester, find.text('Clio'));
+    await tester.scrollUntilVisible(find.text('No maintenance yet'), 200);
     expect(find.text('No maintenance yet'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.byKey(const Key('addMaintenance')),
+      -200,
+    );
     await tapIn(tester, find.byKey(const Key('addMaintenance')));
 
     await tapIn(tester, find.byKey(const Key('saveEntry')));
@@ -374,8 +390,9 @@ void main() {
     await tapIn(tester, find.byKey(const Key('saveEntry')));
 
     expect(find.text('Oil change, Oil filter'), findsOneWidget);
-    expect(find.text('84,200\u00A0km'), findsOneWidget);
     expect(find.text('At Garage du Centre'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('84,200\u00A0km'), -200);
+    expect(find.text('84,200\u00A0km'), findsOneWidget);
     final garage = await tester.runAsync(app.repository.loadGarage);
     expect(garage!.vehicle('v1')!.mileage, 84200);
     expect(garage.entries.single.cost, Money(8990, Currency.eur));

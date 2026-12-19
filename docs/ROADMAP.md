@@ -39,9 +39,9 @@ changes it, as it will be once the pull request is merged.
 - **Next, maintainer**: the tests above and #57; then the decisions;
   then present Revizo to testers with [the launch plan](LAUNCH.md).
 - **Next, agents**: v0.4.0 (milestone `v0.4.0`): L'argus for old cars
-  (#69) and the roadworthiness test section (#70, spec 0016) are done;
-  then spec 0017 (reminders, #13), the repository's presentation (#71),
-  and the release.
+  (#69), the roadworthiness test section (#70, spec 0016) and the
+  reminders (#13, spec 0017, ADR 0011) are done; then the repository's
+  presentation (#71), and the release.
 
 ## Statuses
 
@@ -111,7 +111,7 @@ Released on 2026-12-18 ([v0.2.0](https://github.com/FlorianRuen/Revizo/releases/
 | --- | --- | --- | --- | --- |
 | See it online: no L'argus for cars over 15 years old | `done` | [0013](specs/0013-car-lookup-links.md), R7 | #69 | #72 |
 | Roadworthiness test section | `done` | [0016](specs/0016-roadworthiness-tests.md) | #70 | #73 |
-| Reminders and notifications | `to spec` | 0017 (and an ADR) | #13 | – |
+| Reminders and notifications | `done` | [0017](specs/0017-reminders.md) ([ADR 0011](adr/0011-local-notifications.md)) | #13 | #74 |
 | Present the repository: screenshot gallery, badges | `ready`, no spec needed | – | #71 | – |
 | Release v0.4.0 | `to spec` | 0002 | – | – |
 

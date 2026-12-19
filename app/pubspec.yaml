@@ -26,6 +26,8 @@ dependencies:
   drift_flutter: ^0.3.1
   # Backup files: save and open (ADR 0007).
   file_picker: ^13.6.3
+  # Reminders: scheduled local notifications, no Play Services (ADR 0011).
+  flutter_local_notifications: ^23.1.0
   flutter_riverpod: ^3.5.0
   go_router: ^18.2.1
   http: ^1.7.0
@@ -35,6 +37,8 @@ dependencies:
   # Opens shops' search pages and web links in the browser, BSD-3-Clause
   # (ADR 0006).
   url_launcher: ^6.3.3
+  # Scheduled dates for flutter_local_notifications (ADR 0011).
+  timezone: ^0.11.2
 
 dev_dependencies:
   flutter_test:

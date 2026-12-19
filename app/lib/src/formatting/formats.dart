@@ -11,7 +11,11 @@ String _spaces(String text) => text.replaceAll('\u202F', '\u00A0');
 
 /// "84,200 km" / "84 200 km".
 String formatMileage(BuildContext context, int kilometres) =>
-    '${_spaces(NumberFormat.decimalPattern(_locale(context)).format(kilometres))}\u00A0km';
+    formatMileageIn(_locale(context), kilometres);
+
+/// [formatMileage] in [locale], away from a widget: notifications.
+String formatMileageIn(String locale, int kilometres) =>
+    '${_spaces(NumberFormat.decimalPattern(locale).format(kilometres))}\u00A0km';
 
 /// A mileage as typed in a field: "84200" grouped as the language does.
 String formatMileageInput(BuildContext context, int kilometres) =>
@@ -40,7 +44,11 @@ DateTime _asDateTime(CalendarDate date) =>
 
 /// "Mar 2, 2026" / "2 mars 2026".
 String formatDate(BuildContext context, CalendarDate date) =>
-    DateFormat.yMMMd(_locale(context)).format(_asDateTime(date));
+    formatDateIn(_locale(context), date);
+
+/// [formatDate] in [locale], away from a widget: notifications.
+String formatDateIn(String locale, CalendarDate date) =>
+    DateFormat.yMMMd(locale).format(_asDateTime(date));
 
 /// "March 2026" / "mars 2026".
 String formatMonthYear(BuildContext context, CalendarDate date) =>

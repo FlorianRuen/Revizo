@@ -104,3 +104,4 @@ Don't:
 | 0014 | [When the next roadworthiness test is due](0014-roadworthiness-due-date.md) | Implemented | v0.3.0, Roadworthiness test due date (#54) |
 | 0015 | [Generations of the models, and engines](0015-generations-and-engines.md) | Implemented | v0.3.0, Model generations; engines from a list (#48, #49) |
 | 0016 | [Roadworthiness tests and their result](0016-roadworthiness-tests.md) | Implemented | v0.4.0, Roadworthiness test section (#70) |
+| 0017 | [Reminders: next maintenance and roadworthiness test](0017-reminders.md) | Implemented | v0.4.0, Reminders and notifications (#13) |
