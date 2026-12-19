@@ -5,6 +5,38 @@ with the roadmap's "Now" section when resuming. One entry per session; the
 state of the project itself is in the roadmap, the issues and the pull
 requests.
 
+## 2026-12-19: v0.4.0, reminders and the roadworthiness test
+
+Brief: build L'argus for old cars (#69), a roadworthiness test section
+(#70), reminders with notifications (#13) and the repository's
+presentation (#71), one PR each; release v0.4.0 with a signed tag; record
+it. The maintainer was away: the agent decided what the specs left open
+and listed it in #78.
+
+- #72: L'argus hidden for cars over 15 years old, with the reason (spec
+  0013 R7).
+- #73: spec 0016; each test's result (schema 2, backup version 2); the
+  re-inspection within 2 months, checked on service-public.fr (F33354).
+- #74: ADR 0011 (flutter_local_notifications and timezone, BSD; the
+  POST_NOTIFICATIONS and RECEIVE_BOOT_COMPLETED permissions) and spec
+  0017; the Next maintenance card, intervals per car (schema 3, in
+  backups), the Reminders page, notifications at 9:00 planned on the
+  phone.
+- #75: README gallery (light and dark), badges, latest-APK link, store
+  screenshots, and the **Screenshots on main** workflow. The gh token now
+  has the `workflow` scope. The repository does not let Actions open pull
+  requests (#76), so the workflow pushes its branch and links to it. Its
+  first run found nothing to update; the path that commits has not run
+  yet.
+- #77: notes; signed tag `v0.4.0` on its merge (86cd8fa); Release
+  workflow green; 4 APKs and SHA256SUMS, not draft nor prerelease; arm64
+  checksum OK, certificate identical to v0.3.1 (`a77c84d9…b2eceb476d0`);
+  published notes match the preview, plus the Screens part.
+- Milestone v0.4.0 has no open issue left (6 moved to v0.5.0); it is not
+  closed.
+- Left: the phone tests of the roadmap's "Now" (notifications, refusal,
+  restart, the test section, L'argus on an old car), then the decisions.
+
 ## 2026-12-18 (night): v0.3.1, the engines
 
 - The engines per generation (#49) were wrongly left out of v0.3.0:
