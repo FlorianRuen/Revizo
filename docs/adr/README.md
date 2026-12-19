@@ -20,6 +20,7 @@ after testing**. Each says so in its status.
 | [0008](0008-number-plates.md) | French plates validated and normalised, other plates free; no lookup by plate | Accepted |
 | [0009](0009-shop-list.md) | Buy offers car-parts specialists only | Accepted |
 | [0010](0010-car-lookup-links.md) | A car's page links to HistoVec and L'argus in the browser, with no plate | Accepted |
+| [0011](0011-local-notifications.md) | Reminders are local notifications, with flutter_local_notifications, off until turned on | Accepted |
 
 To add one, copy [TEMPLATE.md](TEMPLATE.md) and take the next number. What
 a single feature does goes in a [spec](../specs/README.md) instead.

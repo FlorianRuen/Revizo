@@ -68,6 +68,51 @@ void main() {
     expect(read.entries.single.garageName, 'Autosur');
   });
 
+  test('spec 0017: intervals round-trip; a version 1 file has none', () {
+    final text = BackupCodec.encode(
+      Garage(
+        vehicles: [clio()],
+        intervals: const [
+          VehicleInterval(
+            vehicleId: 'v1',
+            item: CatalogueItem.oilChange,
+            interval: ServiceInterval(km: 20000),
+          ),
+          VehicleInterval(
+            vehicleId: 'v1',
+            item: CatalogueItem.coolant,
+            enabled: false,
+          ),
+        ],
+      ),
+      exportedAt: today,
+    );
+    final read = BackupCodec.decode(text);
+    expect(BackupCodec.encode(read, exportedAt: today), text);
+    expect(read.intervals.first.interval, const ServiceInterval(km: 20000));
+    expect(read.intervals.last.enabled, isFalse);
+
+    final old = jsonDecode(text) as Map<String, Object?>
+      ..['version'] = 1
+      ..remove('intervals');
+    expect(BackupCodec.decode(jsonEncode(old)).intervals, isEmpty);
+
+    final broken = jsonDecode(text) as Map<String, Object?>;
+    ((broken['intervals']! as List<Object?>).first!
+            as Map<String, Object?>)['everyKm'] =
+        0;
+    expect(
+      () => BackupCodec.decode(jsonEncode(broken)),
+      throwsA(
+        isA<BackupException>().having(
+          (e) => e.error,
+          'error',
+          BackupError.invalid,
+        ),
+      ),
+    );
+  });
+
   test('suggests a dated file name', () {
     expect(BackupCodec.fileName(today), 'revizo-backup-2026-12-17.json');
   });

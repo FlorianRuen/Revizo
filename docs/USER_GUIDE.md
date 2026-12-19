@@ -123,6 +123,15 @@ Tap a car to open its page, one screen that scrolls:
   **Result** set to Passed; change it to Failed: major defects or Failed:
   critical defects when needed. Tests logged before v0.4.0 have no result
   and count as passed;
+- **Next maintenance**: when each operation is next due, counted from the
+  last time it was done. Oil change on 2 Mar 2026 at 84,200 km: "By
+  2 Mar 2027 or 99,200 km", whichever comes first. The mileage turns into
+  a date at the car's distance per year. Amber 1 month or 1,000 km
+  before, red when late. The intervals are common values (oil change
+  every 15,000 km or 1 year, timing belt 120,000 km or 5 years…): tap one
+  to set your service book's, go back to **Default**, or turn it **Off**.
+  **Add a reminder** gives an interval to a part that wears, such as
+  brake pads;
 - **Mileage**: a chart of the mileage at each maintenance, over **1
   year**, **3 years** or **All**. Tap a point to read its date and
   mileage. It needs two entries in the period;
@@ -215,6 +224,14 @@ The gear on the garage opens Settings:
 - **Appearance**: System, Light or Dark.
 - **Language**: System, English or Français.
 - **Preferred shop**: the shop of the **Buy** button. Oscaro by default.
+- **Reminders**: notifications before a maintenance or a roadworthiness
+  test is due, off at first. Turning them on asks Android for the
+  permission; if you refuse, the page says so, with a button to the
+  phone's settings. Choose **When**: 3 months, 1 month and 1 week before
+  by default, from 6 months to the day itself. Each car has its own
+  switch. A notification comes at 9:00, "Clio: Oil change, By 2 Mar 2027
+  or 99,200 km", and opens the car. Revizo plans them on your phone: no
+  server, nothing sent.
 - **Data and backup**: [backups](#backup-and-restore) and
   [Reset everything](#starting-again).
 - **Updates**: [see below](#updates).
@@ -259,7 +276,8 @@ it over the old one.
 
 **Settings → Data and backup → Reset everything** erases, on this phone:
 every car, its maintenance and its parts, and the settings (theme,
-language, shop, your answer about updates). Back up first if you may
+language, shop, your answer about updates, reminders), and cancels the
+reminders. Back up first if you may
 want your data back: there is no undo. Backup files you saved are not
 touched. Revizo then starts as on the first day, with the slides.
 
@@ -269,6 +287,9 @@ touched. Revizo then starts as on the first day, with the slides.
 - Your data stays on your phone, in the app's private storage.
 - The only network call Revizo makes is the update check, if you turned
   it on, or when you tap **Check**. It sends nothing else.
+- Reminders are planned and shown by your phone: nothing goes through a
+  server, and on a locked phone that hides content, only "Revizo"
+  shows.
 - **Buy** opens your browser on the shop's site, with the reference only:
   from there, it is the shop's site, under its own rules.
 

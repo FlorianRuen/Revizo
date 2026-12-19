@@ -84,14 +84,35 @@ class PartReferences extends Table {
   Set<Column<Object>> get primaryKey => {id};
 }
 
+/// A service interval changed for a car (spec 0017, R6); schema 3. No row:
+/// the default.
+@DataClassName('IntervalRow')
+class ServiceIntervals extends Table {
+  TextColumn get vehicleId =>
+      text().references(Vehicles, #id, onDelete: KeyAction.cascade)();
+  TextColumn get item => text()();
+  IntColumn get everyKm => integer().nullable()();
+  IntColumn get everyMonths => integer().nullable()();
+  BoolColumn get enabled => boolean().withDefault(const Constant(true))();
+
+  @override
+  Set<Column<Object>> get primaryKey => {vehicleId, item};
+}
+
 @DriftDatabase(
-  tables: [Vehicles, MaintenanceEntries, MaintenanceOperations, PartReferences],
+  tables: [
+    Vehicles,
+    MaintenanceEntries,
+    MaintenanceOperations,
+    PartReferences,
+    ServiceIntervals,
+  ],
 )
 class RevizoDatabase extends _$RevizoDatabase {
   RevizoDatabase(super.executor);
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -105,6 +126,8 @@ class RevizoDatabase extends _$RevizoDatabase {
           maintenanceEntries.testResult,
         );
       }
+      // 2 to 3 (v0.4.0, spec 0017): the intervals changed for a car.
+      if (from < 3) await migrator.createTable(serviceIntervals);
     },
     beforeOpen: (details) async {
       await customStatement('PRAGMA foreign_keys = ON');

@@ -1311,5 +1311,175 @@
   "roadworthinessCritical": "Critical defects: do not drive until repaired",
   "@roadworthinessCritical": {
     "description": "Car summary, in red, after a test failed with critical defects (spec 0016, R6)."
+  },
+  "nextMaintenance": "Next maintenance",
+  "@nextMaintenance": {
+    "description": "Car page: title of the card of due operations (spec 0017, R5)."
+  },
+  "nextMaintenanceEmpty": "Log a maintenance to see when it is next due.",
+  "@nextMaintenanceEmpty": {
+    "description": "Next maintenance card with nothing due (spec 0017, R5)."
+  },
+  "dueByDateOrKm": "By {date} or {mileage}",
+  "@dueByDateOrKm": {
+    "description": "When an operation is due: by a date or a mileage, whichever first (spec 0017, R5).",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "example": "2 Mar 2027"
+      },
+      "mileage": {
+        "type": "String",
+        "example": "99,200 km"
+      }
+    }
+  },
+  "dueByDate": "By {date}",
+  "@dueByDate": {
+    "description": "When an operation or a test is due: a date (spec 0017, R5, R10).",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "example": "2 Mar 2027"
+      }
+    }
+  },
+  "dueAtKm": "At {mileage}",
+  "@dueAtKm": {
+    "description": "When an operation is due: a mileage (spec 0017, R5).",
+    "placeholders": {
+      "mileage": {
+        "type": "String",
+        "example": "99,200 km"
+      }
+    }
+  },
+  "intervalTitle": "Every how long?",
+  "@intervalTitle": {
+    "description": "Title of the dialog of an operation interval (spec 0017, R6)."
+  },
+  "intervalKm": "Every … km",
+  "@intervalKm": {
+    "description": "Interval dialog: the distance field."
+  },
+  "intervalMonths": "Every … months",
+  "@intervalMonths": {
+    "description": "Interval dialog: the time field."
+  },
+  "intervalDefault": "Default",
+  "@intervalDefault": {
+    "description": "Interval dialog: back to the default interval (spec 0017, R1)."
+  },
+  "intervalOff": "Off",
+  "@intervalOff": {
+    "description": "Interval dialog: no reminder for this operation (spec 0017, R6)."
+  },
+  "intervalAdd": "Add a reminder",
+  "@intervalAdd": {
+    "description": "Next maintenance card: give an interval to an operation without one (spec 0017, R6)."
+  },
+  "intervalHint": "Check your service book: it gives your car's intervals.",
+  "@intervalHint": {
+    "description": "Interval dialog: help text."
+  },
+  "intervalEmpty": "Enter a distance or a number of months",
+  "@intervalEmpty": {
+    "description": "Interval dialog: error when both fields are empty or zero."
+  },
+  "remindersTitle": "Reminders",
+  "@remindersTitle": {
+    "description": "Settings row and page of reminders; also the Android notification channel (spec 0017, R7)."
+  },
+  "remindersSubtitleOff": "Off",
+  "@remindersSubtitleOff": {
+    "description": "Settings row of reminders, when off."
+  },
+  "remindersSubtitleOn": "On: {delays}",
+  "@remindersSubtitleOn": {
+    "description": "Settings row of reminders, when on: the delays chosen.",
+    "placeholders": {
+      "delays": {
+        "type": "String",
+        "example": "3 months, 1 month, 1 week before"
+      }
+    }
+  },
+  "remindersNotifications": "Notifications",
+  "@remindersNotifications": {
+    "description": "Reminders page: the main switch (spec 0017, R7)."
+  },
+  "remindersExplain": "Revizo will notify you before a maintenance or a roadworthiness test is due. Nothing leaves your phone.",
+  "@remindersExplain": {
+    "description": "Reminders page: what turning them on does (spec 0017, R7)."
+  },
+  "remindersBlocked": "Notifications are blocked for Revizo.",
+  "@remindersBlocked": {
+    "description": "Reminders page: Android refused the permission (spec 0017, R7)."
+  },
+  "remindersOpenSettings": "Open the phone's settings",
+  "@remindersOpenSettings": {
+    "description": "Reminders page: button to allow notifications in Android settings."
+  },
+  "remindersWhen": "When",
+  "@remindersWhen": {
+    "description": "Reminders page: the delays before a due date (spec 0017, R8)."
+  },
+  "remindersCars": "Cars",
+  "@remindersCars": {
+    "description": "Reminders page: a switch per car (spec 0017, R9)."
+  },
+  "reminderDelay6m": "6 months before",
+  "@reminderDelay6m": {
+    "description": "A reminder delay (spec 0017, R8)."
+  },
+  "reminderDelay3m": "3 months before",
+  "@reminderDelay3m": {
+    "description": "A reminder delay."
+  },
+  "reminderDelay2m": "2 months before",
+  "@reminderDelay2m": {
+    "description": "A reminder delay."
+  },
+  "reminderDelay1m": "1 month before",
+  "@reminderDelay1m": {
+    "description": "A reminder delay."
+  },
+  "reminderDelay2w": "2 weeks before",
+  "@reminderDelay2w": {
+    "description": "A reminder delay."
+  },
+  "reminderDelay1w": "1 week before",
+  "@reminderDelay1w": {
+    "description": "A reminder delay."
+  },
+  "reminderDelay3d": "3 days before",
+  "@reminderDelay3d": {
+    "description": "A reminder delay."
+  },
+  "reminderDelay1d": "The day before",
+  "@reminderDelay1d": {
+    "description": "A reminder delay."
+  },
+  "reminderDelay0d": "The day itself",
+  "@reminderDelay0d": {
+    "description": "A reminder delay."
+  },
+  "notificationTitle": "{car}: {operation}",
+  "@notificationTitle": {
+    "description": "Title of a reminder notification (spec 0017, R10).",
+    "placeholders": {
+      "car": {
+        "type": "String",
+        "example": "Clio"
+      },
+      "operation": {
+        "type": "String",
+        "example": "Oil change"
+      }
+    }
+  },
+  "notificationReinspection": "Re-inspection",
+  "@notificationReinspection": {
+    "description": "Notification about the re-inspection of a failed roadworthiness test (spec 0017, R10)."
   }
 }

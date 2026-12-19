@@ -32,7 +32,8 @@ final class BackupException implements Exception {
 abstract final class BackupCodec {
   static const format = 'revizo-backup';
 
-  /// 2 since v0.4.0: `testResult` on maintenance entries (spec 0016).
+  /// 2 since v0.4.0: `testResult` on maintenance entries (spec 0016) and
+  /// `intervals` (spec 0017).
   static const version = 2;
 
   /// The suggested file name for a backup made on [date].
@@ -89,6 +90,16 @@ abstract final class BackupCodec {
               'maintenanceId': part.maintenanceId,
             },
         ],
+        'intervals': [
+          for (final row in garage.intervals)
+            {
+              'vehicleId': row.vehicleId,
+              'item': row.item.key,
+              'everyKm': row.enabled ? row.interval?.km : null,
+              'everyMonths': row.enabled ? row.interval?.months : null,
+              'enabled': row.enabled && row.interval != null,
+            },
+        ],
       });
 
   /// Reads a whole backup, or throws [BackupException]. Nothing is
@@ -127,7 +138,22 @@ abstract final class BackupCodec {
         reader.part(item, 'parts[$i]', vehicleIds, entryIds),
     ];
     reader.unique(parts.map((p) => p.id), 'parts');
-    return Garage(vehicles: vehicles, entries: entries, parts: parts);
+    // Spec 0017: absent from version 1 files.
+    final intervals = [
+      if (json['intervals'] != null)
+        for (final (i, item) in reader.list(json, 'intervals').indexed)
+          reader.interval(item, 'intervals[$i]', vehicleIds),
+    ];
+    reader.unique(
+      intervals.map((row) => '${row.vehicleId}|${row.item.key}'),
+      'intervals',
+    );
+    return Garage(
+      vehicles: vehicles,
+      entries: entries,
+      parts: parts,
+      intervals: intervals,
+    );
   }
 }
 
@@ -232,6 +258,29 @@ class _Reader {
       garageName: _text(map, 'garageName', where),
       notes: _text(map, 'notes', where),
       testResult: RoadworthinessResult.fromKey(result as String?),
+    );
+  }
+
+  VehicleInterval interval(Object? item, String where, Set<String> vehicles) {
+    final map = _map(item, where);
+    final vehicleId = _id(map, 'vehicleId', where);
+    if (!vehicles.contains(vehicleId)) _fail('$where.vehicleId');
+    int? positive(String key) {
+      final value = map[key];
+      if (value == null) return null;
+      return value is int && value > 0 ? value : _fail('$where.$key');
+    }
+
+    final km = positive('everyKm');
+    final months = positive('everyMonths');
+    final enabled = map['enabled'] ?? true;
+    if (enabled is! bool) _fail('$where.enabled');
+    if (enabled && km == null && months == null) _fail('$where.everyKm');
+    return VehicleInterval(
+      vehicleId: vehicleId,
+      item: CatalogueItem.fromKey(_text(map, 'item', where)),
+      enabled: enabled,
+      interval: enabled ? ServiceInterval(km: km, months: months) : null,
     );
   }
 

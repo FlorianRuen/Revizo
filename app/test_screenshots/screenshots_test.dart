@@ -10,6 +10,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:revizo/src/notifications/local_notifications.dart';
 import 'package:revizo/src/app.dart';
 import 'package:revizo/src/data/providers.dart';
 import 'package:revizo/src/routing/router.dart';
@@ -191,6 +192,32 @@ List<Shot> shots() => [
     go: (screen) => screen.go(Routes.settings),
   ),
   (
+    name: 'next-maintenance',
+    withGarage: true,
+    intro: false,
+    go: (screen) async {
+      await screen.go(Routes.vehicle(clioId));
+      final tester = screen.tester;
+      // The card's first line, then the whole card in view.
+      await tester.scrollUntilVisible(
+        find.byKey(const Key('due-oil_change')),
+        300,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await Scrollable.ensureVisible(
+        tester.element(find.byKey(const Key('due-oil_change'))),
+        alignment: 0.3,
+      );
+      await screen.settle();
+    },
+  ),
+  (
+    name: 'reminders',
+    withGarage: true,
+    intro: false,
+    go: (screen) => screen.go(Routes.reminders),
+  ),
+  (
     name: 'data-backup',
     withGarage: true,
     intro: false,
@@ -263,6 +290,8 @@ Future<Screen> pumpRevizoScreen(
     'intro.seen': !intro,
     // The Clio is the favourite: its star shows (spec 0012).
     if (withGarage) 'settings.favouriteVehicle': clioId,
+    // Reminders on, as most people will have them (spec 0017).
+    if (withGarage) 'reminders.enabled': true,
   });
   final preferences = await SharedPreferences.getInstance();
   final database = RevizoDatabase(
@@ -300,6 +329,9 @@ Future<Screen> pumpRevizoScreen(
           ),
           updateClockProvider.overrideWithValue(
             () => DateTime(2026, 12, 12, 9),
+          ),
+          localNotificationsProvider.overrideWithValue(
+            const _AllowedNotifications(),
           ),
         ],
         child: const RevizoApp(),
@@ -344,4 +376,12 @@ void main() {
 class _StayOnGarage extends OpenFavouriteAtLaunch {
   @override
   bool build() => false;
+}
+
+/// The phone's notifications, allowed, scheduling nothing (spec 0017).
+class _AllowedNotifications extends NoLocalNotifications {
+  const _AllowedNotifications();
+
+  @override
+  Future<bool> isPermitted() async => true;
 }

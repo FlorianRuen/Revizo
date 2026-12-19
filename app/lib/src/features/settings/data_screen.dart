@@ -9,6 +9,8 @@ import 'package:revizo_data/revizo_data.dart';
 
 import '../../../l10n/app_localizations.dart';
 import '../../data/providers.dart';
+import '../../notifications/reminder_scheduler.dart';
+import '../../notifications/reminder_settings.dart';
 import '../../routing/router.dart';
 import '../../settings/app_settings.dart';
 import '../../theme/tokens.dart';
@@ -116,6 +118,9 @@ class DataScreen extends ConsumerWidget {
     );
     if (!confirmed) return;
     await ref.read(repositoryProvider).eraseEverything();
+    // Spec 0017, R11: no reminder left.
+    await ref.read(reminderSettingsProvider.notifier).reset();
+    await ref.read(reminderSchedulerProvider).cancelAll();
     await ref.read(automaticUpdateChecksProvider.notifier).reset();
     // Last: the intro comes back and the router leaves this screen.
     await ref.read(appSettingsProvider.notifier).reset();

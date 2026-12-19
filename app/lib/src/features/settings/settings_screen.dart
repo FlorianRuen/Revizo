@@ -4,11 +4,13 @@ import 'package:material_ui/material_ui.dart';
 import 'package:revizo_core/revizo_core.dart';
 
 import '../../../l10n/app_localizations.dart';
+import '../../notifications/reminder_settings.dart';
 import '../../routing/router.dart';
 import '../../settings/app_settings.dart';
 import '../../theme/tokens.dart';
 import '../../updates/updates.dart';
 import '../../widgets/common.dart';
+import 'reminders_screen.dart';
 
 /// Settings (spec 0008).
 class SettingsScreen extends ConsumerWidget {
@@ -98,6 +100,29 @@ class SettingsScreen extends ConsumerWidget {
                   final shop = await _chooseShop(context, settings.shop);
                   if (shop != null) await controller.setShop(shop);
                 },
+              ),
+            ],
+          ),
+          // Spec 0017, R7.
+          GroupCard(
+            children: [
+              ListTile(
+                key: const Key('reminders'),
+                leading: const Icon(Icons.notifications_outlined),
+                title: Text(l10n.remindersTitle),
+                subtitle: Text(() {
+                  final reminders = ref.watch(reminderSettingsProvider);
+                  if (!reminders.enabled) return l10n.remindersSubtitleOff;
+                  return l10n.remindersSubtitleOn(
+                    [
+                      for (final delay in ReminderDelay.values)
+                        if (reminders.delays.contains(delay))
+                          reminderDelayLabel(l10n, delay),
+                    ].join(', '),
+                  );
+                }()),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => context.push(Routes.reminders),
               ),
             ],
           ),

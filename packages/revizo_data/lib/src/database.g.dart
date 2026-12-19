@@ -2049,6 +2049,383 @@ class PartReferencesCompanion extends UpdateCompanion<PartRow> {
   }
 }
 
+class $ServiceIntervalsTable extends ServiceIntervals
+    with TableInfo<$ServiceIntervalsTable, IntervalRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $ServiceIntervalsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _vehicleIdMeta = const VerificationMeta(
+    'vehicleId',
+  );
+  @override
+  late final GeneratedColumn<String> vehicleId = GeneratedColumn<String>(
+    'vehicle_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES vehicles (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _itemMeta = const VerificationMeta('item');
+  @override
+  late final GeneratedColumn<String> item = GeneratedColumn<String>(
+    'item',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _everyKmMeta = const VerificationMeta(
+    'everyKm',
+  );
+  @override
+  late final GeneratedColumn<int> everyKm = GeneratedColumn<int>(
+    'every_km',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _everyMonthsMeta = const VerificationMeta(
+    'everyMonths',
+  );
+  @override
+  late final GeneratedColumn<int> everyMonths = GeneratedColumn<int>(
+    'every_months',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _enabledMeta = const VerificationMeta(
+    'enabled',
+  );
+  @override
+  late final GeneratedColumn<bool> enabled = GeneratedColumn<bool>(
+    'enabled',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("enabled" IN (0, 1))',
+    ),
+    defaultValue: const Constant(true),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    vehicleId,
+    item,
+    everyKm,
+    everyMonths,
+    enabled,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'service_intervals';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<IntervalRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('vehicle_id')) {
+      context.handle(
+        _vehicleIdMeta,
+        vehicleId.isAcceptableOrUnknown(data['vehicle_id']!, _vehicleIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_vehicleIdMeta);
+    }
+    if (data.containsKey('item')) {
+      context.handle(
+        _itemMeta,
+        item.isAcceptableOrUnknown(data['item']!, _itemMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_itemMeta);
+    }
+    if (data.containsKey('every_km')) {
+      context.handle(
+        _everyKmMeta,
+        everyKm.isAcceptableOrUnknown(data['every_km']!, _everyKmMeta),
+      );
+    }
+    if (data.containsKey('every_months')) {
+      context.handle(
+        _everyMonthsMeta,
+        everyMonths.isAcceptableOrUnknown(
+          data['every_months']!,
+          _everyMonthsMeta,
+        ),
+      );
+    }
+    if (data.containsKey('enabled')) {
+      context.handle(
+        _enabledMeta,
+        enabled.isAcceptableOrUnknown(data['enabled']!, _enabledMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {vehicleId, item};
+  @override
+  IntervalRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return IntervalRow(
+      vehicleId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}vehicle_id'],
+      )!,
+      item: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}item'],
+      )!,
+      everyKm: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}every_km'],
+      ),
+      everyMonths: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}every_months'],
+      ),
+      enabled: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}enabled'],
+      )!,
+    );
+  }
+
+  @override
+  $ServiceIntervalsTable createAlias(String alias) {
+    return $ServiceIntervalsTable(attachedDatabase, alias);
+  }
+}
+
+class IntervalRow extends DataClass implements Insertable<IntervalRow> {
+  final String vehicleId;
+  final String item;
+  final int? everyKm;
+  final int? everyMonths;
+  final bool enabled;
+  const IntervalRow({
+    required this.vehicleId,
+    required this.item,
+    this.everyKm,
+    this.everyMonths,
+    required this.enabled,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['vehicle_id'] = Variable<String>(vehicleId);
+    map['item'] = Variable<String>(item);
+    if (!nullToAbsent || everyKm != null) {
+      map['every_km'] = Variable<int>(everyKm);
+    }
+    if (!nullToAbsent || everyMonths != null) {
+      map['every_months'] = Variable<int>(everyMonths);
+    }
+    map['enabled'] = Variable<bool>(enabled);
+    return map;
+  }
+
+  ServiceIntervalsCompanion toCompanion(bool nullToAbsent) {
+    return ServiceIntervalsCompanion(
+      vehicleId: Value(vehicleId),
+      item: Value(item),
+      everyKm: everyKm == null && nullToAbsent
+          ? const Value.absent()
+          : Value(everyKm),
+      everyMonths: everyMonths == null && nullToAbsent
+          ? const Value.absent()
+          : Value(everyMonths),
+      enabled: Value(enabled),
+    );
+  }
+
+  factory IntervalRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return IntervalRow(
+      vehicleId: serializer.fromJson<String>(json['vehicleId']),
+      item: serializer.fromJson<String>(json['item']),
+      everyKm: serializer.fromJson<int?>(json['everyKm']),
+      everyMonths: serializer.fromJson<int?>(json['everyMonths']),
+      enabled: serializer.fromJson<bool>(json['enabled']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'vehicleId': serializer.toJson<String>(vehicleId),
+      'item': serializer.toJson<String>(item),
+      'everyKm': serializer.toJson<int?>(everyKm),
+      'everyMonths': serializer.toJson<int?>(everyMonths),
+      'enabled': serializer.toJson<bool>(enabled),
+    };
+  }
+
+  IntervalRow copyWith({
+    String? vehicleId,
+    String? item,
+    Value<int?> everyKm = const Value.absent(),
+    Value<int?> everyMonths = const Value.absent(),
+    bool? enabled,
+  }) => IntervalRow(
+    vehicleId: vehicleId ?? this.vehicleId,
+    item: item ?? this.item,
+    everyKm: everyKm.present ? everyKm.value : this.everyKm,
+    everyMonths: everyMonths.present ? everyMonths.value : this.everyMonths,
+    enabled: enabled ?? this.enabled,
+  );
+  IntervalRow copyWithCompanion(ServiceIntervalsCompanion data) {
+    return IntervalRow(
+      vehicleId: data.vehicleId.present ? data.vehicleId.value : this.vehicleId,
+      item: data.item.present ? data.item.value : this.item,
+      everyKm: data.everyKm.present ? data.everyKm.value : this.everyKm,
+      everyMonths: data.everyMonths.present
+          ? data.everyMonths.value
+          : this.everyMonths,
+      enabled: data.enabled.present ? data.enabled.value : this.enabled,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('IntervalRow(')
+          ..write('vehicleId: $vehicleId, ')
+          ..write('item: $item, ')
+          ..write('everyKm: $everyKm, ')
+          ..write('everyMonths: $everyMonths, ')
+          ..write('enabled: $enabled')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(vehicleId, item, everyKm, everyMonths, enabled);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is IntervalRow &&
+          other.vehicleId == this.vehicleId &&
+          other.item == this.item &&
+          other.everyKm == this.everyKm &&
+          other.everyMonths == this.everyMonths &&
+          other.enabled == this.enabled);
+}
+
+class ServiceIntervalsCompanion extends UpdateCompanion<IntervalRow> {
+  final Value<String> vehicleId;
+  final Value<String> item;
+  final Value<int?> everyKm;
+  final Value<int?> everyMonths;
+  final Value<bool> enabled;
+  final Value<int> rowid;
+  const ServiceIntervalsCompanion({
+    this.vehicleId = const Value.absent(),
+    this.item = const Value.absent(),
+    this.everyKm = const Value.absent(),
+    this.everyMonths = const Value.absent(),
+    this.enabled = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  ServiceIntervalsCompanion.insert({
+    required String vehicleId,
+    required String item,
+    this.everyKm = const Value.absent(),
+    this.everyMonths = const Value.absent(),
+    this.enabled = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : vehicleId = Value(vehicleId),
+       item = Value(item);
+  static Insertable<IntervalRow> custom({
+    Expression<String>? vehicleId,
+    Expression<String>? item,
+    Expression<int>? everyKm,
+    Expression<int>? everyMonths,
+    Expression<bool>? enabled,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (vehicleId != null) 'vehicle_id': vehicleId,
+      if (item != null) 'item': item,
+      if (everyKm != null) 'every_km': everyKm,
+      if (everyMonths != null) 'every_months': everyMonths,
+      if (enabled != null) 'enabled': enabled,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  ServiceIntervalsCompanion copyWith({
+    Value<String>? vehicleId,
+    Value<String>? item,
+    Value<int?>? everyKm,
+    Value<int?>? everyMonths,
+    Value<bool>? enabled,
+    Value<int>? rowid,
+  }) {
+    return ServiceIntervalsCompanion(
+      vehicleId: vehicleId ?? this.vehicleId,
+      item: item ?? this.item,
+      everyKm: everyKm ?? this.everyKm,
+      everyMonths: everyMonths ?? this.everyMonths,
+      enabled: enabled ?? this.enabled,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (vehicleId.present) {
+      map['vehicle_id'] = Variable<String>(vehicleId.value);
+    }
+    if (item.present) {
+      map['item'] = Variable<String>(item.value);
+    }
+    if (everyKm.present) {
+      map['every_km'] = Variable<int>(everyKm.value);
+    }
+    if (everyMonths.present) {
+      map['every_months'] = Variable<int>(everyMonths.value);
+    }
+    if (enabled.present) {
+      map['enabled'] = Variable<bool>(enabled.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ServiceIntervalsCompanion(')
+          ..write('vehicleId: $vehicleId, ')
+          ..write('item: $item, ')
+          ..write('everyKm: $everyKm, ')
+          ..write('everyMonths: $everyMonths, ')
+          ..write('enabled: $enabled, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$RevizoDatabase extends GeneratedDatabase {
   _$RevizoDatabase(QueryExecutor e) : super(e);
   $RevizoDatabaseManager get managers => $RevizoDatabaseManager(this);
@@ -2058,6 +2435,9 @@ abstract class _$RevizoDatabase extends GeneratedDatabase {
   late final $MaintenanceOperationsTable maintenanceOperations =
       $MaintenanceOperationsTable(this);
   late final $PartReferencesTable partReferences = $PartReferencesTable(this);
+  late final $ServiceIntervalsTable serviceIntervals = $ServiceIntervalsTable(
+    this,
+  );
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -2067,6 +2447,7 @@ abstract class _$RevizoDatabase extends GeneratedDatabase {
     maintenanceEntries,
     maintenanceOperations,
     partReferences,
+    serviceIntervals,
   ];
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([
@@ -2097,6 +2478,13 @@ abstract class _$RevizoDatabase extends GeneratedDatabase {
         limitUpdateKind: UpdateKind.delete,
       ),
       result: [TableUpdate('part_references', kind: UpdateKind.update)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'vehicles',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('service_intervals', kind: UpdateKind.delete)],
     ),
   ]);
 }
@@ -2171,6 +2559,27 @@ final class $$VehiclesTableReferences
     ).filter((f) => f.vehicleId.id.sqlEquals($_itemColumn<String>('id')!));
 
     final cache = $_typedResult.readTableOrNull(_partReferencesRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<$ServiceIntervalsTable, List<IntervalRow>>
+  _serviceIntervalsRefsTable(_$RevizoDatabase db) =>
+      MultiTypedResultKey.fromTable(
+        db.serviceIntervals,
+        aliasName: 'vehicles__id__service_intervals__vehicle_id',
+      );
+
+  $$ServiceIntervalsTableProcessedTableManager get serviceIntervalsRefs {
+    final manager = $$ServiceIntervalsTableTableManager(
+      $_db,
+      $_db.serviceIntervals,
+    ).filter((f) => f.vehicleId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _serviceIntervalsRefsTable($_db),
+    );
     return ProcessedTableManager(
       manager.$state.copyWith(prefetchedData: cache),
     );
@@ -2287,6 +2696,31 @@ class $$VehiclesTableFilterComposer
           }) => $$PartReferencesTableFilterComposer(
             $db: $db,
             $table: $db.partReferences,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> serviceIntervalsRefs(
+    Expression<bool> Function($$ServiceIntervalsTableFilterComposer f) f,
+  ) {
+    final $$ServiceIntervalsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.serviceIntervals,
+      getReferencedColumn: (t) => t.vehicleId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ServiceIntervalsTableFilterComposer(
+            $db: $db,
+            $table: $db.serviceIntervals,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -2466,6 +2900,31 @@ class $$VehiclesTableAnnotationComposer
     );
     return f(composer);
   }
+
+  Expression<T> serviceIntervalsRefs<T extends Object>(
+    Expression<T> Function($$ServiceIntervalsTableAnnotationComposer a) f,
+  ) {
+    final $$ServiceIntervalsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.serviceIntervals,
+      getReferencedColumn: (t) => t.vehicleId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ServiceIntervalsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.serviceIntervals,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
 }
 
 class $$VehiclesTableTableManager
@@ -2484,6 +2943,7 @@ class $$VehiclesTableTableManager
           PrefetchHooks Function({
             bool maintenanceEntriesRefs,
             bool partReferencesRefs,
+            bool serviceIntervalsRefs,
           })
         > {
   $$VehiclesTableTableManager(_$RevizoDatabase db, $VehiclesTable table)
@@ -2566,12 +3026,17 @@ class $$VehiclesTableTableManager
               )
               .toList(),
           prefetchHooksCallback:
-              ({maintenanceEntriesRefs = false, partReferencesRefs = false}) {
+              ({
+                maintenanceEntriesRefs = false,
+                partReferencesRefs = false,
+                serviceIntervalsRefs = false,
+              }) {
                 return PrefetchHooks(
                   db: db,
                   explicitlyWatchedTables: [
                     if (maintenanceEntriesRefs) db.maintenanceEntries,
                     if (partReferencesRefs) db.partReferences,
+                    if (serviceIntervalsRefs) db.serviceIntervals,
                   ],
                   addJoins: null,
                   getPrefetchedDataCallback: (items) async {
@@ -2616,6 +3081,26 @@ class $$VehiclesTableTableManager
                           referencedColumn: 'vehicle_id',
                           typedResults: items,
                         ),
+                      if (serviceIntervalsRefs)
+                        await $_getPrefetchedDataByColumns<
+                          VehicleRow,
+                          $VehiclesTable,
+                          IntervalRow,
+                          $ServiceIntervalsTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$VehiclesTableReferences
+                              ._serviceIntervalsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$VehiclesTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).serviceIntervalsRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'vehicle_id',
+                          typedResults: items,
+                        ),
                     ];
                   },
                 );
@@ -2639,6 +3124,7 @@ typedef $$VehiclesTableProcessedTableManager =
       PrefetchHooks Function({
         bool maintenanceEntriesRefs,
         bool partReferencesRefs,
+        bool serviceIntervalsRefs,
       })
     >;
 typedef $$MaintenanceEntriesTableCreateCompanionBuilder =
@@ -4016,6 +4502,330 @@ typedef $$PartReferencesTableProcessedTableManager =
       PartRow,
       PrefetchHooks Function({bool vehicleId, bool maintenanceId})
     >;
+typedef $$ServiceIntervalsTableCreateCompanionBuilder =
+    ServiceIntervalsCompanion Function({
+      required String vehicleId,
+      required String item,
+      Value<int?> everyKm,
+      Value<int?> everyMonths,
+      Value<bool> enabled,
+      Value<int> rowid,
+    });
+typedef $$ServiceIntervalsTableUpdateCompanionBuilder =
+    ServiceIntervalsCompanion Function({
+      Value<String> vehicleId,
+      Value<String> item,
+      Value<int?> everyKm,
+      Value<int?> everyMonths,
+      Value<bool> enabled,
+      Value<int> rowid,
+    });
+
+final class $$ServiceIntervalsTableReferences
+    extends
+        BaseReferences<_$RevizoDatabase, $ServiceIntervalsTable, IntervalRow> {
+  $$ServiceIntervalsTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $VehiclesTable _vehicleIdTable(_$RevizoDatabase db) =>
+      db.vehicles.createAlias('service_intervals__vehicle_id__vehicles__id');
+
+  $$VehiclesTableProcessedTableManager get vehicleId {
+    final $_column = $_itemColumn<String>('vehicle_id')!;
+
+    final manager = $$VehiclesTableTableManager(
+      $_db,
+      $_db.vehicles,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_vehicleIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$ServiceIntervalsTableFilterComposer
+    extends Composer<_$RevizoDatabase, $ServiceIntervalsTable> {
+  $$ServiceIntervalsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get item => $composableBuilder(
+    column: $table.item,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get everyKm => $composableBuilder(
+    column: $table.everyKm,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get everyMonths => $composableBuilder(
+    column: $table.everyMonths,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get enabled => $composableBuilder(
+    column: $table.enabled,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$VehiclesTableFilterComposer get vehicleId {
+    final $$VehiclesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.vehicleId,
+      referencedTable: $db.vehicles,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$VehiclesTableFilterComposer(
+            $db: $db,
+            $table: $db.vehicles,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$ServiceIntervalsTableOrderingComposer
+    extends Composer<_$RevizoDatabase, $ServiceIntervalsTable> {
+  $$ServiceIntervalsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get item => $composableBuilder(
+    column: $table.item,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get everyKm => $composableBuilder(
+    column: $table.everyKm,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get everyMonths => $composableBuilder(
+    column: $table.everyMonths,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get enabled => $composableBuilder(
+    column: $table.enabled,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$VehiclesTableOrderingComposer get vehicleId {
+    final $$VehiclesTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.vehicleId,
+      referencedTable: $db.vehicles,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$VehiclesTableOrderingComposer(
+            $db: $db,
+            $table: $db.vehicles,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$ServiceIntervalsTableAnnotationComposer
+    extends Composer<_$RevizoDatabase, $ServiceIntervalsTable> {
+  $$ServiceIntervalsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get item =>
+      $composableBuilder(column: $table.item, builder: (column) => column);
+
+  GeneratedColumn<int> get everyKm =>
+      $composableBuilder(column: $table.everyKm, builder: (column) => column);
+
+  GeneratedColumn<int> get everyMonths => $composableBuilder(
+    column: $table.everyMonths,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get enabled =>
+      $composableBuilder(column: $table.enabled, builder: (column) => column);
+
+  $$VehiclesTableAnnotationComposer get vehicleId {
+    final $$VehiclesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.vehicleId,
+      referencedTable: $db.vehicles,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$VehiclesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.vehicles,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$ServiceIntervalsTableTableManager
+    extends
+        RootTableManager<
+          _$RevizoDatabase,
+          $ServiceIntervalsTable,
+          IntervalRow,
+          $$ServiceIntervalsTableFilterComposer,
+          $$ServiceIntervalsTableOrderingComposer,
+          $$ServiceIntervalsTableAnnotationComposer,
+          $$ServiceIntervalsTableCreateCompanionBuilder,
+          $$ServiceIntervalsTableUpdateCompanionBuilder,
+          (IntervalRow, $$ServiceIntervalsTableReferences),
+          IntervalRow,
+          PrefetchHooks Function({bool vehicleId})
+        > {
+  $$ServiceIntervalsTableTableManager(
+    _$RevizoDatabase db,
+    $ServiceIntervalsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$ServiceIntervalsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$ServiceIntervalsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$ServiceIntervalsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> vehicleId = const Value.absent(),
+                Value<String> item = const Value.absent(),
+                Value<int?> everyKm = const Value.absent(),
+                Value<int?> everyMonths = const Value.absent(),
+                Value<bool> enabled = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => ServiceIntervalsCompanion(
+                vehicleId: vehicleId,
+                item: item,
+                everyKm: everyKm,
+                everyMonths: everyMonths,
+                enabled: enabled,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String vehicleId,
+                required String item,
+                Value<int?> everyKm = const Value.absent(),
+                Value<int?> everyMonths = const Value.absent(),
+                Value<bool> enabled = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => ServiceIntervalsCompanion.insert(
+                vehicleId: vehicleId,
+                item: item,
+                everyKm: everyKm,
+                everyMonths: everyMonths,
+                enabled: enabled,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$ServiceIntervalsTable, IntervalRow>(table),
+                  $$ServiceIntervalsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({vehicleId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (vehicleId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.vehicleId,
+                        referencedTable: $$ServiceIntervalsTableReferences
+                            ._vehicleIdTable(db),
+                        referencedColumn: $$ServiceIntervalsTableReferences
+                            ._vehicleIdTable(db)
+                            .id,
+                      ) as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$ServiceIntervalsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$RevizoDatabase,
+      $ServiceIntervalsTable,
+      IntervalRow,
+      $$ServiceIntervalsTableFilterComposer,
+      $$ServiceIntervalsTableOrderingComposer,
+      $$ServiceIntervalsTableAnnotationComposer,
+      $$ServiceIntervalsTableCreateCompanionBuilder,
+      $$ServiceIntervalsTableUpdateCompanionBuilder,
+      (IntervalRow, $$ServiceIntervalsTableReferences),
+      IntervalRow,
+      PrefetchHooks Function({bool vehicleId})
+    >;
 
 class $RevizoDatabaseManager {
   final _$RevizoDatabase _db;
@@ -4028,4 +4838,6 @@ class $RevizoDatabaseManager {
       $$MaintenanceOperationsTableTableManager(_db, _db.maintenanceOperations);
   $$PartReferencesTableTableManager get partReferences =>
       $$PartReferencesTableTableManager(_db, _db.partReferences);
+  $$ServiceIntervalsTableTableManager get serviceIntervals =>
+      $$ServiceIntervalsTableTableManager(_db, _db.serviceIntervals);
 }

@@ -42,6 +42,41 @@ void main() {
     expect(garage.entry('e3')!.testResult, isNull);
   });
 
+  test('spec 0017: intervals are saved, reset, and go with the car', () async {
+    await repository.saveVehicle(clio());
+    await repository.saveInterval(
+      const VehicleInterval(
+        vehicleId: 'v1',
+        item: CatalogueItem.oilChange,
+        interval: ServiceInterval(km: 20000, months: 24),
+      ),
+    );
+    await repository.saveInterval(
+      const VehicleInterval(
+        vehicleId: 'v1',
+        item: CatalogueItem.timingBelt,
+        enabled: false,
+      ),
+    );
+    var garage = await repository.loadGarage();
+    expect(garage.intervalsOf('v1'), hasLength(2));
+    final oil = garage
+        .intervalsOf('v1')
+        .firstWhere((row) => row.item == CatalogueItem.oilChange);
+    expect(oil.interval, const ServiceInterval(km: 20000, months: 24));
+    final belt = garage
+        .intervalsOf('v1')
+        .firstWhere((row) => row.item == CatalogueItem.timingBelt);
+    expect((belt.enabled, belt.interval), (false, null));
+
+    await repository.resetInterval('v1', CatalogueItem.oilChange);
+    garage = await repository.loadGarage();
+    expect(garage.intervalsOf('v1').single.item, CatalogueItem.timingBelt);
+
+    await repository.deleteVehicle('v1');
+    expect((await repository.loadGarage()).intervals, isEmpty);
+  });
+
   test('stores a car with every field', () async {
     await repository.saveVehicle(clio());
     final vehicle = (await repository.loadGarage()).vehicle('v1')!;

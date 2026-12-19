@@ -9,6 +9,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:revizo/src/app.dart';
 import 'package:revizo/src/data/providers.dart';
 import 'package:revizo/src/features/settings/data_screen.dart';
+import 'package:revizo/src/notifications/local_notifications.dart';
 import 'package:revizo/src/links/links.dart';
 import 'package:revizo/src/settings/app_settings.dart';
 import 'package:revizo_core/revizo_core.dart';
@@ -18,12 +19,59 @@ import 'package:shared_preferences/shared_preferences.dart';
 /// What a test app did with the outside world.
 class Outside {
   final opened = <Uri>[];
+  final notifications = FakeNotifications();
 
   /// False: no app can open a link.
   bool canOpen = true;
   Uint8List? saved;
   String? savedName;
   Uint8List? toPick;
+}
+
+/// The phone's notifications, recorded (spec 0017).
+class FakeNotifications implements LocalNotifications {
+  /// What Android answers when asked, and whether it allows them.
+  bool grants = true;
+  bool permitted = false;
+  int asked = 0;
+  int settingsOpened = 0;
+  String? channel;
+  final scheduled = <(NotificationMessage, DateTime)>[];
+  void Function(String payload)? onTap;
+
+  @override
+  Future<void> initialize(void Function(String payload) onTap) async {
+    this.onTap = onTap;
+  }
+
+  @override
+  Future<String?> launchPayload() async => null;
+
+  @override
+  Future<bool> requestPermission() async {
+    asked++;
+    permitted = grants;
+    return grants;
+  }
+
+  @override
+  Future<bool> isPermitted() async => permitted;
+
+  @override
+  Future<void> openSettings() async => settingsOpened++;
+
+  @override
+  Future<void> setChannel(String name) async => channel = name;
+
+  @override
+  Future<void> schedule(NotificationMessage message, DateTime at) async =>
+      scheduled.add((message, at));
+
+  @override
+  Future<void> cancelScheduled() async => scheduled.clear();
+
+  @override
+  Future<void> cancelAll() async => scheduled.clear();
 }
 
 /// The app with an in-memory database, on 17 December 2026. The intro is
@@ -83,6 +131,7 @@ pumpRevizo(
             ..savedName = fileName;
           return true;
         }),
+        localNotificationsProvider.overrideWithValue(outside.notifications),
         pickFileProvider.overrideWithValue(
           ({required title}) async => outside.toPick,
         ),

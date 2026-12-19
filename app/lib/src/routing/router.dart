@@ -10,6 +10,7 @@ import '../features/parts/part_editor.dart';
 import '../features/parts/part_screen.dart';
 import '../features/settings/about_screen.dart';
 import '../features/settings/data_screen.dart';
+import '../features/settings/reminders_screen.dart';
 import '../features/settings/settings_screen.dart';
 import '../features/vehicles/vehicle_editor.dart';
 import '../features/vehicles/vehicle_screen.dart';
@@ -25,6 +26,7 @@ abstract final class Routes {
   static const settings = '/settings';
   static const data = '/settings/data';
   static const about = '/settings/about';
+  static const reminders = '/settings/reminders';
 
   static String vehicle(String id) => '/vehicle/$id';
   static String editVehicle(String id) => '/vehicle/$id/edit';
@@ -87,6 +89,10 @@ GoRouter buildRouter(WidgetRef ref) {
               GoRoute(
                 path: 'about',
                 builder: (context, state) => const AboutScreen(),
+              ),
+              GoRoute(
+                path: 'reminders',
+                builder: (context, state) => const RemindersScreen(),
               ),
             ],
           ),

@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../l10n/app_localizations.dart';
+import 'notifications/reminder_scheduler.dart';
 import 'routing/router.dart';
 import 'settings/app_settings.dart';
 import 'theme/app_theme.dart';
@@ -22,6 +23,13 @@ class _RevizoAppState extends ConsumerState<RevizoApp> {
   late final GoRouter _router = buildRouter(ref);
 
   @override
+  void initState() {
+    super.initState();
+    // Spec 0017, R11: reminders are scheduled from the start.
+    ref.read(reminderSchedulerProvider);
+  }
+
+  @override
   void dispose() {
     _router.dispose();
     super.dispose();
@@ -30,6 +38,12 @@ class _RevizoAppState extends ConsumerState<RevizoApp> {
   @override
   Widget build(BuildContext context) {
     final settings = ref.watch(appSettingsProvider);
+    // R10: a tapped notification opens its car.
+    ref.listen(notificationRouteProvider, (_, route) {
+      if (route == null) return;
+      ref.read(notificationRouteProvider.notifier).opened();
+      _router.push(route);
+    });
     return MaterialApp.router(
       onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
       theme: AppTheme.light(),
