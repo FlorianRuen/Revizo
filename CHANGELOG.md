@@ -6,8 +6,14 @@ release notes and the app's "What's new" are built from this file
 
 ## Unreleased
 
+## 0.4.1 (2026-12-19)
+
+reminders you ask for, per maintenance and per car
+
 - Reminders are now the ones you ask for: turn on Remind me of the next one when you log a maintenance and say how often (filled with the usual value), and get a notification 1 week before and on the day; the roadworthiness test reminder is turned on per car, in its editor or when you log a test; Settings → Reminders lists them all. Intervals you changed by hand in 0.4.0 become reminders; the others stop
 - Fixed: in Settings, the Reminders row is now part of the App card, under Preferred shop, instead of a separate card stuck to it
+
+Your cars, their history and their parts do not change. The test reminder is off for every car after the update: turn it on in the car's editor if you want it. Reminders from the default intervals of 0.4.0 stop.
 
 ## 0.4.0 (2026-12-19)
 
