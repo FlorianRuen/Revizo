@@ -63,6 +63,14 @@ extension FuelLabel on Fuel {
   };
 }
 
+extension RoadworthinessResultLabel on RoadworthinessResult {
+  String label(AppLocalizations l10n) => switch (this) {
+    RoadworthinessResult.passed => l10n.testResultPassed,
+    RoadworthinessResult.failedMajor => l10n.testResultFailedMajor,
+    RoadworthinessResult.failedCritical => l10n.testResultFailedCritical,
+  };
+}
+
 /// A catalogue item's icon in a rounded square, tinted.
 class CatalogueIcon extends StatelessWidget {
   const CatalogueIcon(this.item, {super.key, this.size = 40});

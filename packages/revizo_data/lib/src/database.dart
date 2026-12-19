@@ -47,6 +47,9 @@ class MaintenanceEntries extends Table {
   TextColumn get garageName => text().withDefault(const Constant(''))();
   TextColumn get notes => text().withDefault(const Constant(''))();
 
+  /// The result of a roadworthiness test, by its key; schema 2 (spec 0016).
+  TextColumn get testResult => text().nullable()();
+
   @override
   Set<Column<Object>> get primaryKey => {id};
 }
@@ -88,11 +91,21 @@ class RevizoDatabase extends _$RevizoDatabase {
   RevizoDatabase(super.executor);
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
     onCreate: (migrator) => migrator.createAll(),
+    onUpgrade: (migrator, from, to) async {
+      // 1 to 2 (v0.4.0, spec 0016): the result of a roadworthiness test,
+      // empty for the tests logged before.
+      if (from < 2) {
+        await migrator.addColumn(
+          maintenanceEntries,
+          maintenanceEntries.testResult,
+        );
+      }
+    },
     beforeOpen: (details) async {
       await customStatement('PRAGMA foreign_keys = ON');
     },

@@ -203,6 +203,7 @@ class GarageRepository {
     performer: Performer.fromKey(row.performer),
     garageName: row.garageName,
     notes: row.notes,
+    testResult: RoadworthinessResult.fromKey(row.testResult),
   );
 
   static MaintenanceEntriesCompanion _entryRow(MaintenanceEntry entry) =>
@@ -218,6 +219,10 @@ class GarageRepository {
           entry.performer == Performer.garage ? entry.garageName.trim() : '',
         ),
         notes: Value(entry.notes.trim()),
+        // Spec 0016: only a roadworthiness test has a result.
+        testResult: Value(
+          entry.isRoadworthinessTest ? entry.testResult?.key : null,
+        ),
       );
 
   static PartReference _part(PartRow row) => PartReference(

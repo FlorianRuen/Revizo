@@ -113,8 +113,16 @@ Tap a car to open its page, one screen that scrolls:
   13 May 2027. It turns amber 2 months before, and red when it is late. A
   re-inspection logged within 2 months of a test does not move the date.
   With no date to count from, Details asks for the first registration
-  date; a car over 4 years old with no test logged asks for its last test;
+  date; a car over 4 years old with no test logged asks for its last test.
+  After a failed test, the line shows the re-inspection's date, 2 months
+  after the test: failed on 14 May 2026, re-inspection by 13 Jul 2026.
+  With critical defects, a red line says not to drive until repaired;
 - **+ Maintenance** and **+ Part**, to add one;
+- **Roadworthiness test**: the tests logged, newest first, with their
+  result. **Log a test** opens a new maintenance with the test chosen and
+  **Result** set to Passed; change it to Failed: major defects or Failed:
+  critical defects when needed. Tests logged before v0.4.0 have no result
+  and count as passed;
 - **Mileage**: a chart of the mileage at each maintenance, over **1
   year**, **3 years** or **All**. Tap a point to read its date and
   mileage. It needs two entries in the period;

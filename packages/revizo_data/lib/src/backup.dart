@@ -31,7 +31,9 @@ final class BackupException implements Exception {
 /// Writes and reads backup files: one JSON document (ADR 0007).
 abstract final class BackupCodec {
   static const format = 'revizo-backup';
-  static const version = 1;
+
+  /// 2 since v0.4.0: `testResult` on maintenance entries (spec 0016).
+  static const version = 2;
 
   /// The suggested file name for a backup made on [date].
   static String fileName(CalendarDate date) => 'revizo-backup-$date.json';
@@ -70,6 +72,9 @@ abstract final class BackupCodec {
               'performer': entry.performer.key,
               'garageName': entry.garageName,
               'notes': entry.notes,
+              'testResult': entry.isRoadworthinessTest
+                  ? entry.testResult?.key
+                  : null,
             },
         ],
         'parts': [
@@ -209,6 +214,9 @@ class _Reader {
     }
     final cost = map['costCents'];
     if (cost != null && (cost is! int || cost < 0)) _fail('$where.costCents');
+    // Spec 0016: absent from version 1 files.
+    final result = map['testResult'];
+    if (result != null && result is! String) _fail('$where.testResult');
     return MaintenanceEntry(
       id: _id(map, 'id', where),
       vehicleId: vehicleId,
@@ -223,6 +231,7 @@ class _Reader {
       performer: Performer.fromKey(_text(map, 'performer', where)),
       garageName: _text(map, 'garageName', where),
       notes: _text(map, 'notes', where),
+      testResult: RoadworthinessResult.fromKey(result as String?),
     );
   }
 

@@ -125,8 +125,18 @@ Touchez une voiture pour ouvrir sa page, un seul écran qui défile :
   retard. Une contre-visite notée dans les 2 mois d'un contrôle ne
   déplace pas la date. Sans date de départ, les Détails demandent la date
   de première immatriculation ; une voiture de plus de 4 ans sans contrôle
-  noté demande le dernier ;
+  noté demande le dernier. Après un contrôle défavorable, la ligne donne
+  la date de la contre-visite, 2 mois après le contrôle : défavorable le
+  14 mai 2026, contre-visite avant le 13 juil. 2026. Avec des
+  défaillances critiques, une ligne rouge dit de ne pas rouler avant
+  réparation ;
 - **+ Entretien** et **+ Pièce**, pour en ajouter un ou une ;
+- **Contrôle technique** : les contrôles notés, du plus récent au plus
+  ancien, avec leur résultat. **Enregistrer un contrôle** ouvre un nouvel
+  entretien avec le contrôle choisi et le **Résultat** à Favorable ;
+  changez-le en Défavorable : défaillances majeures ou critiques si
+  besoin. Les contrôles notés avant la v0.4.0 n'ont pas de résultat et
+  comptent comme favorables ;
 - **Kilométrage** : un graphique du kilométrage à chaque entretien, sur
   **1 an**, **3 ans** ou **Tout**. Touchez un point pour lire sa date et
   son kilométrage. Il faut deux entretiens dans la période ;

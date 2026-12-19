@@ -14,6 +14,34 @@ void main() {
   });
   tearDown(() => db.close());
 
+  test('spec 0016: stores the result of a test, only on a test', () async {
+    await repository.saveVehicle(clio());
+    await repository.saveEntry(
+      MaintenanceEntry(
+        id: 'e2',
+        vehicleId: 'v1',
+        date: CalendarDate(2026, 5, 14),
+        mileage: 84200,
+        operations: const [CatalogueItem.roadworthinessTest],
+        testResult: RoadworthinessResult.failedCritical,
+      ),
+    );
+    // A result on an entry that is not a test is not kept.
+    await repository.saveEntry(
+      MaintenanceEntry(
+        id: 'e3',
+        vehicleId: 'v1',
+        date: CalendarDate(2026, 6, 1),
+        mileage: 84500,
+        operations: const [CatalogueItem.oilChange],
+        testResult: RoadworthinessResult.passed,
+      ),
+    );
+    final garage = await repository.loadGarage();
+    expect(garage.entry('e2')!.testResult, RoadworthinessResult.failedCritical);
+    expect(garage.entry('e3')!.testResult, isNull);
+  });
+
   test('stores a car with every field', () async {
     await repository.saveVehicle(clio());
     final vehicle = (await repository.loadGarage()).vehicle('v1')!;
