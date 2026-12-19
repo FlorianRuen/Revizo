@@ -5,49 +5,26 @@
 _Last updated: 2026-12-19._ Update this section in every pull request that
 changes it, as it will be once the pull request is merged.
 
-- **State**: v0.4.0 is released
-  ([GitHub release](https://github.com/FlorianRuen/Revizo/releases/tag/v0.4.0)),
-  signed with the same key as v0.1.0 to v0.3.1. It adds the reminders
-  (#13, spec 0017, ADR 0011): a **Next maintenance** card on each car and
-  local notifications before a maintenance or the roadworthiness test is
-  due. It also adds the **Roadworthiness test** section with each test's
-  result and the re-inspection (#70, spec 0016), and hides L'argus for
-  cars over 15 years old (#69). The README has a gallery, badges and a
-  link to the latest APK; the store listing has screenshots; a workflow
-  opens a pull request when the screens change on `main` (#71).
-- **To test on a phone** (maintainer): update from 0.3.1 through the
-  in-app updater, or install `revizo-0.4.0-arm64-v8a.apk`, then check:
-  - **Notifications**: Settings → Reminders, turn on, and **refuse** the
-    permission: the page says notifications are blocked, and **Open the
-    phone's settings** opens Revizo's notification settings. Allow them
-    there, come back: the switch can be turned on and stays on;
-  - choose **The day itself** in **When**, and log an oil change dated
-    one year ago tomorrow (on 19 Dec 2026, date it 20 Dec 2025): it is
-    due tomorrow, so a notification "<car>: Oil change, By 20 Dec 2026 …"
-    comes tomorrow at 9:00. Tapping it opens the car, also when Revizo
-    was closed;
-  - **after a restart** of the phone, the reminders planned before still
-    arrive (the plugin restores them at boot);
-  - a car's switch off in Reminders: no notification for it;
-  - **Next maintenance** on a car: the dates and mileages, amber and red;
-    tap one to change its interval, **Default** and **Off**; **Add a
-    reminder** for brake pads;
-  - the **Roadworthiness test** section: log a test with each result; a
-    failed test shows the re-inspection's date (2 months, minus a day),
-    critical defects a warning line; a passed re-inspection puts the next
-    test 2 years after the failed test;
-  - **See it online** on a car first registered more than 15 years ago:
-    no L'argus choices, and the line saying why; HistoVec still there.
-- **Decisions to review** (maintainer): the agent's choices of v0.4.0
-  (#78), v0.3.0 (#63), v0.2.0 (#44) and v0.1.0 (#25); the per-car choice
-  for the roadworthiness test (#59); licence-free cars (#37); the L'argus
-  links (#57); whether Actions may open the screenshot pull request (#76).
-  All are in milestone `v0.5.0`.
-- **Next, maintainer**: the phone tests above, then the decisions; then
-  present Revizo to testers with [the launch plan](LAUNCH.md).
-- **Next, agents**: spec 0018 (#82) is built: reminders asked for when
-  logging a maintenance, the roadworthiness test reminder per car, and
-  the Reminders page listing them. Nothing else planned for v0.5.0 yet.
+- **State**: v0.4.1 is released
+  ([GitHub release](https://github.com/FlorianRuen/Revizo/releases/tag/v0.4.1)),
+  signed with the same key as every version since v0.1.0. It replaces
+  v0.4.0's reminders with the ones people ask for (#82, spec 0018): a
+  maintenance reminder set when logging it, the roadworthiness test
+  reminder per car, and Settings → Reminders listing them. It also puts
+  the Reminders row in the App card of Settings (#80).
+- **To test on a phone** (maintainer): update from 0.4.0, then check:
+  - intervals changed by hand in 0.4.0 became reminders (Next
+    maintenance on the car), and nothing else is reminded;
+  - log an oil change with **Remind me of the next one**: the values are
+    prefilled; log the next one: the reminder is offered again;
+  - **Remind me of the roadworthiness test** in the car's editor, then
+    Settings → Reminders lists it with the maintenance reminders;
+  - notifications: permission refused then allowed, one arriving at 9:00
+    and opening the car, and after a restart.
+- **Decisions to review** (maintainer): #78 (v0.4.0), #63, #44, #25, #59,
+  #37, #57, #76. All in milestone `v0.5.0`.
+- **Next, agents**: the roadworthiness test as its own record, apart from
+  maintenance and the history (#86, spec 0019 to write; answers given).
 
 ## Statuses
 
@@ -121,12 +98,13 @@ Released on 2026-12-18 ([v0.2.0](https://github.com/FlorianRuen/Revizo/releases/
 | Present the repository: screenshot gallery, badges | `done`, released in v0.4.0, no spec needed | – | #71 | #75 |
 | Release v0.4.0 | `done`, released 2026-12-19 | 0002 | – | #77 |
 
-## v0.5.0: reminders asked for
+## v0.4.1 and v0.5.0: reminders asked for, the roadworthiness test apart
 
 | Item | Status | Spec | Issue | PR |
 | --- | --- | --- | --- | --- |
-| Settings: Reminders in the App card | `done` | [0017](specs/0017-reminders.md), R7 | #80 | #81 |
-| Reminders asked for, per maintenance and per car | `done` | [0018](specs/0018-reminders-opt-in.md) | #82 | #84 |
+| Settings: Reminders in the App card | `done`, released in v0.4.1 | [0017](specs/0017-reminders.md), R7 | #80 | #81 |
+| Reminders asked for, per maintenance and per car | `done`, released in v0.4.1 | [0018](specs/0018-reminders-opt-in.md) | #82 | #84 |
+| Roadworthiness test as its own record | `to spec` | 0019 | #86 | – |
 
 ## Later
 

@@ -5,6 +5,23 @@ with the roadmap's "Now" section when resuming. One entry per session; the
 state of the project itself is in the roadmap, the issues and the pull
 requests.
 
+## 2026-12-19 (evening): v0.4.1, reminders asked for
+
+- The maintainer found the Reminders row stuck to the App card (#80):
+  moved into it (#81).
+- The maintainer found v0.4.0's reminders too broad: every logged
+  operation with a default interval was reminded. Answers on #82; spec
+  0018 (#83) and its build (#84): reminders asked for when logging a
+  maintenance, the test reminder per car, schema 4, backups version 3.
+- v0.4.1: notes #85; signed tag on 6556d75. The Release workflow failed
+  once on a Gradle network error and passed on a rerun of the failed job,
+  same tag. 4 APKs and SHA256SUMS; arm64 checksum OK; certificate
+  unchanged; notes match the preview.
+- The maintainer found the roadworthiness test treated as a maintenance
+  (in the history, with parts fitted). #86 with the answers: its own
+  record, centre, location and cost optional, the re-inspection a
+  separate visit, no trace in the history. Next: spec 0019.
+
 ## 2026-12-19: v0.4.0, reminders and the roadworthiness test
 
 Brief: build L'argus for old cars (#69), a roadworthiness test section
