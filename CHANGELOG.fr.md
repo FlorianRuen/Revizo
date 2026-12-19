@@ -7,6 +7,8 @@ construites depuis ce fichier
 
 ## Pas encore publié
 
+- Corrigé : dans les Réglages, la ligne Rappels fait maintenant partie de la carte Application, sous Boutique préférée, au lieu d'une carte à part collée à elle
+
 ## 0.4.0 (2026-12-19)
 
 des rappels avant un entretien ou le contrôle technique, et une section pour vos contrôles
