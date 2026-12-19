@@ -178,10 +178,13 @@ hands it to the Android installer. Builds without `REVIZO_UPDATER=true`
 ### Fastlane metadata
 
 `fastlane/metadata/android/en-US/` and `fr-FR/` describe Revizo for
-F-Droid clients and IzzyOnDroid (title, short and full description, icon).
+F-Droid clients and IzzyOnDroid (title, short and full description, icon,
+and six screenshots in `images/phoneScreenshots`).
 Update the descriptions, in both languages, when a release changes what
 Revizo does (80 characters at most for the short one, under 3,500 for the
-full one). The icon is rendered by the Screenshots check.
+full one). The icon is rendered by the Screenshots check; the screenshots
+are copies of `docs/screenshots/<language>/light/`, kept up to date by the
+**Screenshots on main** workflow (see `docs/screenshots/README.md`).
 
 ## Version codes
 

@@ -12,6 +12,14 @@
 
 <sub><b>English</b> · <a href="README.fr.md">Français</a></sub>
 
+<p>
+  <a href="https://github.com/FlorianRuen/Revizo/releases/latest"><img src="https://img.shields.io/github/v/release/FlorianRuen/Revizo?label=release" alt="Latest release"></a>
+  <a href="https://github.com/FlorianRuen/Revizo/actions/workflows/ci.yml?query=branch%3Amain"><img src="https://github.com/FlorianRuen/Revizo/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0--only-blue" alt="License: GPL-3.0-only"></a>
+</p>
+
+<p><a href="https://github.com/FlorianRuen/Revizo/releases/latest"><b>⬇ Download the latest APK for Android</b></a></p>
+
 </div>
 
 > [!NOTE]
@@ -23,27 +31,43 @@
 <!-- Screenshots rendered by CI from the app (docs/screenshots/README.md). -->
 <table>
   <tr>
-    <td align="center" valign="top" width="20%">
-      <img src="docs/screenshots/en/light/garage.png" width="160" alt="The garage, with three cars"><br>
+    <td align="center" valign="top" width="25%">
+      <img src="docs/screenshots/en/light/garage.png" width="180" alt="The garage, with three cars"><br>
       <sub>Your cars, the favourite first</sub>
     </td>
-    <td align="center" valign="top" width="20%">
-      <img src="docs/screenshots/en/light/vehicle.png" width="160" alt="A car's page, with its mileage chart"><br>
-      <sub>A car: mileage, chart, history</sub>
+    <td align="center" valign="top" width="25%">
+      <img src="docs/screenshots/en/light/vehicle.png" width="180" alt="A car's page, with its mileage and roadworthiness test"><br>
+      <sub>A car at a glance</sub>
     </td>
-    <td align="center" valign="top" width="20%">
-      <img src="docs/screenshots/en/light/maintenance.png" width="160" alt="A maintenance"><br>
+    <td align="center" valign="top" width="25%">
+      <img src="docs/screenshots/en/light/next-maintenance.png" width="180" alt="The next maintenance of a car"><br>
+      <sub>What is due next, and when</sub>
+    </td>
+    <td align="center" valign="top" width="25%">
+      <img src="docs/screenshots/en/light/maintenance.png" width="180" alt="A maintenance"><br>
       <sub>What was done, when, for how much</sub>
     </td>
-    <td align="center" valign="top" width="20%">
-      <img src="docs/screenshots/en/light/part.png" width="160" alt="A part reference with its Buy button"><br>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="25%">
+      <img src="docs/screenshots/en/dark/part.png" width="180" alt="A part reference with its Buy button"><br>
       <sub>The right part, and Buy</sub>
     </td>
-    <td align="center" valign="top" width="20%">
-      <img src="docs/screenshots/en/dark/vehicle.png" width="160" alt="A car's page in the dark theme">
+    <td align="center" valign="top" width="25%">
+      <img src="docs/screenshots/en/dark/reminders.png" width="180" alt="The reminders settings"><br>
+      <sub>Reminders before it is due</sub>
+    </td>
+    <td align="center" valign="top" width="25%">
+      <img src="docs/screenshots/en/dark/vehicle-parts.png" width="180" alt="A car's part references"><br>
+      <sub>The parts that fit</sub>
+    </td>
+    <td align="center" valign="top" width="25%">
+      <img src="docs/screenshots/en/dark/car-lookup.png" width="180" alt="HistoVec and L'argus for the car"><br>
+      <sub>The car, online</sub>
     </td>
   </tr>
 </table>
+<p align="center"><sub>Light theme above · dark theme below</sub></p>
 
 ## What it does
 
@@ -67,6 +91,14 @@ fit them, so that the next service, sale or repair starts from facts.
 - **Buy** opens the search for that reference at Oscaro, Autodoc, Mister
   Auto, Piecesauto24 or Carter-Cash, in your browser. No affiliation:
   Revizo earns nothing and sends the shop only the reference.
+- **The roadworthiness test**: each test with its result (passed, or
+  failed with a re-inspection within 2 months), and the last day for the
+  next one under the French rule.
+- **Next maintenance and reminders**: when each operation is next due, by
+  date or mileage ("By 2 Mar 2027 or 99,200 km"), with intervals you can
+  change per car. Turn on notifications to be told 3 months, 1 month and
+  1 week before, or when you choose. Your phone plans them: nothing is
+  sent.
 - **A backup file** moves everything to another phone.
 - **French and English**, light and dark themes.
 
