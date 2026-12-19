@@ -19,7 +19,7 @@ import '../maintenance/entry_tile.dart';
 import '../parts/part_tile.dart';
 import 'car_lookup_sheet.dart';
 import 'mileage_chart.dart';
-import 'next_maintenance.dart';
+import '../reminders/next_maintenance.dart';
 
 /// A car's dashboard: its figures, how its mileage grew, its history
 /// (spec 0012). The parts are on their own page.
@@ -112,12 +112,7 @@ class _VehicleScreenState extends ConsumerState<VehicleScreen> {
           SectionLabel(l10n.testsTitle),
           _Tests(vehicle: vehicle, entries: entries),
           SectionLabel(l10n.nextMaintenance),
-          NextMaintenance(
-            vehicle: vehicle,
-            entries: entries,
-            intervals: garage.intervalsOf(vehicle.id),
-            today: today,
-          ),
+          NextMaintenance(vehicle: vehicle, entries: entries, today: today),
           SectionLabel(l10n.mileageChartTitle),
           _ChartCard(
             points: points,

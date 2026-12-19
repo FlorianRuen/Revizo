@@ -7,6 +7,7 @@ construites depuis ce fichier
 
 ## Pas encore publié
 
+- Les rappels sont maintenant ceux que vous demandez : activez Me rappeler le prochain en notant un entretien et dites tous les combien (prérempli avec la valeur courante), pour une notification 1 semaine avant et le jour même ; le rappel du contrôle technique s'active voiture par voiture, dans sa fiche ou en notant un contrôle ; Réglages → Rappels les liste tous. Les intervalles changés à la main en 0.4.0 deviennent des rappels ; les autres s'arrêtent
 - Corrigé : dans les Réglages, la ligne Rappels fait maintenant partie de la carte Application, sous Boutique préférée, au lieu d'une carte à part collée à elle
 
 ## 0.4.0 (2026-12-19)

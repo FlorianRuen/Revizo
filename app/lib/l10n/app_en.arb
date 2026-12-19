@@ -1316,9 +1316,9 @@
   "@nextMaintenance": {
     "description": "Car page: title of the card of due operations (spec 0017, R5)."
   },
-  "nextMaintenanceEmpty": "Log a maintenance to see when it is next due.",
+  "nextMaintenanceEmpty": "Turn on Remind me of the next one when you log a maintenance.",
   "@nextMaintenanceEmpty": {
-    "description": "Next maintenance card with nothing due (spec 0017, R5)."
+    "description": "Next maintenance card when the car has no reminder (spec 0018, R4)"
   },
   "dueByDateOrKm": "By {date} or {mileage}",
   "@dueByDateOrKm": {
@@ -1354,38 +1354,6 @@
       }
     }
   },
-  "intervalTitle": "Every how long?",
-  "@intervalTitle": {
-    "description": "Title of the dialog of an operation interval (spec 0017, R6)."
-  },
-  "intervalKm": "Every … km",
-  "@intervalKm": {
-    "description": "Interval dialog: the distance field."
-  },
-  "intervalMonths": "Every … months",
-  "@intervalMonths": {
-    "description": "Interval dialog: the time field."
-  },
-  "intervalDefault": "Default",
-  "@intervalDefault": {
-    "description": "Interval dialog: back to the default interval (spec 0017, R1)."
-  },
-  "intervalOff": "Off",
-  "@intervalOff": {
-    "description": "Interval dialog: no reminder for this operation (spec 0017, R6)."
-  },
-  "intervalAdd": "Add a reminder",
-  "@intervalAdd": {
-    "description": "Next maintenance card: give an interval to an operation without one (spec 0017, R6)."
-  },
-  "intervalHint": "Check your service book: it gives your car's intervals.",
-  "@intervalHint": {
-    "description": "Interval dialog: help text."
-  },
-  "intervalEmpty": "Enter a distance or a number of months",
-  "@intervalEmpty": {
-    "description": "Interval dialog: error when both fields are empty or zero."
-  },
   "remindersTitle": "Reminders",
   "@remindersTitle": {
     "description": "Settings row and page of reminders; also the Android notification channel (spec 0017, R7)."
@@ -1394,15 +1362,9 @@
   "@remindersSubtitleOff": {
     "description": "Settings row of reminders, when off."
   },
-  "remindersSubtitleOn": "On: {delays}",
+  "remindersSubtitleOn": "On",
   "@remindersSubtitleOn": {
-    "description": "Settings row of reminders, when on: the delays chosen.",
-    "placeholders": {
-      "delays": {
-        "type": "String",
-        "example": "3 months, 1 month, 1 week before"
-      }
-    }
+    "description": "Settings row subtitle when notifications are on"
   },
   "remindersNotifications": "Notifications",
   "@remindersNotifications": {
@@ -1419,14 +1381,6 @@
   "remindersOpenSettings": "Open the phone's settings",
   "@remindersOpenSettings": {
     "description": "Reminders page: button to allow notifications in Android settings."
-  },
-  "remindersWhen": "When",
-  "@remindersWhen": {
-    "description": "Reminders page: the delays before a due date (spec 0017, R8)."
-  },
-  "remindersCars": "Cars",
-  "@remindersCars": {
-    "description": "Reminders page: a switch per car (spec 0017, R9)."
   },
   "reminderDelay6m": "6 months before",
   "@reminderDelay6m": {
@@ -1481,5 +1435,54 @@
   "notificationReinspection": "Re-inspection",
   "@notificationReinspection": {
     "description": "Notification about the re-inspection of a failed roadworthiness test (spec 0017, R10)."
+  },
+  "reminderSwitch": "Remind me of the next one",
+  "@reminderSwitch": {
+    "description": "Switch in the maintenance editor: get notified before this maintenance is due again (spec 0018, R1)"
+  },
+  "reminderEveryMonths": "Every … months",
+  "@reminderEveryMonths": {
+    "description": "Field of a maintenance reminder: its frequency in months"
+  },
+  "reminderEveryKm": "Every … km",
+  "@reminderEveryKm": {
+    "description": "Field of a maintenance reminder: its frequency in kilometres"
+  },
+  "reminderHint": "Check your service book: it gives your car's intervals.",
+  "@reminderHint": {
+    "description": "Hint under the reminder's fields"
+  },
+  "reminderEmpty": "Enter a distance or a number of months",
+  "@reminderEmpty": {
+    "description": "Error when both fields of a reminder are empty"
+  },
+  "reminderDelete": "Delete",
+  "@reminderDelete": {
+    "description": "Button of the reminder dialog: removes the reminder, not the maintenance"
+  },
+  "reminderOf": "Maintenance of {date}",
+  "@reminderOf": {
+    "description": "Line of the reminder dialog: the maintenance it belongs to",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "remindRoadworthiness": "Remind me of the roadworthiness test",
+  "@remindRoadworthiness": {
+    "description": "Switch, in the car's editor and a test's editor: notifications before the car's roadworthiness test (spec 0018, R6)"
+  },
+  "remindersTestWhen": "Roadworthiness test",
+  "@remindersTestWhen": {
+    "description": "Section of the Reminders page: when the roadworthiness test notifications come"
+  },
+  "remindersSet": "Reminders set",
+  "@remindersSet": {
+    "description": "Section of the Reminders page listing the reminders (spec 0018, R9)"
+  },
+  "remindersNone": "No reminder yet. Turn one on when you log a maintenance or in a car's editor.",
+  "@remindersNone": {
+    "description": "Reminders page when no reminder is set"
   }
 }

@@ -99,11 +99,12 @@ revente ou la réparation parte de faits.
 - **Le contrôle technique** : chaque contrôle avec son résultat
   (favorable, ou défavorable avec une contre-visite sous 2 mois), et la
   date limite du prochain selon la règle française.
-- **Prochains entretiens et rappels** : quand chaque opération est de
-  nouveau due, par date ou kilométrage (« Avant le 2 mars 2027 ou
-  99 200 km »), avec des intervalles modifiables par voiture. Activez les
-  notifications pour être prévenu 3 mois, 1 mois et 1 semaine avant, ou
-  quand vous voulez. Votre téléphone les prévoit : rien n'est envoyé.
+- **Les rappels que vous demandez** : activez « Me rappeler le
+  prochain » en notant un entretien et dites tous les combien ; la
+  voiture montre quand il est dû (« Avant le 2 mars 2027 ou 99 200 km »),
+  et une notification arrive 1 semaine avant. Le contrôle technique peut
+  vous prévenir 3 mois, 1 mois et 1 semaine avant. Votre téléphone les
+  prévoit : rien n'est envoyé.
 - **Un fichier de sauvegarde** déplace tout vers un autre téléphone.
 - **Français et anglais**, thèmes clair et sombre.
 

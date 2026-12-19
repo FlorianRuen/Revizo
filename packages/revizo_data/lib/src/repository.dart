@@ -28,7 +28,6 @@ class GarageRepository {
           _db.maintenanceEntries,
           _db.maintenanceOperations,
           _db.partReferences,
-          _db.serviceIntervals,
         },
       )
       .watch()
@@ -46,12 +45,6 @@ class GarageRepository {
             ]))
             .get();
     final parts = await _db.select(_db.partReferences).get();
-    final intervals =
-        await (_db.select(_db.serviceIntervals)..orderBy([
-              (table) => OrderingTerm.asc(table.vehicleId),
-              (table) => OrderingTerm.asc(table.item),
-            ]))
-            .get();
     final byEntry = <String, List<CatalogueItem>>{};
     for (final row in operations) {
       byEntry
@@ -64,22 +57,8 @@ class GarageRepository {
         for (final row in entries) _entry(row, byEntry[row.id] ?? const []),
       ],
       parts: [for (final row in parts) _part(row)],
-      intervals: [for (final row in intervals) _interval(row)],
     );
   });
-
-  /// Changes the interval of an operation for a car (spec 0017, R6).
-  Future<void> saveInterval(VehicleInterval interval) => _db
-      .into(_db.serviceIntervals)
-      .insertOnConflictUpdate(_intervalRow(interval));
-
-  /// Back to the default interval of [item] for a car (R6).
-  Future<void> resetInterval(String vehicleId, CatalogueItem item) =>
-      (_db.delete(_db.serviceIntervals)..where(
-            (table) =>
-                table.vehicleId.equals(vehicleId) & table.item.equals(item.key),
-          ))
-          .go();
 
   /// Adds or updates [vehicle]. Throws [DuplicatePlateException] when
   /// another car has the same plate.
@@ -166,9 +145,6 @@ class GarageRepository {
       batch.insertAll(_db.partReferences, [
         for (final part in garage.parts) _partRow(part),
       ]);
-      batch.insertAll(_db.serviceIntervals, [
-        for (final interval in garage.intervals) _intervalRow(interval),
-      ]);
     });
   });
 
@@ -176,30 +152,11 @@ class GarageRepository {
   Future<void> eraseEverything() => _db.transaction(_eraseTables);
 
   Future<void> _eraseTables() async {
-    await _db.delete(_db.serviceIntervals).go();
     await _db.delete(_db.partReferences).go();
     await _db.delete(_db.maintenanceOperations).go();
     await _db.delete(_db.maintenanceEntries).go();
     await _db.delete(_db.vehicles).go();
   }
-
-  static VehicleInterval _interval(IntervalRow row) => VehicleInterval(
-    vehicleId: row.vehicleId,
-    item: CatalogueItem.fromKey(row.item),
-    enabled: row.enabled,
-    interval: !row.enabled || (row.everyKm == null && row.everyMonths == null)
-        ? null
-        : ServiceInterval(km: row.everyKm, months: row.everyMonths),
-  );
-
-  static ServiceIntervalsCompanion _intervalRow(VehicleInterval row) =>
-      ServiceIntervalsCompanion.insert(
-        vehicleId: row.vehicleId,
-        item: row.item.key,
-        everyKm: Value(row.enabled ? row.interval?.km : null),
-        everyMonths: Value(row.enabled ? row.interval?.months : null),
-        enabled: Value(row.enabled && row.interval != null),
-      );
 
   static Vehicle _vehicle(VehicleRow row) => Vehicle(
     id: row.id,
@@ -214,6 +171,7 @@ class GarageRepository {
         ? null
         : CalendarDate.parse(row.firstRegistration!),
     vin: row.vin,
+    remindRoadworthiness: row.remindRoadworthiness,
   );
 
   static VehiclesCompanion _vehicleRow(Vehicle vehicle) =>
@@ -230,6 +188,7 @@ class GarageRepository {
         firstRegistration: Value(vehicle.firstRegistration?.toString()),
         vin: Value(vehicle.vin),
         mileage: vehicle.mileage,
+        remindRoadworthiness: Value(vehicle.remindRoadworthiness),
       );
 
   static MaintenanceEntry _entry(
@@ -247,6 +206,9 @@ class GarageRepository {
     garageName: row.garageName,
     notes: row.notes,
     testResult: RoadworthinessResult.fromKey(row.testResult),
+    reminder: row.remindEveryKm == null && row.remindEveryMonths == null
+        ? null
+        : ServiceInterval(km: row.remindEveryKm, months: row.remindEveryMonths),
   );
 
   static MaintenanceEntriesCompanion _entryRow(MaintenanceEntry entry) =>
@@ -265,6 +227,13 @@ class GarageRepository {
         // Spec 0016: only a roadworthiness test has a result.
         testResult: Value(
           entry.isRoadworthinessTest ? entry.testResult?.key : null,
+        ),
+        // Spec 0018, R1: a test has its own reminder, on the car (R6).
+        remindEveryMonths: Value(
+          entry.isRoadworthinessTest ? null : entry.reminder?.months,
+        ),
+        remindEveryKm: Value(
+          entry.isRoadworthinessTest ? null : entry.reminder?.km,
         ),
       );
 

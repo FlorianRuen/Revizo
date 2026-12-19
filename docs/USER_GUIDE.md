@@ -123,15 +123,16 @@ Tap a car to open its page, one screen that scrolls:
   **Result** set to Passed; change it to Failed: major defects or Failed:
   critical defects when needed. Tests logged before v0.4.0 have no result
   and count as passed;
-- **Next maintenance**: when each operation is next due, counted from the
-  last time it was done. Oil change on 2 Mar 2026 at 84,200 km: "By
-  2 Mar 2027 or 99,200 km", whichever comes first. The mileage turns into
+- **Next maintenance**: the reminders you asked for, soonest first. When
+  you log a maintenance, turn on **Remind me of the next one** and say
+  how often: **Every … months** and/or **Every … km**, filled with a
+  common value you can change (oil change: 12 months or 15,000 km; check
+  your service book). Oil change on 2 Mar 2026 at 84,200 km: "By
+  2 Mar 2027 or 99,200 km", whichever comes first; the mileage turns into
   a date at the car's distance per year. Amber 1 month or 1,000 km
-  before, red when late. The intervals are common values (oil change
-  every 15,000 km or 1 year, timing belt 120,000 km or 5 years…): tap one
-  to set your service book's, go back to **Default**, or turn it **Off**.
-  **Add a reminder** gives an interval to a part that wears, such as
-  brake pads;
+  before, red when late. Tap one to change how often, or **Delete** it.
+  When you log the next oil change, the reminder is offered again with
+  the same values, and the old one ends;
 - **Mileage**: a chart of the mileage at each maintenance, over **1
   year**, **3 years** or **All**. Tap a point to read its date and
   mileage. It needs two entries in the period;
@@ -224,14 +225,17 @@ The gear on the garage opens Settings:
 - **Appearance**: System, Light or Dark.
 - **Language**: System, English or Français.
 - **Preferred shop**: the shop of the **Buy** button. Oscaro by default.
-- **Reminders**: notifications before a maintenance or a roadworthiness
-  test is due, off at first. Turning them on asks Android for the
-  permission; if you refuse, the page says so, with a button to the
-  phone's settings. Choose **When**: 3 months, 1 month and 1 week before
-  by default, from 6 months to the day itself. Each car has its own
-  switch. A notification comes at 9:00, "Clio: Oil change, By 2 Mar 2027
-  or 99,200 km", and opens the car. Revizo plans them on your phone: no
-  server, nothing sent.
+- **Reminders**: notifications, off at first. Turning them on asks
+  Android for the permission; if you refuse, the page says so, with a
+  button to the phone's settings. **Roadworthiness test**: when to be
+  told before the test of the cars that asked for it (**Remind me of the
+  roadworthiness test**, in the car's editor or when you log a test): 3
+  months, 1 month and 1 week before by default, from 6 months to the day
+  itself. A maintenance reminder comes 1 week before and on the day.
+  **Reminders set** lists them all: tap a maintenance to change or delete
+  it, or turn a test reminder off. A notification comes at 9:00, "Clio:
+  Oil change, By 2 Mar 2027 or 99,200 km", and opens the car. Revizo
+  plans them on your phone: no server, nothing sent.
 - **Data and backup**: [backups](#backup-and-restore) and
   [Reset everything](#starting-again).
 - **Updates**: [see below](#updates).

@@ -40,6 +40,9 @@ class _VehicleEditorState extends ConsumerState<VehicleEditor> {
   bool _formatChosen = false;
   Fuel? _fuel;
   CalendarDate? _firstRegistration;
+
+  /// Spec 0018, R6: off by default.
+  bool _remindTest = false;
   Vehicle? _editing;
   bool _loaded = false;
   bool _duplicate = false;
@@ -66,6 +69,7 @@ class _VehicleEditorState extends ConsumerState<VehicleEditor> {
     _mileage.text = formatMileageInput(context, vehicle.mileage);
     _fuel = vehicle.fuel;
     _firstRegistration = vehicle.firstRegistration;
+    _remindTest = vehicle.remindRoadworthiness;
   }
 
   @override
@@ -256,6 +260,7 @@ class _VehicleEditorState extends ConsumerState<VehicleEditor> {
       fuel: _fuel,
       firstRegistration: _firstRegistration,
       vin: Vin.normalize(_vin.text),
+      remindRoadworthiness: _remindTest,
     );
     setState(() => _saving = true);
     final first =
@@ -466,6 +471,16 @@ class _VehicleEditorState extends ConsumerState<VehicleEditor> {
           ),
           validator: (value) =>
               Vin.isValidOrEmpty(value ?? '') ? null : l10n.errorVin,
+        ),
+        const SizedBox(height: Space.s),
+        // Spec 0018, R6.
+        SwitchListTile(
+          key: const Key('remindTest'),
+          contentPadding: EdgeInsets.zero,
+          secondary: const Icon(Icons.notifications_outlined),
+          title: Text(l10n.remindRoadworthiness),
+          value: _remindTest,
+          onChanged: (on) => setState(() => _remindTest = on),
         ),
       ],
       const SizedBox(height: Space.xl),

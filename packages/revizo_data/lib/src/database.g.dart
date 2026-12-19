@@ -136,6 +136,20 @@ class $VehiclesTable extends Vehicles
     type: DriftSqlType.int,
     requiredDuringInsert: true,
   );
+  static const VerificationMeta _remindRoadworthinessMeta =
+      const VerificationMeta('remindRoadworthiness');
+  @override
+  late final GeneratedColumn<bool> remindRoadworthiness = GeneratedColumn<bool>(
+    'remind_roadworthiness',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("remind_roadworthiness" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -150,6 +164,7 @@ class $VehiclesTable extends Vehicles
     firstRegistration,
     vin,
     mileage,
+    remindRoadworthiness,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -248,6 +263,15 @@ class $VehiclesTable extends Vehicles
     } else if (isInserting) {
       context.missing(_mileageMeta);
     }
+    if (data.containsKey('remind_roadworthiness')) {
+      context.handle(
+        _remindRoadworthinessMeta,
+        remindRoadworthiness.isAcceptableOrUnknown(
+          data['remind_roadworthiness']!,
+          _remindRoadworthinessMeta,
+        ),
+      );
+    }
     return context;
   }
 
@@ -305,6 +329,10 @@ class $VehiclesTable extends Vehicles
         DriftSqlType.int,
         data['${effectivePrefix}mileage'],
       )!,
+      remindRoadworthiness: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}remind_roadworthiness'],
+      )!,
     );
   }
 
@@ -331,6 +359,9 @@ class VehicleRow extends DataClass implements Insertable<VehicleRow> {
   final String? firstRegistration;
   final String vin;
   final int mileage;
+
+  /// Spec 0018, R6; schema 4.
+  final bool remindRoadworthiness;
   const VehicleRow({
     required this.id,
     required this.plate,
@@ -344,6 +375,7 @@ class VehicleRow extends DataClass implements Insertable<VehicleRow> {
     this.firstRegistration,
     required this.vin,
     required this.mileage,
+    required this.remindRoadworthiness,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -364,6 +396,7 @@ class VehicleRow extends DataClass implements Insertable<VehicleRow> {
     }
     map['vin'] = Variable<String>(vin);
     map['mileage'] = Variable<int>(mileage);
+    map['remind_roadworthiness'] = Variable<bool>(remindRoadworthiness);
     return map;
   }
 
@@ -383,6 +416,7 @@ class VehicleRow extends DataClass implements Insertable<VehicleRow> {
           : Value(firstRegistration),
       vin: Value(vin),
       mileage: Value(mileage),
+      remindRoadworthiness: Value(remindRoadworthiness),
     );
   }
 
@@ -406,6 +440,9 @@ class VehicleRow extends DataClass implements Insertable<VehicleRow> {
       ),
       vin: serializer.fromJson<String>(json['vin']),
       mileage: serializer.fromJson<int>(json['mileage']),
+      remindRoadworthiness: serializer.fromJson<bool>(
+        json['remindRoadworthiness'],
+      ),
     );
   }
   @override
@@ -424,6 +461,7 @@ class VehicleRow extends DataClass implements Insertable<VehicleRow> {
       'firstRegistration': serializer.toJson<String?>(firstRegistration),
       'vin': serializer.toJson<String>(vin),
       'mileage': serializer.toJson<int>(mileage),
+      'remindRoadworthiness': serializer.toJson<bool>(remindRoadworthiness),
     };
   }
 
@@ -440,6 +478,7 @@ class VehicleRow extends DataClass implements Insertable<VehicleRow> {
     Value<String?> firstRegistration = const Value.absent(),
     String? vin,
     int? mileage,
+    bool? remindRoadworthiness,
   }) => VehicleRow(
     id: id ?? this.id,
     plate: plate ?? this.plate,
@@ -455,6 +494,7 @@ class VehicleRow extends DataClass implements Insertable<VehicleRow> {
         : this.firstRegistration,
     vin: vin ?? this.vin,
     mileage: mileage ?? this.mileage,
+    remindRoadworthiness: remindRoadworthiness ?? this.remindRoadworthiness,
   );
   VehicleRow copyWithCompanion(VehiclesCompanion data) {
     return VehicleRow(
@@ -474,6 +514,9 @@ class VehicleRow extends DataClass implements Insertable<VehicleRow> {
           : this.firstRegistration,
       vin: data.vin.present ? data.vin.value : this.vin,
       mileage: data.mileage.present ? data.mileage.value : this.mileage,
+      remindRoadworthiness: data.remindRoadworthiness.present
+          ? data.remindRoadworthiness.value
+          : this.remindRoadworthiness,
     );
   }
 
@@ -491,7 +534,8 @@ class VehicleRow extends DataClass implements Insertable<VehicleRow> {
           ..write('fuel: $fuel, ')
           ..write('firstRegistration: $firstRegistration, ')
           ..write('vin: $vin, ')
-          ..write('mileage: $mileage')
+          ..write('mileage: $mileage, ')
+          ..write('remindRoadworthiness: $remindRoadworthiness')
           ..write(')'))
         .toString();
   }
@@ -510,6 +554,7 @@ class VehicleRow extends DataClass implements Insertable<VehicleRow> {
     firstRegistration,
     vin,
     mileage,
+    remindRoadworthiness,
   );
   @override
   bool operator ==(Object other) =>
@@ -526,7 +571,8 @@ class VehicleRow extends DataClass implements Insertable<VehicleRow> {
           other.fuel == this.fuel &&
           other.firstRegistration == this.firstRegistration &&
           other.vin == this.vin &&
-          other.mileage == this.mileage);
+          other.mileage == this.mileage &&
+          other.remindRoadworthiness == this.remindRoadworthiness);
 }
 
 class VehiclesCompanion extends UpdateCompanion<VehicleRow> {
@@ -542,6 +588,7 @@ class VehiclesCompanion extends UpdateCompanion<VehicleRow> {
   final Value<String?> firstRegistration;
   final Value<String> vin;
   final Value<int> mileage;
+  final Value<bool> remindRoadworthiness;
   final Value<int> rowid;
   const VehiclesCompanion({
     this.id = const Value.absent(),
@@ -556,6 +603,7 @@ class VehiclesCompanion extends UpdateCompanion<VehicleRow> {
     this.firstRegistration = const Value.absent(),
     this.vin = const Value.absent(),
     this.mileage = const Value.absent(),
+    this.remindRoadworthiness = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   VehiclesCompanion.insert({
@@ -571,6 +619,7 @@ class VehiclesCompanion extends UpdateCompanion<VehicleRow> {
     this.firstRegistration = const Value.absent(),
     this.vin = const Value.absent(),
     required int mileage,
+    this.remindRoadworthiness = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id),
        plate = Value(plate),
@@ -590,6 +639,7 @@ class VehiclesCompanion extends UpdateCompanion<VehicleRow> {
     Expression<String>? firstRegistration,
     Expression<String>? vin,
     Expression<int>? mileage,
+    Expression<bool>? remindRoadworthiness,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -605,6 +655,8 @@ class VehiclesCompanion extends UpdateCompanion<VehicleRow> {
       if (firstRegistration != null) 'first_registration': firstRegistration,
       if (vin != null) 'vin': vin,
       if (mileage != null) 'mileage': mileage,
+      if (remindRoadworthiness != null)
+        'remind_roadworthiness': remindRoadworthiness,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -622,6 +674,7 @@ class VehiclesCompanion extends UpdateCompanion<VehicleRow> {
     Value<String?>? firstRegistration,
     Value<String>? vin,
     Value<int>? mileage,
+    Value<bool>? remindRoadworthiness,
     Value<int>? rowid,
   }) {
     return VehiclesCompanion(
@@ -637,6 +690,7 @@ class VehiclesCompanion extends UpdateCompanion<VehicleRow> {
       firstRegistration: firstRegistration ?? this.firstRegistration,
       vin: vin ?? this.vin,
       mileage: mileage ?? this.mileage,
+      remindRoadworthiness: remindRoadworthiness ?? this.remindRoadworthiness,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -680,6 +734,9 @@ class VehiclesCompanion extends UpdateCompanion<VehicleRow> {
     if (mileage.present) {
       map['mileage'] = Variable<int>(mileage.value);
     }
+    if (remindRoadworthiness.present) {
+      map['remind_roadworthiness'] = Variable<bool>(remindRoadworthiness.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -701,6 +758,7 @@ class VehiclesCompanion extends UpdateCompanion<VehicleRow> {
           ..write('firstRegistration: $firstRegistration, ')
           ..write('vin: $vin, ')
           ..write('mileage: $mileage, ')
+          ..write('remindRoadworthiness: $remindRoadworthiness, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -823,6 +881,28 @@ class $MaintenanceEntriesTable extends MaintenanceEntries
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _remindEveryMonthsMeta = const VerificationMeta(
+    'remindEveryMonths',
+  );
+  @override
+  late final GeneratedColumn<int> remindEveryMonths = GeneratedColumn<int>(
+    'remind_every_months',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _remindEveryKmMeta = const VerificationMeta(
+    'remindEveryKm',
+  );
+  @override
+  late final GeneratedColumn<int> remindEveryKm = GeneratedColumn<int>(
+    'remind_every_km',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -835,6 +915,8 @@ class $MaintenanceEntriesTable extends MaintenanceEntries
     garageName,
     notes,
     testResult,
+    remindEveryMonths,
+    remindEveryKm,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -918,6 +1000,24 @@ class $MaintenanceEntriesTable extends MaintenanceEntries
         testResult.isAcceptableOrUnknown(data['test_result']!, _testResultMeta),
       );
     }
+    if (data.containsKey('remind_every_months')) {
+      context.handle(
+        _remindEveryMonthsMeta,
+        remindEveryMonths.isAcceptableOrUnknown(
+          data['remind_every_months']!,
+          _remindEveryMonthsMeta,
+        ),
+      );
+    }
+    if (data.containsKey('remind_every_km')) {
+      context.handle(
+        _remindEveryKmMeta,
+        remindEveryKm.isAcceptableOrUnknown(
+          data['remind_every_km']!,
+          _remindEveryKmMeta,
+        ),
+      );
+    }
     return context;
   }
 
@@ -967,6 +1067,14 @@ class $MaintenanceEntriesTable extends MaintenanceEntries
         DriftSqlType.string,
         data['${effectivePrefix}test_result'],
       ),
+      remindEveryMonths: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}remind_every_months'],
+      ),
+      remindEveryKm: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}remind_every_km'],
+      ),
     );
   }
 
@@ -989,6 +1097,11 @@ class MaintenanceRow extends DataClass implements Insertable<MaintenanceRow> {
 
   /// The result of a roadworthiness test, by its key; schema 2 (spec 0016).
   final String? testResult;
+
+  /// The reminder of the next one (spec 0018, R1); schema 4. Both null:
+  /// none.
+  final int? remindEveryMonths;
+  final int? remindEveryKm;
   const MaintenanceRow({
     required this.id,
     required this.vehicleId,
@@ -1000,6 +1113,8 @@ class MaintenanceRow extends DataClass implements Insertable<MaintenanceRow> {
     required this.garageName,
     required this.notes,
     this.testResult,
+    this.remindEveryMonths,
+    this.remindEveryKm,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -1017,6 +1132,12 @@ class MaintenanceRow extends DataClass implements Insertable<MaintenanceRow> {
     map['notes'] = Variable<String>(notes);
     if (!nullToAbsent || testResult != null) {
       map['test_result'] = Variable<String>(testResult);
+    }
+    if (!nullToAbsent || remindEveryMonths != null) {
+      map['remind_every_months'] = Variable<int>(remindEveryMonths);
+    }
+    if (!nullToAbsent || remindEveryKm != null) {
+      map['remind_every_km'] = Variable<int>(remindEveryKm);
     }
     return map;
   }
@@ -1037,6 +1158,12 @@ class MaintenanceRow extends DataClass implements Insertable<MaintenanceRow> {
       testResult: testResult == null && nullToAbsent
           ? const Value.absent()
           : Value(testResult),
+      remindEveryMonths: remindEveryMonths == null && nullToAbsent
+          ? const Value.absent()
+          : Value(remindEveryMonths),
+      remindEveryKm: remindEveryKm == null && nullToAbsent
+          ? const Value.absent()
+          : Value(remindEveryKm),
     );
   }
 
@@ -1056,6 +1183,8 @@ class MaintenanceRow extends DataClass implements Insertable<MaintenanceRow> {
       garageName: serializer.fromJson<String>(json['garageName']),
       notes: serializer.fromJson<String>(json['notes']),
       testResult: serializer.fromJson<String?>(json['testResult']),
+      remindEveryMonths: serializer.fromJson<int?>(json['remindEveryMonths']),
+      remindEveryKm: serializer.fromJson<int?>(json['remindEveryKm']),
     );
   }
   @override
@@ -1072,6 +1201,8 @@ class MaintenanceRow extends DataClass implements Insertable<MaintenanceRow> {
       'garageName': serializer.toJson<String>(garageName),
       'notes': serializer.toJson<String>(notes),
       'testResult': serializer.toJson<String?>(testResult),
+      'remindEveryMonths': serializer.toJson<int?>(remindEveryMonths),
+      'remindEveryKm': serializer.toJson<int?>(remindEveryKm),
     };
   }
 
@@ -1086,6 +1217,8 @@ class MaintenanceRow extends DataClass implements Insertable<MaintenanceRow> {
     String? garageName,
     String? notes,
     Value<String?> testResult = const Value.absent(),
+    Value<int?> remindEveryMonths = const Value.absent(),
+    Value<int?> remindEveryKm = const Value.absent(),
   }) => MaintenanceRow(
     id: id ?? this.id,
     vehicleId: vehicleId ?? this.vehicleId,
@@ -1097,6 +1230,12 @@ class MaintenanceRow extends DataClass implements Insertable<MaintenanceRow> {
     garageName: garageName ?? this.garageName,
     notes: notes ?? this.notes,
     testResult: testResult.present ? testResult.value : this.testResult,
+    remindEveryMonths: remindEveryMonths.present
+        ? remindEveryMonths.value
+        : this.remindEveryMonths,
+    remindEveryKm: remindEveryKm.present
+        ? remindEveryKm.value
+        : this.remindEveryKm,
   );
   MaintenanceRow copyWithCompanion(MaintenanceEntriesCompanion data) {
     return MaintenanceRow(
@@ -1116,6 +1255,12 @@ class MaintenanceRow extends DataClass implements Insertable<MaintenanceRow> {
       testResult: data.testResult.present
           ? data.testResult.value
           : this.testResult,
+      remindEveryMonths: data.remindEveryMonths.present
+          ? data.remindEveryMonths.value
+          : this.remindEveryMonths,
+      remindEveryKm: data.remindEveryKm.present
+          ? data.remindEveryKm.value
+          : this.remindEveryKm,
     );
   }
 
@@ -1131,7 +1276,9 @@ class MaintenanceRow extends DataClass implements Insertable<MaintenanceRow> {
           ..write('performer: $performer, ')
           ..write('garageName: $garageName, ')
           ..write('notes: $notes, ')
-          ..write('testResult: $testResult')
+          ..write('testResult: $testResult, ')
+          ..write('remindEveryMonths: $remindEveryMonths, ')
+          ..write('remindEveryKm: $remindEveryKm')
           ..write(')'))
         .toString();
   }
@@ -1148,6 +1295,8 @@ class MaintenanceRow extends DataClass implements Insertable<MaintenanceRow> {
     garageName,
     notes,
     testResult,
+    remindEveryMonths,
+    remindEveryKm,
   );
   @override
   bool operator ==(Object other) =>
@@ -1162,7 +1311,9 @@ class MaintenanceRow extends DataClass implements Insertable<MaintenanceRow> {
           other.performer == this.performer &&
           other.garageName == this.garageName &&
           other.notes == this.notes &&
-          other.testResult == this.testResult);
+          other.testResult == this.testResult &&
+          other.remindEveryMonths == this.remindEveryMonths &&
+          other.remindEveryKm == this.remindEveryKm);
 }
 
 class MaintenanceEntriesCompanion extends UpdateCompanion<MaintenanceRow> {
@@ -1176,6 +1327,8 @@ class MaintenanceEntriesCompanion extends UpdateCompanion<MaintenanceRow> {
   final Value<String> garageName;
   final Value<String> notes;
   final Value<String?> testResult;
+  final Value<int?> remindEveryMonths;
+  final Value<int?> remindEveryKm;
   final Value<int> rowid;
   const MaintenanceEntriesCompanion({
     this.id = const Value.absent(),
@@ -1188,6 +1341,8 @@ class MaintenanceEntriesCompanion extends UpdateCompanion<MaintenanceRow> {
     this.garageName = const Value.absent(),
     this.notes = const Value.absent(),
     this.testResult = const Value.absent(),
+    this.remindEveryMonths = const Value.absent(),
+    this.remindEveryKm = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   MaintenanceEntriesCompanion.insert({
@@ -1201,6 +1356,8 @@ class MaintenanceEntriesCompanion extends UpdateCompanion<MaintenanceRow> {
     this.garageName = const Value.absent(),
     this.notes = const Value.absent(),
     this.testResult = const Value.absent(),
+    this.remindEveryMonths = const Value.absent(),
+    this.remindEveryKm = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id),
        vehicleId = Value(vehicleId),
@@ -1218,6 +1375,8 @@ class MaintenanceEntriesCompanion extends UpdateCompanion<MaintenanceRow> {
     Expression<String>? garageName,
     Expression<String>? notes,
     Expression<String>? testResult,
+    Expression<int>? remindEveryMonths,
+    Expression<int>? remindEveryKm,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -1231,6 +1390,8 @@ class MaintenanceEntriesCompanion extends UpdateCompanion<MaintenanceRow> {
       if (garageName != null) 'garage_name': garageName,
       if (notes != null) 'notes': notes,
       if (testResult != null) 'test_result': testResult,
+      if (remindEveryMonths != null) 'remind_every_months': remindEveryMonths,
+      if (remindEveryKm != null) 'remind_every_km': remindEveryKm,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -1246,6 +1407,8 @@ class MaintenanceEntriesCompanion extends UpdateCompanion<MaintenanceRow> {
     Value<String>? garageName,
     Value<String>? notes,
     Value<String?>? testResult,
+    Value<int?>? remindEveryMonths,
+    Value<int?>? remindEveryKm,
     Value<int>? rowid,
   }) {
     return MaintenanceEntriesCompanion(
@@ -1259,6 +1422,8 @@ class MaintenanceEntriesCompanion extends UpdateCompanion<MaintenanceRow> {
       garageName: garageName ?? this.garageName,
       notes: notes ?? this.notes,
       testResult: testResult ?? this.testResult,
+      remindEveryMonths: remindEveryMonths ?? this.remindEveryMonths,
+      remindEveryKm: remindEveryKm ?? this.remindEveryKm,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -1296,6 +1461,12 @@ class MaintenanceEntriesCompanion extends UpdateCompanion<MaintenanceRow> {
     if (testResult.present) {
       map['test_result'] = Variable<String>(testResult.value);
     }
+    if (remindEveryMonths.present) {
+      map['remind_every_months'] = Variable<int>(remindEveryMonths.value);
+    }
+    if (remindEveryKm.present) {
+      map['remind_every_km'] = Variable<int>(remindEveryKm.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -1315,6 +1486,8 @@ class MaintenanceEntriesCompanion extends UpdateCompanion<MaintenanceRow> {
           ..write('garageName: $garageName, ')
           ..write('notes: $notes, ')
           ..write('testResult: $testResult, ')
+          ..write('remindEveryMonths: $remindEveryMonths, ')
+          ..write('remindEveryKm: $remindEveryKm, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -2049,383 +2222,6 @@ class PartReferencesCompanion extends UpdateCompanion<PartRow> {
   }
 }
 
-class $ServiceIntervalsTable extends ServiceIntervals
-    with TableInfo<$ServiceIntervalsTable, IntervalRow> {
-  @override
-  final GeneratedDatabase attachedDatabase;
-  final String? _alias;
-  $ServiceIntervalsTable(this.attachedDatabase, [this._alias]);
-  static const VerificationMeta _vehicleIdMeta = const VerificationMeta(
-    'vehicleId',
-  );
-  @override
-  late final GeneratedColumn<String> vehicleId = GeneratedColumn<String>(
-    'vehicle_id',
-    aliasedName,
-    false,
-    type: DriftSqlType.string,
-    requiredDuringInsert: true,
-    defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'REFERENCES vehicles (id) ON DELETE CASCADE',
-    ),
-  );
-  static const VerificationMeta _itemMeta = const VerificationMeta('item');
-  @override
-  late final GeneratedColumn<String> item = GeneratedColumn<String>(
-    'item',
-    aliasedName,
-    false,
-    type: DriftSqlType.string,
-    requiredDuringInsert: true,
-  );
-  static const VerificationMeta _everyKmMeta = const VerificationMeta(
-    'everyKm',
-  );
-  @override
-  late final GeneratedColumn<int> everyKm = GeneratedColumn<int>(
-    'every_km',
-    aliasedName,
-    true,
-    type: DriftSqlType.int,
-    requiredDuringInsert: false,
-  );
-  static const VerificationMeta _everyMonthsMeta = const VerificationMeta(
-    'everyMonths',
-  );
-  @override
-  late final GeneratedColumn<int> everyMonths = GeneratedColumn<int>(
-    'every_months',
-    aliasedName,
-    true,
-    type: DriftSqlType.int,
-    requiredDuringInsert: false,
-  );
-  static const VerificationMeta _enabledMeta = const VerificationMeta(
-    'enabled',
-  );
-  @override
-  late final GeneratedColumn<bool> enabled = GeneratedColumn<bool>(
-    'enabled',
-    aliasedName,
-    false,
-    type: DriftSqlType.bool,
-    requiredDuringInsert: false,
-    defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'CHECK ("enabled" IN (0, 1))',
-    ),
-    defaultValue: const Constant(true),
-  );
-  @override
-  List<GeneratedColumn> get $columns => [
-    vehicleId,
-    item,
-    everyKm,
-    everyMonths,
-    enabled,
-  ];
-  @override
-  String get aliasedName => _alias ?? actualTableName;
-  @override
-  String get actualTableName => $name;
-  static const String $name = 'service_intervals';
-  @override
-  VerificationContext validateIntegrity(
-    Insertable<IntervalRow> instance, {
-    bool isInserting = false,
-  }) {
-    final context = VerificationContext();
-    final data = instance.toColumns(true);
-    if (data.containsKey('vehicle_id')) {
-      context.handle(
-        _vehicleIdMeta,
-        vehicleId.isAcceptableOrUnknown(data['vehicle_id']!, _vehicleIdMeta),
-      );
-    } else if (isInserting) {
-      context.missing(_vehicleIdMeta);
-    }
-    if (data.containsKey('item')) {
-      context.handle(
-        _itemMeta,
-        item.isAcceptableOrUnknown(data['item']!, _itemMeta),
-      );
-    } else if (isInserting) {
-      context.missing(_itemMeta);
-    }
-    if (data.containsKey('every_km')) {
-      context.handle(
-        _everyKmMeta,
-        everyKm.isAcceptableOrUnknown(data['every_km']!, _everyKmMeta),
-      );
-    }
-    if (data.containsKey('every_months')) {
-      context.handle(
-        _everyMonthsMeta,
-        everyMonths.isAcceptableOrUnknown(
-          data['every_months']!,
-          _everyMonthsMeta,
-        ),
-      );
-    }
-    if (data.containsKey('enabled')) {
-      context.handle(
-        _enabledMeta,
-        enabled.isAcceptableOrUnknown(data['enabled']!, _enabledMeta),
-      );
-    }
-    return context;
-  }
-
-  @override
-  Set<GeneratedColumn> get $primaryKey => {vehicleId, item};
-  @override
-  IntervalRow map(Map<String, dynamic> data, {String? tablePrefix}) {
-    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
-    return IntervalRow(
-      vehicleId: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}vehicle_id'],
-      )!,
-      item: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}item'],
-      )!,
-      everyKm: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}every_km'],
-      ),
-      everyMonths: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}every_months'],
-      ),
-      enabled: attachedDatabase.typeMapping.read(
-        DriftSqlType.bool,
-        data['${effectivePrefix}enabled'],
-      )!,
-    );
-  }
-
-  @override
-  $ServiceIntervalsTable createAlias(String alias) {
-    return $ServiceIntervalsTable(attachedDatabase, alias);
-  }
-}
-
-class IntervalRow extends DataClass implements Insertable<IntervalRow> {
-  final String vehicleId;
-  final String item;
-  final int? everyKm;
-  final int? everyMonths;
-  final bool enabled;
-  const IntervalRow({
-    required this.vehicleId,
-    required this.item,
-    this.everyKm,
-    this.everyMonths,
-    required this.enabled,
-  });
-  @override
-  Map<String, Expression> toColumns(bool nullToAbsent) {
-    final map = <String, Expression>{};
-    map['vehicle_id'] = Variable<String>(vehicleId);
-    map['item'] = Variable<String>(item);
-    if (!nullToAbsent || everyKm != null) {
-      map['every_km'] = Variable<int>(everyKm);
-    }
-    if (!nullToAbsent || everyMonths != null) {
-      map['every_months'] = Variable<int>(everyMonths);
-    }
-    map['enabled'] = Variable<bool>(enabled);
-    return map;
-  }
-
-  ServiceIntervalsCompanion toCompanion(bool nullToAbsent) {
-    return ServiceIntervalsCompanion(
-      vehicleId: Value(vehicleId),
-      item: Value(item),
-      everyKm: everyKm == null && nullToAbsent
-          ? const Value.absent()
-          : Value(everyKm),
-      everyMonths: everyMonths == null && nullToAbsent
-          ? const Value.absent()
-          : Value(everyMonths),
-      enabled: Value(enabled),
-    );
-  }
-
-  factory IntervalRow.fromJson(
-    Map<String, dynamic> json, {
-    ValueSerializer? serializer,
-  }) {
-    serializer ??= driftRuntimeOptions.defaultSerializer;
-    return IntervalRow(
-      vehicleId: serializer.fromJson<String>(json['vehicleId']),
-      item: serializer.fromJson<String>(json['item']),
-      everyKm: serializer.fromJson<int?>(json['everyKm']),
-      everyMonths: serializer.fromJson<int?>(json['everyMonths']),
-      enabled: serializer.fromJson<bool>(json['enabled']),
-    );
-  }
-  @override
-  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
-    serializer ??= driftRuntimeOptions.defaultSerializer;
-    return <String, dynamic>{
-      'vehicleId': serializer.toJson<String>(vehicleId),
-      'item': serializer.toJson<String>(item),
-      'everyKm': serializer.toJson<int?>(everyKm),
-      'everyMonths': serializer.toJson<int?>(everyMonths),
-      'enabled': serializer.toJson<bool>(enabled),
-    };
-  }
-
-  IntervalRow copyWith({
-    String? vehicleId,
-    String? item,
-    Value<int?> everyKm = const Value.absent(),
-    Value<int?> everyMonths = const Value.absent(),
-    bool? enabled,
-  }) => IntervalRow(
-    vehicleId: vehicleId ?? this.vehicleId,
-    item: item ?? this.item,
-    everyKm: everyKm.present ? everyKm.value : this.everyKm,
-    everyMonths: everyMonths.present ? everyMonths.value : this.everyMonths,
-    enabled: enabled ?? this.enabled,
-  );
-  IntervalRow copyWithCompanion(ServiceIntervalsCompanion data) {
-    return IntervalRow(
-      vehicleId: data.vehicleId.present ? data.vehicleId.value : this.vehicleId,
-      item: data.item.present ? data.item.value : this.item,
-      everyKm: data.everyKm.present ? data.everyKm.value : this.everyKm,
-      everyMonths: data.everyMonths.present
-          ? data.everyMonths.value
-          : this.everyMonths,
-      enabled: data.enabled.present ? data.enabled.value : this.enabled,
-    );
-  }
-
-  @override
-  String toString() {
-    return (StringBuffer('IntervalRow(')
-          ..write('vehicleId: $vehicleId, ')
-          ..write('item: $item, ')
-          ..write('everyKm: $everyKm, ')
-          ..write('everyMonths: $everyMonths, ')
-          ..write('enabled: $enabled')
-          ..write(')'))
-        .toString();
-  }
-
-  @override
-  int get hashCode =>
-      Object.hash(vehicleId, item, everyKm, everyMonths, enabled);
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      (other is IntervalRow &&
-          other.vehicleId == this.vehicleId &&
-          other.item == this.item &&
-          other.everyKm == this.everyKm &&
-          other.everyMonths == this.everyMonths &&
-          other.enabled == this.enabled);
-}
-
-class ServiceIntervalsCompanion extends UpdateCompanion<IntervalRow> {
-  final Value<String> vehicleId;
-  final Value<String> item;
-  final Value<int?> everyKm;
-  final Value<int?> everyMonths;
-  final Value<bool> enabled;
-  final Value<int> rowid;
-  const ServiceIntervalsCompanion({
-    this.vehicleId = const Value.absent(),
-    this.item = const Value.absent(),
-    this.everyKm = const Value.absent(),
-    this.everyMonths = const Value.absent(),
-    this.enabled = const Value.absent(),
-    this.rowid = const Value.absent(),
-  });
-  ServiceIntervalsCompanion.insert({
-    required String vehicleId,
-    required String item,
-    this.everyKm = const Value.absent(),
-    this.everyMonths = const Value.absent(),
-    this.enabled = const Value.absent(),
-    this.rowid = const Value.absent(),
-  }) : vehicleId = Value(vehicleId),
-       item = Value(item);
-  static Insertable<IntervalRow> custom({
-    Expression<String>? vehicleId,
-    Expression<String>? item,
-    Expression<int>? everyKm,
-    Expression<int>? everyMonths,
-    Expression<bool>? enabled,
-    Expression<int>? rowid,
-  }) {
-    return RawValuesInsertable({
-      if (vehicleId != null) 'vehicle_id': vehicleId,
-      if (item != null) 'item': item,
-      if (everyKm != null) 'every_km': everyKm,
-      if (everyMonths != null) 'every_months': everyMonths,
-      if (enabled != null) 'enabled': enabled,
-      if (rowid != null) 'rowid': rowid,
-    });
-  }
-
-  ServiceIntervalsCompanion copyWith({
-    Value<String>? vehicleId,
-    Value<String>? item,
-    Value<int?>? everyKm,
-    Value<int?>? everyMonths,
-    Value<bool>? enabled,
-    Value<int>? rowid,
-  }) {
-    return ServiceIntervalsCompanion(
-      vehicleId: vehicleId ?? this.vehicleId,
-      item: item ?? this.item,
-      everyKm: everyKm ?? this.everyKm,
-      everyMonths: everyMonths ?? this.everyMonths,
-      enabled: enabled ?? this.enabled,
-      rowid: rowid ?? this.rowid,
-    );
-  }
-
-  @override
-  Map<String, Expression> toColumns(bool nullToAbsent) {
-    final map = <String, Expression>{};
-    if (vehicleId.present) {
-      map['vehicle_id'] = Variable<String>(vehicleId.value);
-    }
-    if (item.present) {
-      map['item'] = Variable<String>(item.value);
-    }
-    if (everyKm.present) {
-      map['every_km'] = Variable<int>(everyKm.value);
-    }
-    if (everyMonths.present) {
-      map['every_months'] = Variable<int>(everyMonths.value);
-    }
-    if (enabled.present) {
-      map['enabled'] = Variable<bool>(enabled.value);
-    }
-    if (rowid.present) {
-      map['rowid'] = Variable<int>(rowid.value);
-    }
-    return map;
-  }
-
-  @override
-  String toString() {
-    return (StringBuffer('ServiceIntervalsCompanion(')
-          ..write('vehicleId: $vehicleId, ')
-          ..write('item: $item, ')
-          ..write('everyKm: $everyKm, ')
-          ..write('everyMonths: $everyMonths, ')
-          ..write('enabled: $enabled, ')
-          ..write('rowid: $rowid')
-          ..write(')'))
-        .toString();
-  }
-}
-
 abstract class _$RevizoDatabase extends GeneratedDatabase {
   _$RevizoDatabase(QueryExecutor e) : super(e);
   $RevizoDatabaseManager get managers => $RevizoDatabaseManager(this);
@@ -2435,9 +2231,6 @@ abstract class _$RevizoDatabase extends GeneratedDatabase {
   late final $MaintenanceOperationsTable maintenanceOperations =
       $MaintenanceOperationsTable(this);
   late final $PartReferencesTable partReferences = $PartReferencesTable(this);
-  late final $ServiceIntervalsTable serviceIntervals = $ServiceIntervalsTable(
-    this,
-  );
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -2447,7 +2240,6 @@ abstract class _$RevizoDatabase extends GeneratedDatabase {
     maintenanceEntries,
     maintenanceOperations,
     partReferences,
-    serviceIntervals,
   ];
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([
@@ -2479,13 +2271,6 @@ abstract class _$RevizoDatabase extends GeneratedDatabase {
       ),
       result: [TableUpdate('part_references', kind: UpdateKind.update)],
     ),
-    WritePropagation(
-      on: TableUpdateQuery.onTableName(
-        'vehicles',
-        limitUpdateKind: UpdateKind.delete,
-      ),
-      result: [TableUpdate('service_intervals', kind: UpdateKind.delete)],
-    ),
   ]);
 }
 
@@ -2502,6 +2287,7 @@ typedef $$VehiclesTableCreateCompanionBuilder = VehiclesCompanion Function({
   Value<String?> firstRegistration,
   Value<String> vin,
   required int mileage,
+  Value<bool> remindRoadworthiness,
   Value<int> rowid,
 });
 typedef $$VehiclesTableUpdateCompanionBuilder = VehiclesCompanion Function({
@@ -2517,6 +2303,7 @@ typedef $$VehiclesTableUpdateCompanionBuilder = VehiclesCompanion Function({
   Value<String?> firstRegistration,
   Value<String> vin,
   Value<int> mileage,
+  Value<bool> remindRoadworthiness,
   Value<int> rowid,
 });
 
@@ -2559,27 +2346,6 @@ final class $$VehiclesTableReferences
     ).filter((f) => f.vehicleId.id.sqlEquals($_itemColumn<String>('id')!));
 
     final cache = $_typedResult.readTableOrNull(_partReferencesRefsTable($_db));
-    return ProcessedTableManager(
-      manager.$state.copyWith(prefetchedData: cache),
-    );
-  }
-
-  static MultiTypedResultKey<$ServiceIntervalsTable, List<IntervalRow>>
-  _serviceIntervalsRefsTable(_$RevizoDatabase db) =>
-      MultiTypedResultKey.fromTable(
-        db.serviceIntervals,
-        aliasName: 'vehicles__id__service_intervals__vehicle_id',
-      );
-
-  $$ServiceIntervalsTableProcessedTableManager get serviceIntervalsRefs {
-    final manager = $$ServiceIntervalsTableTableManager(
-      $_db,
-      $_db.serviceIntervals,
-    ).filter((f) => f.vehicleId.id.sqlEquals($_itemColumn<String>('id')!));
-
-    final cache = $_typedResult.readTableOrNull(
-      _serviceIntervalsRefsTable($_db),
-    );
     return ProcessedTableManager(
       manager.$state.copyWith(prefetchedData: cache),
     );
@@ -2655,6 +2421,11 @@ class $$VehiclesTableFilterComposer
     builder: (column) => ColumnFilters(column),
   );
 
+  ColumnFilters<bool> get remindRoadworthiness => $composableBuilder(
+    column: $table.remindRoadworthiness,
+    builder: (column) => ColumnFilters(column),
+  );
+
   Expression<bool> maintenanceEntriesRefs(
     Expression<bool> Function($$MaintenanceEntriesTableFilterComposer f) f,
   ) {
@@ -2696,31 +2467,6 @@ class $$VehiclesTableFilterComposer
           }) => $$PartReferencesTableFilterComposer(
             $db: $db,
             $table: $db.partReferences,
-            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
-            joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
-          ),
-    );
-    return f(composer);
-  }
-
-  Expression<bool> serviceIntervalsRefs(
-    Expression<bool> Function($$ServiceIntervalsTableFilterComposer f) f,
-  ) {
-    final $$ServiceIntervalsTableFilterComposer composer = $composerBuilder(
-      composer: this,
-      getCurrentColumn: (t) => t.id,
-      referencedTable: $db.serviceIntervals,
-      getReferencedColumn: (t) => t.vehicleId,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$ServiceIntervalsTableFilterComposer(
-            $db: $db,
-            $table: $db.serviceIntervals,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -2799,6 +2545,11 @@ class $$VehiclesTableOrderingComposer
     column: $table.mileage,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<bool> get remindRoadworthiness => $composableBuilder(
+    column: $table.remindRoadworthiness,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$VehiclesTableAnnotationComposer
@@ -2850,6 +2601,11 @@ class $$VehiclesTableAnnotationComposer
   GeneratedColumn<int> get mileage =>
       $composableBuilder(column: $table.mileage, builder: (column) => column);
 
+  GeneratedColumn<bool> get remindRoadworthiness => $composableBuilder(
+    column: $table.remindRoadworthiness,
+    builder: (column) => column,
+  );
+
   Expression<T> maintenanceEntriesRefs<T extends Object>(
     Expression<T> Function($$MaintenanceEntriesTableAnnotationComposer a) f,
   ) {
@@ -2900,31 +2656,6 @@ class $$VehiclesTableAnnotationComposer
     );
     return f(composer);
   }
-
-  Expression<T> serviceIntervalsRefs<T extends Object>(
-    Expression<T> Function($$ServiceIntervalsTableAnnotationComposer a) f,
-  ) {
-    final $$ServiceIntervalsTableAnnotationComposer composer = $composerBuilder(
-      composer: this,
-      getCurrentColumn: (t) => t.id,
-      referencedTable: $db.serviceIntervals,
-      getReferencedColumn: (t) => t.vehicleId,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$ServiceIntervalsTableAnnotationComposer(
-            $db: $db,
-            $table: $db.serviceIntervals,
-            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
-            joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
-          ),
-    );
-    return f(composer);
-  }
 }
 
 class $$VehiclesTableTableManager
@@ -2943,7 +2674,6 @@ class $$VehiclesTableTableManager
           PrefetchHooks Function({
             bool maintenanceEntriesRefs,
             bool partReferencesRefs,
-            bool serviceIntervalsRefs,
           })
         > {
   $$VehiclesTableTableManager(_$RevizoDatabase db, $VehiclesTable table)
@@ -2971,6 +2701,7 @@ class $$VehiclesTableTableManager
                 Value<String?> firstRegistration = const Value.absent(),
                 Value<String> vin = const Value.absent(),
                 Value<int> mileage = const Value.absent(),
+                Value<bool> remindRoadworthiness = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => VehiclesCompanion(
                 id: id,
@@ -2985,6 +2716,7 @@ class $$VehiclesTableTableManager
                 firstRegistration: firstRegistration,
                 vin: vin,
                 mileage: mileage,
+                remindRoadworthiness: remindRoadworthiness,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -3001,6 +2733,7 @@ class $$VehiclesTableTableManager
                 Value<String?> firstRegistration = const Value.absent(),
                 Value<String> vin = const Value.absent(),
                 required int mileage,
+                Value<bool> remindRoadworthiness = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => VehiclesCompanion.insert(
                 id: id,
@@ -3015,6 +2748,7 @@ class $$VehiclesTableTableManager
                 firstRegistration: firstRegistration,
                 vin: vin,
                 mileage: mileage,
+                remindRoadworthiness: remindRoadworthiness,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
@@ -3026,17 +2760,12 @@ class $$VehiclesTableTableManager
               )
               .toList(),
           prefetchHooksCallback:
-              ({
-                maintenanceEntriesRefs = false,
-                partReferencesRefs = false,
-                serviceIntervalsRefs = false,
-              }) {
+              ({maintenanceEntriesRefs = false, partReferencesRefs = false}) {
                 return PrefetchHooks(
                   db: db,
                   explicitlyWatchedTables: [
                     if (maintenanceEntriesRefs) db.maintenanceEntries,
                     if (partReferencesRefs) db.partReferences,
-                    if (serviceIntervalsRefs) db.serviceIntervals,
                   ],
                   addJoins: null,
                   getPrefetchedDataCallback: (items) async {
@@ -3081,26 +2810,6 @@ class $$VehiclesTableTableManager
                           referencedColumn: 'vehicle_id',
                           typedResults: items,
                         ),
-                      if (serviceIntervalsRefs)
-                        await $_getPrefetchedDataByColumns<
-                          VehicleRow,
-                          $VehiclesTable,
-                          IntervalRow,
-                          $ServiceIntervalsTable
-                        >(
-                          currentTable: table,
-                          referencedTable: $$VehiclesTableReferences
-                              ._serviceIntervalsRefsTable(db),
-                          managerFromTypedResult: (p0) =>
-                              $$VehiclesTableReferences(
-                                db,
-                                table,
-                                p0,
-                              ).serviceIntervalsRefs,
-                          currentColumn: 'id',
-                          referencedColumn: 'vehicle_id',
-                          typedResults: items,
-                        ),
                     ];
                   },
                 );
@@ -3124,7 +2833,6 @@ typedef $$VehiclesTableProcessedTableManager =
       PrefetchHooks Function({
         bool maintenanceEntriesRefs,
         bool partReferencesRefs,
-        bool serviceIntervalsRefs,
       })
     >;
 typedef $$MaintenanceEntriesTableCreateCompanionBuilder =
@@ -3139,6 +2847,8 @@ typedef $$MaintenanceEntriesTableCreateCompanionBuilder =
       Value<String> garageName,
       Value<String> notes,
       Value<String?> testResult,
+      Value<int?> remindEveryMonths,
+      Value<int?> remindEveryKm,
       Value<int> rowid,
     });
 typedef $$MaintenanceEntriesTableUpdateCompanionBuilder =
@@ -3153,6 +2863,8 @@ typedef $$MaintenanceEntriesTableUpdateCompanionBuilder =
       Value<String> garageName,
       Value<String> notes,
       Value<String?> testResult,
+      Value<int?> remindEveryMonths,
+      Value<int?> remindEveryKm,
       Value<int> rowid,
     });
 
@@ -3279,6 +2991,16 @@ class $$MaintenanceEntriesTableFilterComposer
 
   ColumnFilters<String> get testResult => $composableBuilder(
     column: $table.testResult,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get remindEveryMonths => $composableBuilder(
+    column: $table.remindEveryMonths,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get remindEveryKm => $composableBuilder(
+    column: $table.remindEveryKm,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -3411,6 +3133,16 @@ class $$MaintenanceEntriesTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<int> get remindEveryMonths => $composableBuilder(
+    column: $table.remindEveryMonths,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get remindEveryKm => $composableBuilder(
+    column: $table.remindEveryKm,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   $$VehiclesTableOrderingComposer get vehicleId {
     final $$VehiclesTableOrderingComposer composer = $composerBuilder(
       composer: this,
@@ -3474,6 +3206,16 @@ class $$MaintenanceEntriesTableAnnotationComposer
 
   GeneratedColumn<String> get testResult => $composableBuilder(
     column: $table.testResult,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get remindEveryMonths => $composableBuilder(
+    column: $table.remindEveryMonths,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get remindEveryKm => $composableBuilder(
+    column: $table.remindEveryKm,
     builder: (column) => column,
   );
 
@@ -3599,6 +3341,8 @@ class $$MaintenanceEntriesTableTableManager
                 Value<String> garageName = const Value.absent(),
                 Value<String> notes = const Value.absent(),
                 Value<String?> testResult = const Value.absent(),
+                Value<int?> remindEveryMonths = const Value.absent(),
+                Value<int?> remindEveryKm = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => MaintenanceEntriesCompanion(
                 id: id,
@@ -3611,6 +3355,8 @@ class $$MaintenanceEntriesTableTableManager
                 garageName: garageName,
                 notes: notes,
                 testResult: testResult,
+                remindEveryMonths: remindEveryMonths,
+                remindEveryKm: remindEveryKm,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -3625,6 +3371,8 @@ class $$MaintenanceEntriesTableTableManager
                 Value<String> garageName = const Value.absent(),
                 Value<String> notes = const Value.absent(),
                 Value<String?> testResult = const Value.absent(),
+                Value<int?> remindEveryMonths = const Value.absent(),
+                Value<int?> remindEveryKm = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => MaintenanceEntriesCompanion.insert(
                 id: id,
@@ -3637,6 +3385,8 @@ class $$MaintenanceEntriesTableTableManager
                 garageName: garageName,
                 notes: notes,
                 testResult: testResult,
+                remindEveryMonths: remindEveryMonths,
+                remindEveryKm: remindEveryKm,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
@@ -4502,330 +4252,6 @@ typedef $$PartReferencesTableProcessedTableManager =
       PartRow,
       PrefetchHooks Function({bool vehicleId, bool maintenanceId})
     >;
-typedef $$ServiceIntervalsTableCreateCompanionBuilder =
-    ServiceIntervalsCompanion Function({
-      required String vehicleId,
-      required String item,
-      Value<int?> everyKm,
-      Value<int?> everyMonths,
-      Value<bool> enabled,
-      Value<int> rowid,
-    });
-typedef $$ServiceIntervalsTableUpdateCompanionBuilder =
-    ServiceIntervalsCompanion Function({
-      Value<String> vehicleId,
-      Value<String> item,
-      Value<int?> everyKm,
-      Value<int?> everyMonths,
-      Value<bool> enabled,
-      Value<int> rowid,
-    });
-
-final class $$ServiceIntervalsTableReferences
-    extends
-        BaseReferences<_$RevizoDatabase, $ServiceIntervalsTable, IntervalRow> {
-  $$ServiceIntervalsTableReferences(
-    super.$_db,
-    super.$_table,
-    super.$_typedResult,
-  );
-
-  static $VehiclesTable _vehicleIdTable(_$RevizoDatabase db) =>
-      db.vehicles.createAlias('service_intervals__vehicle_id__vehicles__id');
-
-  $$VehiclesTableProcessedTableManager get vehicleId {
-    final $_column = $_itemColumn<String>('vehicle_id')!;
-
-    final manager = $$VehiclesTableTableManager(
-      $_db,
-      $_db.vehicles,
-    ).filter((f) => f.id.sqlEquals($_column));
-    final item = $_typedResult.readTableOrNull(_vehicleIdTable($_db));
-    if (item == null) return manager;
-    return ProcessedTableManager(
-      manager.$state.copyWith(prefetchedData: [item]),
-    );
-  }
-}
-
-class $$ServiceIntervalsTableFilterComposer
-    extends Composer<_$RevizoDatabase, $ServiceIntervalsTable> {
-  $$ServiceIntervalsTableFilterComposer({
-    required super.$db,
-    required super.$table,
-    super.joinBuilder,
-    super.$addJoinBuilderToRootComposer,
-    super.$removeJoinBuilderFromRootComposer,
-  });
-  ColumnFilters<String> get item => $composableBuilder(
-    column: $table.item,
-    builder: (column) => ColumnFilters(column),
-  );
-
-  ColumnFilters<int> get everyKm => $composableBuilder(
-    column: $table.everyKm,
-    builder: (column) => ColumnFilters(column),
-  );
-
-  ColumnFilters<int> get everyMonths => $composableBuilder(
-    column: $table.everyMonths,
-    builder: (column) => ColumnFilters(column),
-  );
-
-  ColumnFilters<bool> get enabled => $composableBuilder(
-    column: $table.enabled,
-    builder: (column) => ColumnFilters(column),
-  );
-
-  $$VehiclesTableFilterComposer get vehicleId {
-    final $$VehiclesTableFilterComposer composer = $composerBuilder(
-      composer: this,
-      getCurrentColumn: (t) => t.vehicleId,
-      referencedTable: $db.vehicles,
-      getReferencedColumn: (t) => t.id,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$VehiclesTableFilterComposer(
-            $db: $db,
-            $table: $db.vehicles,
-            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
-            joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
-          ),
-    );
-    return composer;
-  }
-}
-
-class $$ServiceIntervalsTableOrderingComposer
-    extends Composer<_$RevizoDatabase, $ServiceIntervalsTable> {
-  $$ServiceIntervalsTableOrderingComposer({
-    required super.$db,
-    required super.$table,
-    super.joinBuilder,
-    super.$addJoinBuilderToRootComposer,
-    super.$removeJoinBuilderFromRootComposer,
-  });
-  ColumnOrderings<String> get item => $composableBuilder(
-    column: $table.item,
-    builder: (column) => ColumnOrderings(column),
-  );
-
-  ColumnOrderings<int> get everyKm => $composableBuilder(
-    column: $table.everyKm,
-    builder: (column) => ColumnOrderings(column),
-  );
-
-  ColumnOrderings<int> get everyMonths => $composableBuilder(
-    column: $table.everyMonths,
-    builder: (column) => ColumnOrderings(column),
-  );
-
-  ColumnOrderings<bool> get enabled => $composableBuilder(
-    column: $table.enabled,
-    builder: (column) => ColumnOrderings(column),
-  );
-
-  $$VehiclesTableOrderingComposer get vehicleId {
-    final $$VehiclesTableOrderingComposer composer = $composerBuilder(
-      composer: this,
-      getCurrentColumn: (t) => t.vehicleId,
-      referencedTable: $db.vehicles,
-      getReferencedColumn: (t) => t.id,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$VehiclesTableOrderingComposer(
-            $db: $db,
-            $table: $db.vehicles,
-            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
-            joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
-          ),
-    );
-    return composer;
-  }
-}
-
-class $$ServiceIntervalsTableAnnotationComposer
-    extends Composer<_$RevizoDatabase, $ServiceIntervalsTable> {
-  $$ServiceIntervalsTableAnnotationComposer({
-    required super.$db,
-    required super.$table,
-    super.joinBuilder,
-    super.$addJoinBuilderToRootComposer,
-    super.$removeJoinBuilderFromRootComposer,
-  });
-  GeneratedColumn<String> get item =>
-      $composableBuilder(column: $table.item, builder: (column) => column);
-
-  GeneratedColumn<int> get everyKm =>
-      $composableBuilder(column: $table.everyKm, builder: (column) => column);
-
-  GeneratedColumn<int> get everyMonths => $composableBuilder(
-    column: $table.everyMonths,
-    builder: (column) => column,
-  );
-
-  GeneratedColumn<bool> get enabled =>
-      $composableBuilder(column: $table.enabled, builder: (column) => column);
-
-  $$VehiclesTableAnnotationComposer get vehicleId {
-    final $$VehiclesTableAnnotationComposer composer = $composerBuilder(
-      composer: this,
-      getCurrentColumn: (t) => t.vehicleId,
-      referencedTable: $db.vehicles,
-      getReferencedColumn: (t) => t.id,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$VehiclesTableAnnotationComposer(
-            $db: $db,
-            $table: $db.vehicles,
-            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
-            joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
-          ),
-    );
-    return composer;
-  }
-}
-
-class $$ServiceIntervalsTableTableManager
-    extends
-        RootTableManager<
-          _$RevizoDatabase,
-          $ServiceIntervalsTable,
-          IntervalRow,
-          $$ServiceIntervalsTableFilterComposer,
-          $$ServiceIntervalsTableOrderingComposer,
-          $$ServiceIntervalsTableAnnotationComposer,
-          $$ServiceIntervalsTableCreateCompanionBuilder,
-          $$ServiceIntervalsTableUpdateCompanionBuilder,
-          (IntervalRow, $$ServiceIntervalsTableReferences),
-          IntervalRow,
-          PrefetchHooks Function({bool vehicleId})
-        > {
-  $$ServiceIntervalsTableTableManager(
-    _$RevizoDatabase db,
-    $ServiceIntervalsTable table,
-  ) : super(
-        TableManagerState(
-          db: db,
-          table: table,
-          createFilteringComposer: () =>
-              $$ServiceIntervalsTableFilterComposer($db: db, $table: table),
-          createOrderingComposer: () =>
-              $$ServiceIntervalsTableOrderingComposer($db: db, $table: table),
-          createComputedFieldComposer: () =>
-              $$ServiceIntervalsTableAnnotationComposer($db: db, $table: table),
-          updateCompanionCallback:
-              ({
-                Value<String> vehicleId = const Value.absent(),
-                Value<String> item = const Value.absent(),
-                Value<int?> everyKm = const Value.absent(),
-                Value<int?> everyMonths = const Value.absent(),
-                Value<bool> enabled = const Value.absent(),
-                Value<int> rowid = const Value.absent(),
-              }) => ServiceIntervalsCompanion(
-                vehicleId: vehicleId,
-                item: item,
-                everyKm: everyKm,
-                everyMonths: everyMonths,
-                enabled: enabled,
-                rowid: rowid,
-              ),
-          createCompanionCallback:
-              ({
-                required String vehicleId,
-                required String item,
-                Value<int?> everyKm = const Value.absent(),
-                Value<int?> everyMonths = const Value.absent(),
-                Value<bool> enabled = const Value.absent(),
-                Value<int> rowid = const Value.absent(),
-              }) => ServiceIntervalsCompanion.insert(
-                vehicleId: vehicleId,
-                item: item,
-                everyKm: everyKm,
-                everyMonths: everyMonths,
-                enabled: enabled,
-                rowid: rowid,
-              ),
-          withReferenceMapper: (p0) => p0
-              .map(
-                (e) => (
-                  e.readTable<$ServiceIntervalsTable, IntervalRow>(table),
-                  $$ServiceIntervalsTableReferences(db, table, e),
-                ),
-              )
-              .toList(),
-          prefetchHooksCallback: ({vehicleId = false}) {
-            return PrefetchHooks(
-              db: db,
-              explicitlyWatchedTables: [],
-              addJoins:
-                  <
-                    T extends TableManagerState<
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic
-                    >
-                  >(state) {
-                    if (vehicleId) {
-                      state = state.withJoin(
-                        currentTable: table,
-                        currentColumn: table.vehicleId,
-                        referencedTable: $$ServiceIntervalsTableReferences
-                            ._vehicleIdTable(db),
-                        referencedColumn: $$ServiceIntervalsTableReferences
-                            ._vehicleIdTable(db)
-                            .id,
-                      ) as T;
-                    }
-
-                    return state;
-                  },
-              getPrefetchedDataCallback: (items) async {
-                return [];
-              },
-            );
-          },
-        ),
-      );
-}
-
-typedef $$ServiceIntervalsTableProcessedTableManager =
-    ProcessedTableManager<
-      _$RevizoDatabase,
-      $ServiceIntervalsTable,
-      IntervalRow,
-      $$ServiceIntervalsTableFilterComposer,
-      $$ServiceIntervalsTableOrderingComposer,
-      $$ServiceIntervalsTableAnnotationComposer,
-      $$ServiceIntervalsTableCreateCompanionBuilder,
-      $$ServiceIntervalsTableUpdateCompanionBuilder,
-      (IntervalRow, $$ServiceIntervalsTableReferences),
-      IntervalRow,
-      PrefetchHooks Function({bool vehicleId})
-    >;
 
 class $RevizoDatabaseManager {
   final _$RevizoDatabase _db;
@@ -4838,6 +4264,4 @@ class $RevizoDatabaseManager {
       $$MaintenanceOperationsTableTableManager(_db, _db.maintenanceOperations);
   $$PartReferencesTableTableManager get partReferences =>
       $$PartReferencesTableTableManager(_db, _db.partReferences);
-  $$ServiceIntervalsTableTableManager get serviceIntervals =>
-      $$ServiceIntervalsTableTableManager(_db, _db.serviceIntervals);
 }

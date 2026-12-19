@@ -1,6 +1,6 @@
 # 0018. Reminders asked for: per maintenance and per car
 
-- Status: Accepted
+- Status: Implemented
 - Roadmap: v0.5.0, "Reminders asked for, not guessed"
 - ADRs: [0002](../adr/0002-units-money-dates-mileage.md) (dates, mileage), [0003](../adr/0003-data-model.md) (data model), [0007](../adr/0007-json-backups.md) (backups), [0011](../adr/0011-local-notifications.md) (notifications)
 - Specs: replaces R1, R5, R6 and R8 to R10 of [0017](0017-reminders.md); keeps its R2 to R4, R7 and R11. See also [0012](0012-car-screen.md), [0014](0014-roadworthiness-due-date.md), [0016](0016-roadworthiness-tests.md)
@@ -107,7 +107,7 @@ Today 19 Dec 2026; Clio, 12,900 km a year.
 | Logged | Reminder | Due | Notifications |
 | --- | --- | --- | --- |
 | Oil change + oil filter, 2 Mar 2026, 84,200 km | every 12 months or 15,000 km | By 2 Mar 2027 or 99,200 km | 23 Feb 2027 and 2 Mar 2027, 9:00 |
-| Brake pads, 11 Feb 2025, 69,800 km | every 40,000 km | At 109,800 km (around 23 Oct 2028) | none within 12 months |
+| Brake pads, 11 Feb 2025, 69,800 km | every 40,000 km | At 109,800 km (around 25 Feb 2028) | none within 12 months |
 | Tyres, 2 Mar 2026 | none | — | none |
 | Oil change, 2 Mar 2027, 97,000 km, after the first | offered again: every 12 months or 15,000 km | By 2 Mar 2028 or 112,000 km; the first reminder ends | 24 Feb and 2 Mar 2028 |
 | Roadworthiness test 14 May 2025, test reminder on | spec 0014 | By 13 May 2027 | 13 Feb, 13 Apr, 6 May 2027 |
@@ -163,13 +163,13 @@ Removed: `intervalTitle`, `intervalKm`, `intervalMonths`, `intervalDefault`,
 
 ## Acceptance criteria
 
-- [ ] **AC1.** The examples, in `revizo_core` tests (R2, R3, R10, R11).
-- [ ] **AC2.** Schema 3 → 4 migration applies R11 and keeps the entries;
+- [x] **AC1.** The examples, in `revizo_core` tests (R2, R3, R10, R11).
+- [x] **AC2.** Schema 3 → 4 migration applies R11 and keeps the entries;
   backups version 3 round trip; a version 2 file converts its intervals.
-- [ ] **AC3.** The editor's switch, its prefill (R1, R3), the card and the
+- [x] **AC3.** The editor's switch, its prefill (R1, R3), the card and the
   dialog (R4, R5), the test switch in the car's and test's editors (R6),
   the Reminders page (R7 to R9): widget tests.
-- [ ] **AC4.** The scheduler plans what `revizo_core` gives, with a fake
+- [x] **AC4.** The scheduler plans what `revizo_core` gives, with a fake
   plugin (R10).
 - [ ] **AC5.** On a phone, as 0017 AC6 (maintainer).
 

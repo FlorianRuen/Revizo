@@ -9,6 +9,7 @@ import '../../data/providers.dart';
 import '../../formatting/formats.dart';
 import '../../theme/tokens.dart';
 import '../../widgets/common.dart';
+import '../reminders/reminder_form.dart';
 import 'garage_name_field.dart';
 
 /// Adds a maintenance to a car, or edits one (spec 0006). Give
@@ -39,6 +40,18 @@ class _EntryEditorState extends ConsumerState<EntryEditor> {
   final _garage = TextEditingController();
   final _notes = TextEditingController();
   final _operations = <CatalogueItem>[];
+  final _remindMonths = TextEditingController();
+  final _remindKm = TextEditingController();
+
+  /// Spec 0018, R1, R3: the reminder of the next one.
+  bool _remind = false;
+
+  /// Touched by the person: the operations no longer change it (R3).
+  bool _remindTouched = false;
+  bool _showReminderError = false;
+
+  /// Spec 0018, R6: the car's roadworthiness test reminder.
+  bool _remindTest = false;
   late CalendarDate _date;
   Performer _performer = Performer.garage;
   RoadworthinessResult? _testResult;
@@ -72,6 +85,9 @@ class _EntryEditorState extends ConsumerState<EntryEditor> {
       _garage.text = entry.garageName;
       _notes.text = entry.notes;
       _testResult = entry.testResult;
+      _remind = entry.reminder != null;
+      _remindTouched = true;
+      ReminderFields.fill(context, _remindMonths, _remindKm, entry.reminder);
     } else if (_vehicle != null) {
       _mileage.text = formatMileageInput(context, _vehicle!.mileage);
     }
@@ -79,12 +95,44 @@ class _EntryEditorState extends ConsumerState<EntryEditor> {
       _operations.add(CatalogueItem.roadworthinessTest);
       _testResult = RoadworthinessResult.passed;
     }
+    _remindTest = _vehicle?.remindRoadworthiness ?? false;
     _mileage.addListener(() => setState(() {}));
+  }
+
+  /// The car's other entries.
+  List<MaintenanceEntry> get _carEntries => [
+    for (final entry
+        in ref.read(garageProvider).value?.entries ??
+            const <MaintenanceEntry>[])
+      if (entry.vehicleId == _vehicle?.id && entry.id != _editing?.id) entry,
+  ];
+
+  /// R3: a new maintenance that ends a reminder offers it again, with its
+  /// frequency; otherwise the switch stays off, prefilled for when it is
+  /// turned on (R1).
+  void _operationsChanged() {
+    if (_remindTouched) return;
+    final entries = _carEntries;
+    _remind = ServiceIntervals.ended(_operations, entries) != null;
+    ReminderFields.fill(
+      context,
+      _remindMonths,
+      _remindKm,
+      ServiceIntervals.prefill(_operations, entries),
+    );
   }
 
   @override
   void dispose() {
-    for (final controller in [_mileage, _description, _cost, _garage, _notes]) {
+    for (final controller in [
+      _mileage,
+      _description,
+      _cost,
+      _garage,
+      _notes,
+      _remindMonths,
+      _remindKm,
+    ]) {
       controller.dispose();
     }
     super.dispose();
@@ -115,8 +163,21 @@ class _EntryEditorState extends ConsumerState<EntryEditor> {
 
   Future<void> _save() async {
     final empty = _operations.isEmpty && _description.text.trim().isEmpty;
-    setState(() => _showEmptyError = empty);
-    if (!_form.currentState!.validate() || empty || _saving) return;
+    final isTest = _operations.contains(CatalogueItem.roadworthinessTest);
+    final reminder = _remind && !isTest
+        ? ReminderFields.read(_remindMonths, _remindKm)
+        : null;
+    final reminderMissing = _remind && !isTest && reminder == null;
+    setState(() {
+      _showEmptyError = empty;
+      _showReminderError = reminderMissing;
+    });
+    if (!_form.currentState!.validate() ||
+        empty ||
+        reminderMissing ||
+        _saving) {
+      return;
+    }
     final vehicle = _vehicle!;
     final entry = MaintenanceEntry(
       id: _editing?.id ?? RevizoIds.newId(),
@@ -129,12 +190,19 @@ class _EntryEditorState extends ConsumerState<EntryEditor> {
       performer: _performer,
       garageName: _performer == Performer.garage ? _garage.text.trim() : '',
       notes: _notes.text.trim(),
-      testResult: _operations.contains(CatalogueItem.roadworthinessTest)
-          ? _testResult
-          : null,
+      testResult: isTest ? _testResult : null,
+      reminder: reminder,
     );
     setState(() => _saving = true);
-    await ref.read(repositoryProvider).saveEntry(entry);
+    final repository = ref.read(repositoryProvider);
+    await repository.saveEntry(entry);
+    // R6: the same setting as in the car's editor.
+    if (isTest && _remindTest != vehicle.remindRoadworthiness) {
+      final saved = ref.read(garageProvider).value?.vehicle(vehicle.id);
+      await repository.saveVehicle(
+        (saved ?? vehicle).copyWith(remindRoadworthiness: _remindTest),
+      );
+    }
     if (mounted) context.pop();
   }
 
@@ -243,6 +311,7 @@ class _EntryEditorState extends ConsumerState<EntryEditor> {
                                 : null;
                           }
                           _showEmptyError = false;
+                          _operationsChanged();
                         }),
                       ),
                   ],
@@ -268,6 +337,50 @@ class _EntryEditorState extends ConsumerState<EntryEditor> {
                     ],
                     onChanged: (result) => setState(() => _testResult = result),
                   ),
+                  const SizedBox(height: Space.s),
+                  SwitchListTile(
+                    key: const Key('remindTest'),
+                    contentPadding: EdgeInsets.zero,
+                    title: Text(l10n.remindRoadworthiness),
+                    value: _remindTest,
+                    onChanged: (on) => setState(() => _remindTest = on),
+                  ),
+                ] else if (_operations.isNotEmpty ||
+                    _description.text.trim().isNotEmpty) ...[
+                  const SizedBox(height: Space.s),
+                  // Spec 0018, R1.
+                  SwitchListTile(
+                    key: const Key('remindNext'),
+                    contentPadding: EdgeInsets.zero,
+                    secondary: const Icon(Icons.notifications_outlined),
+                    title: Text(l10n.reminderSwitch),
+                    value: _remind,
+                    onChanged: (on) => setState(() {
+                      _remind = on;
+                      _remindTouched = true;
+                      _showReminderError = false;
+                      if (on &&
+                          ReminderFields.read(_remindMonths, _remindKm) ==
+                              null) {
+                        ReminderFields.fill(
+                          context,
+                          _remindMonths,
+                          _remindKm,
+                          ServiceIntervals.prefill(_operations, _carEntries),
+                        );
+                      }
+                    }),
+                  ),
+                  if (_remind)
+                    ReminderFields(
+                      months: _remindMonths,
+                      km: _remindKm,
+                      showEmptyError: _showReminderError,
+                      onChanged: () => setState(() {
+                        _remindTouched = true;
+                        _showReminderError = false;
+                      }),
+                    ),
                 ],
                 const SizedBox(height: Space.l),
                 TextFormField(

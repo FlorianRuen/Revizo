@@ -10,7 +10,6 @@ import '../../settings/app_settings.dart';
 import '../../theme/tokens.dart';
 import '../../updates/updates.dart';
 import '../../widgets/common.dart';
-import 'reminders_screen.dart';
 
 /// Settings (spec 0008).
 class SettingsScreen extends ConsumerWidget {
@@ -107,17 +106,11 @@ class SettingsScreen extends ConsumerWidget {
                 key: const Key('reminders'),
                 leading: const Icon(Icons.notifications_outlined),
                 title: Text(l10n.remindersTitle),
-                subtitle: Text(() {
-                  final reminders = ref.watch(reminderSettingsProvider);
-                  if (!reminders.enabled) return l10n.remindersSubtitleOff;
-                  return l10n.remindersSubtitleOn(
-                    [
-                      for (final delay in ReminderDelay.values)
-                        if (reminders.delays.contains(delay))
-                          reminderDelayLabel(l10n, delay),
-                    ].join(', '),
-                  );
-                }()),
+                subtitle: Text(
+                  ref.watch(reminderSettingsProvider).enabled
+                      ? l10n.remindersSubtitleOn
+                      : l10n.remindersSubtitleOff,
+                ),
                 trailing: const Icon(Icons.chevron_right),
                 onTap: () => context.push(Routes.reminders),
               ),
