@@ -9,6 +9,7 @@ import 'package:revizo_core/revizo_core.dart';
 import '../../l10n/app_localizations.dart';
 import '../catalogue/catalogue_visuals.dart';
 import '../data/providers.dart';
+import '../features/maintenance/entry_tile.dart';
 import '../formatting/formats.dart';
 import '../routing/router.dart';
 import '../settings/app_settings.dart';
@@ -125,13 +126,9 @@ class ReminderScheduler {
     if (garage == null) return;
     final today = _ref.read(clockProvider)();
     final planned = ReminderPlanner.plan(
-      vehicles: [
-        for (final vehicle in garage.vehicles)
-          if (!settings.mutedVehicles.contains(vehicle.id)) vehicle,
-      ],
+      vehicles: garage.vehicles,
       entries: garage.entries,
-      intervals: garage.intervals,
-      delays: settings.delays,
+      testDelays: settings.delays,
       today: today,
     );
     final locale = _locale();
@@ -196,7 +193,7 @@ NotificationMessage reminderMessage(
   final car = reminder.vehicle.displayName;
   final (String what, String body) = switch (reminder.subject) {
     MaintenanceReminder(:final due) => (
-      due.item.label(l10n),
+      entrySummary(due.entry, l10n),
       dueText(l10n, locale, due),
     ),
     RoadworthinessReminder(:final due) => (
@@ -214,7 +211,8 @@ NotificationMessage reminderMessage(
   );
 }
 
-/// "By 2 Mar 2027 or 99,200 km", or the part that is known (R5).
+/// "By 2 Mar 2027 or 99,200 km", or the part that is known (spec 0018,
+/// R4).
 String dueText(AppLocalizations l10n, String locale, MaintenanceDue due) {
   final date = due.byDate;
   final mileage = due.atMileage;

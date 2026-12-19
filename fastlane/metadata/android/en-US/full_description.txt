@@ -9,8 +9,7 @@ What it does:
 - A page per car: mileage, last maintenance, distance per year, the roadworthiness tests with their result and the last day for the next one (French rule, re-inspection within 2 months), a chart of the mileage over 1 year, 3 years or all, and the history by year.
 - See it online: opens HistoVec, or L'argus' technical sheet or price guide for the car's make and model (cars up to 15 years old), in your browser. Only the make and model are in the link, never the plate.
 - A maintenance history per car: date, mileage, operations chosen from a catalogue with icons (oil change, brake pads, timing belt, tyres, roadworthiness test…), what was done, cost, garage or done yourself (the garages you used come first, then the chains), notes.
-- Next maintenance: when each operation is next due, by date or mileage (by 2 Mar 2027 or 99,200 km), with intervals you can change per car.
-- Reminders: notifications 3 months, 1 month and 1 week before a maintenance or the roadworthiness test is due, or when you choose, per car. Your phone plans them: nothing is sent.
+- Reminders you ask for: when you log a maintenance, "Remind me of the next one" every so many months or km; the car shows when it is due (by 2 Mar 2027 or 99,200 km) and a notification comes 1 week before. The roadworthiness test can remind you 3 months, 1 month and 1 week before, car by car. Your phone plans them: nothing is sent.
 - The car's mileage follows: a maintenance at 84,200 km raises it, an old invoice never lowers it.
 - Part references per car: type, brand from a list or the original part, reference, notes such as "from 03/2019", and the maintenance where the part was fitted.
 - Buy: opens the search of Oscaro, Autodoc, Mister Auto, Piecesauto24 or Carter-Cash for the reference in your browser. No affiliation, nothing but the reference in the link. Or copy the reference.

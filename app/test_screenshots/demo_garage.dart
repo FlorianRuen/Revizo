@@ -29,6 +29,7 @@ Future<void> createDemoGarage(GarageRepository repository) async {
       fuel: Fuel.petrol,
       firstRegistration: CalendarDate(2019, 5, 14),
       vin: 'VF1RJA00X12345678',
+      remindRoadworthiness: true,
     ),
   );
   await repository.saveVehicle(
@@ -61,6 +62,7 @@ Future<void> createDemoGarage(GarageRepository repository) async {
       operations: const [CatalogueItem.oilChange, CatalogueItem.oilFilter],
       cost: _eur(89),
       garageName: 'Garage Martin',
+      reminder: const ServiceInterval(km: 15000, months: 12),
     ),
     MaintenanceEntry(
       id: 'demo-wipers-2026',
@@ -89,6 +91,7 @@ Future<void> createDemoGarage(GarageRepository repository) async {
       operations: const [CatalogueItem.brakePads, CatalogueItem.brakeDiscs],
       cost: _eur(312),
       garageName: 'Garage Martin',
+      reminder: const ServiceInterval(km: 40000),
     ),
     MaintenanceEntry(
       id: 'demo-belt-2024',
@@ -98,6 +101,7 @@ Future<void> createDemoGarage(GarageRepository repository) async {
       operations: const [CatalogueItem.timingBelt],
       cost: _eur(650),
       garageName: 'Garage Martin',
+      reminder: const ServiceInterval(km: 120000, months: 60),
     ),
     MaintenanceEntry(
       id: 'demo-308-oil',
@@ -106,6 +110,7 @@ Future<void> createDemoGarage(GarageRepository repository) async {
       mileage: 120400,
       operations: const [CatalogueItem.oilChange],
       cost: _eur(115),
+      reminder: const ServiceInterval(km: 20000, months: 12),
     ),
   ];
   for (final entry in entries) {

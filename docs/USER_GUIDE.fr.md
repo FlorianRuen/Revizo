@@ -137,16 +137,17 @@ Touchez une voiture pour ouvrir sa page, un seul écran qui défile :
   changez-le en Défavorable : défaillances majeures ou critiques si
   besoin. Les contrôles notés avant la v0.4.0 n'ont pas de résultat et
   comptent comme favorables ;
-- **Prochains entretiens** : quand chaque opération est de nouveau due,
-  à partir de la dernière fois. Vidange le 2 mars 2026 à 84 200 km :
-  « Avant le 2 mars 2027 ou 99 200 km », au premier des deux. Le
-  kilométrage devient une date selon les kilomètres par an de la voiture.
-  En orange 1 mois ou 1 000 km avant, en rouge en retard. Les intervalles
-  sont des valeurs courantes (vidange tous les 15 000 km ou 1 an,
-  courroie de distribution 120 000 km ou 5 ans…) : touchez-en un pour
-  mettre ceux de votre carnet d'entretien, revenir **Par défaut**, ou le
-  **Désactiver**. **Ajouter un rappel** donne un intervalle à une pièce
-  d'usure, comme les plaquettes de frein ;
+- **Prochains entretiens** : les rappels que vous avez demandés, du plus
+  proche au plus lointain. En notant un entretien, activez **Me rappeler
+  le prochain** et dites tous les combien : **Tous les … mois** et/ou
+  **Tous les … km**, remplis avec une valeur courante modifiable
+  (vidange : 12 mois ou 15 000 km ; vérifiez votre carnet d'entretien).
+  Vidange le 2 mars 2026 à 84 200 km : « Avant le 2 mars 2027 ou
+  99 200 km », au premier des deux ; le kilométrage devient une date
+  selon les kilomètres par an de la voiture. En orange 1 mois ou
+  1 000 km avant, en rouge en retard. Touchez-en un pour changer la
+  fréquence, ou le **Supprimer**. En notant la vidange suivante, le
+  rappel est reproposé avec les mêmes valeurs, et l'ancien s'arrête ;
 - **Kilométrage** : un graphique du kilométrage à chaque entretien, sur
   **1 an**, **3 ans** ou **Tout**. Touchez un point pour lire sa date et
   son kilométrage. Il faut deux entretiens dans la période ;
@@ -253,15 +254,18 @@ La roue dentée du garage ouvre les Réglages :
 - **Apparence** : Système, Clair ou Sombre.
 - **Langue** : Système, English ou Français.
 - **Boutique préférée** : celle du bouton **Acheter**. Oscaro par défaut.
-- **Rappels** : des notifications avant qu'un entretien ou un contrôle
-  technique soit dû, désactivées au départ. Les activer demande
-  l'autorisation à Android ; si vous refusez, la page le dit, avec un
-  bouton vers les réglages du téléphone. Choisissez **Quand** : 3 mois,
-  1 mois et 1 semaine avant par défaut, de 6 mois avant au jour même.
-  Chaque voiture a son interrupteur. Une notification arrive à 9 h,
-  « Clio : Vidange, Avant le 2 mars 2027 ou 99 200 km », et ouvre la
-  voiture. Votre téléphone les prévoit : pas de serveur, rien n'est
-  envoyé.
+- **Rappels** : des notifications, désactivées au départ. Les activer
+  demande l'autorisation à Android ; si vous refusez, la page le dit, avec
+  un bouton vers les réglages du téléphone. **Contrôle technique** :
+  quand être prévenu avant le contrôle des voitures qui l'ont demandé
+  (**Me rappeler le contrôle technique**, dans la fiche de la voiture ou
+  en notant un contrôle) : 3 mois, 1 mois et 1 semaine avant par défaut,
+  de 6 mois avant au jour même. Un rappel d'entretien arrive 1 semaine
+  avant et le jour même. **Rappels en place** les liste tous : touchez un
+  entretien pour le changer ou le supprimer, ou désactivez un rappel de
+  contrôle. Une notification arrive à 9 h, « Clio : Vidange, Avant le
+  2 mars 2027 ou 99 200 km », et ouvre la voiture. Votre téléphone les
+  prévoit : pas de serveur, rien n'est envoyé.
 - **Données et sauvegarde** : [les sauvegardes](#sauvegarder-et-restaurer)
   et [Tout effacer](#tout-recommencer).
 - **Mises à jour** : [voir plus bas](#mises-à-jour).

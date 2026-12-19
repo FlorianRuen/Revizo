@@ -33,8 +33,10 @@ abstract final class BackupCodec {
   static const format = 'revizo-backup';
 
   /// 2 since v0.4.0: `testResult` on maintenance entries (spec 0016) and
-  /// `intervals` (spec 0017).
-  static const version = 2;
+  /// `intervals` (spec 0017). 3 since v0.5.0 (spec 0018): no `intervals`,
+  /// `remindEveryMonths` and `remindEveryKm` on entries,
+  /// `remindRoadworthiness` on cars.
+  static const version = 3;
 
   /// The suggested file name for a backup made on [date].
   static String fileName(CalendarDate date) => 'revizo-backup-$date.json';
@@ -58,6 +60,7 @@ abstract final class BackupCodec {
               'firstRegistration': vehicle.firstRegistration?.toString(),
               'vin': vehicle.vin,
               'mileage': vehicle.mileage,
+              'remindRoadworthiness': vehicle.remindRoadworthiness,
             },
         ],
         'maintenance': [
@@ -76,6 +79,12 @@ abstract final class BackupCodec {
               'testResult': entry.isRoadworthinessTest
                   ? entry.testResult?.key
                   : null,
+              'remindEveryMonths': entry.isRoadworthinessTest
+                  ? null
+                  : entry.reminder?.months,
+              'remindEveryKm': entry.isRoadworthinessTest
+                  ? null
+                  : entry.reminder?.km,
             },
         ],
         'parts': [
@@ -88,16 +97,6 @@ abstract final class BackupCodec {
               'reference': part.reference,
               'notes': part.notes,
               'maintenanceId': part.maintenanceId,
-            },
-        ],
-        'intervals': [
-          for (final row in garage.intervals)
-            {
-              'vehicleId': row.vehicleId,
-              'item': row.item.key,
-              'everyKm': row.enabled ? row.interval?.km : null,
-              'everyMonths': row.enabled ? row.interval?.months : null,
-              'enabled': row.enabled && row.interval != null,
             },
         ],
       });
@@ -138,7 +137,8 @@ abstract final class BackupCodec {
         reader.part(item, 'parts[$i]', vehicleIds, entryIds),
     ];
     reader.unique(parts.map((p) => p.id), 'parts');
-    // Spec 0017: absent from version 1 files.
+    // Spec 0017: version 2 files only; spec 0018, R11: they become
+    // reminders.
     final intervals = [
       if (json['intervals'] != null)
         for (final (i, item) in reader.list(json, 'intervals').indexed)
@@ -148,11 +148,17 @@ abstract final class BackupCodec {
       intervals.map((row) => '${row.vehicleId}|${row.item.key}'),
       'intervals',
     );
+    final converted = VehicleInterval.toReminders(intervals, entries);
     return Garage(
       vehicles: vehicles,
-      entries: entries,
+      entries: [
+        for (final entry in entries)
+          if (converted[entry.id] case final reminder?)
+            entry.withReminder(reminder)
+          else
+            entry,
+      ],
       parts: parts,
-      intervals: intervals,
     );
   }
 }
@@ -227,6 +233,12 @@ class _Reader {
       fuel: Fuel.fromKey(fuel as String?),
       firstRegistration: _date(map, 'firstRegistration', where),
       vin: vin,
+      // Spec 0018: absent before version 3.
+      remindRoadworthiness: switch (map['remindRoadworthiness']) {
+        null => false,
+        final bool value => value,
+        _ => _fail('$where.remindRoadworthiness'),
+      },
     );
   }
 
@@ -243,6 +255,15 @@ class _Reader {
     // Spec 0016: absent from version 1 files.
     final result = map['testResult'];
     if (result != null && result is! String) _fail('$where.testResult');
+    // Spec 0018: absent before version 3.
+    int? positive(String key) {
+      final value = map[key];
+      if (value == null) return null;
+      return value is int && value > 0 ? value : _fail('$where.$key');
+    }
+
+    final everyMonths = positive('remindEveryMonths');
+    final everyKm = positive('remindEveryKm');
     return MaintenanceEntry(
       id: _id(map, 'id', where),
       vehicleId: vehicleId,
@@ -258,6 +279,9 @@ class _Reader {
       garageName: _text(map, 'garageName', where),
       notes: _text(map, 'notes', where),
       testResult: RoadworthinessResult.fromKey(result as String?),
+      reminder: everyMonths == null && everyKm == null
+          ? null
+          : ServiceInterval(km: everyKm, months: everyMonths),
     );
   }
 

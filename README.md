@@ -94,11 +94,11 @@ fit them, so that the next service, sale or repair starts from facts.
 - **The roadworthiness test**: each test with its result (passed, or
   failed with a re-inspection within 2 months), and the last day for the
   next one under the French rule.
-- **Next maintenance and reminders**: when each operation is next due, by
-  date or mileage ("By 2 Mar 2027 or 99,200 km"), with intervals you can
-  change per car. Turn on notifications to be told 3 months, 1 month and
-  1 week before, or when you choose. Your phone plans them: nothing is
-  sent.
+- **Reminders you ask for**: turn on "Remind me of the next one" when
+  you log a maintenance and say how often; the car shows when it is next
+  due ("By 2 Mar 2027 or 99,200 km"), and a notification comes 1 week
+  before. The roadworthiness test can remind you 3 months, 1 month and
+  1 week before. Your phone plans them: nothing is sent.
 - **A backup file** moves everything to another phone.
 - **French and English**, light and dark themes.
 

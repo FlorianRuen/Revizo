@@ -159,4 +159,59 @@ void main() {
       },
     );
   });
+
+  // Spec 0018, R11: v0.4.0's intervals become reminders, then the table
+  // goes.
+  test('migration from v3 to v4 turns intervals into reminders', () async {
+    final schema = await verifier.schemaAt(3);
+    void run(String sql) => schema.rawDatabase.execute(sql);
+    run(
+      "INSERT INTO vehicles (id, plate, plate_key, plate_format, mileage) "
+      "VALUES ('v1', 'AB-123-CD', 'AB123CD', 'french', 84200)",
+    );
+    for (final (id, date, mileage, item) in [
+      ('old', '2025-03-02', 71000, 'oil_change'),
+      ('oil', '2026-03-02', 84200, 'oil_change'),
+      ('belt', '2024-05-14', 61000, 'timing_belt'),
+    ]) {
+      run(
+        'INSERT INTO maintenance_entries (id, vehicle_id, date, mileage, '
+        "performer) VALUES ('$id', 'v1', '$date', $mileage, 'garage')",
+      );
+      run(
+        'INSERT INTO maintenance_operations (entry_id, position, item) '
+        "VALUES ('$id', 0, '$item')",
+      );
+    }
+    run(
+      'INSERT INTO service_intervals (vehicle_id, item, every_km, '
+      "every_months, enabled) VALUES ('v1', 'oil_change', 20000, 18, 1), "
+      "('v1', 'timing_belt', NULL, NULL, 0), ('v1', 'clutch', 30000, NULL, 1)",
+    );
+
+    final db = RevizoDatabase(schema.newConnection());
+    await verifier.migrateAndValidate(db, 4);
+    final rows = await db
+        .customSelect(
+          'SELECT id, remind_every_km, remind_every_months '
+          'FROM maintenance_entries ORDER BY id',
+        )
+        .get();
+    expect(
+      [
+        for (final row in rows)
+          (
+            row.read<String>('id'),
+            row.read<int?>('remind_every_km'),
+            row.read<int?>('remind_every_months'),
+          ),
+      ],
+      [('belt', null, null), ('oil', 20000, 18), ('old', null, null)],
+    );
+    final vehicle = await db
+        .customSelect('SELECT remind_roadworthiness FROM vehicles')
+        .getSingle();
+    expect(vehicle.read<bool>('remind_roadworthiness'), isFalse);
+    await db.close();
+  });
 }

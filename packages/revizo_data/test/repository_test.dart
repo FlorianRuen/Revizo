@@ -42,39 +42,51 @@ void main() {
     expect(garage.entry('e3')!.testResult, isNull);
   });
 
-  test('spec 0017: intervals are saved, reset, and go with the car', () async {
-    await repository.saveVehicle(clio());
-    await repository.saveInterval(
-      const VehicleInterval(
+  test('spec 0018: reminders on entries and on the car', () async {
+    await repository.saveVehicle(clio().copyWith(remindRoadworthiness: true));
+    await repository.saveEntry(
+      MaintenanceEntry(
+        id: 'oil',
         vehicleId: 'v1',
-        item: CatalogueItem.oilChange,
-        interval: ServiceInterval(km: 20000, months: 24),
+        date: CalendarDate(2026, 3, 2),
+        mileage: 84200,
+        operations: const [CatalogueItem.oilChange],
+        reminder: const ServiceInterval(km: 15000, months: 12),
       ),
     );
-    await repository.saveInterval(
-      const VehicleInterval(
+    await repository.saveEntry(
+      MaintenanceEntry(
+        id: 'pads',
         vehicleId: 'v1',
-        item: CatalogueItem.timingBelt,
-        enabled: false,
+        date: CalendarDate(2025, 2, 11),
+        mileage: 69800,
+        operations: const [CatalogueItem.brakePads],
+        reminder: const ServiceInterval(km: 40000),
       ),
     );
-    var garage = await repository.loadGarage();
-    expect(garage.intervalsOf('v1'), hasLength(2));
-    final oil = garage
-        .intervalsOf('v1')
-        .firstWhere((row) => row.item == CatalogueItem.oilChange);
-    expect(oil.interval, const ServiceInterval(km: 20000, months: 24));
-    final belt = garage
-        .intervalsOf('v1')
-        .firstWhere((row) => row.item == CatalogueItem.timingBelt);
-    expect((belt.enabled, belt.interval), (false, null));
-
-    await repository.resetInterval('v1', CatalogueItem.oilChange);
-    garage = await repository.loadGarage();
-    expect(garage.intervalsOf('v1').single.item, CatalogueItem.timingBelt);
-
-    await repository.deleteVehicle('v1');
-    expect((await repository.loadGarage()).intervals, isEmpty);
+    // R6: a test's reminder is the car's, not the entry's.
+    await repository.saveEntry(
+      MaintenanceEntry(
+        id: 'ct',
+        vehicleId: 'v1',
+        date: CalendarDate(2025, 5, 14),
+        mileage: 76000,
+        operations: const [CatalogueItem.roadworthinessTest],
+        reminder: const ServiceInterval(months: 24),
+      ),
+    );
+    final garage = await repository.loadGarage();
+    expect(garage.vehicle('v1')!.remindRoadworthiness, isTrue);
+    expect(
+      garage.entry('oil')!.reminder,
+      const ServiceInterval(km: 15000, months: 12),
+    );
+    expect(garage.entry('pads')!.reminder, const ServiceInterval(km: 40000));
+    expect(garage.entry('ct')!.reminder, isNull);
+    expect(
+      (await repository.loadGarage()).vehicles.single.remindRoadworthiness,
+      isTrue,
+    );
   });
 
   test('stores a car with every field', () async {

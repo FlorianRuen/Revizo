@@ -17,6 +17,7 @@ final class Vehicle {
     this.fuel,
     this.firstRegistration,
     this.vin = '',
+    this.remindRoadworthiness = false,
   });
 
   final String id;
@@ -36,6 +37,9 @@ final class Vehicle {
   /// Normalised VIN, or empty.
   final String vin;
 
+  /// Whether the roadworthiness test gets notifications (spec 0018, R6).
+  final bool remindRoadworthiness;
+
   /// The name shown first: the nickname, else make and model, else the
   /// plate.
   String get displayName {
@@ -48,7 +52,7 @@ final class Vehicle {
   String get description =>
       [make, model, version].where((part) => part.trim().isNotEmpty).join(' ');
 
-  Vehicle copyWith({int? mileage}) => Vehicle(
+  Vehicle copyWith({int? mileage, bool? remindRoadworthiness}) => Vehicle(
     id: id,
     plate: plate,
     mileage: mileage ?? this.mileage,
@@ -59,6 +63,7 @@ final class Vehicle {
     fuel: fuel,
     firstRegistration: firstRegistration,
     vin: vin,
+    remindRoadworthiness: remindRoadworthiness ?? this.remindRoadworthiness,
   );
 }
 
@@ -101,6 +106,26 @@ enum RoadworthinessResult {
   }
 }
 
+/// How often a maintenance is to be done again: by time, distance or both
+/// (spec 0018, R1). At least one is set.
+final class ServiceInterval {
+  const ServiceInterval({this.km, this.months})
+    : assert(km != null || months != null);
+
+  final int? km;
+  final int? months;
+
+  @override
+  bool operator ==(Object other) =>
+      other is ServiceInterval && other.km == km && other.months == months;
+
+  @override
+  int get hashCode => Object.hash(km, months);
+
+  @override
+  String toString() => 'ServiceInterval(km: $km, months: $months)';
+}
+
 /// A maintenance done on a car (spec 0006).
 final class MaintenanceEntry {
   const MaintenanceEntry({
@@ -115,6 +140,7 @@ final class MaintenanceEntry {
     this.garageName = '',
     this.notes = '',
     this.testResult,
+    this.reminder,
   });
 
   final String id;
@@ -141,9 +167,29 @@ final class MaintenanceEntry {
   /// was said (spec 0016). `null` counts as passed (R7).
   final RoadworthinessResult? testResult;
 
+  /// How often its operations are to be done again, when the person asked
+  /// to be reminded (spec 0018, R1). `null`: no reminder.
+  final ServiceInterval? reminder;
+
   /// Whether the entry is a roadworthiness test (spec 0014).
   bool get isRoadworthinessTest =>
       operations.contains(CatalogueItem.roadworthinessTest);
+
+  /// The same entry, with [reminder] (spec 0018).
+  MaintenanceEntry withReminder(ServiceInterval? reminder) => MaintenanceEntry(
+    id: id,
+    vehicleId: vehicleId,
+    date: date,
+    mileage: mileage,
+    operations: operations,
+    description: description,
+    cost: cost,
+    performer: performer,
+    garageName: garageName,
+    notes: notes,
+    testResult: testResult,
+    reminder: reminder,
+  );
 
   /// Whether the entry says what was done: an operation or a text.
   bool get hasContent => operations.isNotEmpty || description.trim().isNotEmpty;

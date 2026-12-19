@@ -7,7 +7,6 @@ final class Garage {
     this.vehicles = const [],
     this.entries = const [],
     this.parts = const [],
-    this.intervals = const [],
   });
 
   static const empty = Garage();
@@ -16,15 +15,6 @@ final class Garage {
   final List<Vehicle> vehicles;
   final List<MaintenanceEntry> entries;
   final List<PartReference> parts;
-
-  /// The service intervals the person changed (spec 0017, R6).
-  final List<VehicleInterval> intervals;
-
-  /// A car's changed intervals.
-  List<VehicleInterval> intervalsOf(String vehicleId) => [
-    for (final row in intervals)
-      if (row.vehicleId == vehicleId) row,
-  ];
 
   Vehicle? vehicle(String id) {
     for (final vehicle in vehicles) {

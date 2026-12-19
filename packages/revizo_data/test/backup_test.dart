@@ -20,7 +20,7 @@ void main() {
     expect(BackupCodec.encode(read, exportedAt: today), text);
     final json = jsonDecode(text) as Map<String, Object?>;
     expect(json['format'], 'revizo-backup');
-    expect(json['version'], 2);
+    expect(json['version'], 3);
     expect(json['exportedAt'], '2026-12-17');
   });
 
@@ -68,38 +68,59 @@ void main() {
     expect(read.entries.single.garageName, 'Autosur');
   });
 
-  test('spec 0017: intervals round-trip; a version 1 file has none', () {
+  test('spec 0018: reminders round-trip; a version 2 file converts its '
+      'intervals', () {
+    final oil = MaintenanceEntry(
+      id: 'oil',
+      vehicleId: 'v1',
+      date: CalendarDate(2026, 3, 2),
+      mileage: 84200,
+      operations: const [CatalogueItem.oilChange],
+    );
     final text = BackupCodec.encode(
       Garage(
-        vehicles: [clio()],
-        intervals: const [
-          VehicleInterval(
-            vehicleId: 'v1',
-            item: CatalogueItem.oilChange,
-            interval: ServiceInterval(km: 20000),
-          ),
-          VehicleInterval(
-            vehicleId: 'v1',
-            item: CatalogueItem.coolant,
-            enabled: false,
-          ),
-        ],
+        vehicles: [clio().copyWith(remindRoadworthiness: true)],
+        entries: [oil.withReminder(const ServiceInterval(km: 20000))],
       ),
       exportedAt: today,
     );
     final read = BackupCodec.decode(text);
     expect(BackupCodec.encode(read, exportedAt: today), text);
-    expect(read.intervals.first.interval, const ServiceInterval(km: 20000));
-    expect(read.intervals.last.enabled, isFalse);
+    expect(read.entries.single.reminder, const ServiceInterval(km: 20000));
+    expect(read.vehicles.single.remindRoadworthiness, isTrue);
 
-    final old = jsonDecode(text) as Map<String, Object?>
-      ..['version'] = 1
-      ..remove('intervals');
-    expect(BackupCodec.decode(jsonEncode(old)).intervals, isEmpty);
+    // R11: a version 2 file, with v0.4.0's intervals.
+    final old = jsonDecode(
+      BackupCodec.encode(
+        Garage(vehicles: [clio()], entries: [oil]),
+        exportedAt: today,
+      ),
+    ) as Map<String, Object?>;
+    old['version'] = 2;
+    (old['vehicles']! as List<Object?>)
+        .cast<Map<String, Object?>>()
+        .single
+        .remove('remindRoadworthiness');
+    old['intervals'] = [
+      {
+        'vehicleId': 'v1',
+        'item': 'oil_change',
+        'everyKm': 20000,
+        'everyMonths': 18,
+        'enabled': true,
+      },
+      {'vehicleId': 'v1', 'item': 'coolant', 'enabled': false},
+    ];
+    final converted = BackupCodec.decode(jsonEncode(old));
+    expect(
+      converted.entries.single.reminder,
+      const ServiceInterval(km: 20000, months: 18),
+    );
+    expect(converted.vehicles.single.remindRoadworthiness, isFalse);
 
     final broken = jsonDecode(text) as Map<String, Object?>;
-    ((broken['intervals']! as List<Object?>).first!
-            as Map<String, Object?>)['everyKm'] =
+    ((broken['maintenance']! as List<Object?>).single!
+            as Map<String, Object?>)['remindEveryKm'] =
         0;
     expect(
       () => BackupCodec.decode(jsonEncode(broken)),
@@ -137,7 +158,7 @@ void main() {
   });
 
   test('refuses a newer version', () {
-    expect(errorOf(json()..['version'] = 3), BackupError.newerVersion);
+    expect(errorOf(json()..['version'] = 4), BackupError.newerVersion);
   });
 
   test('refuses invalid records and broken links', () {

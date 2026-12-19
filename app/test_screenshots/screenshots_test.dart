@@ -200,12 +200,12 @@ List<Shot> shots() => [
       final tester = screen.tester;
       // The card's first line, then the whole card in view.
       await tester.scrollUntilVisible(
-        find.byKey(const Key('due-oil_change')),
+        find.byKey(const Key('due-$oilChangeId')),
         300,
         scrollable: find.byType(Scrollable).first,
       );
       await Scrollable.ensureVisible(
-        tester.element(find.byKey(const Key('due-oil_change'))),
+        tester.element(find.byKey(const Key('due-$oilChangeId'))),
         alignment: 0.3,
       );
       await screen.settle();

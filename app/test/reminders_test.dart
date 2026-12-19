@@ -7,7 +7,7 @@ import 'package:revizo_data/revizo_data.dart';
 
 import 'helpers.dart';
 
-// Spec 0017. Today is 2026-12-17 in tests, 8:00.
+// Specs 0017 and 0018. Today is 2026-12-17 in tests, 8:00.
 void main() {
   setUp(() => ReminderScheduler.clock = () => DateTime(2026, 12, 17, 8));
 
@@ -19,6 +19,7 @@ void main() {
     make: 'Renault',
     model: 'Clio IV',
     firstRegistration: CalendarDate(2019, 3, 2),
+    remindRoadworthiness: true,
   );
 
   Future<void> seed(GarageRepository repository) async {
@@ -29,7 +30,8 @@ void main() {
         vehicleId: 'v1',
         date: CalendarDate(2026, 3, 2),
         mileage: 84200,
-        operations: const [CatalogueItem.oilChange, CatalogueItem.brakePads],
+        operations: const [CatalogueItem.oilChange, CatalogueItem.oilFilter],
+        reminder: const ServiceInterval(km: 15000, months: 12),
       ),
     );
     await repository.saveEntry(
@@ -43,75 +45,176 @@ void main() {
     );
   }
 
-  Future<void> openCard(WidgetTester tester) async {
-    await tapIn(tester, find.text('Clio'));
-    await tester.scrollUntilVisible(
-      find.byKey(const Key('due-oil_change')),
-      200,
-    );
-    await settle(tester);
-  }
-
   String subtitleOf(WidgetTester tester, String key) {
     final tile = tester.widget<ListTile>(find.byKey(Key(key)));
     return (tile.subtitle! as Text).data!;
   }
 
-  testWidgets('R5: the next maintenance of the car', (tester) async {
-    await pumpRevizo(tester, seed: seed);
-    await openCard(tester);
-    expect(
-      subtitleOf(tester, 'due-oil_change'),
-      'By Mar 2, 2027 or 99,200\u00A0km',
-    );
-    // Brake pads have no default: not listed, but can get one.
-    expect(find.byKey(const Key('due-brake_pads')), findsNothing);
-    expect(find.byKey(const Key('intervalAdd')), findsOneWidget);
-  });
+  Finder due(String id) => find.byKey(Key('due-$id'));
 
-  testWidgets('R6: change, set back to default, turn off', (tester) async {
-    final app = await pumpRevizo(tester, seed: seed);
-    await openCard(tester);
-    await tapIn(tester, find.byKey(const Key('due-oil_change')));
-    await tester.enterText(find.byKey(const Key('intervalKm')), '20000');
-    await tester.enterText(find.byKey(const Key('intervalMonths')), '');
-    await tapIn(tester, find.byKey(const Key('intervalOk')));
+  Future<void> openCar(WidgetTester tester) async {
+    await tapIn(tester, find.text('Clio'));
+    await tester.scrollUntilVisible(due('oil'), 200);
     await settle(tester);
-    expect(subtitleOf(tester, 'due-oil_change'), 'At 104,200\u00A0km');
+  }
 
-    await tapIn(tester, find.byKey(const Key('due-oil_change')));
-    await tapIn(tester, find.byKey(const Key('intervalDefault')));
-    await settle(tester);
-    expect(
-      subtitleOf(tester, 'due-oil_change'),
-      'By Mar 2, 2027 or 99,200\u00A0km',
-    );
-
-    await tapIn(tester, find.byKey(const Key('due-oil_change')));
-    await tapIn(tester, find.byKey(const Key('intervalOff')));
-    await settle(tester);
-    expect(find.byKey(const Key('due-oil_change')), findsNothing);
-    final garage = await tester.runAsync(app.repository.loadGarage);
-    expect(garage!.intervals.single.enabled, isFalse);
-  });
-
-  testWidgets('R6: both fields empty are refused; a wear part gets one', (
+  testWidgets('0018 R4: the card lists the reminders asked for', (
     tester,
   ) async {
     await pumpRevizo(tester, seed: seed);
-    await openCard(tester);
-    await tester.scrollUntilVisible(find.byKey(const Key('intervalAdd')), 200);
-    await tapIn(tester, find.byKey(const Key('intervalAdd')));
-    await tapIn(tester, find.byKey(const Key('addInterval-brake_pads')));
-    await tapIn(tester, find.byKey(const Key('intervalOk')));
-    expect(find.text('Enter a distance or a number of months'), findsOneWidget);
-    await tester.enterText(find.byKey(const Key('intervalKm')), '40000');
-    await tapIn(tester, find.byKey(const Key('intervalOk')));
-    await settle(tester);
-    expect(subtitleOf(tester, 'due-brake_pads'), 'At 124,200\u00A0km');
+    await openCar(tester);
+    expect(subtitleOf(tester, 'due-oil'), 'By Mar 2, 2027 or 99,200\u00A0km');
+    expect(find.text('Oil change, Oil filter'), findsWidgets);
   });
 
-  testWidgets('R7, R8, R10: on, the reminders are scheduled at 9:00', (
+  testWidgets('0018 R4: no reminder, the card says how to get one', (
+    tester,
+  ) async {
+    await pumpRevizo(
+      tester,
+      seed: (repository) async {
+        await repository.saveVehicle(car);
+        await repository.saveEntry(
+          MaintenanceEntry(
+            id: 'tyres',
+            vehicleId: 'v1',
+            date: CalendarDate(2026, 3, 2),
+            mileage: 84200,
+            operations: const [CatalogueItem.tyres],
+          ),
+        );
+      },
+    );
+    await tapIn(tester, find.text('Clio'));
+    await tester.scrollUntilVisible(
+      find.byKey(const Key('nextMaintenanceEmpty')),
+      200,
+    );
+    expect(
+      find.text(
+        'Turn on Remind me of the next one when you log a maintenance.',
+      ),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('0018 R5: change a reminder, refuse it empty, delete it', (
+    tester,
+  ) async {
+    final app = await pumpRevizo(tester, seed: seed);
+    await openCar(tester);
+    await tapIn(tester, due('oil'));
+    expect(find.text('Maintenance of Mar 2, 2026'), findsOneWidget);
+    await tester.enterText(find.byKey(const Key('reminderMonths')), '');
+    await tester.enterText(find.byKey(const Key('reminderKm')), '');
+    await tapIn(tester, find.byKey(const Key('reminderOk')));
+    expect(find.text('Enter a distance or a number of months'), findsOneWidget);
+    await tester.enterText(find.byKey(const Key('reminderKm')), '20000');
+    await tapIn(tester, find.byKey(const Key('reminderOk')));
+    await settle(tester);
+    expect(subtitleOf(tester, 'due-oil'), 'At 104,200\u00A0km');
+
+    await tapIn(tester, due('oil'));
+    await tapIn(tester, find.byKey(const Key('reminderDelete')));
+    await settle(tester);
+    expect(due('oil'), findsNothing);
+    final garage = await tester.runAsync(app.repository.loadGarage);
+    expect(garage!.entry('oil')!.reminder, isNull);
+  });
+
+  Future<void> newMaintenance(WidgetTester tester) async {
+    await tapIn(tester, find.text('Clio'));
+    await tapIn(tester, find.byKey(const Key('addMaintenance')));
+  }
+
+  Future<void> save(WidgetTester tester) async {
+    await tester.ensureVisible(find.byKey(const Key('saveEntry')));
+    await tapIn(tester, find.byKey(const Key('saveEntry')));
+    await settle(tester);
+  }
+
+  SwitchListTile switchOf(WidgetTester tester, String key) =>
+      tester.widget<SwitchListTile>(find.byKey(Key(key)));
+
+  String fieldOf(WidgetTester tester, String key) =>
+      tester.widget<TextField>(find.byKey(Key(key))).controller!.text;
+
+  testWidgets('0018 R1, R3: the next oil change offers it again, '
+      'prefilled', (tester) async {
+    final app = await pumpRevizo(tester, seed: seed);
+    await newMaintenance(tester);
+    await tapIn(tester, find.byKey(const Key('op-oil_change')));
+    expect(switchOf(tester, 'remindNext').value, isTrue);
+    expect(fieldOf(tester, 'reminderMonths'), '12');
+    expect(Mileage.tryParse(fieldOf(tester, 'reminderKm')), 15000);
+    await tester.enterText(find.byKey(const Key('reminderMonths')), '18');
+    await save(tester);
+    final garage = await tester.runAsync(app.repository.loadGarage);
+    final saved = garage!.entries.firstWhere(
+      (e) => e.id != 'oil' && e.id != 'ct',
+    );
+    expect(saved.reminder, const ServiceInterval(km: 15000, months: 18));
+    // The first one ended (R3).
+    expect(
+      MaintenanceDue.of(
+        car,
+        garage.timelineOf('v1'),
+        CalendarDate(2026, 12, 17),
+      ).single.entry.id,
+      saved.id,
+    );
+  });
+
+  testWidgets('0018 R1: off for a new kind; on, empty for a wear part, '
+      'refused until filled', (tester) async {
+    final app = await pumpRevizo(tester, seed: seed);
+    await newMaintenance(tester);
+    expect(find.byKey(const Key('remindNext')), findsNothing);
+    await tapIn(tester, find.byKey(const Key('op-tyres')));
+    expect(switchOf(tester, 'remindNext').value, isFalse);
+    await tapIn(tester, find.byKey(const Key('remindNext')));
+    expect(fieldOf(tester, 'reminderMonths'), '');
+    await save(tester);
+    expect(find.text('Enter a distance or a number of months'), findsOneWidget);
+    await tester.enterText(find.byKey(const Key('reminderKm')), '40000');
+    await save(tester);
+    final garage = await tester.runAsync(app.repository.loadGarage);
+    expect(
+      garage!.entries
+          .singleWhere((e) => e.operations.contains(CatalogueItem.tyres))
+          .reminder,
+      const ServiceInterval(km: 40000),
+    );
+  });
+
+  testWidgets('0018 R6: the test reminder, off by default, from the car or '
+      'a test', (tester) async {
+    final app = await pumpRevizo(
+      tester,
+      seed: (repository) =>
+          repository.saveVehicle(car.copyWith(remindRoadworthiness: false)),
+    );
+    await tapIn(tester, find.text('Clio'));
+    await tapIn(tester, find.byTooltip('Edit'));
+    await tester.ensureVisible(find.byKey(const Key('remindTest')));
+    await settle(tester);
+    expect(switchOf(tester, 'remindTest').value, isFalse);
+    await tester.pageBack();
+    await settle(tester);
+
+    await tester.scrollUntilVisible(find.byKey(const Key('testsLog')), 200);
+    await tapIn(tester, find.byKey(const Key('testsLog')));
+    expect(find.byKey(const Key('remindNext')), findsNothing);
+    await tester.ensureVisible(find.byKey(const Key('remindTest')));
+    await settle(tester);
+    await tapIn(tester, find.byKey(const Key('remindTest')));
+    await save(tester);
+    final garage = await tester.runAsync(app.repository.loadGarage);
+    expect(garage!.vehicle('v1')!.remindRoadworthiness, isTrue);
+    expect(garage.entries.single.reminder, isNull);
+  });
+
+  testWidgets('0018 R7 to R10: on, the reminders are scheduled at 9:00', (
     tester,
   ) async {
     final app = await pumpRevizo(tester, seed: seed);
@@ -124,34 +227,36 @@ void main() {
     await settle(tester);
     expect(notifications.asked, 1);
     expect(notifications.channel, 'Reminders');
+    const oil =
+        'Clio: Oil change, Oil filter | By Mar 2, 2027 or 99,200\u00A0km';
+    const test = 'Clio: Roadworthiness test | By May 13, 2027';
     expect(
       [
         for (final (message, at) in notifications.scheduled)
           '${at.toIso8601String()} ${message.title} | ${message.body}',
       ],
       [
-        '2027-02-02T09:00:00.000 Clio: Oil change | By Mar 2, 2027 or 99,200\u00A0km',
-        '2027-02-13T09:00:00.000 Clio: Roadworthiness test | By May 13, 2027',
-        '2027-02-23T09:00:00.000 Clio: Oil change | By Mar 2, 2027 or 99,200\u00A0km',
-        '2027-04-13T09:00:00.000 Clio: Roadworthiness test | By May 13, 2027',
-        '2027-05-06T09:00:00.000 Clio: Roadworthiness test | By May 13, 2027',
+        '2027-02-13T09:00:00.000 $test',
+        '2027-02-23T09:00:00.000 $oil',
+        '2027-03-02T09:00:00.000 $oil',
+        '2027-04-13T09:00:00.000 $test',
+        '2027-05-06T09:00:00.000 $test',
       ],
     );
     expect(notifications.scheduled.first.$1.payload, '/vehicle/v1');
 
-    // R8: one more delay.
+    // R8: one more delay for the test.
     await tapIn(tester, find.byKey(const Key('delay-0d')));
     await settle(tester);
-    expect(notifications.scheduled, hasLength(7));
+    expect(notifications.scheduled, hasLength(6));
 
-    // R9: the car turned off.
-    await tester.scrollUntilVisible(
-      find.byKey(const Key('reminderCar-v1')),
-      200,
-    );
-    await tapIn(tester, find.byKey(const Key('reminderCar-v1')));
+    // R9: the list; the test reminder turned off from it.
+    await tester.scrollUntilVisible(find.byKey(const Key('reminder-oil')), 200);
+    expect(find.byKey(const Key('reminderTest-v1')), findsOneWidget);
+    await tapIn(tester, find.byKey(const Key('reminderTest-v1')));
     await settle(tester);
-    expect(notifications.scheduled, isEmpty);
+    expect(notifications.scheduled, hasLength(2));
+    expect(find.byKey(const Key('reminderTest-v1')), findsNothing);
   });
 
   testWidgets('R7: the Reminders row is in the App card (#80)', (tester) async {

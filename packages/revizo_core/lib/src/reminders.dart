@@ -4,29 +4,8 @@ import 'entities.dart';
 import 'history.dart';
 import 'roadworthiness.dart';
 
-/// How often an operation is due: by distance, time or both (spec 0017,
-/// R1). At least one is set.
-final class ServiceInterval {
-  const ServiceInterval({this.km, this.months})
-    : assert(km != null || months != null);
-
-  final int? km;
-  final int? months;
-
-  @override
-  bool operator ==(Object other) =>
-      other is ServiceInterval && other.km == km && other.months == months;
-
-  @override
-  int get hashCode => Object.hash(km, months);
-
-  @override
-  String toString() => 'ServiceInterval(km: $km, months: $months)';
-}
-
-/// An interval a person set for a car (spec 0017, R6): stored, unlike the
-/// defaults. [interval] `null` with [enabled] true does not happen: such a
-/// row is the default, and is not stored.
+/// An interval a person set for a car in v0.4.0 (spec 0017, R6), kept to
+/// read schema 3 databases and version 2 backups (spec 0018, R11).
 final class VehicleInterval {
   const VehicleInterval({
     required this.vehicleId,
@@ -40,12 +19,32 @@ final class VehicleInterval {
 
   /// `null` when [enabled] is false.
   final ServiceInterval? interval;
-
-  /// Off: no due date, no reminder (R6).
   final bool enabled;
+
+  /// The reminders these intervals become (spec 0018, R11), by entry id:
+  /// on the car's latest maintenance with the operation, unless it already
+  /// has one. Rows off or without a value give nothing.
+  static Map<String, ServiceInterval> toReminders(
+    Iterable<VehicleInterval> intervals,
+    Iterable<MaintenanceEntry> entries,
+  ) {
+    final result = <String, ServiceInterval>{};
+    for (final row in intervals) {
+      final interval = row.interval;
+      if (!row.enabled || interval == null) continue;
+      final latest = History.lastDone([
+        for (final entry in entries)
+          if (entry.vehicleId == row.vehicleId) entry,
+      ], row.item);
+      if (latest == null || latest.reminder != null) continue;
+      result.putIfAbsent(latest.id, () => interval);
+    }
+    return result;
+  }
 }
 
-/// The default intervals (spec 0017, R1).
+/// The common intervals, to prefill a reminder (spec 0018, R1; the table
+/// of spec 0017, R1).
 abstract final class ServiceIntervals {
   static ServiceInterval? defaultFor(CatalogueItem item) => switch (item) {
     CatalogueItem.oilChange ||
@@ -60,39 +59,59 @@ abstract final class ServiceIntervals {
     _ => null,
   };
 
-  /// The interval that applies to [item] on a car with [changed] intervals:
-  /// the person's, or the default; `null` when off or none.
-  static ServiceInterval? of(
-    CatalogueItem item,
-    Iterable<VehicleInterval> changed,
-  ) {
-    for (final row in changed) {
-      if (row.item == item) return row.enabled ? row.interval : null;
+  /// The active reminder a new maintenance of [operations] ends (R3), on a
+  /// car with [entries], or `null`. [excludeId] is the entry being edited.
+  static MaintenanceEntry? ended(
+    Iterable<CatalogueItem> operations,
+    Iterable<MaintenanceEntry> entries, {
+    String? excludeId,
+  }) {
+    for (final entry in MaintenanceDue.active([
+      for (final entry in entries)
+        if (entry.id != excludeId) entry,
+    ])) {
+      if (entry.operations.any(operations.contains)) return entry;
     }
-    return defaultFor(item);
+    return null;
+  }
+
+  /// The frequency the editor offers for [operations] (R1, R3): the one of
+  /// the reminder it ends, else the common value of the first operation
+  /// that has one.
+  static ServiceInterval? prefill(
+    Iterable<CatalogueItem> operations,
+    Iterable<MaintenanceEntry> entries, {
+    String? excludeId,
+  }) {
+    if (ended(operations, entries, excludeId: excludeId)?.reminder
+        case final interval?) {
+      return interval;
+    }
+    for (final item in operations) {
+      if (defaultFor(item) case final interval?) return interval;
+    }
+    return null;
   }
 }
 
-/// How close a due operation is (spec 0017, R4).
+/// How close a due maintenance is (spec 0017, R4).
 enum DueState { ok, soon, late }
 
-/// When an operation is next due on a car (spec 0017, R2 to R4).
+/// An active maintenance reminder and when it is due (spec 0018, R2, R3;
+/// spec 0017, R2 to R4).
 final class MaintenanceDue {
   const MaintenanceDue({
-    required this.item,
+    required this.entry,
     required this.interval,
-    required this.last,
     required this.state,
     this.byDate,
     this.atMileage,
     this.date,
   });
 
-  final CatalogueItem item;
+  /// The maintenance with the reminder.
+  final MaintenanceEntry entry;
   final ServiceInterval interval;
-
-  /// The last maintenance with [item].
-  final MaintenanceEntry last;
 
   /// The date of the time interval, if any.
   final CalendarDate? byDate;
@@ -100,42 +119,53 @@ final class MaintenanceDue {
   /// The mileage of the distance interval, if any.
   final int? atMileage;
 
-  /// The due date (R4): the earlier of [byDate] and the date [atMileage] is
+  /// The due date: the earlier of [byDate] and the date [atMileage] is
   /// estimated to be reached; `null` for a distance alone with no distance
-  /// per year (R3).
+  /// per year (spec 0017, R3).
   final CalendarDate? date;
 
   final DueState state;
 
-  /// The distance before the due mileage from which it is soon (R4).
+  /// The operations of the reminder.
+  List<CatalogueItem> get operations => entry.operations;
+
+  /// The distance before the due mileage from which it is soon.
   static const soonKm = 1000;
 
-  /// The due operations of [vehicle], soonest first, those with no date
-  /// last (R2 to R5). [entries] are the car's; [changed] its intervals.
+  /// The entries of one car whose reminder is active, newest first: a
+  /// reminder ends when a later maintenance has one of its operations
+  /// (R3).
+  static List<MaintenanceEntry> active(Iterable<MaintenanceEntry> entries) {
+    final result = <MaintenanceEntry>[];
+    final doneAgain = <CatalogueItem>{};
+    for (final entry in History.timeline(entries)) {
+      final ended = entry.operations.any(doneAgain.contains);
+      doneAgain.addAll(entry.operations);
+      if (entry.reminder != null && !ended) result.add(entry);
+    }
+    return result;
+  }
+
+  /// The active reminders of [vehicle]'s [entries], soonest first, those
+  /// with no date last (R2 to R4).
   static List<MaintenanceDue> of(
     Vehicle vehicle,
     Iterable<MaintenanceEntry> entries,
-    Iterable<VehicleInterval> changed,
     CalendarDate today,
   ) {
     final timeline = History.timeline(entries);
     final perYear = History.kmPerYear(timeline);
     final latest = timeline.isEmpty ? null : timeline.first;
     final result = <MaintenanceDue>[];
-    for (final item in CatalogueItem.values) {
-      if (item == CatalogueItem.roadworthinessTest) continue;
-      final interval = ServiceIntervals.of(item, changed);
-      if (interval == null) continue;
-      final last = timeline.where((e) => e.operations.contains(item));
-      if (last.isEmpty) continue;
-      final done = last.first;
+    for (final entry in active(timeline)) {
+      final interval = entry.reminder!;
       final byDate = interval.months == null
           ? null
-          : done.date.addMonths(interval.months!);
+          : entry.date.addMonths(interval.months!);
       final atMileage = interval.km == null
           ? null
-          : done.mileage + interval.km!;
-      // R3: the date the mileage is reached, at the distance per year.
+          : entry.mileage + interval.km!;
+      // The date the mileage is reached, at the distance per year.
       CalendarDate? reached;
       if (atMileage != null && perYear != null && perYear > 0) {
         final left = atMileage - latest!.mileage;
@@ -154,9 +184,8 @@ final class MaintenanceDue {
           (atMileage != null && vehicle.mileage >= atMileage - soonKm);
       result.add(
         MaintenanceDue(
-          item: item,
+          entry: entry,
           interval: interval,
-          last: done,
           byDate: byDate,
           atMileage: atMileage,
           date: date,
@@ -197,7 +226,11 @@ enum ReminderDelay {
   final int months;
   final int days;
 
+  /// The roadworthiness test's, by default (spec 0018, R8).
   static const defaults = {threeMonths, oneMonth, oneWeek};
+
+  /// A maintenance reminder's, always (spec 0018, R10).
+  static const maintenance = {oneWeek, sameDay};
 
   /// The day of the notification for a due [date].
   CalendarDate before(CalendarDate date) =>
@@ -216,7 +249,7 @@ sealed class ReminderSubject {
   const ReminderSubject();
 }
 
-/// A maintenance operation.
+/// A maintenance reminder.
 final class MaintenanceReminder extends ReminderSubject {
   const MaintenanceReminder(this.due);
 
@@ -238,25 +271,31 @@ typedef PlannedReminder = ({
   ReminderDelay delay,
 });
 
-/// The notifications to schedule (spec 0017, R10, R11).
+/// The notifications to schedule (spec 0018, R10; spec 0017, R11).
 abstract final class ReminderPlanner {
-  /// How far ahead, in months, and how many at most (R11).
+  /// How far ahead, in months, and how many at most.
   static const months = 12;
   static const maximum = 100;
 
-  /// The notifications of [vehicles] at [delays], from [today] (included,
-  /// the caller drops a time already past) to 12 months ahead, soonest
-  /// first, 100 at most. [entries] and [intervals] are of every car.
+  /// The notifications of [vehicles], from [today] (included, the caller
+  /// drops a time already past) to 12 months ahead, soonest first, 100 at
+  /// most: the active maintenance reminders 1 week before and on the day,
+  /// and the roadworthiness test of the cars that asked for it, at
+  /// [testDelays]. [entries] are of every car.
   static List<PlannedReminder> plan({
     required Iterable<Vehicle> vehicles,
     required Iterable<MaintenanceEntry> entries,
-    required Iterable<VehicleInterval> intervals,
-    required Set<ReminderDelay> delays,
+    required Set<ReminderDelay> testDelays,
     required CalendarDate today,
   }) {
     final end = today.addMonths(months);
     final planned = <PlannedReminder>[];
-    void add(Vehicle vehicle, ReminderSubject subject, CalendarDate? date) {
+    void add(
+      Vehicle vehicle,
+      ReminderSubject subject,
+      CalendarDate? date,
+      Set<ReminderDelay> delays,
+    ) {
       if (date == null || today > date) return;
       for (final delay in ReminderDelay.values) {
         if (!delays.contains(delay)) continue;
@@ -276,17 +315,19 @@ abstract final class ReminderPlanner {
         for (final entry in entries)
           if (entry.vehicleId == vehicle.id) entry,
       ];
-      final changed = [
-        for (final row in intervals)
-          if (row.vehicleId == vehicle.id) row,
-      ];
-      for (final due in MaintenanceDue.of(vehicle, own, changed, today)) {
+      for (final due in MaintenanceDue.of(vehicle, own, today)) {
         if (due.state == DueState.late) continue;
-        add(vehicle, MaintenanceReminder(due), due.date);
+        add(
+          vehicle,
+          MaintenanceReminder(due),
+          due.date,
+          ReminderDelay.maintenance,
+        );
       }
+      if (!vehicle.remindRoadworthiness) continue;
       if (RoadworthinessDue.of(vehicle, own, today)
           case final RoadworthinessDate due) {
-        add(vehicle, RoadworthinessReminder(due), due.date);
+        add(vehicle, RoadworthinessReminder(due), due.date, testDelays);
       }
     }
     planned.sort((a, b) => a.day.compareTo(b.day));
