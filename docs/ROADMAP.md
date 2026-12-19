@@ -2,46 +2,51 @@
 
 ## Now
 
-_Last updated: 2026-12-18._ Update this section in every pull request that
+_Last updated: 2026-12-19._ Update this section in every pull request that
 changes it, as it will be once the pull request is merged.
 
-- **State**: v0.3.1 is released
-  ([GitHub release](https://github.com/FlorianRuen/Revizo/releases/tag/v0.3.1)),
-  signed with the same key as v0.1.0 to v0.3.0. It adds the engines of a
-  generation, from a list built from ADEME's open data (#49, spec 0015),
-  to v0.3.0
-  ([release](https://github.com/FlorianRuen/Revizo/releases/tag/v0.3.0)):
-  the roadworthiness test due date, the generations of the most common
-  models, See it online (HistoVec, L'argus), the garage chosen from a
-  list, the shorter add buttons, and the fix for lists hidden under the
-  navigation bar.
-- **To test on a phone** (maintainer): update from 0.2.0 through the
-  in-app updater, or install `revizo-0.3.0-arm64-v8a.apk`, then check:
-  - the end of a car's page (Details, See it online) scrolls above the
-    navigation bar, and so do Settings, About and a long history;
-  - the roadworthiness test line in the car's summary, for a car with a
-    French plate: with a test logged, with only the first registration,
-    and with neither (the hint in Details);
-  - **See it online**: HistoVec opens, and the L'argus technical sheet
-    and price guide open the right page for your car. Check the sample
-    of #57 and report a wrong address there;
-  - **Model**: type `corsa` or `clio`, pick a generation by its years;
-    your saved cars keep their model;
-  - **Version**, for a Clio IV, 208 I or Golf VII: the list of engines by
-    fuel; choosing one fills **Fuel**; **Other** and **Engine missing?**
-    work; a version typed before stays;
-  - a new maintenance: **Garage** opens a list (Already used, Chains,
-    Other…), and its search works with the keyboard open;
-  - the buttons **+ Maintenance** and **+ Part** on one line.
-- **Decisions to review** (maintainer): the agent's choices of v0.3.0
-  (#63), v0.2.0 (#44) and v0.1.0 (#25); the per-car choice for the
-  roadworthiness test (#59); licence-free cars (#37).
-- **Next, maintainer**: the tests above and #57; then the decisions;
-  then present Revizo to testers with [the launch plan](LAUNCH.md).
-- **Next, agents**: v0.4.0 (milestone `v0.4.0`): L'argus for old cars
-  (#69), the roadworthiness test section (#70, spec 0016) and the
-  reminders (#13, spec 0017, ADR 0011) and the repository's presentation
-  (#71) are done; then the release.
+- **State**: v0.4.0 is released
+  ([GitHub release](https://github.com/FlorianRuen/Revizo/releases/tag/v0.4.0)),
+  signed with the same key as v0.1.0 to v0.3.1. It adds the reminders
+  (#13, spec 0017, ADR 0011): a **Next maintenance** card on each car and
+  local notifications before a maintenance or the roadworthiness test is
+  due. It also adds the **Roadworthiness test** section with each test's
+  result and the re-inspection (#70, spec 0016), and hides L'argus for
+  cars over 15 years old (#69). The README has a gallery, badges and a
+  link to the latest APK; the store listing has screenshots; a workflow
+  opens a pull request when the screens change on `main` (#71).
+- **To test on a phone** (maintainer): update from 0.3.1 through the
+  in-app updater, or install `revizo-0.4.0-arm64-v8a.apk`, then check:
+  - **Notifications**: Settings → Reminders, turn on, and **refuse** the
+    permission: the page says notifications are blocked, and **Open the
+    phone's settings** opens Revizo's notification settings. Allow them
+    there, come back: the switch can be turned on and stays on;
+  - choose **The day itself** in **When**, and log an oil change dated
+    one year ago tomorrow (on 19 Dec 2026, date it 20 Dec 2025): it is
+    due tomorrow, so a notification "<car>: Oil change, By 20 Dec 2026 …"
+    comes tomorrow at 9:00. Tapping it opens the car, also when Revizo
+    was closed;
+  - **after a restart** of the phone, the reminders planned before still
+    arrive (the plugin restores them at boot);
+  - a car's switch off in Reminders: no notification for it;
+  - **Next maintenance** on a car: the dates and mileages, amber and red;
+    tap one to change its interval, **Default** and **Off**; **Add a
+    reminder** for brake pads;
+  - the **Roadworthiness test** section: log a test with each result; a
+    failed test shows the re-inspection's date (2 months, minus a day),
+    critical defects a warning line; a passed re-inspection puts the next
+    test 2 years after the failed test;
+  - **See it online** on a car first registered more than 15 years ago:
+    no L'argus choices, and the line saying why; HistoVec still there.
+- **Decisions to review** (maintainer): the agent's choices of v0.4.0
+  (#78), v0.3.0 (#63), v0.2.0 (#44) and v0.1.0 (#25); the per-car choice
+  for the roadworthiness test (#59); licence-free cars (#37); the L'argus
+  links (#57); whether Actions may open the screenshot pull request (#76).
+  All are in milestone `v0.5.0`.
+- **Next, maintainer**: the phone tests above, then the decisions; then
+  present Revizo to testers with [the launch plan](LAUNCH.md).
+- **Next, agents**: nothing planned for v0.5.0 yet. Wait for the answers
+  above, or for the maintainer to pick items from [Later](#later).
 
 ## Statuses
 
@@ -109,11 +114,11 @@ Released on 2026-12-18 ([v0.2.0](https://github.com/FlorianRuen/Revizo/releases/
 
 | Item | Status | Spec | Issue | PR |
 | --- | --- | --- | --- | --- |
-| See it online: no L'argus for cars over 15 years old | `done` | [0013](specs/0013-car-lookup-links.md), R7 | #69 | #72 |
-| Roadworthiness test section | `done` | [0016](specs/0016-roadworthiness-tests.md) | #70 | #73 |
-| Reminders and notifications | `done` | [0017](specs/0017-reminders.md) ([ADR 0011](adr/0011-local-notifications.md)) | #13 | #74 |
-| Present the repository: screenshot gallery, badges | `done`, no spec needed | – | #71 | #75 |
-| Release v0.4.0 | `to spec` | 0002 | – | – |
+| See it online: no L'argus for cars over 15 years old | `done`, released in v0.4.0 | [0013](specs/0013-car-lookup-links.md), R7 | #69 | #72 |
+| Roadworthiness test section | `done`, released in v0.4.0 | [0016](specs/0016-roadworthiness-tests.md) | #70 | #73 |
+| Reminders and notifications | `done`, released in v0.4.0 | [0017](specs/0017-reminders.md) ([ADR 0011](adr/0011-local-notifications.md)) | #13 | #74 |
+| Present the repository: screenshot gallery, badges | `done`, released in v0.4.0, no spec needed | – | #71 | #75 |
+| Release v0.4.0 | `done`, released 2026-12-19 | 0002 | – | #77 |
 
 ## Later
 
