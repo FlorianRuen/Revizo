@@ -1,6 +1,6 @@
 # 0016. Roadworthiness tests and their result
 
-- Status: Implemented
+- Status: Implemented; R1 to R3 and R7 replaced by [0019](0019-roadworthiness-record.md)
 - Roadmap: v0.4.0, "Roadworthiness test section"
 - ADRs: [0002](../adr/0002-units-money-dates-mileage.md) (dates), [0003](../adr/0003-data-model.md) (data model), [0007](../adr/0007-json-backups.md) (backups)
 - Specs: [0006](0006-maintenance.md) (maintenance entries), [0012](0012-car-screen.md) (the car's page), [0014](0014-roadworthiness-due-date.md) (the due date)
