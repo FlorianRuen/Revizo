@@ -224,6 +224,7 @@ void main() {
     final withTest = ReminderPlanner.plan(
       vehicles: [clio.copyWith(remindRoadworthiness: true)],
       entries: entries,
+      tests: RoadworthinessTests.fromEntries(entries).tests,
       testDelays: ReminderDelay.defaults,
       today: today,
     );

@@ -195,6 +195,44 @@ final class MaintenanceEntry {
   bool get hasContent => operations.isNotEmpty || description.trim().isNotEmpty;
 }
 
+/// A roadworthiness test, or the re-inspection of a failed one (spec
+/// 0019, R1): its own record, not a maintenance.
+final class RoadworthinessTest {
+  const RoadworthinessTest({
+    required this.id,
+    required this.vehicleId,
+    required this.date,
+    required this.mileage,
+    this.result = RoadworthinessResult.passed,
+    this.centre = '',
+    this.location = '',
+    this.cost,
+    this.notes = '',
+    this.reinspectionOf,
+  });
+
+  final String id;
+  final String vehicleId;
+  final CalendarDate date;
+
+  /// The car's mileage that day, in km (R4).
+  final int mileage;
+  final RoadworthinessResult result;
+
+  /// The test centre's name, or empty.
+  final String centre;
+
+  /// Its town or address, or empty.
+  final String location;
+  final Money? cost;
+  final String notes;
+
+  /// The failed test this re-inspection belongs to; `null` for a test.
+  final String? reinspectionOf;
+
+  bool get isReinspection => reinspectionOf != null;
+}
+
 /// A part reference that fits a car (spec 0007).
 final class PartReference {
   const PartReference({
