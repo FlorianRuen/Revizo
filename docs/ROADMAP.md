@@ -23,8 +23,11 @@ changes it, as it will be once the pull request is merged.
     and opening the car, and after a restart.
 - **Decisions to review** (maintainer): #78 (v0.4.0), #63, #44, #25, #59,
   #37, #57, #76. All in milestone `v0.5.0`.
-- **Next, agents**: the roadworthiness test as its own record, apart from
-  maintenance and the history (#86, spec 0019 to write; answers given).
+- **Done, not released** (v0.5.0): the roadworthiness test as its own
+  record (#86, spec 0019): its own editor, re-inspections, out of the
+  history; schema 5 and backups version 4 move the tests logged as
+  maintenance. To test on a phone after the update: the tests moved, the
+  history without them, logging a re-inspection.
 
 ## Statuses
 
@@ -104,7 +107,7 @@ Released on 2026-12-18 ([v0.2.0](https://github.com/FlorianRuen/Revizo/releases/
 | --- | --- | --- | --- | --- |
 | Settings: Reminders in the App card | `done`, released in v0.4.1 | [0017](specs/0017-reminders.md), R7 | #80 | #81 |
 | Reminders asked for, per maintenance and per car | `done`, released in v0.4.1 | [0018](specs/0018-reminders-opt-in.md) | #82 | #84 |
-| Roadworthiness test as its own record | `to spec` | 0019 | #86 | – |
+| Roadworthiness test as its own record | `done` | [0019](specs/0019-roadworthiness-record.md) | #86 | #89 |
 
 ## Later
 

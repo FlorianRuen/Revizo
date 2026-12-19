@@ -74,16 +74,6 @@ Future<void> createDemoGarage(GarageRepository repository) async {
       performer: Performer.myself,
     ),
     MaintenanceEntry(
-      id: 'demo-ct-2025',
-      vehicleId: clioId,
-      date: CalendarDate(2025, 5, 6),
-      mileage: 72300,
-      operations: const [CatalogueItem.roadworthinessTest],
-      cost: _eur(78),
-      garageName: 'Contrôle Auto Sud',
-      testResult: RoadworthinessResult.passed,
-    ),
-    MaintenanceEntry(
       id: 'demo-brakes-2025',
       vehicleId: clioId,
       date: CalendarDate(2025, 2, 11),
@@ -113,6 +103,30 @@ Future<void> createDemoGarage(GarageRepository repository) async {
       reminder: const ServiceInterval(km: 20000, months: 12),
     ),
   ];
+  // Spec 0019: a failed test, then its re-inspection.
+  await repository.saveTest(
+    RoadworthinessTest(
+      id: 'demo-ct-2025',
+      vehicleId: clioId,
+      date: CalendarDate(2025, 5, 6),
+      mileage: 72300,
+      result: RoadworthinessResult.failedMajor,
+      centre: 'Contrôle Auto Sud',
+      location: 'Lyon',
+      cost: _eur(78),
+    ),
+  );
+  await repository.saveTest(
+    RoadworthinessTest(
+      id: 'demo-ct-2025-cv',
+      vehicleId: clioId,
+      date: CalendarDate(2025, 5, 27),
+      mileage: 72500,
+      centre: 'Contrôle Auto Sud',
+      location: 'Lyon',
+      reinspectionOf: 'demo-ct-2025',
+    ),
+  );
   for (final entry in entries) {
     await repository.saveEntry(entry);
   }

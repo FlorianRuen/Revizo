@@ -150,6 +150,7 @@ class _RemindersSet extends ConsumerWidget {
           vehicle,
           garage.timelineOf(vehicle.id),
           today,
+          tests: garage.testsOf(vehicle.id),
         ))
           (vehicle, due),
     ];
@@ -178,7 +179,7 @@ class _RemindersSet extends ConsumerWidget {
             ),
             subtitle: switch (RoadworthinessDue.of(
               vehicle,
-              garage.timelineOf(vehicle.id),
+              garage.testsOf(vehicle.id),
               today,
             )) {
               final RoadworthinessDate due => Text(

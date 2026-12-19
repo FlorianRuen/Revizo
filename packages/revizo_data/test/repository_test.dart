@@ -14,32 +14,70 @@ void main() {
   });
   tearDown(() => db.close());
 
-  test('spec 0016: stores the result of a test, only on a test', () async {
+  test('spec 0019: tests are stored, raise the mileage, and go with '
+      'their re-inspections', () async {
     await repository.saveVehicle(clio());
-    await repository.saveEntry(
-      MaintenanceEntry(
-        id: 'e2',
+    await repository.saveTest(
+      RoadworthinessTest(
+        id: 't1',
         vehicleId: 'v1',
-        date: CalendarDate(2026, 5, 14),
-        mileage: 84200,
-        operations: const [CatalogueItem.roadworthinessTest],
-        testResult: RoadworthinessResult.failedCritical,
+        date: CalendarDate(2026, 12, 1),
+        mileage: 90000,
+        result: RoadworthinessResult.failedCritical,
+        centre: 'Autosur',
+        location: 'Lyon 3e',
+        cost: Money(7800, Currency.eur),
       ),
     );
-    // A result on an entry that is not a test is not kept.
-    await repository.saveEntry(
-      MaintenanceEntry(
-        id: 'e3',
+    await repository.saveTest(
+      RoadworthinessTest(
+        id: 't2',
         vehicleId: 'v1',
-        date: CalendarDate(2026, 6, 1),
-        mileage: 84500,
-        operations: const [CatalogueItem.oilChange],
-        testResult: RoadworthinessResult.passed,
+        date: CalendarDate(2026, 12, 10),
+        mileage: 90100,
+        reinspectionOf: 't1',
       ),
     );
-    final garage = await repository.loadGarage();
-    expect(garage.entry('e2')!.testResult, RoadworthinessResult.failedCritical);
-    expect(garage.entry('e3')!.testResult, isNull);
+    var garage = await repository.loadGarage();
+    final test = garage.test('t1')!;
+    expect(
+      (test.result, test.centre, test.location, test.cost),
+      (
+        RoadworthinessResult.failedCritical,
+        'Autosur',
+        'Lyon 3e',
+        Money(7800, Currency.eur),
+      ),
+    );
+    expect(garage.testsOf('v1'), hasLength(2));
+    // R4: the test's mileage raises the car's.
+    expect(garage.vehicle('v1')!.mileage, 90100);
+    await repository.deleteTest('t1');
+    garage = await repository.loadGarage();
+    expect(garage.tests, isEmpty);
+    // Erasing and restoring keeps them.
+    await repository.replaceAll(
+      Garage(
+        vehicles: [clio()],
+        tests: [
+          RoadworthinessTest(
+            id: 'r',
+            vehicleId: 'v1',
+            date: CalendarDate(2026, 12, 10),
+            mileage: 90100,
+            reinspectionOf: 't',
+          ),
+          RoadworthinessTest(
+            id: 't',
+            vehicleId: 'v1',
+            date: CalendarDate(2026, 12, 1),
+            mileage: 90000,
+            result: RoadworthinessResult.failedMajor,
+          ),
+        ],
+      ),
+    );
+    expect((await repository.loadGarage()).tests, hasLength(2));
   });
 
   test('spec 0018: reminders on entries and on the car', () async {
@@ -64,17 +102,6 @@ void main() {
         reminder: const ServiceInterval(km: 40000),
       ),
     );
-    // R6: a test's reminder is the car's, not the entry's.
-    await repository.saveEntry(
-      MaintenanceEntry(
-        id: 'ct',
-        vehicleId: 'v1',
-        date: CalendarDate(2025, 5, 14),
-        mileage: 76000,
-        operations: const [CatalogueItem.roadworthinessTest],
-        reminder: const ServiceInterval(months: 24),
-      ),
-    );
     final garage = await repository.loadGarage();
     expect(garage.vehicle('v1')!.remindRoadworthiness, isTrue);
     expect(
@@ -82,7 +109,6 @@ void main() {
       const ServiceInterval(km: 15000, months: 12),
     );
     expect(garage.entry('pads')!.reminder, const ServiceInterval(km: 40000));
-    expect(garage.entry('ct')!.reminder, isNull);
     expect(
       (await repository.loadGarage()).vehicles.single.remindRoadworthiness,
       isTrue,

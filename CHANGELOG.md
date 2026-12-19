@@ -6,6 +6,8 @@ release notes and the app's "What's new" are built from this file
 
 ## Unreleased
 
+- The roadworthiness test is now its own record, apart from maintenance: date, mileage, result, and optional test centre, location, cost and notes. A failed test offers **Log the re-inspection**, and shows its status. Tests no longer appear in the history or have parts fitted; those you logged as maintenance move to the Roadworthiness test section
+
 ## 0.4.1 (2026-12-19)
 
 reminders you ask for, per maintenance and per car

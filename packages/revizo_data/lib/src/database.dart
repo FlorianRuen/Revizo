@@ -1,4 +1,5 @@
 import 'package:drift/drift.dart';
+import 'package:revizo_core/revizo_core.dart';
 
 part 'database.g.dart';
 
@@ -93,14 +94,48 @@ class PartReferences extends Table {
   Set<Column<Object>> get primaryKey => {id};
 }
 
+/// A roadworthiness test or a re-inspection (spec 0019); schema 5.
+@DataClassName('TestRow')
+class TestVisits extends Table {
+  @override
+  String get tableName => 'roadworthiness_tests';
+
+  TextColumn get id => text()();
+  TextColumn get vehicleId =>
+      text().references(Vehicles, #id, onDelete: KeyAction.cascade)();
+  TextColumn get date => text()();
+  IntColumn get mileage => integer()();
+  TextColumn get result => text()();
+  TextColumn get centre => text().withDefault(const Constant(''))();
+  TextColumn get location => text().withDefault(const Constant(''))();
+  IntColumn get costCents => integer().nullable()();
+  TextColumn get notes => text().withDefault(const Constant(''))();
+
+  /// The failed test this re-inspection belongs to; null for a test.
+  TextColumn get reinspectionOf => text().nullable().references(
+    TestVisits,
+    #id,
+    onDelete: KeyAction.cascade,
+  )();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+}
+
 @DriftDatabase(
-  tables: [Vehicles, MaintenanceEntries, MaintenanceOperations, PartReferences],
+  tables: [
+    Vehicles,
+    MaintenanceEntries,
+    MaintenanceOperations,
+    PartReferences,
+    TestVisits,
+  ],
 )
 class RevizoDatabase extends _$RevizoDatabase {
   RevizoDatabase(super.executor);
 
   @override
-  int get schemaVersion => 4;
+  int get schemaVersion => 5;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -140,6 +175,11 @@ class RevizoDatabase extends _$RevizoDatabase {
           maintenanceEntries.remindEveryKm,
         );
         await _intervalsToReminders();
+      }
+      // 4 to 5 (v0.5.0, spec 0019): the tests, their own record (R7).
+      if (from < 5 && to >= 5) {
+        await migrator.createTable(testVisits);
+        await _entriesToTests();
       }
     },
     beforeOpen: (details) async {
@@ -186,4 +226,127 @@ class RevizoDatabase extends _$RevizoDatabase {
     }
     await customStatement('DROP TABLE service_intervals');
   }
+
+  /// Spec 0019, R7: each maintenance with the "Roadworthiness test"
+  /// operation becomes a test; it stays a maintenance, without the test
+  /// and its cost, when it had other operations.
+  Future<void> _entriesToTests() async {
+    final rows = await customSelect(
+      'SELECT e.id, e.vehicle_id, e.date, e.mileage, e.description, '
+      'e.cost_cents, e.performer, e.garage_name, e.notes, e.test_result '
+      'FROM maintenance_entries e WHERE e.id IN (SELECT entry_id FROM '
+      "maintenance_operations WHERE item = 'roadworthiness_test')",
+    ).get();
+    if (rows.isEmpty) return;
+    final operations = await customSelect(
+      'SELECT entry_id, item FROM maintenance_operations WHERE entry_id IN '
+      "(SELECT entry_id FROM maintenance_operations WHERE item = "
+      "'roadworthiness_test') ORDER BY entry_id, position",
+    ).get();
+    final byEntry = <String, List<CatalogueItem>>{};
+    for (final row in operations) {
+      byEntry
+          .putIfAbsent(row.read<String>('entry_id'), () => [])
+          .add(CatalogueItem.fromKey(row.read<String>('item')));
+    }
+    final entries = [
+      for (final row in rows)
+        MaintenanceEntry(
+          id: row.read<String>('id'),
+          vehicleId: row.read<String>('vehicle_id'),
+          date: CalendarDate.parse(row.read<String>('date')),
+          mileage: row.read<int>('mileage'),
+          operations: byEntry[row.read<String>('id')] ?? const [],
+          description: row.read<String>('description'),
+          cost: switch (row.read<int?>('cost_cents')) {
+            null => null,
+            final cents => Money(cents, Currency.eur),
+          },
+          performer: Performer.fromKey(row.read<String>('performer')),
+          garageName: row.read<String>('garage_name'),
+          notes: row.read<String>('notes'),
+          testResult: RoadworthinessResult.fromKey(
+            row.read<String?>('test_result'),
+          ),
+        ),
+    ];
+    final split = RoadworthinessTests.fromEntries(entries);
+    // Tests first, then their re-inspections, for the link.
+    for (final test in [
+      ...split.tests.where((test) => !test.isReinspection),
+      ...split.tests.where((test) => test.isReinspection),
+    ]) {
+      await into(testVisits).insert(TestRowCodec.row(test));
+    }
+    final kept = {for (final entry in split.entries) entry.id};
+    for (final entry in entries) {
+      final id = Variable.withString(entry.id);
+      if (kept.contains(entry.id)) {
+        await customUpdate(
+          'DELETE FROM maintenance_operations '
+          "WHERE entry_id = ? AND item = 'roadworthiness_test'",
+          variables: [id],
+          updates: {maintenanceOperations},
+          updateKind: UpdateKind.delete,
+        );
+        await customUpdate(
+          'UPDATE maintenance_entries '
+          'SET cost_cents = NULL, test_result = NULL WHERE id = ?',
+          variables: [id],
+          updates: {maintenanceEntries},
+        );
+        continue;
+      }
+      // Foreign keys may be off while migrating: unlink by hand.
+      await customUpdate(
+        'UPDATE part_references SET maintenance_id = NULL '
+        'WHERE maintenance_id = ?',
+        variables: [id],
+        updates: {partReferences},
+      );
+      await customUpdate(
+        'DELETE FROM maintenance_operations WHERE entry_id = ?',
+        variables: [id],
+        updates: {maintenanceOperations},
+        updateKind: UpdateKind.delete,
+      );
+      await customUpdate(
+        'DELETE FROM maintenance_entries WHERE id = ?',
+        variables: [id],
+        updates: {maintenanceEntries},
+        updateKind: UpdateKind.delete,
+      );
+    }
+  }
+}
+
+/// Between [RoadworthinessTest] and its row.
+abstract final class TestRowCodec {
+  static RoadworthinessTest test(TestRow row) => RoadworthinessTest(
+    id: row.id,
+    vehicleId: row.vehicleId,
+    date: CalendarDate.parse(row.date),
+    mileage: row.mileage,
+    result:
+        RoadworthinessResult.fromKey(row.result) ?? RoadworthinessResult.passed,
+    centre: row.centre,
+    location: row.location,
+    cost: row.costCents == null ? null : Money(row.costCents!, Currency.eur),
+    notes: row.notes,
+    reinspectionOf: row.reinspectionOf,
+  );
+
+  static TestVisitsCompanion row(RoadworthinessTest test) =>
+      TestVisitsCompanion.insert(
+        id: test.id,
+        vehicleId: test.vehicleId,
+        date: test.date.toString(),
+        mileage: test.mileage,
+        result: test.result.key,
+        centre: Value(test.centre.trim()),
+        location: Value(test.location.trim()),
+        costCents: Value(test.cost?.minor),
+        notes: Value(test.notes.trim()),
+        reinspectionOf: Value(test.reinspectionOf),
+      );
 }

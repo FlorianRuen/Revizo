@@ -151,11 +151,13 @@ final class MaintenanceDue {
   static List<MaintenanceDue> of(
     Vehicle vehicle,
     Iterable<MaintenanceEntry> entries,
-    CalendarDate today,
-  ) {
+    CalendarDate today, {
+    Iterable<RoadworthinessTest> tests = const [],
+  }) {
     final timeline = History.timeline(entries);
-    final perYear = History.kmPerYear(timeline);
-    final latest = timeline.isEmpty ? null : timeline.first;
+    // The roadworthiness tests are readings too (spec 0019, R4).
+    final perYear = History.kmPerYear(timeline, tests: tests);
+    final latest = History.latestReading(timeline, tests: tests);
     final result = <MaintenanceDue>[];
     for (final entry in active(timeline)) {
       final interval = entry.reminder!;
@@ -281,10 +283,11 @@ abstract final class ReminderPlanner {
   /// drops a time already past) to 12 months ahead, soonest first, 100 at
   /// most: the active maintenance reminders 1 week before and on the day,
   /// and the roadworthiness test of the cars that asked for it, at
-  /// [testDelays]. [entries] are of every car.
+  /// [testDelays]. [entries] and [tests] are of every car.
   static List<PlannedReminder> plan({
     required Iterable<Vehicle> vehicles,
     required Iterable<MaintenanceEntry> entries,
+    Iterable<RoadworthinessTest> tests = const [],
     required Set<ReminderDelay> testDelays,
     required CalendarDate today,
   }) {
@@ -315,7 +318,16 @@ abstract final class ReminderPlanner {
         for (final entry in entries)
           if (entry.vehicleId == vehicle.id) entry,
       ];
-      for (final due in MaintenanceDue.of(vehicle, own, today)) {
+      final ownTests = [
+        for (final test in tests)
+          if (test.vehicleId == vehicle.id) test,
+      ];
+      for (final due in MaintenanceDue.of(
+        vehicle,
+        own,
+        today,
+        tests: ownTests,
+      )) {
         if (due.state == DueState.late) continue;
         add(
           vehicle,
@@ -325,7 +337,7 @@ abstract final class ReminderPlanner {
         );
       }
       if (!vehicle.remindRoadworthiness) continue;
-      if (RoadworthinessDue.of(vehicle, own, today)
+      if (RoadworthinessDue.of(vehicle, ownTests, today)
           case final RoadworthinessDate due) {
         add(vehicle, RoadworthinessReminder(due), due.date, testDelays);
       }

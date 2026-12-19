@@ -212,6 +212,32 @@ List<Shot> shots() => [
     },
   ),
   (
+    name: 'roadworthiness-tests',
+    withGarage: true,
+    intro: false,
+    go: (screen) async {
+      await screen.go(Routes.vehicle(clioId));
+      final tester = screen.tester;
+      // Spec 0019: the section, with the failed test and its re-inspection.
+      await tester.scrollUntilVisible(
+        find.byKey(const Key('testsLog')),
+        300,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await Scrollable.ensureVisible(
+        tester.element(find.byKey(const Key('test-demo-ct-2025'))),
+        alignment: 0.2,
+      );
+      await screen.settle();
+    },
+  ),
+  (
+    name: 'roadworthiness-editor',
+    withGarage: true,
+    intro: false,
+    go: (screen) => screen.go(Routes.test('demo-ct-2025')),
+  ),
+  (
     name: 'reminders',
     withGarage: true,
     intro: false,

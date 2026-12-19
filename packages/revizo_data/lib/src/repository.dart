@@ -28,6 +28,7 @@ class GarageRepository {
           _db.maintenanceEntries,
           _db.maintenanceOperations,
           _db.partReferences,
+          _db.testVisits,
         },
       )
       .watch()
@@ -45,6 +46,7 @@ class GarageRepository {
             ]))
             .get();
     final parts = await _db.select(_db.partReferences).get();
+    final tests = await _db.select(_db.testVisits).get();
     final byEntry = <String, List<CatalogueItem>>{};
     for (final row in operations) {
       byEntry
@@ -57,6 +59,7 @@ class GarageRepository {
         for (final row in entries) _entry(row, byEntry[row.id] ?? const []),
       ],
       parts: [for (final row in parts) _part(row)],
+      tests: [for (final row in tests) TestRowCodec.test(row)],
     );
   });
 
@@ -99,15 +102,38 @@ class GarageRepository {
             ),
           );
     }
+    await _raiseMileage(entry.vehicleId, entry.mileage);
+  });
+
+  Future<void> _raiseMileage(String vehicleId, int mileage) async {
     final vehicle = await (_db.select(
       _db.vehicles,
-    )..where((table) => table.id.equals(entry.vehicleId))).getSingle();
-    final raised = Mileage.raised(vehicle.mileage, entry.mileage);
+    )..where((table) => table.id.equals(vehicleId))).getSingle();
+    final raised = Mileage.raised(vehicle.mileage, mileage);
     if (raised != vehicle.mileage) {
       await (_db.update(_db.vehicles)
             ..where((table) => table.id.equals(vehicle.id)))
           .write(VehiclesCompanion(mileage: Value(raised)));
     }
+  }
+
+  /// Adds or updates a roadworthiness test or re-inspection, and raises
+  /// its car's mileage when the test's is higher (spec 0019, R4).
+  Future<void> saveTest(RoadworthinessTest test) => _db.transaction(() async {
+    await _db
+        .into(_db.testVisits)
+        .insertOnConflictUpdate(TestRowCodec.row(test));
+    await _raiseMileage(test.vehicleId, test.mileage);
+  });
+
+  /// Deletes a test and its re-inspections (spec 0019, R3).
+  Future<void> deleteTest(String id) => _db.transaction(() async {
+    await (_db.delete(
+      _db.testVisits,
+    )..where((table) => table.reinspectionOf.equals(id))).go();
+    await (_db.delete(
+      _db.testVisits,
+    )..where((table) => table.id.equals(id))).go();
   });
 
   /// Deletes an entry. Parts fitted then stay, without the link; the car's
@@ -145,6 +171,13 @@ class GarageRepository {
       batch.insertAll(_db.partReferences, [
         for (final part in garage.parts) _partRow(part),
       ]);
+      // Tests first, then their re-inspections, for the link.
+      batch.insertAll(_db.testVisits, [
+        for (final test in garage.tests)
+          if (!test.isReinspection) TestRowCodec.row(test),
+        for (final test in garage.tests)
+          if (test.isReinspection) TestRowCodec.row(test),
+      ]);
     });
   });
 
@@ -152,6 +185,7 @@ class GarageRepository {
   Future<void> eraseEverything() => _db.transaction(_eraseTables);
 
   Future<void> _eraseTables() async {
+    await _db.delete(_db.testVisits).go();
     await _db.delete(_db.partReferences).go();
     await _db.delete(_db.maintenanceOperations).go();
     await _db.delete(_db.maintenanceEntries).go();
@@ -224,17 +258,10 @@ class GarageRepository {
           entry.performer == Performer.garage ? entry.garageName.trim() : '',
         ),
         notes: Value(entry.notes.trim()),
-        // Spec 0016: only a roadworthiness test has a result.
-        testResult: Value(
-          entry.isRoadworthinessTest ? entry.testResult?.key : null,
-        ),
-        // Spec 0018, R1: a test has its own reminder, on the car (R6).
-        remindEveryMonths: Value(
-          entry.isRoadworthinessTest ? null : entry.reminder?.months,
-        ),
-        remindEveryKm: Value(
-          entry.isRoadworthinessTest ? null : entry.reminder?.km,
-        ),
+        // Spec 0019: tests are their own record; the column stays, unused.
+        testResult: const Value(null),
+        remindEveryMonths: Value(entry.reminder?.months),
+        remindEveryKm: Value(entry.reminder?.km),
       );
 
   static PartReference _part(PartRow row) => PartReference(

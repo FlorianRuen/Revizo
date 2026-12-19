@@ -50,21 +50,46 @@ abstract final class History {
 
   /// The car's mileage at each entry, oldest first, from [since] on when
   /// given (spec 0012, R4).
+  /// The roadworthiness [tests] are readings too (spec 0019, R4).
   static List<MileagePoint> mileagePoints(
     Iterable<MaintenanceEntry> entries, {
+    Iterable<RoadworthinessTest> tests = const [],
     CalendarDate? since,
-  }) => [
-    for (final entry in timeline(entries).reversed)
-      if (since == null || entry.date >= since)
-        (date: entry.date, mileage: entry.mileage),
-  ];
+  }) {
+    final points =
+        [
+          for (final entry in entries)
+            (date: entry.date, mileage: entry.mileage),
+          for (final test in tests) (date: test.date, mileage: test.mileage),
+        ]..sort((a, b) {
+          final byDate = a.date.compareTo(b.date);
+          return byDate != 0 ? byDate : a.mileage.compareTo(b.mileage);
+        });
+    return [
+      for (final point in points)
+        if (since == null || point.date >= since) point,
+    ];
+  }
+
+  /// The latest reading of [entries] and [tests]: date and mileage, or
+  /// `null` with none.
+  static MileagePoint? latestReading(
+    Iterable<MaintenanceEntry> entries, {
+    Iterable<RoadworthinessTest> tests = const [],
+  }) {
+    final points = mileagePoints(entries, tests: tests);
+    return points.isEmpty ? null : points.last;
+  }
 
   /// The average distance per year between the oldest and the newest
   /// entry, rounded to the nearest 10 km, or `null` without two entries
   /// at least 6 months apart, or when the mileage went down (spec 0012,
   /// R9).
-  static int? kmPerYear(Iterable<MaintenanceEntry> entries) {
-    final points = mileagePoints(entries);
+  static int? kmPerYear(
+    Iterable<MaintenanceEntry> entries, {
+    Iterable<RoadworthinessTest> tests = const [],
+  }) {
+    final points = mileagePoints(entries, tests: tests);
     if (points.length < 2) return null;
     final first = points.first;
     final last = points.last;

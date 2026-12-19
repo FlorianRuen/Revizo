@@ -31,7 +31,7 @@ void main() {
   );
 
   RoadworthinessDate due(List<MaintenanceEntry> tests, CalendarDate today) =>
-      RoadworthinessDue.of(car, tests, today) as RoadworthinessDate;
+      _dueOf(car, tests, today) as RoadworthinessDate;
 
   void expectDue(
     RoadworthinessDate due,
@@ -165,3 +165,15 @@ void main() {
     expect(RoadworthinessResult.fromKey('x'), isNull);
   });
 }
+
+/// The tests logged as maintenance before v0.5.0, converted as spec 0019,
+/// R7, then computed.
+RoadworthinessDue _dueOf(
+  Vehicle vehicle,
+  List<MaintenanceEntry> entries,
+  CalendarDate today,
+) => RoadworthinessDue.of(
+  vehicle,
+  RoadworthinessTests.fromEntries(entries).tests,
+  today,
+);

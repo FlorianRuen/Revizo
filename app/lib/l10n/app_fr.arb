@@ -277,7 +277,6 @@
   "testsEmpty": "Aucun contrôle enregistré.",
   "testsLog": "Enregistrer un contrôle",
   "testResult": "Résultat",
-  "testResultNone": "Non précisé",
   "testResultPassed": "Favorable",
   "testResultFailedMajor": "Défavorable : défaillances majeures",
   "testResultFailedCritical": "Défavorable : défaillances critiques",
@@ -317,5 +316,16 @@
   "remindRoadworthiness": "Me rappeler le contrôle technique",
   "remindersTestWhen": "Contrôle technique",
   "remindersSet": "Rappels en place",
-  "remindersNone": "Aucun rappel pour l'instant. Activez-en un en notant un entretien ou dans la fiche d'une voiture."
+  "remindersNone": "Aucun rappel pour l'instant. Activez-en un en notant un entretien ou dans la fiche d'une voiture.",
+  "testNew": "Nouveau contrôle technique",
+  "testEdit": "Contrôle technique",
+  "reinspectionNew": "Contre-visite",
+  "testCentre": "Centre de contrôle",
+  "testLocation": "Lieu",
+  "testLocationHint": "Ville ou adresse",
+  "reinspectionLog": "Enregistrer la contre-visite",
+  "reinspectionPassedOn": "Contre-visite favorable le {date}",
+  "testDeleteConfirm": "Supprimer ce contrôle et ses contre-visites ?",
+  "reinspectionDeleteConfirm": "Supprimer cette contre-visite ?",
+  "testNotFound": "Ce contrôle n’existe plus."
 }

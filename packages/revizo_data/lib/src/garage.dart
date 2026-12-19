@@ -7,6 +7,7 @@ final class Garage {
     this.vehicles = const [],
     this.entries = const [],
     this.parts = const [],
+    this.tests = const [],
   });
 
   static const empty = Garage();
@@ -15,6 +16,20 @@ final class Garage {
   final List<Vehicle> vehicles;
   final List<MaintenanceEntry> entries;
   final List<PartReference> parts;
+
+  /// Roadworthiness tests and re-inspections (spec 0019).
+  final List<RoadworthinessTest> tests;
+
+  RoadworthinessTest? test(String id) {
+    for (final test in tests) {
+      if (test.id == id) return test;
+    }
+    return null;
+  }
+
+  /// A car's tests and re-inspections.
+  List<RoadworthinessTest> testsOf(String vehicleId) =>
+      tests.where((test) => test.vehicleId == vehicleId).toList();
 
   Vehicle? vehicle(String id) {
     for (final vehicle in vehicles) {
