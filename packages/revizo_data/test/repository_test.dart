@@ -242,4 +242,24 @@ void main() {
     expect(garage.partsOf('v1').single.reference, 'OC 90');
     expect(garage.partsFittedDuring('e1').single.id, 'p1');
   });
+
+  test('spec 0020: the roadworthiness rule, chosen or not', () async {
+    await repository.saveVehicle(clio());
+    expect(
+      (await repository.loadGarage()).vehicle('v1')!.roadworthinessRule,
+      isNull,
+    );
+    for (final rule in RoadworthinessRule.values) {
+      await repository.saveVehicle(clio(roadworthinessRule: rule));
+      expect(
+        (await repository.loadGarage()).vehicle('v1')!.roadworthinessRule,
+        rule,
+      );
+    }
+    await repository.saveVehicle(clio());
+    expect(
+      (await repository.loadGarage()).vehicle('v1')!.roadworthinessRule,
+      isNull,
+    );
+  });
 }

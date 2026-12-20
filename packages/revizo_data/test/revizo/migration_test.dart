@@ -315,4 +315,37 @@ void main() {
     expect(part.read<String?>('maintenance_id'), equals(null));
     await db.close();
   });
+
+  // Spec 0020, AC2: every car stays, with no rule chosen.
+  test('migration from v5 to v6 keeps the cars, rule not chosen', () async {
+    final schema = await verifier.schemaAt(5);
+    void run(String sql) => schema.rawDatabase.execute(sql);
+    run(
+      'INSERT INTO vehicles (id, plate, plate_key, plate_format, mileage, '
+      "remind_roadworthiness) VALUES ('v1', 'AB-123-CD', 'AB123CD', 'fr', "
+      "84200, 1), ('v2', '123 ABC 75', '123ABC75', 'other', 152000, 0)",
+    );
+
+    final db = RevizoDatabase(schema.newConnection());
+    await verifier.migrateAndValidate(db, 6);
+    final rows = await db
+        .customSelect(
+          'SELECT id, mileage, remind_roadworthiness, roadworthiness_rule '
+          'FROM vehicles ORDER BY id',
+        )
+        .get();
+    expect(
+      [
+        for (final row in rows)
+          (
+            row.read<String>('id'),
+            row.read<int>('mileage'),
+            row.read<int>('remind_roadworthiness'),
+            row.read<String?>('roadworthiness_rule'),
+          ),
+      ],
+      [('v1', 84200, 1, null), ('v2', 152000, 0, null)],
+    );
+    await db.close();
+  });
 }

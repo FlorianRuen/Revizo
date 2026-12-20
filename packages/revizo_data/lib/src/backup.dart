@@ -36,8 +36,9 @@ abstract final class BackupCodec {
   /// `intervals` (spec 0017). 3 since v0.5.0 (spec 0018): no `intervals`,
   /// `remindEveryMonths` and `remindEveryKm` on entries,
   /// `remindRoadworthiness` on cars. 4 since v0.5.0 (spec 0019): `tests`,
-  /// and no `testResult` on entries.
-  static const version = 4;
+  /// and no `testResult` on entries. 5 since v0.5.0 (spec 0020):
+  /// `roadworthinessRule` on cars.
+  static const version = 5;
 
   /// The suggested file name for a backup made on [date].
   static String fileName(CalendarDate date) => 'revizo-backup-$date.json';
@@ -62,6 +63,7 @@ abstract final class BackupCodec {
               'vin': vehicle.vin,
               'mileage': vehicle.mileage,
               'remindRoadworthiness': vehicle.remindRoadworthiness,
+              'roadworthinessRule': vehicle.roadworthinessRule?.key,
             },
         ],
         'maintenance': [
@@ -282,6 +284,13 @@ class _Reader {
         null => false,
         final bool value => value,
         _ => _fail('$where.remindRoadworthiness'),
+      },
+      // Spec 0020: absent before version 5; absent or null, not chosen.
+      roadworthinessRule: switch (map['roadworthinessRule']) {
+        null => null,
+        final String key =>
+          RoadworthinessRule.fromKey(key) ?? _fail('$where.roadworthinessRule'),
+        _ => _fail('$where.roadworthinessRule'),
       },
     );
   }

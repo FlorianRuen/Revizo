@@ -1,6 +1,6 @@
 # 0020. Which roadworthiness rule applies to a car
 
-- Status: Accepted
+- Status: Implemented
 - Roadmap: v0.5.0, "Roadworthiness rule per car: old plates and collection cars"
 - ADRs: [0002](../adr/0002-units-money-dates-mileage.md) (dates), [0003](../adr/0003-data-model.md) (data model), [0007](../adr/0007-json-backups.md) (backups)
 - Specs: replaces R6 and R7 of [0014](0014-roadworthiness-due-date.md) and its non-goal on collection cars; keeps its other rules and those of [0019](0019-roadworthiness-record.md). See also [0005](0005-vehicles.md) (the car's editor), [0018](0018-reminders-opt-in.md) R6 (the test's reminder)
@@ -133,14 +133,14 @@ unchanged.
 
 ## Acceptance criteria
 
-- [ ] **AC1.** R2 to R5 with the examples above, in `revizo_core` tests.
-- [ ] **AC2.** Migration 5 → 6 keeps every car, with `roadworthinessRule`
+- [x] **AC1.** R2 to R5 with the examples above, in `revizo_core` tests.
+- [x] **AC2.** Migration 5 → 6 keeps every car, with `roadworthinessRule`
   `null`, in a `revizo_data` test.
-- [ ] **AC3.** A version 5 backup keeps the rule; a version 4 backup loads
+- [x] **AC3.** A version 5 backup keeps the rule; a version 4 backup loads
   with `null`.
-- [ ] **AC4.** The editor shows the default option from the plate, saves a
+- [x] **AC4.** The editor shows the default option from the plate, saves a
   chosen one, and hides the reminder switch on **Don't show**.
-- [ ] **AC5.** A car with an old plate set to the French rule shows its due
+- [x] **AC5.** A car with an old plate set to the French rule shows its due
   date; a collection car shows 5 years.
 
 ## Open questions
@@ -155,6 +155,15 @@ None.
   plate put on the road before 1960 is **Collection car**, which shows
   nothing, as spec 0014, R7 did. `null` is stored until the person chooses,
   so the default follows a change of plate (R2).
+- 2026-12-20 (agent, build): the drop-down sits after the VIN, just above
+  **Remind me of the roadworthiness test**, so that the two settings of
+  the test are together. Picking an option, even the one shown by
+  default, stores it (R3).
+- 2026-12-20 (agent, build): Settings → Reminders no longer lists the
+  test reminder of a car on **Don't show**, since it is not scheduled
+  (R6); the car keeps the switch's value.
+- 2026-12-20 (agent, build): a backup whose `roadworthinessRule` is not
+  one of the three keys is refused as invalid, like any other bad value.
 
 ## Implementation notes
 

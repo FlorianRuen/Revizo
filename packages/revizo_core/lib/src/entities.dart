@@ -18,6 +18,7 @@ final class Vehicle {
     this.firstRegistration,
     this.vin = '',
     this.remindRoadworthiness = false,
+    this.roadworthinessRule,
   });
 
   final String id;
@@ -39,6 +40,17 @@ final class Vehicle {
 
   /// Whether the roadworthiness test gets notifications (spec 0018, R6).
   final bool remindRoadworthiness;
+
+  /// The roadworthiness rule the person chose, or `null` when not chosen:
+  /// then it comes from the plate and the first registration (spec 0020,
+  /// R2). See [roadworthinessRuleInForce].
+  final RoadworthinessRule? roadworthinessRule;
+
+  /// The rule that applies: the one chosen, else the default (spec 0020,
+  /// R2, R3).
+  RoadworthinessRule get roadworthinessRuleInForce =>
+      roadworthinessRule ??
+      RoadworthinessRule.defaultFor(plate.format, firstRegistration);
 
   /// The name shown first: the nickname, else make and model, else the
   /// plate.
@@ -64,7 +76,47 @@ final class Vehicle {
     firstRegistration: firstRegistration,
     vin: vin,
     remindRoadworthiness: remindRoadworthiness ?? this.remindRoadworthiness,
+    roadworthinessRule: roadworthinessRule,
   );
+}
+
+/// Which roadworthiness rule applies to a car (spec 0020, R1).
+enum RoadworthinessRule {
+  /// 4 years, then every 2 years (spec 0014).
+  french('french'),
+
+  /// A collection car: every 5 years, none before 1960.
+  collection('collection'),
+
+  /// Nothing shown.
+  none('none');
+
+  const RoadworthinessRule(this.key);
+
+  /// Stable name, stored in the database and in backups.
+  final String key;
+
+  /// `null` for an empty or unknown key: not chosen.
+  static RoadworthinessRule? fromKey(String? key) {
+    for (final rule in values) {
+      if (rule.key == key) return rule;
+    }
+    return null;
+  }
+
+  /// The rule of a car whose person has not chosen one (spec 0020, R2):
+  /// a French plate gives the French rule, or the collection rule when put
+  /// on the road before 1960; any other plate gives none.
+  static RoadworthinessRule defaultFor(
+    PlateFormat format,
+    CalendarDate? firstRegistration,
+  ) {
+    if (format != PlateFormat.french) return none;
+    if (firstRegistration != null && firstRegistration.year < 1960) {
+      return collection;
+    }
+    return french;
+  }
 }
 
 /// Who did a maintenance.

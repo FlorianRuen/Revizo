@@ -105,6 +105,18 @@ plaque. La roue dentée en haut ouvre les Réglages.
   modèle manquant ?**, en bas de la liste, le demande sur GitHub.
 - **Énergie**, **Première immatriculation** et **Numéro VIN**,
   facultatifs. Un VIN compte 17 lettres et chiffres, sans I, O ni Q.
+- **Contrôle technique** : la règle qui donne la date du prochain
+  contrôle. **Règle française : 4 ans, puis tous les 2 ans** ;
+  **Véhicule de collection : tous les 5 ans**, pour une voiture
+  immatriculée en collection (contrôlée le 14 mai 2025 : au plus tard le
+  13 mai 2030 ; rien pour une voiture mise en circulation avant 1960) ;
+  ou **Ne pas afficher**, qui masque la date, la partie **Contrôle
+  technique** et son rappel (les contrôles notés sont gardés). Tant que
+  vous ne choisissez pas, elle suit la plaque : règle française pour une
+  plaque française, véhicule de collection pour une plaque française mise
+  en circulation avant 1960, ne pas afficher pour toute autre plaque. Une
+  voiture à l'ancienne plaque française (`123 ABC 75`) est classée en
+  Autre : choisissez la règle française pour voir sa date.
 - **Kilométrage**, obligatoire : `84200`, `84 200` et `84.200` donnent
   tous 84 200 km.
 
@@ -117,8 +129,10 @@ Touchez une voiture pour ouvrir sa page, un seul écran qui défile :
   **par an** (du plus ancien au plus récent entretien, dès qu'ils sont
   espacés d'au moins 6 mois : 52 000 km en mars 2022 et 84 200 km en mars
   2026 donnent 8 090 km par an) ;
-- pour une voiture à plaque française, la date limite de son prochain
-  **contrôle technique**, selon la loi : le premier avant le 4e
+- sauf si son **Contrôle technique** est sur **Ne pas afficher**, la
+  date limite de son prochain **contrôle technique**, selon la loi (ici
+  la règle française ; un véhicule de collection est à contrôler 5 ans
+  après son dernier contrôle) : le premier avant le 4e
   anniversaire de la première immatriculation, puis tous les 2 ans après
   le dernier contrôle. Contrôlée le 14 mai 2025 : au plus tard le
   13 mai 2027. La ligne passe en orange 2 mois avant, et en rouge en

@@ -35,6 +35,10 @@ class Vehicles extends Table {
   BoolColumn get remindRoadworthiness =>
       boolean().withDefault(const Constant(false))();
 
+  /// The roadworthiness rule chosen, by its key, or null when not chosen
+  /// (spec 0020); schema 6.
+  TextColumn get roadworthinessRule => text().nullable()();
+
   @override
   Set<Column<Object>> get primaryKey => {id};
 }
@@ -135,7 +139,7 @@ class RevizoDatabase extends _$RevizoDatabase {
   RevizoDatabase(super.executor);
 
   @override
-  int get schemaVersion => 5;
+  int get schemaVersion => 6;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -180,6 +184,11 @@ class RevizoDatabase extends _$RevizoDatabase {
       if (from < 5 && to >= 5) {
         await migrator.createTable(testVisits);
         await _entriesToTests();
+      }
+      // 5 to 6 (v0.5.0, spec 0020): the roadworthiness rule, not chosen
+      // for every car.
+      if (from < 6 && to >= 6) {
+        await migrator.addColumn(vehicles, vehicles.roadworthinessRule);
       }
     },
     beforeOpen: (details) async {

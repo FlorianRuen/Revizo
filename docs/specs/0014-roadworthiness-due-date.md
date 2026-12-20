@@ -1,6 +1,6 @@
 # 0014. When the next roadworthiness test is due
 
-- Status: Implemented; extended by [0016](0016-roadworthiness-tests.md) (the result of a test, the re-inspection's date)
+- Status: Implemented; extended by [0016](0016-roadworthiness-tests.md) (the result of a test, the re-inspection's date); R6, R7 and the non-goal on collection cars replaced by [0020](0020-roadworthiness-rule.md) (the rule per car)
 - Roadmap: v0.3.0, "Roadworthiness test due date"
 - ADRs: [0002](../adr/0002-units-money-dates-mileage.md) (dates), [0003](../adr/0003-data-model.md) (computed, not stored)
 - Specs: [0005](0005-vehicles.md) (first registration), [0006](0006-maintenance.md) (the "Roadworthiness test" operation), [0012](0012-car-screen.md) (the car's page)

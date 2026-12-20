@@ -248,6 +248,41 @@ void main() {
     expect([for (final p in without) label(p.subject)], ['oil', 'oil']);
   });
 
+  test('spec 0020, R6: a car on Don\'t show schedules no test reminder', () {
+    final entries = [earlier, oilChange, test2025];
+    final tests = RoadworthinessTests.fromEntries(entries).tests;
+    final reminded = clio.copyWith(remindRoadworthiness: true);
+    List<String> plannedFor(Vehicle vehicle) => [
+      for (final p in ReminderPlanner.plan(
+        vehicles: [vehicle],
+        entries: entries,
+        tests: tests,
+        testDelays: ReminderDelay.defaults,
+        today: today,
+      ))
+        label(p.subject),
+    ];
+    final hidden = Vehicle(
+      id: 'v1',
+      plate: reminded.plate,
+      mileage: reminded.mileage,
+      firstRegistration: reminded.firstRegistration,
+      remindRoadworthiness: true,
+      roadworthinessRule: RoadworthinessRule.none,
+    );
+    expect(plannedFor(hidden), ['oil', 'oil']);
+    // Chosen again, on a pre-2009 plate: the switch's value comes back.
+    final french = Vehicle(
+      id: 'v1',
+      plate: Plate.parse('123 ABC 75', PlateFormat.other).plate!,
+      mileage: reminded.mileage,
+      firstRegistration: reminded.firstRegistration,
+      remindRoadworthiness: true,
+      roadworthinessRule: RoadworthinessRule.french,
+    );
+    expect(plannedFor(french), ['ct', 'oil', 'oil', 'ct', 'ct']);
+  });
+
   test('R10: a late reminder and other cars give nothing', () {
     final planned = ReminderPlanner.plan(
       vehicles: [clio],

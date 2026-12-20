@@ -98,7 +98,8 @@ revente ou la réparation parte de faits.
   référence.
 - **Le contrôle technique** : chaque contrôle avec son résultat
   (favorable, ou défavorable avec une contre-visite sous 2 mois), et la
-  date limite du prochain selon la règle française.
+  date limite du prochain selon la règle française, ou tous les 5 ans
+  pour un véhicule de collection.
 - **Les rappels que vous demandez** : activez « Me rappeler le
   prochain » en notant un entretien et dites tous les combien ; la
   voiture montre quand il est dû (« Avant le 2 mars 2027 ou 99 200 km »),

@@ -1,11 +1,10 @@
 import 'calendar_date.dart';
 import 'catalogue.dart';
 import 'entities.dart';
-import 'plate.dart';
 
 /// When a car's next roadworthiness test (contrôle technique) is due
-/// (spec 0014). French rule for passenger cars, Code de la route,
-/// article R323-22.
+/// (spec 0014), with the rule in force for the car (spec 0020). French
+/// rules for passenger cars, Code de la route, article R323-22.
 sealed class RoadworthinessDue {
   const RoadworthinessDue();
 
@@ -16,23 +15,28 @@ sealed class RoadworthinessDue {
     Iterable<RoadworthinessTest> tests,
     CalendarDate today,
   ) {
-    // Spec 0014, R6: only French plates; R7: cars put on the road before
-    // 1960.
-    if (vehicle.plate.format != PlateFormat.french) {
+    // Spec 0020: the rule in force, chosen or from the plate.
+    final rule = vehicle.roadworthinessRuleInForce;
+    if (rule == RoadworthinessRule.none) {
       return const RoadworthinessNotShown();
     }
+    final collection = rule == RoadworthinessRule.collection;
     final registered = vehicle.firstRegistration;
-    if (registered != null && registered.year < 1960) {
+    // Spec 0020, R5: a collection car put on the road before 1960 is
+    // exempt.
+    if (collection && registered != null && registered.year < 1960) {
       return const RoadworthinessNotShown();
     }
+    // Valid 2 years (5 for a collection car) from the counted test.
+    final validMonths = collection ? 60 : 24;
     final counted = lastTest(tests);
     if (counted != null) {
       final reinspections = reinspectionsOf(counted, tests);
       if (!counted.result.failed ||
           reinspections.any((r) => !r.result.failed)) {
-        // Valid 2 years from the counted test, until the day before.
+        // Valid from the counted test, until the day before.
         return RoadworthinessDate(
-          counted.date.addMonths(24).addDays(-1),
+          counted.date.addMonths(validMonths).addDays(-1),
           today,
           first: false,
         );
@@ -48,6 +52,8 @@ sealed class RoadworthinessDue {
         critical: latest.result == RoadworthinessResult.failedCritical,
       );
     }
+    // Spec 0020, R5: a collection car has always been tested before.
+    if (collection) return const RoadworthinessNeedsLastTest();
     if (registered == null) return const RoadworthinessUnknown();
     // Spec 0014, R1: before the 4th anniversary of the first registration.
     final first = registered.addMonths(48).addDays(-1);
@@ -157,7 +163,8 @@ abstract final class RoadworthinessTests {
   }
 }
 
-/// Not shown: a plate that is not French, or a car from before 1960.
+/// Not shown: the rule in force is "Don't show", or a collection car from
+/// before 1960 (spec 0020).
 final class RoadworthinessNotShown extends RoadworthinessDue {
   const RoadworthinessNotShown();
 }
@@ -167,7 +174,8 @@ final class RoadworthinessUnknown extends RoadworthinessDue {
   const RoadworthinessUnknown();
 }
 
-/// Over 4 years old with no test logged: the last test is needed.
+/// Over 4 years old, or a collection car, with no test logged: the last
+/// test is needed.
 final class RoadworthinessNeedsLastTest extends RoadworthinessDue {
   const RoadworthinessNeedsLastTest();
 }

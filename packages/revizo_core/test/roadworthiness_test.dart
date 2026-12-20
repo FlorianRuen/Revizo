@@ -123,16 +123,19 @@ void main() {
     );
   });
 
-  test('R6: not shown for a plate that is not French', () {
-    expect(
-      _dueOf(car(plate: foreign, registered: CalendarDate(2022, 10, 1)), [
-        inspection(CalendarDate(2025, 5, 14)),
-      ], today),
-      isA<RoadworthinessNotShown>(),
-    );
-  });
+  test(
+    'R6 (spec 0020, R2): not shown by default for a plate that is not French',
+    () {
+      expect(
+        _dueOf(car(plate: foreign, registered: CalendarDate(2022, 10, 1)), [
+          inspection(CalendarDate(2025, 5, 14)),
+        ], today),
+        isA<RoadworthinessNotShown>(),
+      );
+    },
+  );
 
-  test('R7: not shown for a car put on the road before 1960', () {
+  test('R7 (spec 0020, R2, R5): not shown by default before 1960', () {
     expect(
       _dueOf(car(registered: CalendarDate(1959, 6, 1)), const [], today),
       isA<RoadworthinessNotShown>(),

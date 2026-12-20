@@ -94,6 +94,16 @@ the plate. The gear at the top opens Settings.
   GitHub.
 - **Fuel**, **First registration** and **VIN**, optional. A VIN has 17
   letters and digits, without I, O or Q.
+- **Roadworthiness test**: which rule gives the date of the next test.
+  **French rule: 4 years, then every 2 years**; **Collection car: every 5
+  years**, for a car registered as a collection car (tested on 14 May
+  2025: by 13 May 2030; nothing for a car put on the road before 1960);
+  or **Don't show**, which hides the due date, the **Roadworthiness
+  test** section and its reminder (the tests logged are kept). Until you
+  choose, it follows the plate: French rule for a French plate, Collection
+  car for a French plate put on the road before 1960, Don't show for any
+  other plate. A car with an old French plate (`123 ABC 75`) is filed as
+  Other: choose French rule to see its date.
 - **Mileage**, required: `84200`, `84 200` and `84.200` all read
   84,200 km.
 
@@ -106,8 +116,10 @@ Tap a car to open its page, one screen that scrolls:
   distance **per year** (from the oldest to the newest entry, once they
   are at least 6 months apart: 52,000 km in March 2022 and 84,200 km in
   March 2026 make 8,090 km per year);
-- for a car with a French plate, the last day for its next
-  **roadworthiness test** (contrôle technique), as the law sets it: the
+- unless its **Roadworthiness test** is **Don't show**, the last day for
+  its next **roadworthiness test** (contrôle technique), as the law sets
+  it (here, the French rule; a collection car is due 5 years after its
+  last test): the
   first one before the 4th anniversary of the first registration, then
   every 2 years after the last test. Tested on 14 May 2025: by
   13 May 2027. It turns amber 2 months before, and red when it is late. A

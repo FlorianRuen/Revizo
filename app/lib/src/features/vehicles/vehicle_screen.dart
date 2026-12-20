@@ -116,8 +116,11 @@ class _VehicleScreenState extends ConsumerState<VehicleScreen> {
         children: [
           _Summary(vehicle: vehicle, entries: entries, tests: tests, due: due),
           _Actions(vehicle: vehicle),
-          SectionLabel(l10n.testsTitle),
-          _Tests(vehicle: vehicle, tests: tests, today: today),
+          // Spec 0020, R6: no section on Don't show; the tests are kept.
+          if (vehicle.roadworthinessRuleInForce != RoadworthinessRule.none) ...[
+            SectionLabel(l10n.testsTitle),
+            _Tests(vehicle: vehicle, tests: tests, today: today),
+          ],
           SectionLabel(l10n.nextMaintenance),
           NextMaintenance(
             vehicle: vehicle,
