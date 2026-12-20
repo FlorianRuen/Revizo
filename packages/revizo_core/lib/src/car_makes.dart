@@ -1184,4 +1184,17 @@ const List<CarMake> carMakes = [
     'Wraith',
   ]),
   CarMake('Xpeng', ['G6', 'G9', 'P7+']),
+  // Licence-free cars (voitures sans permis), light quadricycles (#37).
+  // The Citroën Ami is a Citroën model.
+  CarMake('Aixam', [
+    'City',
+    'Coupé',
+    'Crossline',
+    'Crossover',
+    'e-Aixam',
+    'Minauto',
+  ]),
+  CarMake('Chatenet', ['CH26', 'CH40', 'CH46']),
+  CarMake('Ligier', ['JS50', 'JS60', 'Myli', 'Pulse', 'X-Too']),
+  CarMake('Microcar', ['Dué', 'M.Go', 'M8', 'MC']),
 ];

@@ -57,6 +57,14 @@ void main() {
       }
     });
 
+    test('#37: licence-free cars, with their models', () {
+      expect(CarMakes.named('Aixam')?.models, contains('Crossline'));
+      expect(CarMakes.named('Ligier')?.models, contains('Myli'));
+      expect(CarMakes.named('Microcar')?.models, contains('M.Go'));
+      expect(CarMakes.named('Chatenet')?.models, contains('CH46'));
+      expect(CarMakes.matching('aix').map((make) => make.name), ['Aixam']);
+    });
+
     test('makes alphabetical, models in reading order', () {
       final names = CarMakes.all.map((make) => make.name).toList();
       expect(names.first, 'Abarth');
