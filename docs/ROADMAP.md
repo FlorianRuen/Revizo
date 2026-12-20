@@ -2,7 +2,7 @@
 
 ## Now
 
-_Last updated: 2026-12-19._ Update this section in every pull request that
+_Last updated: 2026-12-20._ Update this section in every pull request that
 changes it, as it will be once the pull request is merged.
 
 - **State**: v0.4.1 is released
@@ -21,8 +21,11 @@ changes it, as it will be once the pull request is merged.
     Settings → Reminders lists it with the maintenance reminders;
   - notifications: permission refused then allowed, one arriving at 9:00
     and opening the car, and after a restart.
-- **Decisions to review** (maintainer): #78 (v0.4.0), #63, #44, #25, #59,
-  #37, #57, #76. All in milestone `v0.5.0`.
+- **Decisions** (maintainer, 2026-12-20): #59 (a rule per car), #37
+  (licence-free cars), #23 (costs) and #15 (PDF) go in v0.5.0, specs 0020
+  to 0022. #57 (L'argus links), #12 (VIN, HistoVec), #14 (invoices), #20,
+  #16 and #17 wait (`Later`). #22: ask IzzyOnDroid first. #76 waits for
+  the maintainer (a repository setting).
 - **Done, not released** (v0.5.0): the roadworthiness test as its own
   record (#86, spec 0019): its own editor, re-inspections, out of the
   history; schema 5 and backups version 4 move the tests logged as
@@ -108,17 +111,20 @@ Released on 2026-12-18 ([v0.2.0](https://github.com/FlorianRuen/Revizo/releases/
 | Settings: Reminders in the App card | `done`, released in v0.4.1 | [0017](specs/0017-reminders.md), R7 | #80 | #81 |
 | Reminders asked for, per maintenance and per car | `done`, released in v0.4.1 | [0018](specs/0018-reminders-opt-in.md) | #82 | #84 |
 | Roadworthiness test as its own record | `done` | [0019](specs/0019-roadworthiness-record.md) | #86 | #89 |
+| Roadworthiness rule per car: old plates and collection cars | `ready` | [0020](specs/0020-roadworthiness-rule.md) | #59 | – |
+| Licence-free cars (VSP) in the list of makes | `ready`, no spec needed ([0009](specs/0009-makes-and-models.md), Decisions) | – | #37 | – |
+| Costs per car and per year | `ready` | [0021](specs/0021-costs.md) | #23 | – |
+| Export a car's history as a PDF | `ready` | [0022](specs/0022-pdf-history.md) | #15 | – |
 
 ## Later
 
 Ideas, not planned (milestone `Later`). The maintainer chooses.
 
-- Look up a car by its plate (#12)
+- Look up a car by its plate (#12): first the VIN read offline, a HistoVec link
+- Check the L'argus links on a phone (#57)
 - Photos of invoices (#14)
-- PDF export of a car's history (#15)
 - iOS (#16), desktop and web (#17)
 - Miles (#18), other currencies (#19)
 - Custom operations and part types (#20)
 - Drawn icons for every operation (#21)
 - IzzyOnDroid and F-Droid (#22)
-- Costs per car and per year (#23)
