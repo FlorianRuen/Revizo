@@ -101,11 +101,9 @@ Future<Uint8List> buildHistoryPdf({
   List<pw.Widget> maintenance(ReportMaintenance entry) {
     final head = [
       headline(entry.date, entry.mileage, entry.cost),
-      if (entry.operations.isNotEmpty)
-        pw.Text(
-          [for (final op in entry.operations) op.label(l10n)].join(', '),
-          style: body,
-        ),
+      // Spec 0023, R11: one line per operation, with its jobs.
+      for (final done in entry.operations)
+        pw.Text(operationDoneText(done, l10n), style: body),
     ];
     final tail = [
       pw.Text(switch (entry.performer) {

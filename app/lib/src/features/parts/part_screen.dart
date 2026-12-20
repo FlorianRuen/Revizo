@@ -96,7 +96,7 @@ class PartScreen extends ConsumerWidget {
         children: [
           Row(
             children: [
-              CatalogueIcon(part.type, size: 56),
+              CatalogueIcon(part.type.operation, size: 56),
               const SizedBox(width: Space.l),
               Expanded(
                 child: Column(

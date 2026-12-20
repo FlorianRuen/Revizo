@@ -1822,6 +1822,500 @@ class MaintenanceOperationsCompanion extends UpdateCompanion<OperationRow> {
   }
 }
 
+class $MaintenanceJobsTable extends MaintenanceJobs
+    with TableInfo<$MaintenanceJobsTable, JobRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $MaintenanceJobsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _entryIdMeta = const VerificationMeta(
+    'entryId',
+  );
+  @override
+  late final GeneratedColumn<String> entryId = GeneratedColumn<String>(
+    'entry_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES maintenance_entries (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _positionMeta = const VerificationMeta(
+    'position',
+  );
+  @override
+  late final GeneratedColumn<int> position = GeneratedColumn<int>(
+    'position',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _operationMeta = const VerificationMeta(
+    'operation',
+  );
+  @override
+  late final GeneratedColumn<String> operation = GeneratedColumn<String>(
+    'operation',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _jobMeta = const VerificationMeta('job');
+  @override
+  late final GeneratedColumn<String> job = GeneratedColumn<String>(
+    'job',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _otherTextMeta = const VerificationMeta(
+    'otherText',
+  );
+  @override
+  late final GeneratedColumn<String> otherText = GeneratedColumn<String>(
+    'other_text',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  static const VerificationMeta _remindEveryMonthsMeta = const VerificationMeta(
+    'remindEveryMonths',
+  );
+  @override
+  late final GeneratedColumn<int> remindEveryMonths = GeneratedColumn<int>(
+    'remind_every_months',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _remindEveryKmMeta = const VerificationMeta(
+    'remindEveryKm',
+  );
+  @override
+  late final GeneratedColumn<int> remindEveryKm = GeneratedColumn<int>(
+    'remind_every_km',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    entryId,
+    position,
+    operation,
+    job,
+    otherText,
+    remindEveryMonths,
+    remindEveryKm,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'maintenance_jobs';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<JobRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('entry_id')) {
+      context.handle(
+        _entryIdMeta,
+        entryId.isAcceptableOrUnknown(data['entry_id']!, _entryIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_entryIdMeta);
+    }
+    if (data.containsKey('position')) {
+      context.handle(
+        _positionMeta,
+        position.isAcceptableOrUnknown(data['position']!, _positionMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_positionMeta);
+    }
+    if (data.containsKey('operation')) {
+      context.handle(
+        _operationMeta,
+        operation.isAcceptableOrUnknown(data['operation']!, _operationMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_operationMeta);
+    }
+    if (data.containsKey('job')) {
+      context.handle(
+        _jobMeta,
+        job.isAcceptableOrUnknown(data['job']!, _jobMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_jobMeta);
+    }
+    if (data.containsKey('other_text')) {
+      context.handle(
+        _otherTextMeta,
+        otherText.isAcceptableOrUnknown(data['other_text']!, _otherTextMeta),
+      );
+    }
+    if (data.containsKey('remind_every_months')) {
+      context.handle(
+        _remindEveryMonthsMeta,
+        remindEveryMonths.isAcceptableOrUnknown(
+          data['remind_every_months']!,
+          _remindEveryMonthsMeta,
+        ),
+      );
+    }
+    if (data.containsKey('remind_every_km')) {
+      context.handle(
+        _remindEveryKmMeta,
+        remindEveryKm.isAcceptableOrUnknown(
+          data['remind_every_km']!,
+          _remindEveryKmMeta,
+        ),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {entryId, position};
+  @override
+  JobRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return JobRow(
+      entryId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}entry_id'],
+      )!,
+      position: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}position'],
+      )!,
+      operation: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}operation'],
+      )!,
+      job: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}job'],
+      )!,
+      otherText: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}other_text'],
+      )!,
+      remindEveryMonths: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}remind_every_months'],
+      ),
+      remindEveryKm: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}remind_every_km'],
+      ),
+    );
+  }
+
+  @override
+  $MaintenanceJobsTable createAlias(String alias) {
+    return $MaintenanceJobsTable(attachedDatabase, alias);
+  }
+}
+
+class JobRow extends DataClass implements Insertable<JobRow> {
+  final String entryId;
+
+  /// The order chosen.
+  final int position;
+
+  /// The operation's key.
+  final String operation;
+
+  /// The job's key, or `other`.
+  final String job;
+
+  /// The text of Other; empty for a job.
+  final String otherText;
+
+  /// The job's reminder (R6). Both null: none.
+  final int? remindEveryMonths;
+  final int? remindEveryKm;
+  const JobRow({
+    required this.entryId,
+    required this.position,
+    required this.operation,
+    required this.job,
+    required this.otherText,
+    this.remindEveryMonths,
+    this.remindEveryKm,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['entry_id'] = Variable<String>(entryId);
+    map['position'] = Variable<int>(position);
+    map['operation'] = Variable<String>(operation);
+    map['job'] = Variable<String>(job);
+    map['other_text'] = Variable<String>(otherText);
+    if (!nullToAbsent || remindEveryMonths != null) {
+      map['remind_every_months'] = Variable<int>(remindEveryMonths);
+    }
+    if (!nullToAbsent || remindEveryKm != null) {
+      map['remind_every_km'] = Variable<int>(remindEveryKm);
+    }
+    return map;
+  }
+
+  MaintenanceJobsCompanion toCompanion(bool nullToAbsent) {
+    return MaintenanceJobsCompanion(
+      entryId: Value(entryId),
+      position: Value(position),
+      operation: Value(operation),
+      job: Value(job),
+      otherText: Value(otherText),
+      remindEveryMonths: remindEveryMonths == null && nullToAbsent
+          ? const Value.absent()
+          : Value(remindEveryMonths),
+      remindEveryKm: remindEveryKm == null && nullToAbsent
+          ? const Value.absent()
+          : Value(remindEveryKm),
+    );
+  }
+
+  factory JobRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return JobRow(
+      entryId: serializer.fromJson<String>(json['entryId']),
+      position: serializer.fromJson<int>(json['position']),
+      operation: serializer.fromJson<String>(json['operation']),
+      job: serializer.fromJson<String>(json['job']),
+      otherText: serializer.fromJson<String>(json['otherText']),
+      remindEveryMonths: serializer.fromJson<int?>(json['remindEveryMonths']),
+      remindEveryKm: serializer.fromJson<int?>(json['remindEveryKm']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'entryId': serializer.toJson<String>(entryId),
+      'position': serializer.toJson<int>(position),
+      'operation': serializer.toJson<String>(operation),
+      'job': serializer.toJson<String>(job),
+      'otherText': serializer.toJson<String>(otherText),
+      'remindEveryMonths': serializer.toJson<int?>(remindEveryMonths),
+      'remindEveryKm': serializer.toJson<int?>(remindEveryKm),
+    };
+  }
+
+  JobRow copyWith({
+    String? entryId,
+    int? position,
+    String? operation,
+    String? job,
+    String? otherText,
+    Value<int?> remindEveryMonths = const Value.absent(),
+    Value<int?> remindEveryKm = const Value.absent(),
+  }) => JobRow(
+    entryId: entryId ?? this.entryId,
+    position: position ?? this.position,
+    operation: operation ?? this.operation,
+    job: job ?? this.job,
+    otherText: otherText ?? this.otherText,
+    remindEveryMonths: remindEveryMonths.present
+        ? remindEveryMonths.value
+        : this.remindEveryMonths,
+    remindEveryKm: remindEveryKm.present
+        ? remindEveryKm.value
+        : this.remindEveryKm,
+  );
+  JobRow copyWithCompanion(MaintenanceJobsCompanion data) {
+    return JobRow(
+      entryId: data.entryId.present ? data.entryId.value : this.entryId,
+      position: data.position.present ? data.position.value : this.position,
+      operation: data.operation.present ? data.operation.value : this.operation,
+      job: data.job.present ? data.job.value : this.job,
+      otherText: data.otherText.present ? data.otherText.value : this.otherText,
+      remindEveryMonths: data.remindEveryMonths.present
+          ? data.remindEveryMonths.value
+          : this.remindEveryMonths,
+      remindEveryKm: data.remindEveryKm.present
+          ? data.remindEveryKm.value
+          : this.remindEveryKm,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('JobRow(')
+          ..write('entryId: $entryId, ')
+          ..write('position: $position, ')
+          ..write('operation: $operation, ')
+          ..write('job: $job, ')
+          ..write('otherText: $otherText, ')
+          ..write('remindEveryMonths: $remindEveryMonths, ')
+          ..write('remindEveryKm: $remindEveryKm')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    entryId,
+    position,
+    operation,
+    job,
+    otherText,
+    remindEveryMonths,
+    remindEveryKm,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is JobRow &&
+          other.entryId == this.entryId &&
+          other.position == this.position &&
+          other.operation == this.operation &&
+          other.job == this.job &&
+          other.otherText == this.otherText &&
+          other.remindEveryMonths == this.remindEveryMonths &&
+          other.remindEveryKm == this.remindEveryKm);
+}
+
+class MaintenanceJobsCompanion extends UpdateCompanion<JobRow> {
+  final Value<String> entryId;
+  final Value<int> position;
+  final Value<String> operation;
+  final Value<String> job;
+  final Value<String> otherText;
+  final Value<int?> remindEveryMonths;
+  final Value<int?> remindEveryKm;
+  final Value<int> rowid;
+  const MaintenanceJobsCompanion({
+    this.entryId = const Value.absent(),
+    this.position = const Value.absent(),
+    this.operation = const Value.absent(),
+    this.job = const Value.absent(),
+    this.otherText = const Value.absent(),
+    this.remindEveryMonths = const Value.absent(),
+    this.remindEveryKm = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  MaintenanceJobsCompanion.insert({
+    required String entryId,
+    required int position,
+    required String operation,
+    required String job,
+    this.otherText = const Value.absent(),
+    this.remindEveryMonths = const Value.absent(),
+    this.remindEveryKm = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : entryId = Value(entryId),
+       position = Value(position),
+       operation = Value(operation),
+       job = Value(job);
+  static Insertable<JobRow> custom({
+    Expression<String>? entryId,
+    Expression<int>? position,
+    Expression<String>? operation,
+    Expression<String>? job,
+    Expression<String>? otherText,
+    Expression<int>? remindEveryMonths,
+    Expression<int>? remindEveryKm,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (entryId != null) 'entry_id': entryId,
+      if (position != null) 'position': position,
+      if (operation != null) 'operation': operation,
+      if (job != null) 'job': job,
+      if (otherText != null) 'other_text': otherText,
+      if (remindEveryMonths != null) 'remind_every_months': remindEveryMonths,
+      if (remindEveryKm != null) 'remind_every_km': remindEveryKm,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  MaintenanceJobsCompanion copyWith({
+    Value<String>? entryId,
+    Value<int>? position,
+    Value<String>? operation,
+    Value<String>? job,
+    Value<String>? otherText,
+    Value<int?>? remindEveryMonths,
+    Value<int?>? remindEveryKm,
+    Value<int>? rowid,
+  }) {
+    return MaintenanceJobsCompanion(
+      entryId: entryId ?? this.entryId,
+      position: position ?? this.position,
+      operation: operation ?? this.operation,
+      job: job ?? this.job,
+      otherText: otherText ?? this.otherText,
+      remindEveryMonths: remindEveryMonths ?? this.remindEveryMonths,
+      remindEveryKm: remindEveryKm ?? this.remindEveryKm,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (entryId.present) {
+      map['entry_id'] = Variable<String>(entryId.value);
+    }
+    if (position.present) {
+      map['position'] = Variable<int>(position.value);
+    }
+    if (operation.present) {
+      map['operation'] = Variable<String>(operation.value);
+    }
+    if (job.present) {
+      map['job'] = Variable<String>(job.value);
+    }
+    if (otherText.present) {
+      map['other_text'] = Variable<String>(otherText.value);
+    }
+    if (remindEveryMonths.present) {
+      map['remind_every_months'] = Variable<int>(remindEveryMonths.value);
+    }
+    if (remindEveryKm.present) {
+      map['remind_every_km'] = Variable<int>(remindEveryKm.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('MaintenanceJobsCompanion(')
+          ..write('entryId: $entryId, ')
+          ..write('position: $position, ')
+          ..write('operation: $operation, ')
+          ..write('job: $job, ')
+          ..write('otherText: $otherText, ')
+          ..write('remindEveryMonths: $remindEveryMonths, ')
+          ..write('remindEveryKm: $remindEveryKm, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 class $PartReferencesTable extends PartReferences
     with TableInfo<$PartReferencesTable, PartRow> {
   @override
@@ -2902,6 +3396,9 @@ abstract class _$RevizoDatabase extends GeneratedDatabase {
       $MaintenanceEntriesTable(this);
   late final $MaintenanceOperationsTable maintenanceOperations =
       $MaintenanceOperationsTable(this);
+  late final $MaintenanceJobsTable maintenanceJobs = $MaintenanceJobsTable(
+    this,
+  );
   late final $PartReferencesTable partReferences = $PartReferencesTable(this);
   late final $TestVisitsTable testVisits = $TestVisitsTable(this);
   @override
@@ -2912,6 +3409,7 @@ abstract class _$RevizoDatabase extends GeneratedDatabase {
     vehicles,
     maintenanceEntries,
     maintenanceOperations,
+    maintenanceJobs,
     partReferences,
     testVisits,
   ];
@@ -2930,6 +3428,13 @@ abstract class _$RevizoDatabase extends GeneratedDatabase {
         limitUpdateKind: UpdateKind.delete,
       ),
       result: [TableUpdate('maintenance_operations', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'maintenance_entries',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('maintenance_jobs', kind: UpdateKind.delete)],
     ),
     WritePropagation(
       on: TableUpdateQuery.onTableName(
@@ -3724,6 +4229,27 @@ final class $$MaintenanceEntriesTableReferences
     );
   }
 
+  static MultiTypedResultKey<$MaintenanceJobsTable, List<JobRow>>
+  _maintenanceJobsRefsTable(_$RevizoDatabase db) =>
+      MultiTypedResultKey.fromTable(
+        db.maintenanceJobs,
+        aliasName: 'maintenance_entries__id__maintenance_jobs__entry_id',
+      );
+
+  $$MaintenanceJobsTableProcessedTableManager get maintenanceJobsRefs {
+    final manager = $$MaintenanceJobsTableTableManager(
+      $_db,
+      $_db.maintenanceJobs,
+    ).filter((f) => f.entryId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _maintenanceJobsRefsTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
   static MultiTypedResultKey<$PartReferencesTable, List<PartRow>>
   _partReferencesRefsTable(_$RevizoDatabase db) =>
       MultiTypedResultKey.fromTable(
@@ -3854,6 +4380,31 @@ class $$MaintenanceEntriesTableFilterComposer
                     $removeJoinBuilderFromRootComposer,
               ),
         );
+    return f(composer);
+  }
+
+  Expression<bool> maintenanceJobsRefs(
+    Expression<bool> Function($$MaintenanceJobsTableFilterComposer f) f,
+  ) {
+    final $$MaintenanceJobsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.maintenanceJobs,
+      getReferencedColumn: (t) => t.entryId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$MaintenanceJobsTableFilterComposer(
+            $db: $db,
+            $table: $db.maintenanceJobs,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
     return f(composer);
   }
 
@@ -4072,6 +4623,31 @@ class $$MaintenanceEntriesTableAnnotationComposer
     return f(composer);
   }
 
+  Expression<T> maintenanceJobsRefs<T extends Object>(
+    Expression<T> Function($$MaintenanceJobsTableAnnotationComposer a) f,
+  ) {
+    final $$MaintenanceJobsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.maintenanceJobs,
+      getReferencedColumn: (t) => t.entryId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$MaintenanceJobsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.maintenanceJobs,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
   Expression<T> partReferencesRefs<T extends Object>(
     Expression<T> Function($$PartReferencesTableAnnotationComposer a) f,
   ) {
@@ -4114,6 +4690,7 @@ class $$MaintenanceEntriesTableTableManager
           PrefetchHooks Function({
             bool vehicleId,
             bool maintenanceOperationsRefs,
+            bool maintenanceJobsRefs,
             bool partReferencesRefs,
           })
         > {
@@ -4205,12 +4782,14 @@ class $$MaintenanceEntriesTableTableManager
               ({
                 vehicleId = false,
                 maintenanceOperationsRefs = false,
+                maintenanceJobsRefs = false,
                 partReferencesRefs = false,
               }) {
                 return PrefetchHooks(
                   db: db,
                   explicitlyWatchedTables: [
                     if (maintenanceOperationsRefs) db.maintenanceOperations,
+                    if (maintenanceJobsRefs) db.maintenanceJobs,
                     if (partReferencesRefs) db.partReferences,
                   ],
                   addJoins:
@@ -4266,6 +4845,26 @@ class $$MaintenanceEntriesTableTableManager
                           referencedColumn: 'entry_id',
                           typedResults: items,
                         ),
+                      if (maintenanceJobsRefs)
+                        await $_getPrefetchedDataByColumns<
+                          MaintenanceRow,
+                          $MaintenanceEntriesTable,
+                          JobRow,
+                          $MaintenanceJobsTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$MaintenanceEntriesTableReferences
+                              ._maintenanceJobsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$MaintenanceEntriesTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).maintenanceJobsRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'entry_id',
+                          typedResults: items,
+                        ),
                       if (partReferencesRefs)
                         await $_getPrefetchedDataByColumns<
                           MaintenanceRow,
@@ -4309,6 +4908,7 @@ typedef $$MaintenanceEntriesTableProcessedTableManager =
       PrefetchHooks Function({
         bool vehicleId,
         bool maintenanceOperationsRefs,
+        bool maintenanceJobsRefs,
         bool partReferencesRefs,
       })
     >;
@@ -4609,6 +5209,371 @@ typedef $$MaintenanceOperationsTableProcessedTableManager =
       $$MaintenanceOperationsTableUpdateCompanionBuilder,
       (OperationRow, $$MaintenanceOperationsTableReferences),
       OperationRow,
+      PrefetchHooks Function({bool entryId})
+    >;
+typedef $$MaintenanceJobsTableCreateCompanionBuilder =
+    MaintenanceJobsCompanion Function({
+      required String entryId,
+      required int position,
+      required String operation,
+      required String job,
+      Value<String> otherText,
+      Value<int?> remindEveryMonths,
+      Value<int?> remindEveryKm,
+      Value<int> rowid,
+    });
+typedef $$MaintenanceJobsTableUpdateCompanionBuilder =
+    MaintenanceJobsCompanion Function({
+      Value<String> entryId,
+      Value<int> position,
+      Value<String> operation,
+      Value<String> job,
+      Value<String> otherText,
+      Value<int?> remindEveryMonths,
+      Value<int?> remindEveryKm,
+      Value<int> rowid,
+    });
+
+final class $$MaintenanceJobsTableReferences
+    extends BaseReferences<_$RevizoDatabase, $MaintenanceJobsTable, JobRow> {
+  $$MaintenanceJobsTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $MaintenanceEntriesTable _entryIdTable(_$RevizoDatabase db) => db
+      .maintenanceEntries
+      .createAlias('maintenance_jobs__entry_id__maintenance_entries__id');
+
+  $$MaintenanceEntriesTableProcessedTableManager get entryId {
+    final $_column = $_itemColumn<String>('entry_id')!;
+
+    final manager = $$MaintenanceEntriesTableTableManager(
+      $_db,
+      $_db.maintenanceEntries,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_entryIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$MaintenanceJobsTableFilterComposer
+    extends Composer<_$RevizoDatabase, $MaintenanceJobsTable> {
+  $$MaintenanceJobsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get position => $composableBuilder(
+    column: $table.position,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get operation => $composableBuilder(
+    column: $table.operation,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get job => $composableBuilder(
+    column: $table.job,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get otherText => $composableBuilder(
+    column: $table.otherText,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get remindEveryMonths => $composableBuilder(
+    column: $table.remindEveryMonths,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get remindEveryKm => $composableBuilder(
+    column: $table.remindEveryKm,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$MaintenanceEntriesTableFilterComposer get entryId {
+    final $$MaintenanceEntriesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.entryId,
+      referencedTable: $db.maintenanceEntries,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$MaintenanceEntriesTableFilterComposer(
+            $db: $db,
+            $table: $db.maintenanceEntries,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$MaintenanceJobsTableOrderingComposer
+    extends Composer<_$RevizoDatabase, $MaintenanceJobsTable> {
+  $$MaintenanceJobsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get position => $composableBuilder(
+    column: $table.position,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get operation => $composableBuilder(
+    column: $table.operation,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get job => $composableBuilder(
+    column: $table.job,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get otherText => $composableBuilder(
+    column: $table.otherText,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get remindEveryMonths => $composableBuilder(
+    column: $table.remindEveryMonths,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get remindEveryKm => $composableBuilder(
+    column: $table.remindEveryKm,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$MaintenanceEntriesTableOrderingComposer get entryId {
+    final $$MaintenanceEntriesTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.entryId,
+      referencedTable: $db.maintenanceEntries,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$MaintenanceEntriesTableOrderingComposer(
+            $db: $db,
+            $table: $db.maintenanceEntries,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$MaintenanceJobsTableAnnotationComposer
+    extends Composer<_$RevizoDatabase, $MaintenanceJobsTable> {
+  $$MaintenanceJobsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get position =>
+      $composableBuilder(column: $table.position, builder: (column) => column);
+
+  GeneratedColumn<String> get operation =>
+      $composableBuilder(column: $table.operation, builder: (column) => column);
+
+  GeneratedColumn<String> get job =>
+      $composableBuilder(column: $table.job, builder: (column) => column);
+
+  GeneratedColumn<String> get otherText =>
+      $composableBuilder(column: $table.otherText, builder: (column) => column);
+
+  GeneratedColumn<int> get remindEveryMonths => $composableBuilder(
+    column: $table.remindEveryMonths,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get remindEveryKm => $composableBuilder(
+    column: $table.remindEveryKm,
+    builder: (column) => column,
+  );
+
+  $$MaintenanceEntriesTableAnnotationComposer get entryId {
+    final $$MaintenanceEntriesTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.entryId,
+          referencedTable: $db.maintenanceEntries,
+          getReferencedColumn: (t) => t.id,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$MaintenanceEntriesTableAnnotationComposer(
+                $db: $db,
+                $table: $db.maintenanceEntries,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return composer;
+  }
+}
+
+class $$MaintenanceJobsTableTableManager
+    extends
+        RootTableManager<
+          _$RevizoDatabase,
+          $MaintenanceJobsTable,
+          JobRow,
+          $$MaintenanceJobsTableFilterComposer,
+          $$MaintenanceJobsTableOrderingComposer,
+          $$MaintenanceJobsTableAnnotationComposer,
+          $$MaintenanceJobsTableCreateCompanionBuilder,
+          $$MaintenanceJobsTableUpdateCompanionBuilder,
+          (JobRow, $$MaintenanceJobsTableReferences),
+          JobRow,
+          PrefetchHooks Function({bool entryId})
+        > {
+  $$MaintenanceJobsTableTableManager(
+    _$RevizoDatabase db,
+    $MaintenanceJobsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$MaintenanceJobsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$MaintenanceJobsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$MaintenanceJobsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> entryId = const Value.absent(),
+                Value<int> position = const Value.absent(),
+                Value<String> operation = const Value.absent(),
+                Value<String> job = const Value.absent(),
+                Value<String> otherText = const Value.absent(),
+                Value<int?> remindEveryMonths = const Value.absent(),
+                Value<int?> remindEveryKm = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => MaintenanceJobsCompanion(
+                entryId: entryId,
+                position: position,
+                operation: operation,
+                job: job,
+                otherText: otherText,
+                remindEveryMonths: remindEveryMonths,
+                remindEveryKm: remindEveryKm,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String entryId,
+                required int position,
+                required String operation,
+                required String job,
+                Value<String> otherText = const Value.absent(),
+                Value<int?> remindEveryMonths = const Value.absent(),
+                Value<int?> remindEveryKm = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => MaintenanceJobsCompanion.insert(
+                entryId: entryId,
+                position: position,
+                operation: operation,
+                job: job,
+                otherText: otherText,
+                remindEveryMonths: remindEveryMonths,
+                remindEveryKm: remindEveryKm,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$MaintenanceJobsTable, JobRow>(table),
+                  $$MaintenanceJobsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({entryId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (entryId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.entryId,
+                        referencedTable: $$MaintenanceJobsTableReferences
+                            ._entryIdTable(db),
+                        referencedColumn: $$MaintenanceJobsTableReferences
+                            ._entryIdTable(db)
+                            .id,
+                      ) as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$MaintenanceJobsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$RevizoDatabase,
+      $MaintenanceJobsTable,
+      JobRow,
+      $$MaintenanceJobsTableFilterComposer,
+      $$MaintenanceJobsTableOrderingComposer,
+      $$MaintenanceJobsTableAnnotationComposer,
+      $$MaintenanceJobsTableCreateCompanionBuilder,
+      $$MaintenanceJobsTableUpdateCompanionBuilder,
+      (JobRow, $$MaintenanceJobsTableReferences),
+      JobRow,
       PrefetchHooks Function({bool entryId})
     >;
 typedef $$PartReferencesTableCreateCompanionBuilder =
@@ -5560,6 +6525,8 @@ class $RevizoDatabaseManager {
       $$MaintenanceEntriesTableTableManager(_db, _db.maintenanceEntries);
   $$MaintenanceOperationsTableTableManager get maintenanceOperations =>
       $$MaintenanceOperationsTableTableManager(_db, _db.maintenanceOperations);
+  $$MaintenanceJobsTableTableManager get maintenanceJobs =>
+      $$MaintenanceJobsTableTableManager(_db, _db.maintenanceJobs);
   $$PartReferencesTableTableManager get partReferences =>
       $$PartReferencesTableTableManager(_db, _db.partReferences);
   $$TestVisitsTableTableManager get testVisits =>

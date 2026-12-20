@@ -3,53 +3,192 @@ import 'package:revizo_core/revizo_core.dart';
 
 import '../../l10n/app_localizations.dart';
 
-/// The icon and the name of each catalogue item (spec 0003). Material
+/// The icon and the name of each operation (spec 0023, R1). Material
 /// Symbols for now; drawn icons later (#21).
-extension CatalogueVisuals on CatalogueItem {
+extension OperationVisuals on Operation {
   IconData get icon => switch (this) {
-    CatalogueItem.oilChange => Icons.oil_barrel_outlined,
-    CatalogueItem.oilFilter => Icons.filter_alt_outlined,
-    CatalogueItem.airFilter => Icons.air,
-    CatalogueItem.cabinFilter => Icons.hvac,
-    CatalogueItem.fuelFilter => Icons.local_gas_station_outlined,
-    CatalogueItem.brakePads => Icons.disc_full_outlined,
-    CatalogueItem.brakeDiscs => Icons.album_outlined,
-    CatalogueItem.tyres => Icons.tire_repair,
-    CatalogueItem.shockAbsorbers => Icons.compress,
-    CatalogueItem.timingBelt => Icons.settings_backup_restore,
-    CatalogueItem.battery => Icons.battery_charging_full,
-    CatalogueItem.sparkPlugs => Icons.bolt,
-    CatalogueItem.airConditioning => Icons.ac_unit,
-    CatalogueItem.coolant => Icons.thermostat,
-    CatalogueItem.wipers => Icons.water_drop_outlined,
-    CatalogueItem.bulbs => Icons.lightbulb_outline,
-    CatalogueItem.clutch => Icons.settings_outlined,
-    CatalogueItem.roadworthinessTest => Icons.fact_check_outlined,
-    CatalogueItem.other => Icons.build_outlined,
+    Operation.oilChange => Icons.oil_barrel_outlined,
+    Operation.brakes => Icons.disc_full_outlined,
+    Operation.tyres => Icons.tire_repair,
+    Operation.timing => Icons.settings_backup_restore,
+    Operation.cooling => Icons.thermostat,
+    Operation.airConditioning => Icons.ac_unit,
+    Operation.ignition => Icons.bolt,
+    Operation.battery => Icons.battery_charging_full,
+    Operation.lights => Icons.lightbulb_outline,
+    Operation.wipers => Icons.water_drop_outlined,
+    Operation.suspension => Icons.compress,
+    Operation.clutch => Icons.settings_outlined,
+    Operation.drivetrain => Icons.settings_input_component_outlined,
+    Operation.exhaust => Icons.co2,
+    Operation.other => Icons.build_outlined,
   };
 
   String label(AppLocalizations l10n) => switch (this) {
-    CatalogueItem.oilChange => l10n.itemOilChange,
-    CatalogueItem.oilFilter => l10n.itemOilFilter,
-    CatalogueItem.airFilter => l10n.itemAirFilter,
-    CatalogueItem.cabinFilter => l10n.itemCabinFilter,
-    CatalogueItem.fuelFilter => l10n.itemFuelFilter,
-    CatalogueItem.brakePads => l10n.itemBrakePads,
-    CatalogueItem.brakeDiscs => l10n.itemBrakeDiscs,
-    CatalogueItem.tyres => l10n.itemTyres,
-    CatalogueItem.shockAbsorbers => l10n.itemShockAbsorbers,
-    CatalogueItem.timingBelt => l10n.itemTimingBelt,
-    CatalogueItem.battery => l10n.itemBattery,
-    CatalogueItem.sparkPlugs => l10n.itemSparkPlugs,
-    CatalogueItem.airConditioning => l10n.itemAirConditioning,
-    CatalogueItem.coolant => l10n.itemCoolant,
-    CatalogueItem.wipers => l10n.itemWipers,
-    CatalogueItem.bulbs => l10n.itemBulbs,
-    CatalogueItem.clutch => l10n.itemClutch,
-    CatalogueItem.roadworthinessTest => l10n.itemRoadworthinessTest,
-    CatalogueItem.other => l10n.itemOther,
+    Operation.oilChange => l10n.opOilChange,
+    Operation.brakes => l10n.opBrakes,
+    Operation.tyres => l10n.opTyres,
+    Operation.timing => l10n.opTiming,
+    Operation.cooling => l10n.opCooling,
+    Operation.airConditioning => l10n.opAirConditioning,
+    Operation.ignition => l10n.opIgnition,
+    Operation.battery => l10n.opBattery,
+    Operation.lights => l10n.opLights,
+    Operation.wipers => l10n.opWipers,
+    Operation.suspension => l10n.opSuspension,
+    Operation.clutch => l10n.opClutch,
+    Operation.drivetrain => l10n.opDrivetrain,
+    Operation.exhaust => l10n.opExhaust,
+    Operation.other => l10n.opOther,
   };
 }
+
+/// The name of each job (spec 0023, R1).
+extension JobLabel on Job {
+  String label(AppLocalizations l10n) => switch (this) {
+    Job.engineOil => l10n.jobEngineOil,
+    Job.oilFilter => l10n.jobOilFilter,
+    Job.airFilter => l10n.jobAirFilter,
+    Job.fuelFilter => l10n.jobFuelFilter,
+    Job.cabinFilter => l10n.jobCabinFilter,
+    Job.serviceReset => l10n.jobServiceReset,
+    Job.frontPads => l10n.jobFrontPads,
+    Job.rearPads => l10n.jobRearPads,
+    Job.frontDiscs => l10n.jobFrontDiscs,
+    Job.rearDiscs => l10n.jobRearDiscs,
+    Job.rearDrums => l10n.jobRearDrums,
+    Job.rearShoes => l10n.jobRearShoes,
+    Job.brakeFluid => l10n.jobBrakeFluid,
+    Job.calipers => l10n.jobCalipers,
+    Job.brakeHoses => l10n.jobBrakeHoses,
+    Job.handbrakeCable => l10n.jobHandbrakeCable,
+    Job.frontTyres => l10n.jobFrontTyres,
+    Job.rearTyres => l10n.jobRearTyres,
+    Job.tyreRotation => l10n.jobTyreRotation,
+    Job.balancing => l10n.jobBalancing,
+    Job.wheelAlignment => l10n.jobWheelAlignment,
+    Job.punctureRepair => l10n.jobPunctureRepair,
+    Job.seasonalChange => l10n.jobSeasonalChange,
+    Job.tyreValves => l10n.jobTyreValves,
+    Job.timingBelt => l10n.jobTimingBelt,
+    Job.timingPulleys => l10n.jobTimingPulleys,
+    Job.waterPump => l10n.jobWaterPump,
+    Job.timingChain => l10n.jobTimingChain,
+    Job.auxiliaryBelt => l10n.jobAuxiliaryBelt,
+    Job.coolant => l10n.jobCoolant,
+    Job.thermostat => l10n.jobThermostat,
+    Job.radiator => l10n.jobRadiator,
+    Job.coolantHoses => l10n.jobCoolantHoses,
+    Job.acRecharge => l10n.jobAcRecharge,
+    Job.acDisinfection => l10n.jobAcDisinfection,
+    Job.acCompressor => l10n.jobAcCompressor,
+    Job.sparkPlugs => l10n.jobSparkPlugs,
+    Job.glowPlugs => l10n.jobGlowPlugs,
+    Job.ignitionCoils => l10n.jobIgnitionCoils,
+    Job.batteryReplaced => l10n.jobBatteryReplaced,
+    Job.batteryCharged => l10n.jobBatteryCharged,
+    Job.batteryTerminals => l10n.jobBatteryTerminals,
+    Job.leftDippedBeam => l10n.jobLeftDippedBeam,
+    Job.rightDippedBeam => l10n.jobRightDippedBeam,
+    Job.leftMainBeam => l10n.jobLeftMainBeam,
+    Job.rightMainBeam => l10n.jobRightMainBeam,
+    Job.leftFrontPosition => l10n.jobLeftFrontPosition,
+    Job.rightFrontPosition => l10n.jobRightFrontPosition,
+    Job.leftFrontIndicator => l10n.jobLeftFrontIndicator,
+    Job.rightFrontIndicator => l10n.jobRightFrontIndicator,
+    Job.leftRearIndicator => l10n.jobLeftRearIndicator,
+    Job.rightRearIndicator => l10n.jobRightRearIndicator,
+    Job.leftRearLight => l10n.jobLeftRearLight,
+    Job.rightRearLight => l10n.jobRightRearLight,
+    Job.leftBrakeLight => l10n.jobLeftBrakeLight,
+    Job.rightBrakeLight => l10n.jobRightBrakeLight,
+    Job.thirdBrakeLight => l10n.jobThirdBrakeLight,
+    Job.leftFrontFog => l10n.jobLeftFrontFog,
+    Job.rightFrontFog => l10n.jobRightFrontFog,
+    Job.rearFog => l10n.jobRearFog,
+    Job.reversingLight => l10n.jobReversingLight,
+    Job.plateLight => l10n.jobPlateLight,
+    Job.interiorLight => l10n.jobInteriorLight,
+    Job.frontWiperBlades => l10n.jobFrontWiperBlades,
+    Job.rearWiperBlade => l10n.jobRearWiperBlade,
+    Job.washerFluid => l10n.jobWasherFluid,
+    Job.frontShocks => l10n.jobFrontShocks,
+    Job.rearShocks => l10n.jobRearShocks,
+    Job.strutMounts => l10n.jobStrutMounts,
+    Job.springs => l10n.jobSprings,
+    Job.bushes => l10n.jobBushes,
+    Job.ballJoints => l10n.jobBallJoints,
+    Job.wishbones => l10n.jobWishbones,
+    Job.clutchKit => l10n.jobClutchKit,
+    Job.flywheel => l10n.jobFlywheel,
+    Job.releaseBearing => l10n.jobReleaseBearing,
+    Job.clutchFluid => l10n.jobClutchFluid,
+    Job.clutchCable => l10n.jobClutchCable,
+    Job.gearboxOil => l10n.jobGearboxOil,
+    Job.differentialOil => l10n.jobDifferentialOil,
+    Job.cvBoots => l10n.jobCvBoots,
+    Job.driveshafts => l10n.jobDriveshafts,
+    Job.silencer => l10n.jobSilencer,
+    Job.catalyticConverter => l10n.jobCatalyticConverter,
+    Job.particulateFilter => l10n.jobParticulateFilter,
+    Job.adBlue => l10n.jobAdBlue,
+    Job.lambdaSensor => l10n.jobLambdaSensor,
+  };
+}
+
+/// The name of a job done: the job's, or the text typed under Other.
+extension JobDoneLabel on JobDone {
+  String label(AppLocalizations l10n) => switch (job) {
+    final job? => job.label(l10n),
+    null when other.trim().isNotEmpty => other.trim(),
+    null => l10n.jobOther,
+  };
+}
+
+/// The name of a part type: the job's, or for a reference logged before
+/// v0.6.0 that is not a job, its operation's (spec 0023, R14).
+extension PartTypeVisuals on PartType {
+  String label(AppLocalizations l10n) =>
+      job?.label(l10n) ?? operation.label(l10n);
+
+  IconData get icon => operation.icon;
+}
+
+/// [name] inside a sentence: its first letter in lower case, unless the
+/// first word has other capitals ("AdBlue") or is a text typed under
+/// Other.
+String _inSentence(String name) {
+  if (name.isEmpty) return name;
+  final first = name.split(' ').first;
+  if (first.length > 1 &&
+      first.substring(1) != first.substring(1).toLowerCase()) {
+    return name;
+  }
+  return name[0].toLowerCase() + name.substring(1);
+}
+
+/// An operation and what was done: "Brakes: front pads, brake fluid", or
+/// the operation alone when nothing is said (spec 0023, R11, R13).
+String operationDoneText(OperationDone done, AppLocalizations l10n) {
+  final operation = done.operation.label(l10n);
+  final jobs = [
+    for (final job in done.jobs)
+      if (job.isOther && job.other.trim().isNotEmpty)
+        job.other.trim()
+      else if (!job.isOther)
+        _inSentence(job.label(l10n)),
+  ];
+  // The operation Other has its text only.
+  if (done.operation == Operation.other && jobs.isNotEmpty) {
+    return jobs.join(', ');
+  }
+  return jobs.isEmpty
+      ? operation
+      : l10n.operationJobs(operation, jobs.join(', '));
+}
+
+/// The icon of the roadworthiness test (spec 0014).
+const roadworthinessIcon = Icons.fact_check_outlined;
 
 extension FuelLabel on Fuel {
   String label(AppLocalizations l10n) => switch (this) {
@@ -71,11 +210,11 @@ extension RoadworthinessResultLabel on RoadworthinessResult {
   };
 }
 
-/// A catalogue item's icon in a rounded square, tinted.
+/// An operation's icon in a rounded square, tinted.
 class CatalogueIcon extends StatelessWidget {
-  const CatalogueIcon(this.item, {super.key, this.size = 40});
+  const CatalogueIcon(this.operation, {super.key, this.size = 40});
 
-  final CatalogueItem item;
+  final Operation operation;
   final double size;
 
   @override
@@ -89,7 +228,7 @@ class CatalogueIcon extends StatelessWidget {
         borderRadius: BorderRadius.circular(size * 0.32),
       ),
       child: Icon(
-        item.icon,
+        operation.icon,
         size: size * 0.55,
         color: colors.onPrimaryContainer,
       ),

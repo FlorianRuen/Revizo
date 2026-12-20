@@ -7,7 +7,6 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'package:revizo_core/revizo_core.dart';
 
 import '../../l10n/app_localizations.dart';
-import '../catalogue/catalogue_visuals.dart';
 import '../data/providers.dart';
 import '../features/maintenance/entry_tile.dart';
 import '../formatting/formats.dart';
@@ -194,13 +193,13 @@ NotificationMessage reminderMessage(
   final car = reminder.vehicle.displayName;
   final (String what, String body) = switch (reminder.subject) {
     MaintenanceReminder(:final due) => (
-      entrySummary(due.entry, l10n),
+      dueTitle(due, l10n),
       dueText(l10n, locale, due),
     ),
     RoadworthinessReminder(:final due) => (
       due.reinspection
           ? l10n.notificationReinspection
-          : CatalogueItem.roadworthinessTest.label(l10n),
+          : l10n.itemRoadworthinessTest,
       l10n.dueByDate(formatDateIn(locale, due.date)),
     ),
   };

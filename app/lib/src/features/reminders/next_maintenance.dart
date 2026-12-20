@@ -50,17 +50,18 @@ class NextMaintenance extends ConsumerWidget {
           ),
         for (final due in dues)
           ListTile(
-            key: Key('due-${due.entry.id}'),
-            leading: due.operations.isEmpty
-                ? const Icon(Icons.build_outlined)
-                : CatalogueIcon(due.operations.first),
-            title: Text(entrySummary(due.entry, l10n)),
+            key: Key('due-${due.id}'),
+            leading: switch (due.operation) {
+              final operation? => CatalogueIcon(operation),
+              null => const Icon(Icons.build_outlined),
+            },
+            title: Text(dueTitle(due, l10n)),
             subtitle: Text(
               dueText(l10n, locale, due),
               style: TextStyle(color: dueColor(theme, due.state)),
             ),
             trailing: const Icon(Icons.tune),
-            onTap: () => editReminder(context, ref, due.entry),
+            onTap: () => editReminder(context, ref, due),
           ),
       ],
     );

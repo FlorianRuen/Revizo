@@ -103,7 +103,7 @@ void main() {
         vehicleId: 'v1',
         date: CalendarDate(2024, 3, 2),
         mileage: 58418,
-        operations: const [CatalogueItem.oilChange],
+        legacyOperations: const [CatalogueItem.oilChange],
       ),
     ];
     final tests = [visit('a', CalendarDate(2026, 3, 2), mileage: 84200)];
@@ -118,7 +118,7 @@ void main() {
       vehicleId: 'v1',
       date: CalendarDate(2026, 5, 14),
       mileage: 80000,
-      operations: const [CatalogueItem.roadworthinessTest],
+      legacyOperations: const [CatalogueItem.roadworthinessTest],
       garageName: 'Autosur',
       testResult: RoadworthinessResult.failedMajor,
       notes: 'Wiper',
@@ -128,14 +128,14 @@ void main() {
       vehicleId: 'v1',
       date: CalendarDate(2026, 7, 1),
       mileage: 80500,
-      operations: const [CatalogueItem.roadworthinessTest],
+      legacyOperations: const [CatalogueItem.roadworthinessTest],
     );
     final mixed = MaintenanceEntry(
       id: 'mixed',
       vehicleId: 'v1',
       date: CalendarDate(2025, 5, 14),
       mileage: 76000,
-      operations: const [
+      legacyOperations: const [
         CatalogueItem.roadworthinessTest,
         CatalogueItem.wipers,
       ],
@@ -147,7 +147,7 @@ void main() {
       vehicleId: 'v1',
       date: CalendarDate(2026, 3, 2),
       mileage: 84200,
-      operations: const [CatalogueItem.oilChange],
+      legacyOperations: const [CatalogueItem.oilChange],
     );
     final split = RoadworthinessTests.fromEntries([only, again, mixed, oil]);
     final byId = {for (final t in split.tests) t.id: t};
@@ -160,7 +160,7 @@ void main() {
     expect(byId['mixed']!.cost, Money(9500, Currency.eur));
     expect(split.entries.map((e) => e.id), ['mixed', 'oil']);
     final wipers = split.entries.first;
-    expect(wipers.operations, [CatalogueItem.wipers]);
+    expect(wipers.legacyOperations, [CatalogueItem.wipers]);
     expect(wipers.cost, isNull);
     expect(wipers.isRoadworthinessTest, isFalse);
   });

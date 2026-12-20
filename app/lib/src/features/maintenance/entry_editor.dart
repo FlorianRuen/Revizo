@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -12,7 +13,7 @@ import '../../widgets/common.dart';
 import '../reminders/reminder_form.dart';
 import 'garage_name_field.dart';
 
-/// Adds a maintenance to a car, or edits one (spec 0006). Give
+/// Adds a maintenance to a car, or edits one (spec 0006, spec 0023). Give
 /// [vehicleId] to add, [entryId] to edit.
 class EntryEditor extends ConsumerStatefulWidget {
   const EntryEditor({super.key, this.vehicleId, this.entryId});
@@ -27,20 +28,37 @@ class EntryEditor extends ConsumerStatefulWidget {
 class _EntryEditorState extends ConsumerState<EntryEditor> {
   final _form = GlobalKey<FormState>();
   final _mileage = TextEditingController();
-  final _description = TextEditingController();
   final _cost = TextEditingController();
   final _garage = TextEditingController();
   final _notes = TextEditingController();
-  final _operations = <CatalogueItem>[];
-  final _remindMonths = TextEditingController();
-  final _remindKm = TextEditingController();
 
-  /// Spec 0018, R1, R3: the reminder of the next one.
+  /// Spec 0023, R2: the operations, in the order chosen.
+  final _operations = <Operation>[];
+
+  /// R3: the jobs of each operation, in the order chosen.
+  final _jobs = <Operation, List<Job>>{};
+
+  /// R3: the operations with Other chosen; the operation Other always.
+  final _otherOn = <Operation>{};
+  final _otherText = <Operation, TextEditingController>{};
+
+  /// R6: the reminder of each chosen job, by [_rowId].
+  final _reminders =
+      <String, ({TextEditingController months, TextEditingController km})>{};
+
+  /// R4: the operations shown with "Choose what was done".
+  var _missing = <Operation>{};
+
+  /// Spec 0018, R1; spec 0023, R6: the reminder of the next one.
   bool _remind = false;
 
-  /// Touched by the person: the operations no longer change it (R3).
+  /// Touched by the person: the jobs no longer change it (spec 0018, R3).
   bool _remindTouched = false;
   bool _showReminderError = false;
+
+  /// The reminder of a maintenance logged before v0.6.0, being edited:
+  /// the jobs chosen start with its frequency.
+  ServiceInterval? _legacyReminder;
   late CalendarDate _date;
   Performer _performer = Performer.garage;
   Vehicle? _vehicle;
@@ -64,22 +82,67 @@ class _EntryEditorState extends ConsumerState<EntryEditor> {
     if (entry != null) {
       _date = entry.date;
       _mileage.text = formatMileageInput(context, entry.mileage);
+      // Spec 0023, R13: an old maintenance shows its old operations as
+      // operations and jobs; R4 applies when it is saved.
       _operations.addAll(entry.operations);
-      _description.text = entry.description;
+      for (final job in entry.allJobs) {
+        _addJob(job);
+      }
+      // A job's row starts with its reminder, empty when it has none.
+      for (final job in entry.jobs) {
+        final row = _row(job);
+        ReminderFields.fill(context, row.months, row.km, job.reminder);
+      }
+      _legacyReminder = entry.reminder;
       if (entry.cost != null) {
         _cost.text = formatMoneyInput(context, entry.cost!);
       }
       _performer = entry.performer;
       _garage.text = entry.garageName;
       _notes.text = entry.notes;
-      _remind = entry.reminder != null;
+      _remind =
+          entry.reminder != null ||
+          entry.jobs.any((job) => job.reminder != null);
       _remindTouched = true;
-      ReminderFields.fill(context, _remindMonths, _remindKm, entry.reminder);
+      _jobsChanged();
     } else if (_vehicle != null) {
       _mileage.text = formatMileageInput(context, _vehicle!.mileage);
     }
     _mileage.addListener(() => setState(() {}));
   }
+
+  /// Puts [job] in the editor, without its reminder.
+  void _addJob(JobDone job) {
+    if (!_operations.contains(job.operation)) _operations.add(job.operation);
+    if (job.job case final chosen?) {
+      _jobs.putIfAbsent(job.operation, () => []).add(chosen);
+    } else {
+      _otherOn.add(job.operation);
+      _otherController(job.operation).text = job.other;
+    }
+  }
+
+  TextEditingController _otherController(Operation operation) =>
+      _otherText.putIfAbsent(operation, TextEditingController.new);
+
+  /// The jobs chosen, in order, without reminders: by operation, then as
+  /// tapped, Other last (R3).
+  List<JobDone> get _chosen => [
+    for (final operation in _operations) ...[
+      for (final job in _jobs[operation] ?? const <Job>[]) JobDone(job),
+      if (_otherOn.contains(operation) || operation == Operation.other)
+        JobDone.other(operation, _otherController(operation).text.trim()),
+    ],
+  ];
+
+  static String _rowId(JobDone job) => '${job.operation.key}-${job.key}';
+
+  ({TextEditingController months, TextEditingController km}) _row(
+    JobDone job,
+  ) => _reminders.putIfAbsent(
+    _rowId(job),
+    () => (months: TextEditingController(), km: TextEditingController()),
+  );
 
   /// The car's other entries.
   List<MaintenanceEntry> get _carEntries => [
@@ -89,31 +152,95 @@ class _EntryEditorState extends ConsumerState<EntryEditor> {
       if (entry.vehicleId == _vehicle?.id && entry.id != _editing?.id) entry,
   ];
 
-  /// R3: a new maintenance that ends a reminder offers it again, with its
-  /// frequency; otherwise the switch stays off, prefilled for when it is
-  /// turned on (R1).
-  void _operationsChanged() {
-    if (_remindTouched) return;
+  /// After a change of operations or jobs: a row per chosen job, a new
+  /// one prefilled with the reminder it ends or the job's common value
+  /// (R7, R8); the switch on when one ends a reminder (spec 0018, R3).
+  void _jobsChanged() {
+    final chosen = _chosen;
+    final ids = {for (final job in chosen) _rowId(job)};
+    for (final id in [..._reminders.keys]) {
+      if (ids.contains(id)) continue;
+      final row = _reminders.remove(id)!;
+      row.months.dispose();
+      row.km.dispose();
+    }
     final entries = _carEntries;
-    _remind = ServiceIntervals.ended(_operations, entries) != null;
-    ReminderFields.fill(
-      context,
-      _remindMonths,
-      _remindKm,
-      ServiceIntervals.prefill(_operations, entries),
+    for (final job in chosen) {
+      if (_reminders.containsKey(_rowId(job))) continue;
+      final row = _row(job);
+      ReminderFields.fill(
+        context,
+        row.months,
+        row.km,
+        _legacyReminder ?? ServiceIntervals.prefill(job, entries),
+      );
+    }
+    _missing = _missing.intersection(
+      JobsRule.missing(_operations, chosen).toSet(),
     );
+    if (_remindTouched) return;
+    _remind = chosen.any((job) => ServiceIntervals.ended(job, entries) != null);
   }
+
+  /// Turned on: the rows left empty get the job's frequency (R7, R8).
+  void _prefillEmptyRows() {
+    final entries = _carEntries;
+    for (final job in _chosen) {
+      final row = _row(job);
+      if (ReminderFields.read(row.months, row.km) != null) continue;
+      ReminderFields.fill(
+        context,
+        row.months,
+        row.km,
+        _legacyReminder ?? ServiceIntervals.prefill(job, entries),
+      );
+    }
+  }
+
+  void _toggleOperation(Operation operation, bool selected) => setState(() {
+    if (selected) {
+      _operations.add(operation);
+    } else {
+      // R4: removing an operation removes its jobs.
+      _operations.remove(operation);
+      _jobs.remove(operation);
+      _otherOn.remove(operation);
+      _otherText.remove(operation)?.dispose();
+      _missing.remove(operation);
+    }
+    _showEmptyError = false;
+    _jobsChanged();
+  });
+
+  void _toggleJob(Operation operation, Job job, bool selected) => setState(() {
+    final jobs = _jobs.putIfAbsent(operation, () => []);
+    if (selected) {
+      jobs.add(job);
+    } else {
+      jobs.remove(job);
+    }
+    _jobsChanged();
+  });
+
+  void _toggleOther(Operation operation, bool selected) => setState(() {
+    if (selected) {
+      _otherOn.add(operation);
+    } else {
+      _otherOn.remove(operation);
+      _otherText.remove(operation)?.dispose();
+    }
+    _jobsChanged();
+  });
 
   @override
   void dispose() {
     for (final controller in [
       _mileage,
-      _description,
       _cost,
       _garage,
       _notes,
-      _remindMonths,
-      _remindKm,
+      ..._otherText.values,
+      for (final row in _reminders.values) ...[row.months, row.km],
     ]) {
       controller.dispose();
     }
@@ -144,17 +271,32 @@ class _EntryEditorState extends ConsumerState<EntryEditor> {
   }
 
   Future<void> _save() async {
-    final empty = _operations.isEmpty && _description.text.trim().isEmpty;
-    final reminder = _remind
-        ? ReminderFields.read(_remindMonths, _remindKm)
-        : null;
-    final reminderMissing = _remind && reminder == null;
+    final chosen = _chosen;
+    final empty = _operations.isEmpty;
+    final missing = JobsRule.missing(_operations, chosen).toSet();
+    final jobs = [
+      for (final job in chosen)
+        if (!job.isOther || job.other.isNotEmpty)
+          job.withReminder(
+            _remind
+                ? ReminderFields.read(
+                    _reminders[_rowId(job)]!.months,
+                    _reminders[_rowId(job)]!.km,
+                  )
+                : null,
+          ),
+    ];
+    // R6: at least one job with a reminder, or the switch off.
+    final reminderMissing =
+        _remind && jobs.every((job) => job.reminder == null);
     setState(() {
       _showEmptyError = empty;
+      _missing = missing;
       _showReminderError = reminderMissing;
     });
     if (!_form.currentState!.validate() ||
         empty ||
+        missing.isNotEmpty ||
         reminderMissing ||
         _saving) {
       return;
@@ -165,18 +307,141 @@ class _EntryEditorState extends ConsumerState<EntryEditor> {
       vehicleId: vehicle.id,
       date: _date,
       mileage: Mileage.tryParse(_mileage.text)!,
-      operations: List.of(_operations),
-      description: _description.text.trim(),
+      jobs: jobs,
+      // R5, R13: the text of an old maintenance stays; no field edits it.
+      description: _editing?.description ?? '',
       cost: _parsedCost(),
       performer: _performer,
       garageName: _performer == Performer.garage ? _garage.text.trim() : '',
       notes: _notes.text.trim(),
-      reminder: reminder,
     );
     setState(() => _saving = true);
     final repository = ref.read(repositoryProvider);
     await repository.saveEntry(entry);
     if (mounted) context.pop();
+  }
+
+  /// R3, R4: the jobs of [operation], its Other and the error.
+  List<Widget> _workDone(Operation operation) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final name = operation.label(l10n);
+    final chosen = _jobs[operation] ?? const <Job>[];
+    final otherOn =
+        _otherOn.contains(operation) || operation == Operation.other;
+    return [
+      SectionLabelInline(l10n.workDoneLabel(name)),
+      if (operation != Operation.other)
+        Wrap(
+          spacing: Space.s,
+          runSpacing: Space.s,
+          children: [
+            for (final job in operation.jobs)
+              FilterChip(
+                key: Key('job-${job.key}'),
+                label: Text(job.label(l10n)),
+                selected: chosen.contains(job),
+                onSelected: (selected) => _toggleJob(operation, job, selected),
+              ),
+            FilterChip(
+              key: Key('job-${operation.key}-other'),
+              label: Text(l10n.jobOther),
+              selected: otherOn,
+              onSelected: (selected) => _toggleOther(operation, selected),
+            ),
+          ],
+        ),
+      if (otherOn) ...[
+        const SizedBox(height: Space.m),
+        TextField(
+          key: Key('otherText-${operation.key}'),
+          controller: _otherController(operation),
+          textCapitalization: TextCapitalization.sentences,
+          maxLines: null,
+          decoration: InputDecoration(labelText: l10n.workDoneOtherLabel(name)),
+          onChanged: (_) => setState(_jobsChanged),
+        ),
+      ],
+      if (_missing.contains(operation))
+        Padding(
+          padding: const EdgeInsets.only(top: Space.s),
+          child: Text(
+            l10n.workDoneRequired,
+            key: Key('workDoneRequired-${operation.key}'),
+            style: theme.textTheme.bodySmall?.copyWith(
+              color: theme.colorScheme.error,
+            ),
+          ),
+        ),
+    ];
+  }
+
+  /// R6: a row per chosen job, every … months and every … km.
+  List<Widget> _reminderRows() {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final muted = theme.textTheme.bodySmall?.copyWith(
+      color: theme.colorScheme.onSurfaceVariant,
+    );
+    return [
+      for (final job in _chosen)
+        if (!job.isOther || job.other.isNotEmpty) ...[
+          const SizedBox(height: Space.m),
+          Text(
+            job.operation == Operation.other
+                ? job.label(l10n)
+                : l10n.operationJobs(
+                    job.operation.label(l10n),
+                    job.label(l10n),
+                  ),
+            style: theme.textTheme.titleSmall,
+          ),
+          const SizedBox(height: Space.s),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                child: TextField(
+                  key: Key('reminderMonths-${_rowId(job)}'),
+                  controller: _reminders[_rowId(job)]!.months,
+                  keyboardType: TextInputType.number,
+                  inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                  decoration: InputDecoration(
+                    labelText: l10n.reminderEveryMonths,
+                  ),
+                  onChanged: (_) => setState(() => _showReminderError = false),
+                ),
+              ),
+              const SizedBox(width: Space.m),
+              Expanded(
+                child: TextField(
+                  key: Key('reminderKm-${_rowId(job)}'),
+                  controller: _reminders[_rowId(job)]!.km,
+                  keyboardType: TextInputType.number,
+                  decoration: InputDecoration(
+                    labelText: l10n.reminderEveryKm,
+                    suffixText: 'km',
+                  ),
+                  onChanged: (_) => setState(() => _showReminderError = false),
+                ),
+              ),
+            ],
+          ),
+        ],
+      if (_showReminderError)
+        Padding(
+          padding: const EdgeInsets.only(top: Space.s),
+          child: Text(
+            l10n.reminderEmpty,
+            key: const Key('reminderEmptyError'),
+            style: theme.textTheme.bodySmall?.copyWith(
+              color: theme.colorScheme.error,
+            ),
+          ),
+        ),
+      const SizedBox(height: Space.s),
+      Text('${l10n.reminderJobsHint} ${l10n.reminderHint}', style: muted),
+    ];
   }
 
   @override
@@ -257,36 +522,38 @@ class _EntryEditorState extends ConsumerState<EntryEditor> {
                   spacing: Space.s,
                   runSpacing: Space.s,
                   children: [
-                    // Spec 0019, R6: a test is not a maintenance.
-                    for (final item in CatalogueItem.values)
-                      if (item != CatalogueItem.roadworthinessTest)
-                        FilterChip(
-                          key: Key('op-${item.key}'),
-                          avatar: Icon(
-                            item.icon,
-                            size: 18,
-                            color: _operations.contains(item)
-                                ? theme.colorScheme.onPrimary
-                                : theme.colorScheme.onSurfaceVariant,
-                          ),
-                          label: Text(item.label(l10n)),
-                          selected: _operations.contains(item),
-                          onSelected: (selected) => setState(() {
-                            if (selected) {
-                              _operations.add(item);
-                            } else {
-                              _operations.remove(item);
-                            }
-                            _showEmptyError = false;
-                            _operationsChanged();
-                          }),
+                    for (final operation in Operation.values)
+                      FilterChip(
+                        key: Key('op-${operation.key}'),
+                        avatar: Icon(
+                          operation.icon,
+                          size: 18,
+                          color: _operations.contains(operation)
+                              ? theme.colorScheme.onPrimary
+                              : theme.colorScheme.onSurfaceVariant,
                         ),
+                        label: Text(operation.label(l10n)),
+                        selected: _operations.contains(operation),
+                        onSelected: (selected) =>
+                            _toggleOperation(operation, selected),
+                      ),
                   ],
                 ),
-                if (_operations.isNotEmpty ||
-                    _description.text.trim().isNotEmpty) ...[
+                if (_showEmptyError)
+                  Padding(
+                    padding: const EdgeInsets.only(top: Space.s),
+                    child: Text(
+                      l10n.errorEntryEmpty,
+                      key: const Key('entryEmptyError'),
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: theme.colorScheme.error,
+                      ),
+                    ),
+                  ),
+                for (final operation in _operations) ..._workDone(operation),
+                if (_operations.isNotEmpty) ...[
                   const SizedBox(height: Space.s),
-                  // Spec 0018, R1.
+                  // Spec 0018, R1; spec 0023, R6.
                   SwitchListTile(
                     key: const Key('remindNext'),
                     contentPadding: EdgeInsets.zero,
@@ -297,48 +564,12 @@ class _EntryEditorState extends ConsumerState<EntryEditor> {
                       _remind = on;
                       _remindTouched = true;
                       _showReminderError = false;
-                      if (on &&
-                          ReminderFields.read(_remindMonths, _remindKm) ==
-                              null) {
-                        ReminderFields.fill(
-                          context,
-                          _remindMonths,
-                          _remindKm,
-                          ServiceIntervals.prefill(_operations, _carEntries),
-                        );
-                      }
+                      if (on) _prefillEmptyRows();
                     }),
                   ),
-                  if (_remind)
-                    ReminderFields(
-                      months: _remindMonths,
-                      km: _remindKm,
-                      showEmptyError: _showReminderError,
-                      onChanged: () => setState(() {
-                        _remindTouched = true;
-                        _showReminderError = false;
-                      }),
-                    ),
+                  if (_remind) ..._reminderRows(),
                 ],
                 const SizedBox(height: Space.l),
-                TextFormField(
-                  key: const Key('entryDescription'),
-                  controller: _description,
-                  textCapitalization: TextCapitalization.sentences,
-                  maxLines: null,
-                  decoration: InputDecoration(
-                    labelText: l10n.fieldDescription,
-                    hintText: l10n.descriptionHint,
-                    errorText: _showEmptyError ? l10n.errorEntryEmpty : null,
-                    errorMaxLines: 2,
-                  ),
-                  onChanged: (_) {
-                    if (_showEmptyError) {
-                      setState(() => _showEmptyError = false);
-                    }
-                  },
-                ),
-                const SizedBox(height: Space.m),
                 TextFormField(
                   key: const Key('entryCost'),
                   controller: _cost,

@@ -7,6 +7,8 @@ construites depuis ce fichier
 
 ## Pas encore publié
 
+- Les opérations en deux niveaux : choisissez la partie de la voiture (Vidange, Freins, Éclairage…), puis ce qui a été fait parmi ses travaux courants (huile moteur, filtre à huile ; plaquettes avant, liquide de frein ; feu de croisement gauche…), ou **Autre** pour l'écrire. L'historique affiche « Freins : plaquettes avant, liquide de frein », et les rappels et les références de pièces sont maintenant par travail. Les entretiens et références notés avant gardent leurs anciennes opérations, leur texte et leur rappel
+
 ## 0.5.0 (2026-12-20)
 
 le contrôle technique à part, les coûts par année et l'historique en PDF

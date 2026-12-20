@@ -16,13 +16,26 @@ abstract final class History {
         return b.id.compareTo(a.id);
       });
 
-  /// The last entry that includes [operation], or `null`.
+  /// The last entry with [job] (spec 0023: the same job, or Other within
+  /// the same operation), the old operations included (R13), or `null`.
   static MaintenanceEntry? lastDone(
     Iterable<MaintenanceEntry> entries,
-    CatalogueItem operation,
+    JobDone job,
   ) {
     for (final entry in timeline(entries)) {
-      if (entry.operations.contains(operation)) return entry;
+      if (entry.allJobs.any(job.sameJobAs)) return entry;
+    }
+    return null;
+  }
+
+  /// The last entry logged before v0.6.0 with the old [item], or `null`:
+  /// for the intervals of v0.4.0 (spec 0018, R11).
+  static MaintenanceEntry? lastDoneLegacy(
+    Iterable<MaintenanceEntry> entries,
+    CatalogueItem item,
+  ) {
+    for (final entry in timeline(entries)) {
+      if (entry.legacyOperations.contains(item)) return entry;
     }
     return null;
   }

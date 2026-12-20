@@ -29,7 +29,10 @@ class _PartEditorState extends ConsumerState<PartEditor> {
   final _brand = TextEditingController();
   final _reference = TextEditingController();
   final _notes = TextEditingController();
-  CatalogueItem? _type;
+
+  /// A job (spec 0023, R10); `null` until chosen, and for a reference
+  /// logged before v0.6.0 whose type is not a job (R14).
+  Job? _type;
   String? _maintenanceId;
   PartReference? _editing;
   String? _vehicleId;
@@ -46,18 +49,32 @@ class _PartEditorState extends ConsumerState<PartEditor> {
     _editing = part;
     _vehicleId = part?.vehicleId ?? widget.vehicleId;
     if (part != null) {
-      _type = part.type;
+      _type = part.type.job;
       _brand.text = part.brand;
       _reference.text = part.reference;
       _notes.text = part.notes;
       _maintenanceId = part.maintenanceId;
     } else if (widget.entryId != null) {
       _maintenanceId = widget.entryId;
-      // Suggest the first part type of the maintenance.
+      // Suggest the first job of the maintenance that is a part.
       final entry = garage?.entry(widget.entryId!);
-      _type = entry?.operations.where((item) => item.isPart).firstOrNull;
+      _type = entry?.allJobs
+          .map((job) => job.job)
+          .where((job) => job != null && job.isPart)
+          .firstOrNull;
     }
   }
+
+  /// The rows of the type list: each operation with parts, then its jobs
+  /// that are parts (spec 0023, R10).
+  static final List<(Operation, Job?)> _typeRows = [
+    for (final operation in Operation.values)
+      if (operation.jobs.any((job) => job.isPart)) ...[
+        (operation, null),
+        for (final job in operation.jobs)
+          if (job.isPart) (operation, job),
+      ],
+  ];
 
   Future<void> _chooseBrand() async {
     final l10n = AppLocalizations.of(context);
@@ -70,7 +87,7 @@ class _PartEditorState extends ConsumerState<PartEditor> {
       noMatch: l10n.noBrandMatches,
       groups: (query) {
         final groups = PartBrands.groups(
-          type: _type,
+          job: _type,
           parts: parts,
           query: query,
         );
@@ -126,7 +143,7 @@ class _PartEditorState extends ConsumerState<PartEditor> {
     final part = PartReference(
       id: _editing?.id ?? RevizoIds.newId(),
       vehicleId: _vehicleId!,
-      type: _type!,
+      type: PartType.job(_type!),
       reference: _reference.text.trim(),
       brand: _brand.text.trim(),
       notes: _notes.text.trim(),
@@ -163,23 +180,60 @@ class _PartEditorState extends ConsumerState<PartEditor> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                DropdownButtonFormField<CatalogueItem>(
+                // Spec 0023, R10: the jobs, grouped under their operation.
+                DropdownButtonFormField<Job>(
                   key: const Key('partType'),
                   initialValue: _type,
                   isExpanded: true,
                   decoration: InputDecoration(labelText: l10n.fieldPartType),
+                  // Chosen: the operation's icon, "Brakes: Front pads".
+                  selectedItemBuilder: (context) => [
+                    for (final (operation, job) in _typeRows)
+                      job == null
+                          ? const SizedBox.shrink()
+                          : Row(
+                              children: [
+                                Icon(operation.icon, size: 20),
+                                const SizedBox(width: Space.m),
+                                Flexible(
+                                  child: Text(
+                                    l10n.operationJobs(
+                                      operation.label(l10n),
+                                      job.label(l10n),
+                                    ),
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
+                                ),
+                              ],
+                            ),
+                  ],
                   items: [
-                    for (final item in CatalogueItem.parts)
-                      DropdownMenuItem(
-                        value: item,
-                        child: Row(
-                          children: [
-                            Icon(item.icon, size: 20),
-                            const SizedBox(width: Space.m),
-                            Flexible(child: Text(item.label(l10n))),
-                          ],
+                    for (final (operation, job) in _typeRows)
+                      if (job == null)
+                        DropdownMenuItem<Job>(
+                          enabled: false,
+                          child: Row(
+                            children: [
+                              Icon(operation.icon, size: 20),
+                              const SizedBox(width: Space.m),
+                              Flexible(
+                                child: Text(
+                                  operation.label(l10n),
+                                  style: Theme.of(context).textTheme.titleSmall,
+                                ),
+                              ),
+                            ],
+                          ),
+                        )
+                      else
+                        DropdownMenuItem(
+                          key: Key('partType-${job.key}'),
+                          value: job,
+                          child: Padding(
+                            padding: const EdgeInsets.only(left: 20 + Space.m),
+                            child: Text(job.label(l10n)),
+                          ),
                         ),
-                      ),
                   ],
                   validator: (value) =>
                       value == null ? l10n.fieldPartType : null,

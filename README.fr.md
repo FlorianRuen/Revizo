@@ -85,9 +85,10 @@ revente ou la réparation parte de faits.
 - **Une page par voiture** : kilométrage, dernier entretien, distance par
   an, un graphique du kilométrage sur 1 an, 3 ans ou tout, et l'historique
   par année.
-- **Un entretien en quelques gestes** : date, kilométrage, opérations d'un
-  catalogue avec icônes (vidange, plaquettes, distribution, pneus,
-  contrôle technique…), coût, garage ou fait vous-même, notes. Les
+- **Un entretien en quelques gestes** : date, kilométrage, les opérations
+  (vidange, freins, distribution, pneus…) et ce qui a été fait pour
+  chacune, choisi dans une liste (plaquettes avant, liquide de frein,
+  filtre à huile…), coût, garage ou fait vous-même, notes. Les
   garages déjà utilisés viennent en premier, puis les enseignes (Norauto,
   Feu Vert, Speedy…). Le kilométrage de la voiture suit.
 - **Les références de pièces** de chaque voiture : type, marque dans une

@@ -5,14 +5,14 @@ MaintenanceEntry entry(
   String id,
   String date,
   int mileage, {
-  List<CatalogueItem> operations = const [],
+  List<CatalogueItem> legacyOperations = const [],
   int? cents,
 }) => MaintenanceEntry(
   id: id,
   vehicleId: 'clio',
   date: CalendarDate.parse(date),
   mileage: mileage,
-  operations: operations,
+  legacyOperations: legacyOperations,
   cost: cents == null ? null : Money(cents, Currency.eur),
 );
 
@@ -22,27 +22,51 @@ void main() {
       'a',
       '2025-03-02',
       72000,
-      operations: [CatalogueItem.oilChange],
+      legacyOperations: [CatalogueItem.oilChange],
       cents: 8900,
     ),
-    entry('b', '2026-11-20', 84200, operations: [CatalogueItem.brakePads]),
+    entry(
+      'b',
+      '2026-11-20',
+      84200,
+      legacyOperations: [CatalogueItem.brakePads],
+    ),
     entry(
       'c',
       '2026-03-02',
       80100,
-      operations: [CatalogueItem.oilChange, CatalogueItem.oilFilter],
+      legacyOperations: [CatalogueItem.oilChange, CatalogueItem.oilFilter],
       cents: 12050,
     ),
-    entry('d', '2026-03-02', 80000, operations: [CatalogueItem.tyres]),
+    entry('d', '2026-03-02', 80000, legacyOperations: [CatalogueItem.tyres]),
   ];
 
   test('timeline is newest first, then by mileage', () {
     expect(History.timeline(entries).map((e) => e.id), ['b', 'c', 'd', 'a']);
   });
 
-  test('lastDone finds the newest entry with the operation', () {
-    expect(History.lastDone(entries, CatalogueItem.oilChange)!.id, 'c');
-    expect(History.lastDone(entries, CatalogueItem.clutch), isNull);
+  test('lastDoneLegacy finds the newest entry with the old operation', () {
+    expect(History.lastDoneLegacy(entries, CatalogueItem.oilChange)!.id, 'c');
+    expect(History.lastDoneLegacy(entries, CatalogueItem.clutch), isNull);
+  });
+
+  test('spec 0023: lastDone finds the newest entry with the job, old '
+      'operations read as R13', () {
+    final withJobs = [
+      ...entries,
+      MaintenanceEntry(
+        id: 'e',
+        vehicleId: 'clio',
+        date: CalendarDate.parse('2026-01-10'),
+        mileage: 79000,
+        jobs: [JobDone(Job.oilFilter), JobDone(Job.frontPads)],
+      ),
+    ];
+    // 'c' has the old Oil filter, which is now the job.
+    expect(History.lastDone(withJobs, JobDone(Job.oilFilter))!.id, 'c');
+    expect(History.lastDone(withJobs, JobDone(Job.frontPads))!.id, 'e');
+    // Brake pads, before v0.6.0, are Brakes with no job.
+    expect(History.lastDone(withJobs, JobDone(Job.rearPads)), isNull);
   });
 
   test('totalCost sums the known costs', () {

@@ -32,81 +32,459 @@
   "@openLinkFailed": {
     "description": "Message when the browser could not be opened."
   },
-  "itemOilChange": "Oil change",
-  "@itemOilChange": {
-    "description": "Catalogue of operations and part types (spec 0003)."
-  },
-  "itemOilFilter": "Oil filter",
-  "@itemOilFilter": {
-    "description": "Catalogue of operations and part types (spec 0003)."
-  },
-  "itemAirFilter": "Air filter",
-  "@itemAirFilter": {
-    "description": "Catalogue of operations and part types (spec 0003)."
-  },
-  "itemCabinFilter": "Cabin filter",
-  "@itemCabinFilter": {
-    "description": "Catalogue of operations and part types (spec 0003)."
-  },
-  "itemFuelFilter": "Fuel filter",
-  "@itemFuelFilter": {
-    "description": "Catalogue of operations and part types (spec 0003)."
-  },
-  "itemBrakePads": "Brake pads",
-  "@itemBrakePads": {
-    "description": "Catalogue of operations and part types (spec 0003)."
-  },
-  "itemBrakeDiscs": "Brake discs",
-  "@itemBrakeDiscs": {
-    "description": "Catalogue of operations and part types (spec 0003)."
-  },
-  "itemTyres": "Tyres",
-  "@itemTyres": {
-    "description": "Catalogue of operations and part types (spec 0003)."
-  },
-  "itemShockAbsorbers": "Shock absorbers",
-  "@itemShockAbsorbers": {
-    "description": "Catalogue of operations and part types (spec 0003)."
-  },
-  "itemTimingBelt": "Timing belt",
-  "@itemTimingBelt": {
-    "description": "Catalogue of operations and part types (spec 0003)."
-  },
-  "itemBattery": "Battery",
-  "@itemBattery": {
-    "description": "Catalogue of operations and part types (spec 0003)."
-  },
-  "itemSparkPlugs": "Spark plugs",
-  "@itemSparkPlugs": {
-    "description": "Catalogue of operations and part types (spec 0003)."
-  },
-  "itemAirConditioning": "Air conditioning",
-  "@itemAirConditioning": {
-    "description": "Catalogue of operations and part types (spec 0003)."
-  },
-  "itemCoolant": "Coolant",
-  "@itemCoolant": {
-    "description": "Catalogue of operations and part types (spec 0003)."
-  },
-  "itemWipers": "Wipers",
-  "@itemWipers": {
-    "description": "Catalogue of operations and part types (spec 0003)."
-  },
-  "itemBulbs": "Bulbs",
-  "@itemBulbs": {
-    "description": "Catalogue of operations and part types (spec 0003)."
-  },
-  "itemClutch": "Clutch",
-  "@itemClutch": {
-    "description": "Catalogue of operations and part types (spec 0003)."
-  },
   "itemRoadworthinessTest": "Roadworthiness test",
   "@itemRoadworthinessTest": {
-    "description": "Catalogue of operations and part types (spec 0003)."
+    "description": "Name of the roadworthiness test, in reminders and notifications (spec 0014)."
   },
-  "itemOther": "Other",
-  "@itemOther": {
-    "description": "Catalogue of operations and part types (spec 0003)."
+  "opOilChange": "Oil change",
+  "@opOilChange": {
+    "description": "Operation: the part of the car a maintenance is about (spec 0023, R1)."
+  },
+  "opBrakes": "Brakes",
+  "@opBrakes": {
+    "description": "Operation: the part of the car a maintenance is about (spec 0023, R1)."
+  },
+  "opTyres": "Tyres",
+  "@opTyres": {
+    "description": "Operation: the part of the car a maintenance is about (spec 0023, R1)."
+  },
+  "opTiming": "Timing",
+  "@opTiming": {
+    "description": "Operation: the part of the car a maintenance is about (spec 0023, R1)."
+  },
+  "opCooling": "Cooling",
+  "@opCooling": {
+    "description": "Operation: the part of the car a maintenance is about (spec 0023, R1)."
+  },
+  "opAirConditioning": "Air conditioning",
+  "@opAirConditioning": {
+    "description": "Operation: the part of the car a maintenance is about (spec 0023, R1)."
+  },
+  "opIgnition": "Ignition",
+  "@opIgnition": {
+    "description": "Operation: the part of the car a maintenance is about (spec 0023, R1)."
+  },
+  "opBattery": "Battery",
+  "@opBattery": {
+    "description": "Operation: the part of the car a maintenance is about (spec 0023, R1)."
+  },
+  "opLights": "Lights",
+  "@opLights": {
+    "description": "Operation: the part of the car a maintenance is about (spec 0023, R1)."
+  },
+  "opWipers": "Wipers",
+  "@opWipers": {
+    "description": "Operation: the part of the car a maintenance is about (spec 0023, R1)."
+  },
+  "opSuspension": "Suspension",
+  "@opSuspension": {
+    "description": "Operation: the part of the car a maintenance is about (spec 0023, R1)."
+  },
+  "opClutch": "Clutch",
+  "@opClutch": {
+    "description": "Operation: the part of the car a maintenance is about (spec 0023, R1)."
+  },
+  "opDrivetrain": "Gearbox and drivetrain",
+  "@opDrivetrain": {
+    "description": "Operation: the part of the car a maintenance is about (spec 0023, R1)."
+  },
+  "opExhaust": "Exhaust",
+  "@opExhaust": {
+    "description": "Operation: the part of the car a maintenance is about (spec 0023, R1)."
+  },
+  "opOther": "Other",
+  "@opOther": {
+    "description": "Operation: the part of the car a maintenance is about (spec 0023, R1)."
+  },
+  "jobEngineOil": "Engine oil",
+  "@jobEngineOil": {
+    "description": "Job: what was done within an operation (spec 0023, R1)."
+  },
+  "jobOilFilter": "Oil filter",
+  "@jobOilFilter": {
+    "description": "Job: what was done within an operation (spec 0023, R1)."
+  },
+  "jobAirFilter": "Air filter",
+  "@jobAirFilter": {
+    "description": "Job: what was done within an operation (spec 0023, R1)."
+  },
+  "jobFuelFilter": "Fuel filter",
+  "@jobFuelFilter": {
+    "description": "Job: what was done within an operation (spec 0023, R1)."
+  },
+  "jobCabinFilter": "Cabin filter",
+  "@jobCabinFilter": {
+    "description": "Job: what was done within an operation (spec 0023, R1)."
+  },
+  "jobServiceReset": "Service indicator reset",
+  "@jobServiceReset": {
+    "description": "Job: what was done within an operation (spec 0023, R1)."
+  },
+  "jobFrontPads": "Front pads",
+  "@jobFrontPads": {
+    "description": "Job: what was done within an operation (spec 0023, R1)."
+  },
+  "jobRearPads": "Rear pads",
+  "@jobRearPads": {
+    "description": "Job: what was done within an operation (spec 0023, R1)."
+  },
+  "jobFrontDiscs": "Front discs",
+  "@jobFrontDiscs": {
+    "description": "Job: what was done within an operation (spec 0023, R1)."
+  },
+  "jobRearDiscs": "Rear discs",
+  "@jobRearDiscs": {
+    "description": "Job: what was done within an operation (spec 0023, R1)."
+  },
+  "jobRearDrums": "Rear drums",
+  "@jobRearDrums": {
+    "description": "Job: what was done within an operation (spec 0023, R1)."
+  },
+  "jobRearShoes": "Rear brake shoes",
+  "@jobRearShoes": {
+    "description": "Job: what was done within an operation (spec 0023, R1)."
+  },
+  "jobBrakeFluid": "Brake fluid",
+  "@jobBrakeFluid": {
+    "description": "Job: what was done within an operation (spec 0023, R1)."
+  },
+  "jobCalipers": "Calipers",
+  "@jobCalipers": {
+    "description": "Job: what was done within an operation (spec 0023, R1)."
+  },
+  "jobBrakeHoses": "Brake hoses",
+  "@jobBrakeHoses": {
+    "description": "Job: what was done within an operation (spec 0023, R1)."
+  },
+  "jobHandbrakeCable": "Handbrake cable",
+  "@jobHandbrakeCable": {
+    "description": "Job: what was done within an operation (spec 0023, R1)."
+  },
+  "jobFrontTyres": "Front tyres",
+  "@jobFrontTyres": {
+    "description": "Job: what was done within an operation (spec 0023, R1)."
+  },
+  "jobRearTyres": "Rear tyres",
+  "@jobRearTyres": {
+    "description": "Job: what was done within an operation (spec 0023, R1)."
+  },
+  "jobTyreRotation": "Front/rear rotation",
+  "@jobTyreRotation": {
+    "description": "Job: what was done within an operation (spec 0023, R1)."
+  },
+  "jobBalancing": "Balancing",
+  "@jobBalancing": {
+    "description": "Job: what was done within an operation (spec 0023, R1)."
+  },
+  "jobWheelAlignment": "Wheel alignment",
+  "@jobWheelAlignment": {
+    "description": "Job: what was done within an operation (spec 0023, R1)."
+  },
+  "jobPunctureRepair": "Puncture repair",
+  "@jobPunctureRepair": {
+    "description": "Job: what was done within an operation (spec 0023, R1)."
+  },
+  "jobSeasonalChange": "Seasonal change",
+  "@jobSeasonalChange": {
+    "description": "Job: what was done within an operation (spec 0023, R1)."
+  },
+  "jobTyreValves": "Valves or pressure sensors",
+  "@jobTyreValves": {
+    "description": "Job: what was done within an operation (spec 0023, R1)."
+  },
+  "jobTimingBelt": "Timing belt",
+  "@jobTimingBelt": {
+    "description": "Job: what was done within an operation (spec 0023, R1)."
+  },
+  "jobTimingPulleys": "Tensioner and idler pulleys",
+  "@jobTimingPulleys": {
+    "description": "Job: what was done within an operation (spec 0023, R1)."
+  },
+  "jobWaterPump": "Water pump",
+  "@jobWaterPump": {
+    "description": "Job: what was done within an operation (spec 0023, R1)."
+  },
+  "jobTimingChain": "Timing chain",
+  "@jobTimingChain": {
+    "description": "Job: what was done within an operation (spec 0023, R1)."
+  },
+  "jobAuxiliaryBelt": "Auxiliary belt",
+  "@jobAuxiliaryBelt": {
+    "description": "Job: what was done within an operation (spec 0023, R1)."
+  },
+  "jobCoolant": "Coolant",
+  "@jobCoolant": {
+    "description": "Job: what was done within an operation (spec 0023, R1)."
+  },
+  "jobThermostat": "Thermostat",
+  "@jobThermostat": {
+    "description": "Job: what was done within an operation (spec 0023, R1)."
+  },
+  "jobRadiator": "Radiator",
+  "@jobRadiator": {
+    "description": "Job: what was done within an operation (spec 0023, R1)."
+  },
+  "jobCoolantHoses": "Hoses",
+  "@jobCoolantHoses": {
+    "description": "Job: what was done within an operation (spec 0023, R1)."
+  },
+  "jobAcRecharge": "Gas recharge",
+  "@jobAcRecharge": {
+    "description": "Job: what was done within an operation (spec 0023, R1)."
+  },
+  "jobAcDisinfection": "Disinfection",
+  "@jobAcDisinfection": {
+    "description": "Job: what was done within an operation (spec 0023, R1)."
+  },
+  "jobAcCompressor": "Compressor",
+  "@jobAcCompressor": {
+    "description": "Job: what was done within an operation (spec 0023, R1)."
+  },
+  "jobSparkPlugs": "Spark plugs",
+  "@jobSparkPlugs": {
+    "description": "Job: what was done within an operation (spec 0023, R1)."
+  },
+  "jobGlowPlugs": "Glow plugs",
+  "@jobGlowPlugs": {
+    "description": "Job: what was done within an operation (spec 0023, R1)."
+  },
+  "jobIgnitionCoils": "Ignition coils",
+  "@jobIgnitionCoils": {
+    "description": "Job: what was done within an operation (spec 0023, R1)."
+  },
+  "jobBatteryReplaced": "Battery replaced",
+  "@jobBatteryReplaced": {
+    "description": "Job: what was done within an operation (spec 0023, R1)."
+  },
+  "jobBatteryCharged": "Battery charged",
+  "@jobBatteryCharged": {
+    "description": "Job: what was done within an operation (spec 0023, R1)."
+  },
+  "jobBatteryTerminals": "Terminals",
+  "@jobBatteryTerminals": {
+    "description": "Job: what was done within an operation (spec 0023, R1)."
+  },
+  "jobLeftDippedBeam": "Left dipped beam",
+  "@jobLeftDippedBeam": {
+    "description": "Job: what was done within an operation (spec 0023, R1)."
+  },
+  "jobRightDippedBeam": "Right dipped beam",
+  "@jobRightDippedBeam": {
+    "description": "Job: what was done within an operation (spec 0023, R1)."
+  },
+  "jobLeftMainBeam": "Left main beam",
+  "@jobLeftMainBeam": {
+    "description": "Job: what was done within an operation (spec 0023, R1)."
+  },
+  "jobRightMainBeam": "Right main beam",
+  "@jobRightMainBeam": {
+    "description": "Job: what was done within an operation (spec 0023, R1)."
+  },
+  "jobLeftFrontPosition": "Left front position light",
+  "@jobLeftFrontPosition": {
+    "description": "Job: what was done within an operation (spec 0023, R1)."
+  },
+  "jobRightFrontPosition": "Right front position light",
+  "@jobRightFrontPosition": {
+    "description": "Job: what was done within an operation (spec 0023, R1)."
+  },
+  "jobLeftFrontIndicator": "Left front indicator",
+  "@jobLeftFrontIndicator": {
+    "description": "Job: what was done within an operation (spec 0023, R1)."
+  },
+  "jobRightFrontIndicator": "Right front indicator",
+  "@jobRightFrontIndicator": {
+    "description": "Job: what was done within an operation (spec 0023, R1)."
+  },
+  "jobLeftRearIndicator": "Left rear indicator",
+  "@jobLeftRearIndicator": {
+    "description": "Job: what was done within an operation (spec 0023, R1)."
+  },
+  "jobRightRearIndicator": "Right rear indicator",
+  "@jobRightRearIndicator": {
+    "description": "Job: what was done within an operation (spec 0023, R1)."
+  },
+  "jobLeftRearLight": "Left rear light",
+  "@jobLeftRearLight": {
+    "description": "Job: what was done within an operation (spec 0023, R1)."
+  },
+  "jobRightRearLight": "Right rear light",
+  "@jobRightRearLight": {
+    "description": "Job: what was done within an operation (spec 0023, R1)."
+  },
+  "jobLeftBrakeLight": "Left brake light",
+  "@jobLeftBrakeLight": {
+    "description": "Job: what was done within an operation (spec 0023, R1)."
+  },
+  "jobRightBrakeLight": "Right brake light",
+  "@jobRightBrakeLight": {
+    "description": "Job: what was done within an operation (spec 0023, R1)."
+  },
+  "jobThirdBrakeLight": "Third brake light",
+  "@jobThirdBrakeLight": {
+    "description": "Job: what was done within an operation (spec 0023, R1)."
+  },
+  "jobLeftFrontFog": "Left front fog light",
+  "@jobLeftFrontFog": {
+    "description": "Job: what was done within an operation (spec 0023, R1)."
+  },
+  "jobRightFrontFog": "Right front fog light",
+  "@jobRightFrontFog": {
+    "description": "Job: what was done within an operation (spec 0023, R1)."
+  },
+  "jobRearFog": "Rear fog light",
+  "@jobRearFog": {
+    "description": "Job: what was done within an operation (spec 0023, R1)."
+  },
+  "jobReversingLight": "Reversing light",
+  "@jobReversingLight": {
+    "description": "Job: what was done within an operation (spec 0023, R1)."
+  },
+  "jobPlateLight": "Number plate light",
+  "@jobPlateLight": {
+    "description": "Job: what was done within an operation (spec 0023, R1)."
+  },
+  "jobInteriorLight": "Interior light",
+  "@jobInteriorLight": {
+    "description": "Job: what was done within an operation (spec 0023, R1)."
+  },
+  "jobFrontWiperBlades": "Front wiper blades",
+  "@jobFrontWiperBlades": {
+    "description": "Job: what was done within an operation (spec 0023, R1)."
+  },
+  "jobRearWiperBlade": "Rear wiper blade",
+  "@jobRearWiperBlade": {
+    "description": "Job: what was done within an operation (spec 0023, R1)."
+  },
+  "jobWasherFluid": "Washer fluid",
+  "@jobWasherFluid": {
+    "description": "Job: what was done within an operation (spec 0023, R1)."
+  },
+  "jobFrontShocks": "Front shock absorbers",
+  "@jobFrontShocks": {
+    "description": "Job: what was done within an operation (spec 0023, R1)."
+  },
+  "jobRearShocks": "Rear shock absorbers",
+  "@jobRearShocks": {
+    "description": "Job: what was done within an operation (spec 0023, R1)."
+  },
+  "jobStrutMounts": "Strut mounts",
+  "@jobStrutMounts": {
+    "description": "Job: what was done within an operation (spec 0023, R1)."
+  },
+  "jobSprings": "Springs",
+  "@jobSprings": {
+    "description": "Job: what was done within an operation (spec 0023, R1)."
+  },
+  "jobBushes": "Bushes",
+  "@jobBushes": {
+    "description": "Job: what was done within an operation (spec 0023, R1)."
+  },
+  "jobBallJoints": "Ball joints and links",
+  "@jobBallJoints": {
+    "description": "Job: what was done within an operation (spec 0023, R1)."
+  },
+  "jobWishbones": "Wishbones",
+  "@jobWishbones": {
+    "description": "Job: what was done within an operation (spec 0023, R1)."
+  },
+  "jobClutchKit": "Clutch kit",
+  "@jobClutchKit": {
+    "description": "Job: what was done within an operation (spec 0023, R1)."
+  },
+  "jobFlywheel": "Flywheel",
+  "@jobFlywheel": {
+    "description": "Job: what was done within an operation (spec 0023, R1)."
+  },
+  "jobReleaseBearing": "Release bearing",
+  "@jobReleaseBearing": {
+    "description": "Job: what was done within an operation (spec 0023, R1)."
+  },
+  "jobClutchFluid": "Clutch fluid",
+  "@jobClutchFluid": {
+    "description": "Job: what was done within an operation (spec 0023, R1)."
+  },
+  "jobClutchCable": "Clutch cable",
+  "@jobClutchCable": {
+    "description": "Job: what was done within an operation (spec 0023, R1)."
+  },
+  "jobGearboxOil": "Gearbox oil",
+  "@jobGearboxOil": {
+    "description": "Job: what was done within an operation (spec 0023, R1)."
+  },
+  "jobDifferentialOil": "Differential oil",
+  "@jobDifferentialOil": {
+    "description": "Job: what was done within an operation (spec 0023, R1)."
+  },
+  "jobCvBoots": "CV joint boots",
+  "@jobCvBoots": {
+    "description": "Job: what was done within an operation (spec 0023, R1)."
+  },
+  "jobDriveshafts": "Driveshafts",
+  "@jobDriveshafts": {
+    "description": "Job: what was done within an operation (spec 0023, R1)."
+  },
+  "jobSilencer": "Silencer",
+  "@jobSilencer": {
+    "description": "Job: what was done within an operation (spec 0023, R1)."
+  },
+  "jobCatalyticConverter": "Catalytic converter",
+  "@jobCatalyticConverter": {
+    "description": "Job: what was done within an operation (spec 0023, R1)."
+  },
+  "jobParticulateFilter": "Particulate filter",
+  "@jobParticulateFilter": {
+    "description": "Job: what was done within an operation (spec 0023, R1)."
+  },
+  "jobAdBlue": "AdBlue",
+  "@jobAdBlue": {
+    "description": "Job: what was done within an operation (spec 0023, R1)."
+  },
+  "jobLambdaSensor": "Lambda sensor",
+  "@jobLambdaSensor": {
+    "description": "Job: what was done within an operation (spec 0023, R1)."
+  },
+  "jobOther": "Other",
+  "@jobOther": {
+    "description": "The last choice of every operation's jobs: shows a text field (spec 0023, R3)."
+  },
+  "workDoneLabel": "What was done: {operation}",
+  "@workDoneLabel": {
+    "description": "Title of the block listing the jobs of a chosen operation in the maintenance editor (spec 0023, R3)",
+    "placeholders": {
+      "operation": {
+        "type": "String"
+      }
+    }
+  },
+  "workDoneOtherLabel": "Other: {operation}",
+  "@workDoneOtherLabel": {
+    "description": "Label of the text field shown when Other is chosen within an operation (spec 0023, R3)",
+    "placeholders": {
+      "operation": {
+        "type": "String"
+      }
+    }
+  },
+  "workDoneRequired": "Choose what was done",
+  "@workDoneRequired": {
+    "description": "Error under an operation with no job and no text under Other (spec 0023, R4)"
+  },
+  "operationJobs": "{operation}: {jobs}",
+  "@operationJobs": {
+    "description": "An operation followed by what was done: \"Brakes: front pads, brake fluid\" (spec 0023, R9, R11)",
+    "placeholders": {
+      "operation": {
+        "type": "String"
+      },
+      "jobs": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderJobsHint": "Leave both empty for no reminder on that one.",
+  "@reminderJobsHint": {
+    "description": "Under the reminder rows of the maintenance editor: a job with no value has no reminder (spec 0023, R6)"
   },
   "fuelPetrol": "Petrol",
   "@fuelPetrol": {
@@ -414,13 +792,9 @@
   },
   "fieldDescription": "What was done",
   "@fieldDescription": {
-    "description": "Free text field."
+    "description": "Label of the free text of a maintenance logged before v0.6.0, on its detail (spec 0023, R13)."
   },
-  "descriptionHint": "Details, or what is not in the list",
-  "@descriptionHint": {
-    "description": "Hint."
-  },
-  "errorEntryEmpty": "Choose an operation or describe what was done.",
+  "errorEntryEmpty": "Choose an operation.",
   "@errorEntryEmpty": {
     "description": "Error."
   },

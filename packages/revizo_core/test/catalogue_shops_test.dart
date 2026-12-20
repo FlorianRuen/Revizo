@@ -3,7 +3,7 @@ import 'package:test/test.dart';
 
 void main() {
   group('Catalogue (ADR 0003)', () {
-    test('has the operations of the brief, with unique stable keys', () {
+    test('the old catalogue keeps its 19 stable keys', () {
       expect(CatalogueItem.values, hasLength(19));
       final keys = CatalogueItem.values.map((item) => item.key).toSet();
       expect(keys, hasLength(CatalogueItem.values.length));
@@ -14,14 +14,6 @@ void main() {
 
     test('an unknown key reads as other', () {
       expect(CatalogueItem.fromKey('flux_capacitor'), CatalogueItem.other);
-    });
-
-    test('the roadworthiness test is not a part', () {
-      expect(
-        CatalogueItem.parts,
-        isNot(contains(CatalogueItem.roadworthinessTest)),
-      );
-      expect(CatalogueItem.parts, contains(CatalogueItem.brakePads));
     });
 
     test('fuels round-trip', () {

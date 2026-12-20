@@ -6,7 +6,7 @@ MaintenanceEntry at(String id, String date, int mileage) => MaintenanceEntry(
   vehicleId: 'clio',
   date: CalendarDate.parse(date),
   mileage: mileage,
-  operations: const [CatalogueItem.oilChange],
+  legacyOperations: const [CatalogueItem.oilChange],
 );
 
 void main() {

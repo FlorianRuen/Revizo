@@ -114,7 +114,9 @@ List<Shot> shots() => [
       await screen.go(Routes.newEntry(clioId));
       final tester = screen.tester;
       await tester.tap(find.byKey(const Key('op-oil_change')));
-      await tester.tap(find.byKey(const Key('op-oil_filter')));
+      await screen.settle();
+      await tester.tap(find.byKey(const Key('job-engine_oil')));
+      await tester.tap(find.byKey(const Key('job-oil_filter')));
       await tester.enterText(find.byKey(const Key('entryCost')), '89');
       FocusManager.instance.primaryFocus?.unfocus();
       await screen.settle();
@@ -200,12 +202,12 @@ List<Shot> shots() => [
       final tester = screen.tester;
       // The card's first line, then the whole card in view.
       await tester.scrollUntilVisible(
-        find.byKey(const Key('due-$oilChangeId')),
+        find.byKey(const Key('due-$oilChangeId-0')),
         300,
         scrollable: find.byType(Scrollable).first,
       );
       await Scrollable.ensureVisible(
-        tester.element(find.byKey(const Key('due-$oilChangeId'))),
+        tester.element(find.byKey(const Key('due-$oilChangeId-0'))),
         alignment: 0.3,
       );
       await screen.settle();

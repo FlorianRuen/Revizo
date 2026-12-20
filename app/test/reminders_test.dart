@@ -30,8 +30,13 @@ void main() {
         vehicleId: 'v1',
         date: CalendarDate(2026, 3, 2),
         mileage: 84200,
-        operations: const [CatalogueItem.oilChange, CatalogueItem.oilFilter],
-        reminder: const ServiceInterval(km: 15000, months: 12),
+        jobs: [
+          JobDone(
+            Job.engineOil,
+            reminder: const ServiceInterval(km: 15000, months: 12),
+          ),
+          JobDone(Job.oilFilter),
+        ],
       ),
     );
     await repository.saveTest(
@@ -53,7 +58,7 @@ void main() {
 
   Future<void> openCar(WidgetTester tester) async {
     await tapIn(tester, find.text('Clio'));
-    await tester.scrollUntilVisible(due('oil'), 200);
+    await tester.scrollUntilVisible(due('oil-0'), 200);
     await settle(tester);
   }
 
@@ -62,8 +67,9 @@ void main() {
   ) async {
     await pumpRevizo(tester, seed: seed);
     await openCar(tester);
-    expect(subtitleOf(tester, 'due-oil'), 'By Mar 2, 2027 or 99,200\u00A0km');
-    expect(find.text('Oil change, Oil filter'), findsWidgets);
+    expect(subtitleOf(tester, 'due-oil-0'), 'By Mar 2, 2027 or 99,200\u00A0km');
+    // Spec 0023, R9: one line per job reminder.
+    expect(find.text('Oil change: Engine oil'), findsOneWidget);
   });
 
   testWidgets('0018 R4: no reminder, the card says how to get one', (
@@ -79,7 +85,7 @@ void main() {
             vehicleId: 'v1',
             date: CalendarDate(2026, 3, 2),
             mileage: 84200,
-            operations: const [CatalogueItem.tyres],
+            legacyOperations: const [CatalogueItem.tyres],
           ),
         );
       },
@@ -102,8 +108,16 @@ void main() {
   ) async {
     final app = await pumpRevizo(tester, seed: seed);
     await openCar(tester);
-    await tapIn(tester, due('oil'));
+    await tapIn(tester, due('oil-0'));
     expect(find.text('Maintenance of Mar 2, 2026'), findsOneWidget);
+    // Spec 0023, R9: the dialog shows the job.
+    expect(
+      find.descendant(
+        of: find.byType(AlertDialog),
+        matching: find.text('Oil change: Engine oil'),
+      ),
+      findsOneWidget,
+    );
     await tester.enterText(find.byKey(const Key('reminderMonths')), '');
     await tester.enterText(find.byKey(const Key('reminderKm')), '');
     await tapIn(tester, find.byKey(const Key('reminderOk')));
@@ -111,14 +125,16 @@ void main() {
     await tester.enterText(find.byKey(const Key('reminderKm')), '20000');
     await tapIn(tester, find.byKey(const Key('reminderOk')));
     await settle(tester);
-    expect(subtitleOf(tester, 'due-oil'), 'At 104,200\u00A0km');
+    expect(subtitleOf(tester, 'due-oil-0'), 'At 104,200\u00A0km');
 
-    await tapIn(tester, due('oil'));
+    await tapIn(tester, due('oil-0'));
     await tapIn(tester, find.byKey(const Key('reminderDelete')));
     await settle(tester);
-    expect(due('oil'), findsNothing);
+    expect(due('oil-0'), findsNothing);
     final garage = await tester.runAsync(app.repository.loadGarage);
-    expect(garage!.entry('oil')!.reminder, isNull);
+    final jobs = garage!.entry('oil')!.jobs;
+    expect(jobs.map((job) => job.reminder), [null, null]);
+    expect(jobs.map((job) => job.job), [Job.engineOil, Job.oilFilter]);
   });
 
   Future<void> newMaintenance(WidgetTester tester) async {
@@ -143,16 +159,28 @@ void main() {
     final app = await pumpRevizo(tester, seed: seed);
     await newMaintenance(tester);
     await tapIn(tester, find.byKey(const Key('op-oil_change')));
+    expect(switchOf(tester, 'remindNext').value, isFalse);
+    await tapIn(tester, find.byKey(const Key('job-engine_oil')));
     expect(switchOf(tester, 'remindNext').value, isTrue);
-    expect(fieldOf(tester, 'reminderMonths'), '12');
-    expect(Mileage.tryParse(fieldOf(tester, 'reminderKm')), 15000);
-    await tester.enterText(find.byKey(const Key('reminderMonths')), '18');
+    const months = 'reminderMonths-oil_change-engine_oil';
+    expect(fieldOf(tester, months), '12');
+    expect(
+      Mileage.tryParse(fieldOf(tester, 'reminderKm-oil_change-engine_oil')),
+      15000,
+    );
+    await tester.enterText(find.byKey(const Key(months)), '18');
     await save(tester);
     final garage = await tester.runAsync(app.repository.loadGarage);
     final saved = garage!.entries.firstWhere(
       (e) => e.id != 'oil' && e.id != 'ct',
     );
-    expect(saved.reminder, const ServiceInterval(km: 15000, months: 18));
+    expect(
+      saved.jobs.single,
+      JobDone(
+        Job.engineOil,
+        reminder: const ServiceInterval(km: 15000, months: 18),
+      ),
+    );
     // The first one ended (R3).
     expect(
       MaintenanceDue.of(
@@ -170,17 +198,23 @@ void main() {
     await newMaintenance(tester);
     expect(find.byKey(const Key('remindNext')), findsNothing);
     await tapIn(tester, find.byKey(const Key('op-tyres')));
+    await tapIn(tester, find.byKey(const Key('job-front_tyres')));
     expect(switchOf(tester, 'remindNext').value, isFalse);
     await tapIn(tester, find.byKey(const Key('remindNext')));
-    expect(fieldOf(tester, 'reminderMonths'), '');
+    expect(fieldOf(tester, 'reminderMonths-tyres-front_tyres'), '');
     await save(tester);
     expect(find.text('Enter a distance or a number of months'), findsOneWidget);
-    await tester.enterText(find.byKey(const Key('reminderKm')), '40000');
+    await tester.enterText(
+      find.byKey(const Key('reminderKm-tyres-front_tyres')),
+      '40000',
+    );
     await save(tester);
     final garage = await tester.runAsync(app.repository.loadGarage);
     expect(
       garage!.entries
-          .singleWhere((e) => e.operations.contains(CatalogueItem.tyres))
+          .singleWhere((e) => e.operations.contains(Operation.tyres))
+          .jobs
+          .single
           .reminder,
       const ServiceInterval(km: 40000),
     );
@@ -229,7 +263,7 @@ void main() {
     expect(notifications.asked, 1);
     expect(notifications.channel, 'Reminders');
     const oil =
-        'Clio: Oil change, Oil filter | By Mar 2, 2027 or 99,200\u00A0km';
+        'Clio: Oil change: Engine oil | By Mar 2, 2027 or 99,200\u00A0km';
     const test = 'Clio: Roadworthiness test | By May 13, 2027';
     expect(
       [
@@ -252,7 +286,10 @@ void main() {
     expect(notifications.scheduled, hasLength(6));
 
     // R9: the list; the test reminder turned off from it.
-    await tester.scrollUntilVisible(find.byKey(const Key('reminder-oil')), 200);
+    await tester.scrollUntilVisible(
+      find.byKey(const Key('reminder-oil-0')),
+      200,
+    );
     expect(find.byKey(const Key('reminderTest-v1')), findsOneWidget);
     await tapIn(tester, find.byKey(const Key('reminderTest-v1')));
     await settle(tester);
@@ -301,5 +338,41 @@ void main() {
     app.outside.notifications.onTap!('/vehicle/v1');
     await settle(tester);
     expect(find.text('AB-123-CD'), findsOneWidget);
+  });
+
+  testWidgets('spec 0023, R13: a reminder logged before keeps working', (
+    tester,
+  ) async {
+    final app = await pumpRevizo(
+      tester,
+      seed: (repository) async {
+        await repository.saveVehicle(car);
+        await repository.saveEntry(
+          MaintenanceEntry(
+            id: 'old',
+            vehicleId: 'v1',
+            date: CalendarDate(2026, 3, 2),
+            mileage: 84200,
+            legacyOperations: const [
+              CatalogueItem.oilChange,
+              CatalogueItem.oilFilter,
+            ],
+            reminder: const ServiceInterval(km: 15000, months: 12),
+          ),
+        );
+      },
+    );
+    await tapIn(tester, find.text('Clio'));
+    await tester.scrollUntilVisible(due('old'), 200);
+    expect(find.text('Oil change: oil filter'), findsWidgets);
+    await tapIn(tester, due('old'));
+    await tester.enterText(find.byKey(const Key('reminderKm')), '20000');
+    await tapIn(tester, find.byKey(const Key('reminderOk')));
+    await settle(tester);
+    final garage = await tester.runAsync(app.repository.loadGarage);
+    expect(
+      garage!.entry('old')!.reminder,
+      const ServiceInterval(km: 20000, months: 12),
+    );
   });
 }

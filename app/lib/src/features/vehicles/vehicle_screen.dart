@@ -903,7 +903,7 @@ class _Parts extends StatelessWidget {
         body: l10n.partsEmptyBody,
       );
     }
-    final byType = <CatalogueItem, List<PartReference>>{};
+    final byType = <PartType, List<PartReference>>{};
     for (final part in parts) {
       byType.putIfAbsent(part.type, () => []).add(part);
     }

@@ -37,8 +37,11 @@ abstract final class BackupCodec {
   /// `remindEveryMonths` and `remindEveryKm` on entries,
   /// `remindRoadworthiness` on cars. 4 since v0.5.0 (spec 0019): `tests`,
   /// and no `testResult` on entries. 5 since v0.5.0 (spec 0020):
-  /// `roadworthinessRule` on cars.
-  static const version = 5;
+  /// `roadworthinessRule` on cars. 6 since v0.6.0 (spec 0023): `jobs` on
+  /// maintenance entries, each with its reminder; `operations`,
+  /// `description` and the entry's reminder stay for the entries logged
+  /// before; part types may be jobs.
+  static const version = 6;
 
   /// The suggested file name for a backup made on [date].
   static String fileName(CalendarDate date) => 'revizo-backup-$date.json';
@@ -73,7 +76,19 @@ abstract final class BackupCodec {
               'vehicleId': entry.vehicleId,
               'date': entry.date.toString(),
               'mileage': entry.mileage,
-              'operations': [for (final item in entry.operations) item.key],
+              'jobs': [
+                for (final job in entry.jobs)
+                  {
+                    'operation': job.operation.key,
+                    'job': job.key,
+                    'other': job.other,
+                    'remindEveryMonths': job.reminder?.months,
+                    'remindEveryKm': job.reminder?.km,
+                  },
+              ],
+              'operations': [
+                for (final item in entry.legacyOperations) item.key,
+              ],
               'description': entry.description,
               'costCents': entry.cost?.minor,
               'performer': entry.performer.key,
@@ -317,12 +332,18 @@ class _Reader {
 
     final everyMonths = positive('remindEveryMonths');
     final everyKm = positive('remindEveryKm');
+    // Spec 0023: absent before version 6.
+    final jobs = map['jobs'] ?? const <Object?>[];
+    if (jobs is! List<Object?>) _fail('$where.jobs');
     return MaintenanceEntry(
       id: _id(map, 'id', where),
       vehicleId: vehicleId,
       date: _date(map, 'date', where) ?? _fail('$where.date'),
       mileage: _mileage(map, where),
-      operations: [
+      jobs: [
+        for (final (i, item) in jobs.indexed) job(item, '$where.jobs[$i]'),
+      ],
+      legacyOperations: [
         for (final key in {...operations.cast<String>()})
           CatalogueItem.fromKey(key),
       ],
@@ -336,6 +357,35 @@ class _Reader {
           ? null
           : ServiceInterval(km: everyKm, months: everyMonths),
     );
+  }
+
+  JobDone job(Object? item, String where) {
+    final map = _map(item, where);
+    final operation =
+        Operation.fromKey(_text(map, 'operation', where)) ??
+        _fail('$where.operation');
+    int? positive(String key) {
+      final value = map[key];
+      if (value == null) return null;
+      return value is int && value > 0 ? value : _fail('$where.$key');
+    }
+
+    final everyMonths = positive('remindEveryMonths');
+    final everyKm = positive('remindEveryKm');
+    final reminder = everyMonths == null && everyKm == null
+        ? null
+        : ServiceInterval(km: everyKm, months: everyMonths);
+    final key = _text(map, 'job', where);
+    if (key == JobDone.otherKey) {
+      return JobDone.other(
+        operation,
+        _text(map, 'other', where),
+        reminder: reminder,
+      );
+    }
+    final job = Job.fromKey(key);
+    if (job == null || job.operation != operation) _fail('$where.job');
+    return JobDone(job, reminder: reminder);
   }
 
   VehicleInterval interval(Object? item, String where, Set<String> vehicles) {
@@ -404,7 +454,7 @@ class _Reader {
     return PartReference(
       id: _id(map, 'id', where),
       vehicleId: vehicleId,
-      type: CatalogueItem.fromKey(_text(map, 'type', where)),
+      type: PartType.fromKey(_text(map, 'type', where)),
       reference: reference,
       brand: _text(map, 'brand', where),
       notes: _text(map, 'notes', where),

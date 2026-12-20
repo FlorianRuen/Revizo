@@ -73,7 +73,7 @@ final class HistoryReport {
           ReportMaintenance(
             date: entry.date,
             mileage: entry.mileage,
-            operations: List.unmodifiable(entry.operations),
+            operations: List.unmodifiable(entry.done),
             description: entry.description.trim(),
             performer: entry.performer,
             garageName: entry.performer == Performer.garage
@@ -164,7 +164,7 @@ final class HistoryReport {
   /// parts page.
   static List<PartReference> _sortedParts(Iterable<PartReference> parts) =>
       parts.toList()..sort((a, b) {
-        final byType = a.type.index.compareTo(b.type.index);
+        final byType = a.type.compareTo(b.type);
         if (byType != 0) return byType;
         final byBrand = a.brand.toLowerCase().compareTo(b.brand.toLowerCase());
         if (byBrand != 0) return byBrand;
@@ -187,7 +187,11 @@ final class ReportMaintenance {
 
   final CalendarDate date;
   final int mileage;
-  final List<CatalogueItem> operations;
+
+  /// One per operation, with its jobs (spec 0023, R11).
+  final List<OperationDone> operations;
+
+  /// The free text of a maintenance logged before v0.6.0.
   final String description;
   final Performer performer;
 
@@ -234,7 +238,7 @@ final class ReportPart {
     this.notes = '',
   });
 
-  final CatalogueItem type;
+  final PartType type;
   final String brand;
   final String reference;
 

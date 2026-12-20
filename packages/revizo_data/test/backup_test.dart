@@ -9,8 +9,16 @@ import 'helpers.dart';
 void main() {
   final garage = Garage(
     vehicles: [clio()],
-    entries: [oilChange()],
-    parts: [oilFilter()],
+    entries: [oilChange(), legacyOilChange()],
+    parts: [
+      oilFilter(),
+      PartReference(
+        id: 'p2',
+        vehicleId: 'v1',
+        type: PartType.fromKey('brake_pads'),
+        reference: '0 986 494 096',
+      ),
+    ],
   );
   final today = CalendarDate(2026, 12, 17);
 
@@ -20,7 +28,7 @@ void main() {
     expect(BackupCodec.encode(read, exportedAt: today), text);
     final json = jsonDecode(text) as Map<String, Object?>;
     expect(json['format'], 'revizo-backup');
-    expect(json['version'], 5);
+    expect(json['version'], 6);
     expect(json['exportedAt'], '2026-12-17');
   });
 
@@ -30,7 +38,7 @@ void main() {
     vehicleId: 'v1',
     date: CalendarDate(2026, 5, 14),
     mileage: 84200,
-    operations: const [CatalogueItem.roadworthinessTest],
+    legacyOperations: const [CatalogueItem.roadworthinessTest],
     garageName: 'Autosur',
     testResult: RoadworthinessResult.failedMajor,
   );
@@ -102,7 +110,7 @@ void main() {
           PartReference(
             id: 'p1',
             vehicleId: 'v1',
-            type: CatalogueItem.wipers,
+            type: PartType.fromKey('wipers'),
             reference: 'A123',
             maintenanceId: 'e2',
           ),
@@ -132,7 +140,7 @@ void main() {
       vehicleId: 'v1',
       date: CalendarDate(2026, 3, 2),
       mileage: 84200,
-      operations: const [CatalogueItem.oilChange],
+      legacyOperations: const [CatalogueItem.oilChange],
     );
     final text = BackupCodec.encode(
       Garage(
@@ -215,7 +223,7 @@ void main() {
   });
 
   test('refuses a newer version', () {
-    expect(errorOf(json()..['version'] = 6), BackupError.newerVersion);
+    expect(errorOf(json()..['version'] = 7), BackupError.newerVersion);
   });
 
   test('refuses invalid records and broken links', () {
@@ -254,7 +262,7 @@ void main() {
       'hydrogen_cell',
     ];
     final read = BackupCodec.decode(jsonEncode(data));
-    expect(read.entries.single.operations, [
+    expect(read.entries.first.legacyOperations, [
       CatalogueItem.oilChange,
       CatalogueItem.other,
     ]);
@@ -271,8 +279,9 @@ void main() {
     );
     final restored = await repository.loadGarage();
     expect(restored.vehicles.map((v) => v.id), ['v1']);
-    expect(restored.entries.single.operations, hasLength(2));
-    expect(restored.parts.single.maintenanceId, 'e1');
+    expect(restored.entry('e1')!.jobs, oilChange().jobs);
+    expect(restored.entry('old')!.legacyOperations, hasLength(3));
+    expect(restored.part('p1')!.maintenanceId, 'e1');
     await db.close();
   });
 
@@ -320,5 +329,112 @@ void main() {
       () => BackupCodec.decode(jsonEncode(broken)),
       throwsA(isA<BackupException>()),
     );
+  });
+
+  group('spec 0023', () {
+    test('jobs round-trip, with Other and their reminders', () {
+      final read = BackupCodec.decode(
+        BackupCodec.encode(garage, exportedAt: today),
+      );
+      expect(read.entry('e1')!.jobs, oilChange().jobs);
+      final old = read.entry('old')!;
+      expect(old.legacyOperations, legacyOilChange().legacyOperations);
+      expect(old.description, 'Front pads');
+      expect(old.reminder, legacyOilChange().reminder);
+      expect(read.part('p2')!.type.key, 'brake_pads');
+    });
+
+    test('AC6: a version 5 backup restores as R13 and R14', () {
+      final v5 = {
+        'format': 'revizo-backup',
+        'version': 5,
+        'exportedAt': '2026-12-19',
+        'vehicles': [
+          {
+            'id': 'v1',
+            'plate': 'AB-123-CD',
+            'plateFormat': 'french',
+            'mileage': 84200,
+          },
+        ],
+        'maintenance': [
+          {
+            'id': 'oil',
+            'vehicleId': 'v1',
+            'date': '2026-03-02',
+            'mileage': 84200,
+            'operations': ['oil_change', 'oil_filter', 'spark_plugs'],
+            'description': 'And the wipers',
+            'performer': 'garage',
+            'remindEveryMonths': 12,
+            'remindEveryKm': 15000,
+          },
+        ],
+        'tests': <Object?>[],
+        'parts': [
+          {
+            'id': 'p1',
+            'vehicleId': 'v1',
+            'type': 'spark_plugs',
+            'reference': 'BKR6E',
+            'maintenanceId': 'oil',
+          },
+          {
+            'id': 'p2',
+            'vehicleId': 'v1',
+            'type': 'shock_absorbers',
+            'reference': '334834',
+          },
+        ],
+      };
+      final read = BackupCodec.decode(jsonEncode(v5));
+      final entry = read.entries.single;
+      expect(entry.jobs, isEmpty);
+      expect(entry.operations, [Operation.oilChange, Operation.ignition]);
+      expect(entry.done.map((d) => d.jobs.single.job), [
+        Job.oilFilter,
+        Job.sparkPlugs,
+      ]);
+      expect(entry.description, 'And the wipers');
+      expect(entry.reminder, const ServiceInterval(km: 15000, months: 12));
+      expect(read.part('p1')!.type, const PartType.job(Job.sparkPlugs));
+      expect(read.part('p2')!.type.operation, Operation.suspension);
+      expect(read.part('p2')!.type.key, 'shock_absorbers');
+    });
+
+    test('a job of another operation, or an unknown one, is refused', () {
+      Map<String, Object?> withJob(Map<String, Object?> job) {
+        final data = jsonDecode(
+          BackupCodec.encode(garage, exportedAt: today),
+        ) as Map<String, Object?>;
+        ((data['maintenance']! as List<Object?>).first!
+            as Map<String, Object?>)['jobs'] = [
+          job,
+        ];
+        return data;
+      }
+
+      for (final job in [
+        {'operation': 'brakes', 'job': 'oil_filter'},
+        {'operation': 'brakes', 'job': 'flux_capacitor'},
+        {'operation': 'warp_drive', 'job': 'other'},
+        {'operation': 'brakes', 'job': 'brake_fluid', 'remindEveryKm': 0},
+      ]) {
+        expect(
+          () => BackupCodec.decode(jsonEncode(withJob(job))),
+          throwsA(isA<BackupException>()),
+          reason: '$job',
+        );
+      }
+      final other = BackupCodec.decode(
+        jsonEncode(
+          withJob({'operation': 'other', 'job': 'other', 'other': 'Car wash'}),
+        ),
+      );
+      expect(
+        other.entry('e1')!.jobs.single,
+        const JobDone.other(Operation.other, 'Car wash'),
+      );
+    });
   });
 }

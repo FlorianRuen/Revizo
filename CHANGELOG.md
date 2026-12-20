@@ -6,6 +6,8 @@ release notes and the app's "What's new" are built from this file
 
 ## Unreleased
 
+- Operations in two levels: choose the part of the car (Oil change, Brakes, Lights…), then what was done from its usual jobs (engine oil, oil filter; front pads, brake fluid; left dipped beam…), or **Other** to type it. The history reads "Brakes: front pads, brake fluid", and reminders and part references are now per job. Maintenances and references logged before keep their old operations, text and reminder
+
 ## 0.5.0 (2026-12-20)
 
 the roadworthiness test on its own, the costs per year and the history as a PDF

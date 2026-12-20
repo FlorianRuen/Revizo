@@ -4,7 +4,7 @@ import 'package:test/test.dart';
 PartReference part(String brand, {String id = 'p'}) => PartReference(
   id: id,
   vehicleId: 'clio',
-  type: CatalogueItem.brakePads,
+  type: PartType.job(Job.frontPads),
   brand: brand,
   reference: 'X',
 );
@@ -12,10 +12,7 @@ PartReference part(String brand, {String id = 'p'}) => PartReference(
 void main() {
   group('PartBrands (spec 0010)', () {
     test('AC1, R2: the brands of the part type come first', () {
-      final groups = PartBrands.groups(
-        type: CatalogueItem.oilFilter,
-        parts: const [],
-      );
+      final groups = PartBrands.groups(job: Job.oilFilter, parts: const []);
       expect(
         groups.forPart,
         containsAll(['Bosch', 'Mann-Filter', 'Purflux', 'Mahle']),
@@ -28,7 +25,7 @@ void main() {
 
     test('R2: typing filters every group', () {
       final groups = PartBrands.groups(
-        type: CatalogueItem.oilFilter,
+        job: Job.oilFilter,
         parts: [part('Bendix')],
         query: 'mann',
       );
@@ -55,11 +52,8 @@ void main() {
       expect(used, ['Bendix', 'Renault']);
     });
 
-    test('a part of type Other has nothing "for this part"', () {
-      final groups = PartBrands.groups(
-        type: CatalogueItem.other,
-        parts: const [],
-      );
+    test('no job: nothing "for this part"', () {
+      final groups = PartBrands.groups(job: null, parts: const []);
       expect(groups.forPart, isEmpty);
       expect(groups.others.length, PartBrands.all.length);
     });
@@ -67,14 +61,38 @@ void main() {
     test('AC5: each brand once; every part type but Other has brands', () {
       final keys = PartBrands.all.map((b) => NameSearch.key(b.name));
       expect(keys.toSet().length, PartBrands.all.length);
-      for (final type in CatalogueItem.parts) {
-        if (type == CatalogueItem.other) continue;
+      for (final type in CatalogueItem.values) {
+        if (type == CatalogueItem.other ||
+            type == CatalogueItem.roadworthinessTest) {
+          continue;
+        }
         expect(
           PartBrands.all.where((b) => b.types.contains(type)),
           isNotEmpty,
           reason: type.key,
         );
       }
+    });
+  });
+
+  group('PartBrands, per job (spec 0023, R10)', () {
+    test('a job lists the brands of the type that covered it', () {
+      expect(
+        PartBrands.groups(job: Job.frontPads, parts: const []).forPart,
+        containsAll(['Brembo', 'TRW']),
+      );
+      expect(
+        PartBrands.groups(job: Job.leftDippedBeam, parts: const []).forPart,
+        containsAll(['Osram', 'Philips']),
+      );
+      expect(
+        PartBrands.groups(job: Job.engineOil, parts: const []).forPart,
+        contains('Castrol'),
+      );
+      expect(
+        PartBrands.groups(job: Job.handbrakeCable, parts: const []).forPart,
+        isEmpty,
+      );
     });
   });
 }

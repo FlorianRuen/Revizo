@@ -27,6 +27,7 @@ class GarageRepository {
           _db.vehicles,
           _db.maintenanceEntries,
           _db.maintenanceOperations,
+          _db.maintenanceJobs,
           _db.partReferences,
           _db.testVisits,
         },
@@ -45,6 +46,12 @@ class GarageRepository {
               (table) => OrderingTerm.asc(table.position),
             ]))
             .get();
+    final jobs =
+        await (_db.select(_db.maintenanceJobs)..orderBy([
+              (table) => OrderingTerm.asc(table.entryId),
+              (table) => OrderingTerm.asc(table.position),
+            ]))
+            .get();
     final parts = await _db.select(_db.partReferences).get();
     final tests = await _db.select(_db.testVisits).get();
     final byEntry = <String, List<CatalogueItem>>{};
@@ -53,10 +60,21 @@ class GarageRepository {
           .putIfAbsent(row.entryId, () => [])
           .add(CatalogueItem.fromKey(row.item));
     }
+    final jobsByEntry = <String, List<JobDone>>{};
+    for (final row in jobs) {
+      if (_job(row) case final job?) {
+        jobsByEntry.putIfAbsent(row.entryId, () => []).add(job);
+      }
+    }
     return Garage(
       vehicles: [for (final row in vehicles) _vehicle(row)],
       entries: [
-        for (final row in entries) _entry(row, byEntry[row.id] ?? const []),
+        for (final row in entries)
+          _entry(
+            row,
+            byEntry[row.id] ?? const [],
+            jobsByEntry[row.id] ?? const [],
+          ),
       ],
       parts: [for (final row in parts) _part(row)],
       tests: [for (final row in tests) TestRowCodec.test(row)],
@@ -90,17 +108,14 @@ class GarageRepository {
     await (_db.delete(
       _db.maintenanceOperations,
     )..where((table) => table.entryId.equals(entry.id))).go();
-    final operations = <CatalogueItem>{...entry.operations};
-    for (final (position, item) in operations.indexed) {
-      await _db
-          .into(_db.maintenanceOperations)
-          .insert(
-            MaintenanceOperationsCompanion.insert(
-              entryId: entry.id,
-              position: position,
-              item: item.key,
-            ),
-          );
+    await (_db.delete(
+      _db.maintenanceJobs,
+    )..where((table) => table.entryId.equals(entry.id))).go();
+    for (final row in _operationRows(entry)) {
+      await _db.into(_db.maintenanceOperations).insert(row);
+    }
+    for (final row in _jobRows(entry)) {
+      await _db.into(_db.maintenanceJobs).insert(row);
     }
     await _raiseMileage(entry.vehicleId, entry.mileage);
   });
@@ -160,13 +175,10 @@ class GarageRepository {
         for (final entry in garage.entries) _entryRow(entry),
       ]);
       batch.insertAll(_db.maintenanceOperations, [
-        for (final entry in garage.entries)
-          for (final (position, item) in {...entry.operations}.indexed)
-            MaintenanceOperationsCompanion.insert(
-              entryId: entry.id,
-              position: position,
-              item: item.key,
-            ),
+        for (final entry in garage.entries) ..._operationRows(entry),
+      ]);
+      batch.insertAll(_db.maintenanceJobs, [
+        for (final entry in garage.entries) ..._jobRows(entry),
       ]);
       batch.insertAll(_db.partReferences, [
         for (final part in garage.parts) _partRow(part),
@@ -188,6 +200,7 @@ class GarageRepository {
     await _db.delete(_db.testVisits).go();
     await _db.delete(_db.partReferences).go();
     await _db.delete(_db.maintenanceOperations).go();
+    await _db.delete(_db.maintenanceJobs).go();
     await _db.delete(_db.maintenanceEntries).go();
     await _db.delete(_db.vehicles).go();
   }
@@ -227,15 +240,59 @@ class GarageRepository {
         roadworthinessRule: Value(vehicle.roadworthinessRule?.key),
       );
 
+  /// The old operations of an entry logged before v0.6.0 (spec 0023,
+  /// R13), each once.
+  static List<MaintenanceOperationsCompanion> _operationRows(
+    MaintenanceEntry entry,
+  ) => [
+    for (final (position, item) in {...entry.legacyOperations}.indexed)
+      MaintenanceOperationsCompanion.insert(
+        entryId: entry.id,
+        position: position,
+        item: item.key,
+      ),
+  ];
+
+  /// What was done, in order (spec 0023, Data).
+  static List<MaintenanceJobsCompanion> _jobRows(MaintenanceEntry entry) => [
+    for (final (position, job) in entry.jobs.indexed)
+      MaintenanceJobsCompanion.insert(
+        entryId: entry.id,
+        position: position,
+        operation: job.operation.key,
+        job: job.key,
+        otherText: Value(job.isOther ? job.other.trim() : ''),
+        remindEveryMonths: Value(job.reminder?.months),
+        remindEveryKm: Value(job.reminder?.km),
+      ),
+  ];
+
+  /// A job row, or `null` when its operation or job is unknown.
+  static JobDone? _job(JobRow row) {
+    final operation = Operation.fromKey(row.operation);
+    if (operation == null) return null;
+    final reminder = row.remindEveryKm == null && row.remindEveryMonths == null
+        ? null
+        : ServiceInterval(km: row.remindEveryKm, months: row.remindEveryMonths);
+    if (row.job == JobDone.otherKey) {
+      return JobDone.other(operation, row.otherText, reminder: reminder);
+    }
+    final job = Job.fromKey(row.job);
+    if (job == null || job.operation != operation) return null;
+    return JobDone(job, reminder: reminder);
+  }
+
   static MaintenanceEntry _entry(
     MaintenanceRow row,
     List<CatalogueItem> operations,
+    List<JobDone> jobs,
   ) => MaintenanceEntry(
     id: row.id,
     vehicleId: row.vehicleId,
     date: CalendarDate.parse(row.date),
     mileage: row.mileage,
-    operations: operations,
+    jobs: jobs,
+    legacyOperations: operations,
     description: row.description,
     cost: row.costCents == null ? null : Money(row.costCents!, Currency.eur),
     performer: Performer.fromKey(row.performer),
@@ -269,7 +326,7 @@ class GarageRepository {
   static PartReference _part(PartRow row) => PartReference(
     id: row.id,
     vehicleId: row.vehicleId,
-    type: CatalogueItem.fromKey(row.type),
+    type: PartType.fromKey(row.type),
     reference: row.reference,
     brand: row.brand,
     notes: row.notes,

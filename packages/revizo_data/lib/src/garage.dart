@@ -60,7 +60,7 @@ final class Garage {
   /// reference.
   List<PartReference> partsOf(String vehicleId) =>
       parts.where((part) => part.vehicleId == vehicleId).toList()..sort((a, b) {
-        final byType = a.type.index.compareTo(b.type.index);
+        final byType = a.type.compareTo(b.type);
         if (byType != 0) return byType;
         final byBrand = a.brand.toLowerCase().compareTo(b.brand.toLowerCase());
         if (byBrand != 0) return byBrand;

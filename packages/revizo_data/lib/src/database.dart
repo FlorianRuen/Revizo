@@ -79,6 +79,33 @@ class MaintenanceOperations extends Table {
   Set<Column<Object>> get primaryKey => {entryId, position};
 }
 
+/// What was done during a maintenance (spec 0023); schema 7. The
+/// operation rows above are those of the maintenances logged before.
+@DataClassName('JobRow')
+class MaintenanceJobs extends Table {
+  TextColumn get entryId =>
+      text().references(MaintenanceEntries, #id, onDelete: KeyAction.cascade)();
+
+  /// The order chosen.
+  IntColumn get position => integer()();
+
+  /// The operation's key.
+  TextColumn get operation => text()();
+
+  /// The job's key, or `other`.
+  TextColumn get job => text()();
+
+  /// The text of Other; empty for a job.
+  TextColumn get otherText => text().withDefault(const Constant(''))();
+
+  /// The job's reminder (R6). Both null: none.
+  IntColumn get remindEveryMonths => integer().nullable()();
+  IntColumn get remindEveryKm => integer().nullable()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {entryId, position};
+}
+
 @DataClassName('PartRow')
 class PartReferences extends Table {
   TextColumn get id => text()();
@@ -131,6 +158,7 @@ class TestVisits extends Table {
     Vehicles,
     MaintenanceEntries,
     MaintenanceOperations,
+    MaintenanceJobs,
     PartReferences,
     TestVisits,
   ],
@@ -139,7 +167,7 @@ class RevizoDatabase extends _$RevizoDatabase {
   RevizoDatabase(super.executor);
 
   @override
-  int get schemaVersion => 6;
+  int get schemaVersion => 7;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -189,6 +217,12 @@ class RevizoDatabase extends _$RevizoDatabase {
       // for every car.
       if (from < 6 && to >= 6) {
         await migrator.addColumn(vehicles, vehicles.roadworthinessRule);
+      }
+      // 6 to 7 (v0.6.0, spec 0023): what was done, per job. Nothing is
+      // converted: the maintenances logged before keep their operation
+      // rows, their text and their reminder (R13).
+      if (from < 7 && to >= 7) {
+        await migrator.createTable(maintenanceJobs);
       }
     },
     beforeOpen: (details) async {
@@ -265,7 +299,7 @@ class RevizoDatabase extends _$RevizoDatabase {
           vehicleId: row.read<String>('vehicle_id'),
           date: CalendarDate.parse(row.read<String>('date')),
           mileage: row.read<int>('mileage'),
-          operations: byEntry[row.read<String>('id')] ?? const [],
+          legacyOperations: byEntry[row.read<String>('id')] ?? const [],
           description: row.read<String>('description'),
           cost: switch (row.read<int?>('cost_cents')) {
             null => null,

@@ -81,9 +81,10 @@ fit them, so that the next service, sale or repair starts from facts.
   with Other for the rest. Star your favourite: Revizo opens on it.
 - **A page per car**: mileage, last maintenance, distance per year, a chart
   of the mileage over 1 year, 3 years or all, and the history by year.
-- **Log a maintenance in a few taps**: date, mileage, operations from a
-  catalogue with icons (oil change, brake pads, timing belt, tyres,
-  roadworthiness test…), cost, garage or done yourself, notes. The garages
+- **Log a maintenance in a few taps**: date, mileage, the operations
+  (oil change, brakes, timing, tyres…) and what was done for each, picked
+  from a list (front pads, brake fluid, oil filter…), cost, garage or done
+  yourself, notes. The garages
   you used come first, then the chains (Norauto, Feu Vert, Speedy…). The
   car's mileage follows.
 - **Part references** per car: type, brand from a list (or the car's
