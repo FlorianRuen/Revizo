@@ -1,6 +1,6 @@
 # 0023. Operations in two levels: the part of the car, then what was done
 
-- Status: Draft
+- Status: Accepted
 - Roadmap: v0.6.0, "Operations in two levels"
 - ADRs: [0003](../adr/0003-data-model.md) (computed, not stored; stable keys), [0007](../adr/0007-json-backups.md) (backups)
 - Specs: [0006](0006-maintenance.md) (maintenance), [0007](0007-part-references.md) (part references), [0017](0017-reminders.md) and [0018](0018-reminders-opt-in.md) (reminders), [0022](0022-pdf-history.md) (PDF)
@@ -87,7 +87,6 @@ a reminder for "Brake pads" cannot tell the brake fluid apart (#98).
 | Timing belt | 60 months or 120,000 km |
 | Coolant | 60 months |
 | Gas recharge | 24 months |
-| Brake fluid | 24 months |
 
 - **R8.** A job's reminder ends when a later maintenance of the same car
   has that job (spec 0018, R3, per job). Logging it, the job's reminder
@@ -198,13 +197,7 @@ The names of R1 are the English and French text of each key.
 
 ## Open questions
 
-- **Q8.** Are the lists of R1 right? Add, remove or rename freely.
-  The lights now have left and right for every pair (answer to Q6).
-- **Q9.** Brake fluid every 24 months (R7) is the one new common value.
-  Keep it?
-- **Q10.** In the editor, one switch for the reminders of all the jobs
-  (R6), or a bell on each job? Recommendation: one switch, as today, so a
-  maintenance without reminders stays one tap.
+None.
 
 ## Decisions
 
@@ -218,6 +211,11 @@ The names of R1 are the English and French text of each key.
 - 2026-12-20, Q6: left and right are separate jobs for the lights (R1).
 - 2026-12-20, Q7: no duplicates: the cabin filter is in Oil change, the
   water pump in Timing (R1).
+- 2026-12-20, Q8: the lists of R1 are approved.
+- 2026-12-20, Q9: no common value for the brake fluid. Only values that
+  hold for most cars are prefilled; the others start empty (R7).
+- 2026-12-20, Q10: one **Remind me of the next one** switch per
+  maintenance, with a row per chosen job (R6).
 
 ## Implementation notes
 
