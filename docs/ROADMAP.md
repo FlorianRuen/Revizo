@@ -26,8 +26,13 @@ changes it, as it will be once the pull request is merged.
   cars, `Later`), #76 (a repository setting, `Later`), and #22:
   IzzyOnDroid's policy rejects apps written with generative AI tools, so
   no request was made.
-- **Next**: v0.6.0, operations in two levels (#98, spec 0023, `ready`):
-  build it.
+- **v0.6.0 is built, not released**: operations in two levels (#98,
+  spec 0023, #100). Schema 7, backups version 6; nothing logged before
+  is converted.
+- **Next**: the maintainer tests v0.6.0 on a phone (log a maintenance
+  with several operations and jobs, reminders per job, a part reference
+  of each kind, the PDF; open a 0.5.0 backup), answers the questions of
+  #100, then the release of v0.6.0.
 
 ## Statuses
 
@@ -120,7 +125,7 @@ v0.5.0 released on 2026-12-20 ([v0.5.0](https://github.com/FlorianRuen/Revizo/re
 
 | Item | Status | Spec | Issue | PR |
 | --- | --- | --- | --- | --- |
-| Operations in two levels: the part of the car, then what was done | `ready` | [0023](specs/0023-operations-and-tasks.md) | #98 | – |
+| Operations in two levels: the part of the car, then what was done | `in progress` | [0023](specs/0023-operations-and-tasks.md) | #98 | #100 |
 
 ## Later
 
