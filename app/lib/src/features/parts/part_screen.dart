@@ -27,15 +27,16 @@ class PartScreen extends ConsumerWidget {
     PartReference part,
   ) async {
     final failed = AppLocalizations.of(context).openLinkFailed;
+    // Spec 0025, R5: the brand, then the model or product, then the size…
     final opened = await ref.read(openLinkProvider)(
-      shop.searchUri(part.reference),
+      shop.searchUri(PartText.search(part)),
     );
     if (!opened && context.mounted) showMessage(context, failed);
   }
 
   Future<void> _copy(BuildContext context, PartReference part) async {
     final copied = AppLocalizations.of(context).referenceCopied;
-    await Clipboard.setData(ClipboardData(text: part.reference));
+    await Clipboard.setData(ClipboardData(text: PartText.search(part)));
     if (context.mounted) showMessage(context, copied);
   }
 
@@ -43,12 +44,14 @@ class PartScreen extends ConsumerWidget {
     BuildContext context,
     WidgetRef ref,
     PartReference part,
+    int fitted,
   ) async {
     final l10n = AppLocalizations.of(context);
+    // Spec 0024, R7: says how many maintenances lose it.
     final confirmed = await confirmDelete(
       context,
-      title: l10n.partDeleteTitle,
-      body: [part.brand, part.reference].where((s) => s.isNotEmpty).join(' '),
+      title: fitted == 0 ? l10n.partDeleteTitle : l10n.partDeleteFitted(fitted),
+      body: part.reads(l10n),
     );
     if (!confirmed || !context.mounted) return;
     final messenger = ScaffoldMessenger.of(context);
@@ -68,9 +71,10 @@ class PartScreen extends ConsumerWidget {
     final part = garage.part(partId);
     if (part == null) return GoneScreen(l10n.partNotFound);
     final vehicle = garage.vehicle(part.vehicleId)!;
-    final entry = part.maintenanceId == null
-        ? null
-        : garage.entry(part.maintenanceId!);
+    final fitted = garage.fittedDuring(part.id);
+    // Spec 0025, R4: how it reads, in large type; a part with no fields of
+    // its kind reads as before, its reference large (R7).
+    final details = PartText.hasDetails(part);
     final preferred = ref.watch(appSettingsProvider).shop;
     return Scaffold(
       appBar: AppBar(
@@ -84,7 +88,7 @@ class PartScreen extends ConsumerWidget {
           PopupMenuButton<void>(
             itemBuilder: (context) => [
               PopupMenuItem(
-                onTap: () => _delete(context, ref, part),
+                onTap: () => _delete(context, ref, part, fitted.length),
                 child: Text(l10n.delete),
               ),
             ],
@@ -102,7 +106,7 @@ class PartScreen extends ConsumerWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    if (part.brand.trim().isNotEmpty)
+                    if (!details && part.brand.trim().isNotEmpty)
                       Text(
                         part.brand.trim(),
                         style: theme.textTheme.labelLarge?.copyWith(
@@ -110,9 +114,20 @@ class PartScreen extends ConsumerWidget {
                         ),
                       ),
                     SelectableText(
-                      part.reference,
+                      details ? part.reads(l10n) : part.reference,
+                      key: const Key('partReads'),
                       style: theme.textTheme.headlineSmall,
                     ),
+                    if (details && part.reference.trim().isNotEmpty)
+                      SelectableText(
+                        part.reference.trim(),
+                        style: theme.textTheme.bodyMedium,
+                      ),
+                    if (details && part.oilStandard.trim().isNotEmpty)
+                      Text(
+                        part.oilStandard.trim(),
+                        style: theme.textTheme.bodyMedium,
+                      ),
                     Text(
                       vehicle.displayName,
                       style: theme.textTheme.bodySmall?.copyWith(
@@ -170,22 +185,41 @@ class PartScreen extends ConsumerWidget {
             const SizedBox(height: Space.xs),
             SelectableText(part.notes.trim()),
           ],
-          if (entry != null) ...[
-            const SizedBox(height: Space.xl),
-            Card(
-              child: ListTile(
-                leading: const Icon(Icons.build_circle_outlined),
-                title: Text(
-                  l10n.fittedDuringEntry(
-                    formatDate(context, entry.date),
-                    formatMileage(context, entry.mileage),
+          // Spec 0024, R5: every maintenance with it, newest first.
+          const SizedBox(height: Space.xl),
+          Text(l10n.fieldFittedDuring, style: theme.textTheme.labelLarge),
+          const SizedBox(height: Space.xs),
+          Card(
+            child: Column(
+              children: [
+                if (fitted.isEmpty)
+                  ListTile(
+                    key: const Key('partFittedNone'),
+                    leading: const Icon(Icons.build_circle_outlined),
+                    title: Text(l10n.partFittedNone),
                   ),
-                ),
-                trailing: const Icon(Icons.chevron_right),
-                onTap: () => context.push(Routes.entry(entry.id)),
-              ),
+                for (final entry in fitted)
+                  ListTile(
+                    key: Key('fitted-${entry.id}'),
+                    leading: CatalogueIcon(
+                      entry.operations.firstOrNull ?? Operation.other,
+                    ),
+                    title: Text(
+                      [
+                        formatDate(context, entry.date),
+                        formatMileage(context, entry.mileage),
+                        if (entry.operations.isNotEmpty)
+                          entry.operations
+                              .map((operation) => operation.label(l10n))
+                              .join(', '),
+                      ].join(' · '),
+                    ),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () => context.push(Routes.entry(entry.id)),
+                  ),
+              ],
             ),
-          ],
+          ),
         ],
       ),
     );

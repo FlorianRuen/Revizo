@@ -169,8 +169,8 @@ void main() {
       seed: (r) async {
         await r.saveVehicle(clio());
         await r.saveEntry(at('e0', CalendarDate(2022, 3, 10), 52000));
-        await r.saveEntry(oilChange());
         await r.savePart(oilFilter());
+        await r.saveEntry(oilChange());
       },
     );
     await tapIn(tester, find.text('Clio'));
@@ -372,13 +372,18 @@ void main() {
     );
     await tapIn(tester, find.byKey(const Key('addMaintenance')));
 
-    await tapIn(tester, find.byKey(const Key('saveEntry')));
-    expect(find.text('Choose an operation.'), findsOneWidget);
+    // Spec 0026, R6: Save is greyed out until an operation is chosen.
+    expect(
+      tester.widget<TextButton>(find.byKey(const Key('saveEntry'))).onPressed,
+      isNull,
+    );
 
     await tester.enterText(find.byKey(const Key('entryMileage')), '84 200');
-    await tapIn(tester, find.byKey(const Key('op-oil_change')));
-    await tapIn(tester, find.byKey(const Key('job-engine_oil')));
-    await tapIn(tester, find.byKey(const Key('job-oil_filter')));
+    await addOperation(
+      tester,
+      'oil_change',
+      jobs: ['engine_oil', 'oil_filter'],
+    );
     await tester.enterText(find.byKey(const Key('entryCost')), '89,90');
     await tapIn(tester, find.byKey(const Key('entryGarage')));
     await tapIn(tester, find.byKey(const Key('garageOther')));
@@ -387,7 +392,7 @@ void main() {
       'Garage du Centre',
     );
     await tapIn(tester, find.byKey(const Key('otherGarageOk')));
-    await tapIn(tester, find.byKey(const Key('saveEntry')));
+    await saveEntry(tester);
 
     expect(find.text('Oil change: engine oil, oil filter'), findsOneWidget);
     expect(find.text('At Garage du Centre'), findsOneWidget);
@@ -410,8 +415,7 @@ void main() {
     );
     await tapIn(tester, find.text('Clio'));
     await tapIn(tester, find.byKey(const Key('addMaintenance')));
-    await tapIn(tester, find.byKey(const Key('op-tyres')));
-    await tapIn(tester, find.byKey(const Key('job-front_tyres')));
+    await addOperation(tester, 'tyres', jobs: ['front_tyres']);
     await tapIn(tester, find.byKey(const Key('entryGarage')));
     final used = find.byKey(const Key('pick-Garage du Centre'));
     final chain = find.byKey(const Key('pick-AD'));
@@ -442,7 +446,7 @@ void main() {
     await tester.tap(feuVert);
     await settle(tester);
     expect(find.text('Feu Vert'), findsOneWidget);
-    await tapIn(tester, find.byKey(const Key('saveEntry')));
+    await saveEntry(tester);
 
     final garage = await tester.runAsync(app.repository.loadGarage);
     expect(
@@ -457,8 +461,7 @@ void main() {
     final app = await pumpRevizo(tester, seed: (r) => r.saveVehicle(clio()));
     await tapIn(tester, find.text('Clio'));
     await tapIn(tester, find.byKey(const Key('addMaintenance')));
-    await tapIn(tester, find.byKey(const Key('op-tyres')));
-    await tapIn(tester, find.byKey(const Key('job-front_tyres')));
+    await addOperation(tester, 'tyres', jobs: ['front_tyres']);
     await tapIn(tester, find.byKey(const Key('entryGarage')));
     await tester.enterText(
       find.byKey(const Key('pickerSearch')),
@@ -477,7 +480,7 @@ void main() {
     await tapIn(tester, find.byKey(const Key('garageOther')));
     await tester.enterText(find.byKey(const Key('otherGarage')), 'norauto');
     await tapIn(tester, find.byKey(const Key('otherGarageOk')));
-    await tapIn(tester, find.byKey(const Key('saveEntry')));
+    await saveEntry(tester);
     final garage = await tester.runAsync(app.repository.loadGarage);
     expect(garage!.entries.single.garageName, 'Norauto');
   });
@@ -491,12 +494,8 @@ void main() {
     await tester.enterText(find.byKey(const Key('entryMileage')), '70000');
     await tester.pumpAndSettle();
     expect(find.textContaining('its mileage stays as it is'), findsOneWidget);
-    await tapIn(tester, find.byKey(const Key('op-other')));
-    await tester.enterText(
-      find.byKey(const Key('otherText-other')),
-      'Old invoice',
-    );
-    await tapIn(tester, find.byKey(const Key('saveEntry')));
+    await addOperation(tester, 'other', other: 'Old invoice');
+    await saveEntry(tester);
     final garage = await tester.runAsync(app.repository.loadGarage);
     expect(garage!.vehicle('v1')!.mileage, 80000);
   });
@@ -508,14 +507,15 @@ void main() {
       tester,
       seed: (r) async {
         await r.saveVehicle(clio());
-        await r.saveEntry(oilChange());
         await r.savePart(oilFilter());
+        await r.saveEntry(oilChange());
       },
     );
     await tapIn(tester, find.text('Clio'));
     await tapIn(tester, find.byKey(const Key('partsRow')));
     await tapIn(tester, find.text('Mahle · OC 90'));
-    expect(find.textContaining('Fitted on'), findsOneWidget);
+    // Spec 0024, R5: the maintenances it was fitted during.
+    expect(find.byKey(const Key('fitted-e1')), findsOneWidget);
 
     await tapIn(tester, find.byKey(const Key('buy')));
     expect(
@@ -528,25 +528,14 @@ void main() {
     expect(app.outside.opened.last.host, 'www.auto-doc.fr');
   });
 
-  testWidgets('spec 0007: add a part from a maintenance', (tester) async {
-    final app = await pumpRevizo(
-      tester,
-      seed: (r) async {
-        await r.saveVehicle(clio());
-        await r.saveEntry(oilChange());
-      },
-    );
+  /// A new part of [type], from the car's parts page.
+  Future<void> newPart(WidgetTester tester, String type) async {
     await tapIn(tester, find.text('Clio'));
-    await tapIn(tester, find.text('Oil change: engine oil, oil filter'));
-    await tapIn(tester, find.byKey(const Key('entryAddPart')));
-    await tester.enterText(find.byKey(const Key('partReference')), 'OC 90');
-    await tapIn(tester, find.byKey(const Key('savePart')));
-    final garage = await tester.runAsync(app.repository.loadGarage);
-    final part = garage!.parts.single;
-    // The first job of the maintenance that is a part.
-    expect(part.type, const PartType.job(Job.engineOil));
-    expect(part.maintenanceId, 'e1');
-  });
+    await tapIn(tester, find.byKey(const Key('partsRow')));
+    await tapIn(tester, find.byKey(const Key('partsAdd')));
+    await tapIn(tester, find.byKey(const Key('partType')));
+    await tapIn(tester, find.byKey(Key('partType-$type')).last);
+  }
 
   testWidgets('spec 0010: part brands from the list, or Other', (tester) async {
     final app = await pumpRevizo(
@@ -556,15 +545,13 @@ void main() {
         await r.saveEntry(oilChange());
       },
     );
-    await tapIn(tester, find.text('Clio'));
-    await tapIn(tester, find.text('Oil change: engine oil, oil filter'));
-    await tapIn(tester, find.byKey(const Key('entryAddPart')));
-    await tester.enterText(find.byKey(const Key('partReference')), '5W30');
+    await newPart(tester, 'oil_filter');
+    await tester.enterText(find.byKey(const Key('partReference')), 'W 712');
 
-    // R2: engine oil brands first; R6: the car maker's line on top.
+    // R2: oil filter brands first; R6: the car maker's line on top.
     await tapIn(tester, find.byKey(const Key('partBrand')));
     expect(find.text('FOR THIS PART'), findsOneWidget);
-    expect(find.byKey(const Key('pick-Motul')), findsOneWidget);
+    expect(find.byKey(const Key('pick-Purflux')), findsOneWidget);
     expect(find.text('Renault (original part)'), findsOneWidget);
     await tapIn(tester, find.byKey(const Key('brandOriginal')));
     expect(find.text('Renault'), findsWidgets);
@@ -604,9 +591,8 @@ void main() {
         );
       },
     );
-    await tapIn(tester, find.text('Clio'));
-    await tapIn(tester, find.text('Oil change: engine oil, oil filter'));
-    await tapIn(tester, find.byKey(const Key('entryAddPart')));
+    // Spec 0025, R1: brands already used for this kind of part.
+    await newPart(tester, 'rear_brake_pads');
     await tapIn(tester, find.byKey(const Key('partBrand')));
     await tester.enterText(find.byKey(const Key('pickerSearch')), 'bend');
     await settle(tester);
@@ -622,8 +608,8 @@ void main() {
       prefs: {'settings.shop': 'amazon'},
       seed: (r) async {
         await r.saveVehicle(clio());
-        await r.saveEntry(oilChange());
         await r.savePart(oilFilter());
+        await r.saveEntry(oilChange());
       },
     );
     await tapIn(tester, find.byTooltip('Settings'));

@@ -168,7 +168,9 @@ Tap a car to open its page, one screen that scrolls:
   have no cost ("1 maintenance without a cost is not counted");
 - **Parts**, with the number of references, which opens the car's parts;
 - **Details**: fuel, first registration and VIN. A long press on the VIN
-  copies it. **See it online** opens, in your browser:
+  copies it. **Tyres** shows the size of the tyres last fitted:
+  "205/55 R16 91V", or "Front 225/40 R18 92Y, rear 255/35 R18 94Y" when
+  they differ; without a tyre fitted, the last tyre reference added. **See it online** opens, in your browser:
   - **HistoVec**, the government's service where the owner gets the car's
     history and its roadworthiness tests, with the registration
     certificate;
@@ -202,33 +204,54 @@ part references**, after a confirmation.
 
 ## Logging a maintenance
 
-On a car's page, tap **+ Maintenance**:
+On a car's page, tap **+ Maintenance**. The editor starts with the
+**Date** (today by default) and the **Mileage** (the car's current
+mileage by default), side by side, then **What was done** and **Add an
+operation**. **Save** stays greyed out until an operation is added.
 
-- **Date**: today by default.
-- **Mileage**: the car's current mileage by default.
-- **Operations**: the part of the car, tap the ones done: oil change,
-  brakes, tyres, timing, cooling, air conditioning, ignition, battery,
-  lights, wipers, suspension, clutch, gearbox and drivetrain, exhaust, and
-  other. Tap again to remove one, with what you chose under it.
-- **What was done**: under each operation, its usual jobs. Brakes: front
-  pads, rear pads, front discs, rear discs, rear drums, rear brake shoes,
-  brake fluid, calipers, brake hoses, handbrake cable. Oil change: engine
-  oil, oil filter, air filter, fuel filter, cabin filter, service
-  indicator reset. Lights: each bulb, left and right apart. Tap the ones
-  done. **Other** opens a text field for what is not listed; the
-  operation **Other** has the text field only. Each operation needs at
-  least one job or a text: "Choose what was done" otherwise.
-- **Cost**, in euros, optional: `89` or `89,90`.
+- **Add an operation** lists the parts of the car not chosen yet, with
+  their icons: oil change, brakes, tyres, timing, cooling, air
+  conditioning, ignition, battery, lights, wipers, suspension, clutch,
+  gearbox and drivetrain, exhaust, and other.
+- Picking one opens its sheet, "Brakes: what was done", with its usual
+  jobs to check. Brakes: front pads, rear pads, front discs, rear discs,
+  rear drums, rear brake shoes, brake fluid, calipers, brake hoses,
+  handbrake cable. Oil change: engine oil, oil filter, air filter, fuel
+  filter, cabin filter, service indicator reset. Lights: each bulb, left
+  and right apart. **Other** opens a text field for what is not listed;
+  the operation **Other** has the text field only. **Done** needs at
+  least one job or a text: "Choose what was done" otherwise. Closing the
+  sheet another way drops the operation.
+- Under each job checked that is a part (oil filter, front pads, front
+  tyres…), **Choose the part fitted** opens the car's references of that
+  job, the last one fitted first ("Fitted on 2 Mar 2026 at 84,200 km"),
+  then the others. Check one or several. **Show all** adds the car's
+  other references, by job. **New reference** opens the part editor with
+  the job already chosen; saved, it comes back checked. Nothing is
+  required.
+- Each operation then shows as a card: its icon, its name, what was done
+  ("Front pads, front discs"), and each part fitted on its own line
+  ("Front pads · Bosch · 0 986 494 096"). Tap the card to change it; the
+  cross removes it, with what was checked under it. Once all 15 are
+  chosen, **Add an operation** is hidden.
+
+Once an operation is added, the rest of the form appears:
+
+- **Cost**, in euros, optional: `89` or `89,90`. One cost for the whole
+  maintenance.
 - **Done by**: **Garage**, with its name if you want, or **Myself**. The
   name opens a list: the garages you used before, most recent first, then
   the national chains (Feu Vert, Midas, Norauto…). Type `nor` in its search
   to find Norauto. **Other** lets you type any name, such as "Garage
   Martin" or "Norauto Cesson".
+- **Remind me of the next one**: on, a line sums it up ("Engine oil, oil
+  filter: 12 months or 15,000 km"); tap it to change the months and
+  kilometres of each job (see Next maintenance above).
 - **Notes**.
 
 Example: the Clio is at 80,000 km. You log an **Oil change** (engine oil,
-oil filter) and **Brakes** (front pads) on 2 March 2026, at 84,200 km, at
-Garage Martin, for 189 €. The history shows "Oil change: engine oil, oil
+oil filter, with the Purflux LS 973 under Oil filter) and **Brakes**
+(front pads) on 2 March 2026, at 84,200 km, at Garage Martin, for 189 €. The history shows "Oil change: engine oil, oil
 filter · Brakes: front pads", and the Clio now shows 84,200 km.
 
 **The mileage rule.** Saving a maintenance raises the car's mileage when
@@ -241,8 +264,8 @@ mileage either: correct it in the car's **Edit** if needed.
 The history is grouped by year, newest first. Each line shows the date,
 mileage, the operations with their icons and what was done, the cost and
 who did it. Tap one to see everything, one line per operation with its
-jobs, the parts fitted during it, and **Add a part**. **Delete** keeps
-the parts fitted then, without the link.
+jobs, the parts fitted during it, and **Edit** to change them. **Delete**
+keeps the part references: they are no longer fitted during it.
 
 **Logged before v0.6.0.** Maintenances logged with an older version are
 not converted. They keep their operations, their text and their reminder.
@@ -262,20 +285,57 @@ oil filter, front pads, front tyres… **Add a part** asks for:
   not in the list. A reference added before v0.6.0 keeps its type: an oil
   filter stays an oil filter; brake pads, tyres, wipers, bulbs, battery
   and clutch show as their operation, and editing one asks for a job;
-- the **brand** ("Purflux") and the **reference** ("LS 973"), as written
-  on the box or the invoice. The brand is chosen from a list: the brands
-  that make this type of part come first, then the ones you typed before,
-  then all the others. "Renault (original part)" stores your car's make.
-  **Other**, at the bottom, lets you type a brand that is not listed;
-- **notes**: "from 03/2019", the VIN range, front or rear;
-- **Fitted during**: the maintenance where it was fitted, if you want.
+- then the fields of that kind of part:
+  - **tyres**: the **Size** (`205/55 R16`, required; `205/55r16` or
+    `205 55 16` are read the same), the **Load and speed index** (`91V`),
+    the **Brand**, the **Model** (`CrossClimate 2`) and the **Season**
+    (Summer, Winter, All season). No reference;
+  - **engine oil**: the **Brand**, the **Product** (`Quartz Ineo ECS`),
+    the **Viscosity** (required, from 0W-16 to 15W-40, or **Other**), the
+    **Standard** (`ACEA C3`) and the **Reference**;
+  - **bulbs**: the **Bulb type** (required: H7, H4, W5W, LED… or
+    **Other**), the **Brand** and the **Reference**;
+  - **wiper blades**: the **Length** in mm (required), and for the front
+    the **Passenger side length** (`600` and `400`), the **Brand** and the
+    **Reference**;
+  - **battery**: the **Capacity** in Ah (required, `70`), the **Cold
+    cranking** in A (`640`), the **Brand** and the **Reference**;
+  - any other part: the **Reference** ("LS 973", required) and the
+    **Brand** ("Purflux"), as written on the box or the invoice;
+- the brand is chosen from a list. For a part with makers listed (tyres,
+  filters, pads, oil…), the list holds only them ("Renault (original
+  part)" first, then Michelin, Continental… for tyres), then the brands
+  you typed before for that kind of part. For the others, the makers of
+  the part come first, then the ones you typed before, then all the
+  others. **Other**, at the bottom, lets you type a brand that is not
+  listed;
+- **notes**: "from 03/2019", the VIN range, front or rear.
 
-On a part, **Buy on Oscaro** opens Oscaro's search for that reference in
-your browser: for `LS 973`, `https://www.oscaro.com/search?q=LS+973`. The
-menu next to it searches Autodoc, Mister Auto, Piecesauto24 or Carter-Cash instead, or
-**copies the reference**. Revizo earns nothing from these links, and they
-carry nothing but the reference. Choose the shop of the button in
-**Settings → Preferred shop**.
+A part reads as it is written on the shelf: "Michelin CrossClimate 2 ·
+205/55 R16 91V · All season", "Total Quartz Ineo ECS · 5W-30", "Philips
+H7", "Bosch · 600 + 400 mm", "Varta · 70 Ah, 640 A", "Purflux · LS 973".
+A reference added before v0.7.0 reads as before; editing it shows the
+fields of its kind, empty, with its old reference kept in **Reference**.
+
+Which maintenances a part was fitted during is chosen in the maintenance
+editor, under each job. The part's page lists them under **Fitted
+during**, newest first ("2 Mar 2026 · 84,200 km · Oil change"), each
+opening that maintenance, or "Not fitted during a logged maintenance".
+Changing a reference changes it in every maintenance it was fitted
+during: a part that really changed is a new reference. Deleting a
+reference fitted during maintenances says from how many it is removed.
+
+On a part, **Buy at Oscaro** opens Oscaro's search in your browser: for
+an oil filter, its reference (`LS 973`,
+`https://www.oscaro.com/search?q=LS+973`); for tyres, oil and bulbs, the
+brand, then the model or product, then the size, viscosity or bulb type
+(`Michelin CrossClimate 2 205/55 R16 91V`, `Total Quartz Ineo ECS 5W-30`,
+`Philips H7`); for wiper blades and batteries, the brand and the
+reference. The menu next to it searches Autodoc, Mister Auto,
+Piecesauto24 or Carter-Cash instead, or **copies the reference** (the same
+text). Revizo earns nothing from these links, and they carry nothing but
+that text. Choose the shop of the button in **Settings → Preferred
+shop**.
 
 ## Settings
 

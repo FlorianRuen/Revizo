@@ -67,7 +67,19 @@ final class Garage {
         return a.reference.compareTo(b.reference);
       });
 
-  /// The references fitted during [entryId].
-  List<PartReference> partsFittedDuring(String entryId) =>
-      parts.where((part) => part.maintenanceId == entryId).toList();
+  /// The references fitted during [entryId] (spec 0024), in the order
+  /// they were chosen.
+  List<PartReference> partsFittedDuring(String entryId) => [
+    for (final id in entry(entryId)?.partIds ?? const <String>[]) ?part(id),
+  ];
+
+  /// The maintenances [partId] was fitted during, newest first (spec
+  /// 0024, R5).
+  List<MaintenanceEntry> fittedDuring(String partId) => switch (part(partId)) {
+    null => const [],
+    final part => PartsFitted.entriesOf(
+      part,
+      entries.where((entry) => entry.vehicleId == part.vehicleId),
+    ),
+  };
 }

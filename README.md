@@ -81,15 +81,17 @@ fit them, so that the next service, sale or repair starts from facts.
   with Other for the rest. Star your favourite: Revizo opens on it.
 - **A page per car**: mileage, last maintenance, distance per year, a chart
   of the mileage over 1 year, 3 years or all, and the history by year.
-- **Log a maintenance in a few taps**: date, mileage, the operations
-  (oil change, brakes, timing, tyres…) and what was done for each, picked
-  from a list (front pads, brake fluid, oil filter…), cost, garage or done
+- **Log a maintenance in a few taps**: date, mileage, then one card per
+  operation (oil change, brakes, timing, tyres…) with what was done,
+  checked in a list (front pads, brake fluid, oil filter…), and the parts
+  fitted, picked from the car's references; then cost, garage or done
   yourself, notes. The garages
   you used come first, then the chains (Norauto, Feu Vert, Speedy…). The
   car's mileage follows.
 - **Part references** per car: type, brand from a list (or the car's
-  original part), reference, notes ("from 03/2019"), and the maintenance
-  where it was fitted.
+  original part), reference, notes ("from 03/2019"), and the maintenances
+  it was fitted during. Tyres, oil, bulbs, wiper blades and batteries have
+  their own fields: "Michelin CrossClimate 2 · 205/55 R16 91V".
 - **Buy** opens the search for that reference at Oscaro, Autodoc, Mister
   Auto, Piecesauto24 or Carter-Cash, in your browser. No affiliation:
   Revizo earns nothing and sends the shop only the reference.

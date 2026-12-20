@@ -107,19 +107,59 @@ List<Shot> shots() => [
     go: (screen) => screen.go(Routes.vehicleParts(clioId)),
   ),
   (
+    // Spec 0026: the filled editor, two operations and their parts.
     name: 'maintenance-editor',
     withGarage: true,
     intro: false,
     go: (screen) async {
       await screen.go(Routes.newEntry(clioId));
       final tester = screen.tester;
-      await tester.tap(find.byKey(const Key('op-oil_change')));
-      await screen.settle();
-      await tester.tap(find.byKey(const Key('job-engine_oil')));
-      await tester.tap(find.byKey(const Key('job-oil_filter')));
-      await tester.enterText(find.byKey(const Key('entryCost')), '89');
+      Future<void> tap(String key) async {
+        await tester.tap(find.byKey(Key(key)));
+        await screen.settle();
+      }
+
+      await tap('addOperation');
+      await tap('addOp-oil_change');
+      await tap('job-engine_oil');
+      await tap('job-oil_filter');
+      await tap('choosePart-oil_filter');
+      await tap('pickPart-$oilFilterPartId');
+      await tap('partsDone');
+      await tap('jobsDone');
+      await tap('addOperation');
+      await tap('addOp-brakes');
+      await tap('job-front_brake_pads');
+      await tap('job-front_brake_discs');
+      await tap('choosePart-front_brake_pads');
+      await tap('pickPart-demo-part-pads');
+      await tap('partsDone');
+      await tap('jobsDone');
+      await tester.enterText(find.byKey(const Key('entryCost')), '289');
       FocusManager.instance.primaryFocus?.unfocus();
       await screen.settle();
+    },
+  ),
+  (
+    // Spec 0026, R3, R4: the jobs sheet, with a part fitted.
+    name: 'maintenance-jobs',
+    withGarage: true,
+    intro: false,
+    go: (screen) async {
+      await screen.go(Routes.newEntry(clioId));
+      final tester = screen.tester;
+      Future<void> tap(String key) async {
+        await tester.tap(find.byKey(Key(key)));
+        await screen.settle();
+      }
+
+      await tap('addOperation');
+      await tap('addOp-brakes');
+      await tap('job-front_brake_pads');
+      await tap('job-front_brake_discs');
+      await tap('choosePart-front_brake_pads');
+      await tap('pickPart-demo-part-pads');
+      await tap('partsDone');
     },
   ),
   (

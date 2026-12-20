@@ -11,8 +11,8 @@ import 'helpers.dart';
 void main() {
   Future<void> seed(GarageRepository repository) async {
     await repository.saveVehicle(clio());
-    await repository.saveEntry(oilChange());
     await repository.savePart(oilFilter());
+    await repository.saveEntry(oilChange());
   }
 
   Future<void> openDialog(WidgetTester tester) async {

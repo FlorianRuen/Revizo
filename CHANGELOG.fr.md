@@ -7,6 +7,10 @@ construites depuis ce fichier
 
 ## Pas encore publié
 
+- Un éditeur d'entretien plus compact : la date et le kilométrage, puis une carte par opération avec ce qui a été fait et les pièces posées. **Ajouter une opération** ouvre une liste, puis une feuille pour cocher ce qui a été fait ; le coût, qui l'a fait, le rappel et les notes viennent une fois une opération choisie, et le rappel se lit sur une ligne (« Huile moteur, filtre à huile : 12 mois ou 15 000 km »)
+- Les pièces posées se choisissent parmi les références de la voiture, sous chaque travail d'un entretien : **Choisir la pièce posée** propose la dernière posée en premier, ou une **Nouvelle référence**. Une même référence peut être posée lors de plusieurs entretiens, et sa page les liste tous
+- Les pneus, l'huile moteur, les ampoules, les balais d'essuie-glace et les batteries ont leurs propres champs : un pneu a sa dimension, son indice, son modèle et sa saison (« Michelin CrossClimate 2 · 205/55 R16 91V · Toutes saisons »), une huile son produit et sa viscosité. **Acheter chez…** les recherche, la liste des marques ne montre que les fabricants de la pièce, et les détails de la voiture affichent la dimension de ses pneus
+
 ## 0.6.0 (2026-12-20)
 
 les opérations en deux niveaux, avec ce qui a été fait choisi dans une liste

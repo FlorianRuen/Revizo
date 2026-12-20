@@ -1,6 +1,6 @@
 # 0024. Parts fitted: picked from the car's references
 
-- Status: Accepted
+- Status: Implemented
 - Roadmap: v0.7.0, "Parts fitted picked from the car's references"
 - ADRs: [0003](../adr/0003-data-model.md) (UUIDs, computed not stored), [0007](../adr/0007-json-backups.md) (backups)
 - Specs: amends [0007](0007-part-references.md) (R2, R3, R4, Data); [0023](0023-operations-and-tasks.md) (jobs); [0022](0022-pdf-history.md) (PDF); [0026](0026-compact-maintenance-editor.md) (where the picker sits)

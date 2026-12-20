@@ -2371,9 +2371,9 @@ class $PartReferencesTable extends PartReferences
   late final GeneratedColumn<String> reference = GeneratedColumn<String>(
     'reference',
     aliasedName,
-    false,
+    true,
     type: DriftSqlType.string,
-    requiredDuringInsert: true,
+    requiredDuringInsert: false,
   );
   static const VerificationMeta _notesMeta = const VerificationMeta('notes');
   @override
@@ -2385,19 +2385,133 @@ class $PartReferencesTable extends PartReferences
     requiredDuringInsert: false,
     defaultValue: const Constant(''),
   );
-  static const VerificationMeta _maintenanceIdMeta = const VerificationMeta(
-    'maintenanceId',
+  static const VerificationMeta _tyreSizeMeta = const VerificationMeta(
+    'tyreSize',
   );
   @override
-  late final GeneratedColumn<String> maintenanceId = GeneratedColumn<String>(
-    'maintenance_id',
+  late final GeneratedColumn<String> tyreSize = GeneratedColumn<String>(
+    'tyre_size',
     aliasedName,
     true,
     type: DriftSqlType.string,
     requiredDuringInsert: false,
-    defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'REFERENCES maintenance_entries (id) ON DELETE SET NULL',
-    ),
+  );
+  static const VerificationMeta _loadSpeedMeta = const VerificationMeta(
+    'loadSpeed',
+  );
+  @override
+  late final GeneratedColumn<String> loadSpeed = GeneratedColumn<String>(
+    'load_speed',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _modelMeta = const VerificationMeta('model');
+  @override
+  late final GeneratedColumn<String> model = GeneratedColumn<String>(
+    'model',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _seasonMeta = const VerificationMeta('season');
+  @override
+  late final GeneratedColumn<String> season = GeneratedColumn<String>(
+    'season',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _productMeta = const VerificationMeta(
+    'product',
+  );
+  @override
+  late final GeneratedColumn<String> product = GeneratedColumn<String>(
+    'product',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _viscosityMeta = const VerificationMeta(
+    'viscosity',
+  );
+  @override
+  late final GeneratedColumn<String> viscosity = GeneratedColumn<String>(
+    'viscosity',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _oilStandardMeta = const VerificationMeta(
+    'oilStandard',
+  );
+  @override
+  late final GeneratedColumn<String> oilStandard = GeneratedColumn<String>(
+    'oil_standard',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _bulbTypeMeta = const VerificationMeta(
+    'bulbType',
+  );
+  @override
+  late final GeneratedColumn<String> bulbType = GeneratedColumn<String>(
+    'bulb_type',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _lengthMmMeta = const VerificationMeta(
+    'lengthMm',
+  );
+  @override
+  late final GeneratedColumn<int> lengthMm = GeneratedColumn<int>(
+    'length_mm',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _secondLengthMmMeta = const VerificationMeta(
+    'secondLengthMm',
+  );
+  @override
+  late final GeneratedColumn<int> secondLengthMm = GeneratedColumn<int>(
+    'second_length_mm',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _capacityAhMeta = const VerificationMeta(
+    'capacityAh',
+  );
+  @override
+  late final GeneratedColumn<int> capacityAh = GeneratedColumn<int>(
+    'capacity_ah',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _coldCrankingAMeta = const VerificationMeta(
+    'coldCrankingA',
+  );
+  @override
+  late final GeneratedColumn<int> coldCrankingA = GeneratedColumn<int>(
+    'cold_cranking_a',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
   );
   @override
   List<GeneratedColumn> get $columns => [
@@ -2407,7 +2521,18 @@ class $PartReferencesTable extends PartReferences
     brand,
     reference,
     notes,
-    maintenanceId,
+    tyreSize,
+    loadSpeed,
+    model,
+    season,
+    product,
+    viscosity,
+    oilStandard,
+    bulbType,
+    lengthMm,
+    secondLengthMm,
+    capacityAh,
+    coldCrankingA,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -2453,8 +2578,6 @@ class $PartReferencesTable extends PartReferences
         _referenceMeta,
         reference.isAcceptableOrUnknown(data['reference']!, _referenceMeta),
       );
-    } else if (isInserting) {
-      context.missing(_referenceMeta);
     }
     if (data.containsKey('notes')) {
       context.handle(
@@ -2462,12 +2585,84 @@ class $PartReferencesTable extends PartReferences
         notes.isAcceptableOrUnknown(data['notes']!, _notesMeta),
       );
     }
-    if (data.containsKey('maintenance_id')) {
+    if (data.containsKey('tyre_size')) {
       context.handle(
-        _maintenanceIdMeta,
-        maintenanceId.isAcceptableOrUnknown(
-          data['maintenance_id']!,
-          _maintenanceIdMeta,
+        _tyreSizeMeta,
+        tyreSize.isAcceptableOrUnknown(data['tyre_size']!, _tyreSizeMeta),
+      );
+    }
+    if (data.containsKey('load_speed')) {
+      context.handle(
+        _loadSpeedMeta,
+        loadSpeed.isAcceptableOrUnknown(data['load_speed']!, _loadSpeedMeta),
+      );
+    }
+    if (data.containsKey('model')) {
+      context.handle(
+        _modelMeta,
+        model.isAcceptableOrUnknown(data['model']!, _modelMeta),
+      );
+    }
+    if (data.containsKey('season')) {
+      context.handle(
+        _seasonMeta,
+        season.isAcceptableOrUnknown(data['season']!, _seasonMeta),
+      );
+    }
+    if (data.containsKey('product')) {
+      context.handle(
+        _productMeta,
+        product.isAcceptableOrUnknown(data['product']!, _productMeta),
+      );
+    }
+    if (data.containsKey('viscosity')) {
+      context.handle(
+        _viscosityMeta,
+        viscosity.isAcceptableOrUnknown(data['viscosity']!, _viscosityMeta),
+      );
+    }
+    if (data.containsKey('oil_standard')) {
+      context.handle(
+        _oilStandardMeta,
+        oilStandard.isAcceptableOrUnknown(
+          data['oil_standard']!,
+          _oilStandardMeta,
+        ),
+      );
+    }
+    if (data.containsKey('bulb_type')) {
+      context.handle(
+        _bulbTypeMeta,
+        bulbType.isAcceptableOrUnknown(data['bulb_type']!, _bulbTypeMeta),
+      );
+    }
+    if (data.containsKey('length_mm')) {
+      context.handle(
+        _lengthMmMeta,
+        lengthMm.isAcceptableOrUnknown(data['length_mm']!, _lengthMmMeta),
+      );
+    }
+    if (data.containsKey('second_length_mm')) {
+      context.handle(
+        _secondLengthMmMeta,
+        secondLengthMm.isAcceptableOrUnknown(
+          data['second_length_mm']!,
+          _secondLengthMmMeta,
+        ),
+      );
+    }
+    if (data.containsKey('capacity_ah')) {
+      context.handle(
+        _capacityAhMeta,
+        capacityAh.isAcceptableOrUnknown(data['capacity_ah']!, _capacityAhMeta),
+      );
+    }
+    if (data.containsKey('cold_cranking_a')) {
+      context.handle(
+        _coldCrankingAMeta,
+        coldCrankingA.isAcceptableOrUnknown(
+          data['cold_cranking_a']!,
+          _coldCrankingAMeta,
         ),
       );
     }
@@ -2499,14 +2694,58 @@ class $PartReferencesTable extends PartReferences
       reference: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}reference'],
-      )!,
+      ),
       notes: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}notes'],
       )!,
-      maintenanceId: attachedDatabase.typeMapping.read(
+      tyreSize: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
-        data['${effectivePrefix}maintenance_id'],
+        data['${effectivePrefix}tyre_size'],
+      ),
+      loadSpeed: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}load_speed'],
+      ),
+      model: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}model'],
+      ),
+      season: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}season'],
+      ),
+      product: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}product'],
+      ),
+      viscosity: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}viscosity'],
+      ),
+      oilStandard: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}oil_standard'],
+      ),
+      bulbType: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}bulb_type'],
+      ),
+      lengthMm: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}length_mm'],
+      ),
+      secondLengthMm: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}second_length_mm'],
+      ),
+      capacityAh: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}capacity_ah'],
+      ),
+      coldCrankingA: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}cold_cranking_a'],
       ),
     );
   }
@@ -2522,17 +2761,49 @@ class PartRow extends DataClass implements Insertable<PartRow> {
   final String vehicleId;
   final String type;
   final String brand;
-  final String reference;
+
+  /// Optional since schema 8: a tyre has none (spec 0025, R2).
+  final String? reference;
   final String notes;
-  final String? maintenanceId;
+  final String? tyreSize;
+  final String? loadSpeed;
+  final String? model;
+
+  /// `summer`, `winter` or `all_season`.
+  final String? season;
+  final String? product;
+  final String? viscosity;
+  final String? oilStandard;
+  final String? bulbType;
+
+  /// In mm.
+  final int? lengthMm;
+  final int? secondLengthMm;
+
+  /// In Ah.
+  final int? capacityAh;
+
+  /// In A.
+  final int? coldCrankingA;
   const PartRow({
     required this.id,
     required this.vehicleId,
     required this.type,
     required this.brand,
-    required this.reference,
+    this.reference,
     required this.notes,
-    this.maintenanceId,
+    this.tyreSize,
+    this.loadSpeed,
+    this.model,
+    this.season,
+    this.product,
+    this.viscosity,
+    this.oilStandard,
+    this.bulbType,
+    this.lengthMm,
+    this.secondLengthMm,
+    this.capacityAh,
+    this.coldCrankingA,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -2541,10 +2812,45 @@ class PartRow extends DataClass implements Insertable<PartRow> {
     map['vehicle_id'] = Variable<String>(vehicleId);
     map['type'] = Variable<String>(type);
     map['brand'] = Variable<String>(brand);
-    map['reference'] = Variable<String>(reference);
+    if (!nullToAbsent || reference != null) {
+      map['reference'] = Variable<String>(reference);
+    }
     map['notes'] = Variable<String>(notes);
-    if (!nullToAbsent || maintenanceId != null) {
-      map['maintenance_id'] = Variable<String>(maintenanceId);
+    if (!nullToAbsent || tyreSize != null) {
+      map['tyre_size'] = Variable<String>(tyreSize);
+    }
+    if (!nullToAbsent || loadSpeed != null) {
+      map['load_speed'] = Variable<String>(loadSpeed);
+    }
+    if (!nullToAbsent || model != null) {
+      map['model'] = Variable<String>(model);
+    }
+    if (!nullToAbsent || season != null) {
+      map['season'] = Variable<String>(season);
+    }
+    if (!nullToAbsent || product != null) {
+      map['product'] = Variable<String>(product);
+    }
+    if (!nullToAbsent || viscosity != null) {
+      map['viscosity'] = Variable<String>(viscosity);
+    }
+    if (!nullToAbsent || oilStandard != null) {
+      map['oil_standard'] = Variable<String>(oilStandard);
+    }
+    if (!nullToAbsent || bulbType != null) {
+      map['bulb_type'] = Variable<String>(bulbType);
+    }
+    if (!nullToAbsent || lengthMm != null) {
+      map['length_mm'] = Variable<int>(lengthMm);
+    }
+    if (!nullToAbsent || secondLengthMm != null) {
+      map['second_length_mm'] = Variable<int>(secondLengthMm);
+    }
+    if (!nullToAbsent || capacityAh != null) {
+      map['capacity_ah'] = Variable<int>(capacityAh);
+    }
+    if (!nullToAbsent || coldCrankingA != null) {
+      map['cold_cranking_a'] = Variable<int>(coldCrankingA);
     }
     return map;
   }
@@ -2555,11 +2861,46 @@ class PartRow extends DataClass implements Insertable<PartRow> {
       vehicleId: Value(vehicleId),
       type: Value(type),
       brand: Value(brand),
-      reference: Value(reference),
-      notes: Value(notes),
-      maintenanceId: maintenanceId == null && nullToAbsent
+      reference: reference == null && nullToAbsent
           ? const Value.absent()
-          : Value(maintenanceId),
+          : Value(reference),
+      notes: Value(notes),
+      tyreSize: tyreSize == null && nullToAbsent
+          ? const Value.absent()
+          : Value(tyreSize),
+      loadSpeed: loadSpeed == null && nullToAbsent
+          ? const Value.absent()
+          : Value(loadSpeed),
+      model: model == null && nullToAbsent
+          ? const Value.absent()
+          : Value(model),
+      season: season == null && nullToAbsent
+          ? const Value.absent()
+          : Value(season),
+      product: product == null && nullToAbsent
+          ? const Value.absent()
+          : Value(product),
+      viscosity: viscosity == null && nullToAbsent
+          ? const Value.absent()
+          : Value(viscosity),
+      oilStandard: oilStandard == null && nullToAbsent
+          ? const Value.absent()
+          : Value(oilStandard),
+      bulbType: bulbType == null && nullToAbsent
+          ? const Value.absent()
+          : Value(bulbType),
+      lengthMm: lengthMm == null && nullToAbsent
+          ? const Value.absent()
+          : Value(lengthMm),
+      secondLengthMm: secondLengthMm == null && nullToAbsent
+          ? const Value.absent()
+          : Value(secondLengthMm),
+      capacityAh: capacityAh == null && nullToAbsent
+          ? const Value.absent()
+          : Value(capacityAh),
+      coldCrankingA: coldCrankingA == null && nullToAbsent
+          ? const Value.absent()
+          : Value(coldCrankingA),
     );
   }
 
@@ -2573,9 +2914,20 @@ class PartRow extends DataClass implements Insertable<PartRow> {
       vehicleId: serializer.fromJson<String>(json['vehicleId']),
       type: serializer.fromJson<String>(json['type']),
       brand: serializer.fromJson<String>(json['brand']),
-      reference: serializer.fromJson<String>(json['reference']),
+      reference: serializer.fromJson<String?>(json['reference']),
       notes: serializer.fromJson<String>(json['notes']),
-      maintenanceId: serializer.fromJson<String?>(json['maintenanceId']),
+      tyreSize: serializer.fromJson<String?>(json['tyreSize']),
+      loadSpeed: serializer.fromJson<String?>(json['loadSpeed']),
+      model: serializer.fromJson<String?>(json['model']),
+      season: serializer.fromJson<String?>(json['season']),
+      product: serializer.fromJson<String?>(json['product']),
+      viscosity: serializer.fromJson<String?>(json['viscosity']),
+      oilStandard: serializer.fromJson<String?>(json['oilStandard']),
+      bulbType: serializer.fromJson<String?>(json['bulbType']),
+      lengthMm: serializer.fromJson<int?>(json['lengthMm']),
+      secondLengthMm: serializer.fromJson<int?>(json['secondLengthMm']),
+      capacityAh: serializer.fromJson<int?>(json['capacityAh']),
+      coldCrankingA: serializer.fromJson<int?>(json['coldCrankingA']),
     );
   }
   @override
@@ -2586,9 +2938,20 @@ class PartRow extends DataClass implements Insertable<PartRow> {
       'vehicleId': serializer.toJson<String>(vehicleId),
       'type': serializer.toJson<String>(type),
       'brand': serializer.toJson<String>(brand),
-      'reference': serializer.toJson<String>(reference),
+      'reference': serializer.toJson<String?>(reference),
       'notes': serializer.toJson<String>(notes),
-      'maintenanceId': serializer.toJson<String?>(maintenanceId),
+      'tyreSize': serializer.toJson<String?>(tyreSize),
+      'loadSpeed': serializer.toJson<String?>(loadSpeed),
+      'model': serializer.toJson<String?>(model),
+      'season': serializer.toJson<String?>(season),
+      'product': serializer.toJson<String?>(product),
+      'viscosity': serializer.toJson<String?>(viscosity),
+      'oilStandard': serializer.toJson<String?>(oilStandard),
+      'bulbType': serializer.toJson<String?>(bulbType),
+      'lengthMm': serializer.toJson<int?>(lengthMm),
+      'secondLengthMm': serializer.toJson<int?>(secondLengthMm),
+      'capacityAh': serializer.toJson<int?>(capacityAh),
+      'coldCrankingA': serializer.toJson<int?>(coldCrankingA),
     };
   }
 
@@ -2597,19 +2960,43 @@ class PartRow extends DataClass implements Insertable<PartRow> {
     String? vehicleId,
     String? type,
     String? brand,
-    String? reference,
+    Value<String?> reference = const Value.absent(),
     String? notes,
-    Value<String?> maintenanceId = const Value.absent(),
+    Value<String?> tyreSize = const Value.absent(),
+    Value<String?> loadSpeed = const Value.absent(),
+    Value<String?> model = const Value.absent(),
+    Value<String?> season = const Value.absent(),
+    Value<String?> product = const Value.absent(),
+    Value<String?> viscosity = const Value.absent(),
+    Value<String?> oilStandard = const Value.absent(),
+    Value<String?> bulbType = const Value.absent(),
+    Value<int?> lengthMm = const Value.absent(),
+    Value<int?> secondLengthMm = const Value.absent(),
+    Value<int?> capacityAh = const Value.absent(),
+    Value<int?> coldCrankingA = const Value.absent(),
   }) => PartRow(
     id: id ?? this.id,
     vehicleId: vehicleId ?? this.vehicleId,
     type: type ?? this.type,
     brand: brand ?? this.brand,
-    reference: reference ?? this.reference,
+    reference: reference.present ? reference.value : this.reference,
     notes: notes ?? this.notes,
-    maintenanceId: maintenanceId.present
-        ? maintenanceId.value
-        : this.maintenanceId,
+    tyreSize: tyreSize.present ? tyreSize.value : this.tyreSize,
+    loadSpeed: loadSpeed.present ? loadSpeed.value : this.loadSpeed,
+    model: model.present ? model.value : this.model,
+    season: season.present ? season.value : this.season,
+    product: product.present ? product.value : this.product,
+    viscosity: viscosity.present ? viscosity.value : this.viscosity,
+    oilStandard: oilStandard.present ? oilStandard.value : this.oilStandard,
+    bulbType: bulbType.present ? bulbType.value : this.bulbType,
+    lengthMm: lengthMm.present ? lengthMm.value : this.lengthMm,
+    secondLengthMm: secondLengthMm.present
+        ? secondLengthMm.value
+        : this.secondLengthMm,
+    capacityAh: capacityAh.present ? capacityAh.value : this.capacityAh,
+    coldCrankingA: coldCrankingA.present
+        ? coldCrankingA.value
+        : this.coldCrankingA,
   );
   PartRow copyWithCompanion(PartReferencesCompanion data) {
     return PartRow(
@@ -2619,9 +3006,26 @@ class PartRow extends DataClass implements Insertable<PartRow> {
       brand: data.brand.present ? data.brand.value : this.brand,
       reference: data.reference.present ? data.reference.value : this.reference,
       notes: data.notes.present ? data.notes.value : this.notes,
-      maintenanceId: data.maintenanceId.present
-          ? data.maintenanceId.value
-          : this.maintenanceId,
+      tyreSize: data.tyreSize.present ? data.tyreSize.value : this.tyreSize,
+      loadSpeed: data.loadSpeed.present ? data.loadSpeed.value : this.loadSpeed,
+      model: data.model.present ? data.model.value : this.model,
+      season: data.season.present ? data.season.value : this.season,
+      product: data.product.present ? data.product.value : this.product,
+      viscosity: data.viscosity.present ? data.viscosity.value : this.viscosity,
+      oilStandard: data.oilStandard.present
+          ? data.oilStandard.value
+          : this.oilStandard,
+      bulbType: data.bulbType.present ? data.bulbType.value : this.bulbType,
+      lengthMm: data.lengthMm.present ? data.lengthMm.value : this.lengthMm,
+      secondLengthMm: data.secondLengthMm.present
+          ? data.secondLengthMm.value
+          : this.secondLengthMm,
+      capacityAh: data.capacityAh.present
+          ? data.capacityAh.value
+          : this.capacityAh,
+      coldCrankingA: data.coldCrankingA.present
+          ? data.coldCrankingA.value
+          : this.coldCrankingA,
     );
   }
 
@@ -2634,14 +3038,43 @@ class PartRow extends DataClass implements Insertable<PartRow> {
           ..write('brand: $brand, ')
           ..write('reference: $reference, ')
           ..write('notes: $notes, ')
-          ..write('maintenanceId: $maintenanceId')
+          ..write('tyreSize: $tyreSize, ')
+          ..write('loadSpeed: $loadSpeed, ')
+          ..write('model: $model, ')
+          ..write('season: $season, ')
+          ..write('product: $product, ')
+          ..write('viscosity: $viscosity, ')
+          ..write('oilStandard: $oilStandard, ')
+          ..write('bulbType: $bulbType, ')
+          ..write('lengthMm: $lengthMm, ')
+          ..write('secondLengthMm: $secondLengthMm, ')
+          ..write('capacityAh: $capacityAh, ')
+          ..write('coldCrankingA: $coldCrankingA')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode =>
-      Object.hash(id, vehicleId, type, brand, reference, notes, maintenanceId);
+  int get hashCode => Object.hash(
+    id,
+    vehicleId,
+    type,
+    brand,
+    reference,
+    notes,
+    tyreSize,
+    loadSpeed,
+    model,
+    season,
+    product,
+    viscosity,
+    oilStandard,
+    bulbType,
+    lengthMm,
+    secondLengthMm,
+    capacityAh,
+    coldCrankingA,
+  );
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -2652,7 +3085,18 @@ class PartRow extends DataClass implements Insertable<PartRow> {
           other.brand == this.brand &&
           other.reference == this.reference &&
           other.notes == this.notes &&
-          other.maintenanceId == this.maintenanceId);
+          other.tyreSize == this.tyreSize &&
+          other.loadSpeed == this.loadSpeed &&
+          other.model == this.model &&
+          other.season == this.season &&
+          other.product == this.product &&
+          other.viscosity == this.viscosity &&
+          other.oilStandard == this.oilStandard &&
+          other.bulbType == this.bulbType &&
+          other.lengthMm == this.lengthMm &&
+          other.secondLengthMm == this.secondLengthMm &&
+          other.capacityAh == this.capacityAh &&
+          other.coldCrankingA == this.coldCrankingA);
 }
 
 class PartReferencesCompanion extends UpdateCompanion<PartRow> {
@@ -2660,9 +3104,20 @@ class PartReferencesCompanion extends UpdateCompanion<PartRow> {
   final Value<String> vehicleId;
   final Value<String> type;
   final Value<String> brand;
-  final Value<String> reference;
+  final Value<String?> reference;
   final Value<String> notes;
-  final Value<String?> maintenanceId;
+  final Value<String?> tyreSize;
+  final Value<String?> loadSpeed;
+  final Value<String?> model;
+  final Value<String?> season;
+  final Value<String?> product;
+  final Value<String?> viscosity;
+  final Value<String?> oilStandard;
+  final Value<String?> bulbType;
+  final Value<int?> lengthMm;
+  final Value<int?> secondLengthMm;
+  final Value<int?> capacityAh;
+  final Value<int?> coldCrankingA;
   final Value<int> rowid;
   const PartReferencesCompanion({
     this.id = const Value.absent(),
@@ -2671,7 +3126,18 @@ class PartReferencesCompanion extends UpdateCompanion<PartRow> {
     this.brand = const Value.absent(),
     this.reference = const Value.absent(),
     this.notes = const Value.absent(),
-    this.maintenanceId = const Value.absent(),
+    this.tyreSize = const Value.absent(),
+    this.loadSpeed = const Value.absent(),
+    this.model = const Value.absent(),
+    this.season = const Value.absent(),
+    this.product = const Value.absent(),
+    this.viscosity = const Value.absent(),
+    this.oilStandard = const Value.absent(),
+    this.bulbType = const Value.absent(),
+    this.lengthMm = const Value.absent(),
+    this.secondLengthMm = const Value.absent(),
+    this.capacityAh = const Value.absent(),
+    this.coldCrankingA = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   PartReferencesCompanion.insert({
@@ -2679,14 +3145,24 @@ class PartReferencesCompanion extends UpdateCompanion<PartRow> {
     required String vehicleId,
     required String type,
     this.brand = const Value.absent(),
-    required String reference,
+    this.reference = const Value.absent(),
     this.notes = const Value.absent(),
-    this.maintenanceId = const Value.absent(),
+    this.tyreSize = const Value.absent(),
+    this.loadSpeed = const Value.absent(),
+    this.model = const Value.absent(),
+    this.season = const Value.absent(),
+    this.product = const Value.absent(),
+    this.viscosity = const Value.absent(),
+    this.oilStandard = const Value.absent(),
+    this.bulbType = const Value.absent(),
+    this.lengthMm = const Value.absent(),
+    this.secondLengthMm = const Value.absent(),
+    this.capacityAh = const Value.absent(),
+    this.coldCrankingA = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id),
        vehicleId = Value(vehicleId),
-       type = Value(type),
-       reference = Value(reference);
+       type = Value(type);
   static Insertable<PartRow> custom({
     Expression<String>? id,
     Expression<String>? vehicleId,
@@ -2694,7 +3170,18 @@ class PartReferencesCompanion extends UpdateCompanion<PartRow> {
     Expression<String>? brand,
     Expression<String>? reference,
     Expression<String>? notes,
-    Expression<String>? maintenanceId,
+    Expression<String>? tyreSize,
+    Expression<String>? loadSpeed,
+    Expression<String>? model,
+    Expression<String>? season,
+    Expression<String>? product,
+    Expression<String>? viscosity,
+    Expression<String>? oilStandard,
+    Expression<String>? bulbType,
+    Expression<int>? lengthMm,
+    Expression<int>? secondLengthMm,
+    Expression<int>? capacityAh,
+    Expression<int>? coldCrankingA,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -2704,7 +3191,18 @@ class PartReferencesCompanion extends UpdateCompanion<PartRow> {
       if (brand != null) 'brand': brand,
       if (reference != null) 'reference': reference,
       if (notes != null) 'notes': notes,
-      if (maintenanceId != null) 'maintenance_id': maintenanceId,
+      if (tyreSize != null) 'tyre_size': tyreSize,
+      if (loadSpeed != null) 'load_speed': loadSpeed,
+      if (model != null) 'model': model,
+      if (season != null) 'season': season,
+      if (product != null) 'product': product,
+      if (viscosity != null) 'viscosity': viscosity,
+      if (oilStandard != null) 'oil_standard': oilStandard,
+      if (bulbType != null) 'bulb_type': bulbType,
+      if (lengthMm != null) 'length_mm': lengthMm,
+      if (secondLengthMm != null) 'second_length_mm': secondLengthMm,
+      if (capacityAh != null) 'capacity_ah': capacityAh,
+      if (coldCrankingA != null) 'cold_cranking_a': coldCrankingA,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -2714,9 +3212,20 @@ class PartReferencesCompanion extends UpdateCompanion<PartRow> {
     Value<String>? vehicleId,
     Value<String>? type,
     Value<String>? brand,
-    Value<String>? reference,
+    Value<String?>? reference,
     Value<String>? notes,
-    Value<String?>? maintenanceId,
+    Value<String?>? tyreSize,
+    Value<String?>? loadSpeed,
+    Value<String?>? model,
+    Value<String?>? season,
+    Value<String?>? product,
+    Value<String?>? viscosity,
+    Value<String?>? oilStandard,
+    Value<String?>? bulbType,
+    Value<int?>? lengthMm,
+    Value<int?>? secondLengthMm,
+    Value<int?>? capacityAh,
+    Value<int?>? coldCrankingA,
     Value<int>? rowid,
   }) {
     return PartReferencesCompanion(
@@ -2726,7 +3235,18 @@ class PartReferencesCompanion extends UpdateCompanion<PartRow> {
       brand: brand ?? this.brand,
       reference: reference ?? this.reference,
       notes: notes ?? this.notes,
-      maintenanceId: maintenanceId ?? this.maintenanceId,
+      tyreSize: tyreSize ?? this.tyreSize,
+      loadSpeed: loadSpeed ?? this.loadSpeed,
+      model: model ?? this.model,
+      season: season ?? this.season,
+      product: product ?? this.product,
+      viscosity: viscosity ?? this.viscosity,
+      oilStandard: oilStandard ?? this.oilStandard,
+      bulbType: bulbType ?? this.bulbType,
+      lengthMm: lengthMm ?? this.lengthMm,
+      secondLengthMm: secondLengthMm ?? this.secondLengthMm,
+      capacityAh: capacityAh ?? this.capacityAh,
+      coldCrankingA: coldCrankingA ?? this.coldCrankingA,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -2752,8 +3272,41 @@ class PartReferencesCompanion extends UpdateCompanion<PartRow> {
     if (notes.present) {
       map['notes'] = Variable<String>(notes.value);
     }
-    if (maintenanceId.present) {
-      map['maintenance_id'] = Variable<String>(maintenanceId.value);
+    if (tyreSize.present) {
+      map['tyre_size'] = Variable<String>(tyreSize.value);
+    }
+    if (loadSpeed.present) {
+      map['load_speed'] = Variable<String>(loadSpeed.value);
+    }
+    if (model.present) {
+      map['model'] = Variable<String>(model.value);
+    }
+    if (season.present) {
+      map['season'] = Variable<String>(season.value);
+    }
+    if (product.present) {
+      map['product'] = Variable<String>(product.value);
+    }
+    if (viscosity.present) {
+      map['viscosity'] = Variable<String>(viscosity.value);
+    }
+    if (oilStandard.present) {
+      map['oil_standard'] = Variable<String>(oilStandard.value);
+    }
+    if (bulbType.present) {
+      map['bulb_type'] = Variable<String>(bulbType.value);
+    }
+    if (lengthMm.present) {
+      map['length_mm'] = Variable<int>(lengthMm.value);
+    }
+    if (secondLengthMm.present) {
+      map['second_length_mm'] = Variable<int>(secondLengthMm.value);
+    }
+    if (capacityAh.present) {
+      map['capacity_ah'] = Variable<int>(capacityAh.value);
+    }
+    if (coldCrankingA.present) {
+      map['cold_cranking_a'] = Variable<int>(coldCrankingA.value);
     }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
@@ -2770,7 +3323,236 @@ class PartReferencesCompanion extends UpdateCompanion<PartRow> {
           ..write('brand: $brand, ')
           ..write('reference: $reference, ')
           ..write('notes: $notes, ')
-          ..write('maintenanceId: $maintenanceId, ')
+          ..write('tyreSize: $tyreSize, ')
+          ..write('loadSpeed: $loadSpeed, ')
+          ..write('model: $model, ')
+          ..write('season: $season, ')
+          ..write('product: $product, ')
+          ..write('viscosity: $viscosity, ')
+          ..write('oilStandard: $oilStandard, ')
+          ..write('bulbType: $bulbType, ')
+          ..write('lengthMm: $lengthMm, ')
+          ..write('secondLengthMm: $secondLengthMm, ')
+          ..write('capacityAh: $capacityAh, ')
+          ..write('coldCrankingA: $coldCrankingA, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $PartsFittedTable extends PartsFitted
+    with TableInfo<$PartsFittedTable, FittedRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $PartsFittedTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _partIdMeta = const VerificationMeta('partId');
+  @override
+  late final GeneratedColumn<String> partId = GeneratedColumn<String>(
+    'part_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES part_references (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _entryIdMeta = const VerificationMeta(
+    'entryId',
+  );
+  @override
+  late final GeneratedColumn<String> entryId = GeneratedColumn<String>(
+    'entry_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES maintenance_entries (id) ON DELETE CASCADE',
+    ),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [partId, entryId];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'parts_fitted';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<FittedRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('part_id')) {
+      context.handle(
+        _partIdMeta,
+        partId.isAcceptableOrUnknown(data['part_id']!, _partIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_partIdMeta);
+    }
+    if (data.containsKey('entry_id')) {
+      context.handle(
+        _entryIdMeta,
+        entryId.isAcceptableOrUnknown(data['entry_id']!, _entryIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_entryIdMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {partId, entryId};
+  @override
+  FittedRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return FittedRow(
+      partId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}part_id'],
+      )!,
+      entryId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}entry_id'],
+      )!,
+    );
+  }
+
+  @override
+  $PartsFittedTable createAlias(String alias) {
+    return $PartsFittedTable(attachedDatabase, alias);
+  }
+}
+
+class FittedRow extends DataClass implements Insertable<FittedRow> {
+  final String partId;
+  final String entryId;
+  const FittedRow({required this.partId, required this.entryId});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['part_id'] = Variable<String>(partId);
+    map['entry_id'] = Variable<String>(entryId);
+    return map;
+  }
+
+  PartsFittedCompanion toCompanion(bool nullToAbsent) {
+    return PartsFittedCompanion(partId: Value(partId), entryId: Value(entryId));
+  }
+
+  factory FittedRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return FittedRow(
+      partId: serializer.fromJson<String>(json['partId']),
+      entryId: serializer.fromJson<String>(json['entryId']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'partId': serializer.toJson<String>(partId),
+      'entryId': serializer.toJson<String>(entryId),
+    };
+  }
+
+  FittedRow copyWith({String? partId, String? entryId}) => FittedRow(
+    partId: partId ?? this.partId,
+    entryId: entryId ?? this.entryId,
+  );
+  FittedRow copyWithCompanion(PartsFittedCompanion data) {
+    return FittedRow(
+      partId: data.partId.present ? data.partId.value : this.partId,
+      entryId: data.entryId.present ? data.entryId.value : this.entryId,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('FittedRow(')
+          ..write('partId: $partId, ')
+          ..write('entryId: $entryId')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(partId, entryId);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is FittedRow &&
+          other.partId == this.partId &&
+          other.entryId == this.entryId);
+}
+
+class PartsFittedCompanion extends UpdateCompanion<FittedRow> {
+  final Value<String> partId;
+  final Value<String> entryId;
+  final Value<int> rowid;
+  const PartsFittedCompanion({
+    this.partId = const Value.absent(),
+    this.entryId = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  PartsFittedCompanion.insert({
+    required String partId,
+    required String entryId,
+    this.rowid = const Value.absent(),
+  }) : partId = Value(partId),
+       entryId = Value(entryId);
+  static Insertable<FittedRow> custom({
+    Expression<String>? partId,
+    Expression<String>? entryId,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (partId != null) 'part_id': partId,
+      if (entryId != null) 'entry_id': entryId,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  PartsFittedCompanion copyWith({
+    Value<String>? partId,
+    Value<String>? entryId,
+    Value<int>? rowid,
+  }) {
+    return PartsFittedCompanion(
+      partId: partId ?? this.partId,
+      entryId: entryId ?? this.entryId,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (partId.present) {
+      map['part_id'] = Variable<String>(partId.value);
+    }
+    if (entryId.present) {
+      map['entry_id'] = Variable<String>(entryId.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PartsFittedCompanion(')
+          ..write('partId: $partId, ')
+          ..write('entryId: $entryId, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -3400,6 +4182,7 @@ abstract class _$RevizoDatabase extends GeneratedDatabase {
     this,
   );
   late final $PartReferencesTable partReferences = $PartReferencesTable(this);
+  late final $PartsFittedTable partsFitted = $PartsFittedTable(this);
   late final $TestVisitsTable testVisits = $TestVisitsTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
@@ -3411,6 +4194,7 @@ abstract class _$RevizoDatabase extends GeneratedDatabase {
     maintenanceOperations,
     maintenanceJobs,
     partReferences,
+    partsFitted,
     testVisits,
   ];
   @override
@@ -3445,10 +4229,17 @@ abstract class _$RevizoDatabase extends GeneratedDatabase {
     ),
     WritePropagation(
       on: TableUpdateQuery.onTableName(
+        'part_references',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('parts_fitted', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
         'maintenance_entries',
         limitUpdateKind: UpdateKind.delete,
       ),
-      result: [TableUpdate('part_references', kind: UpdateKind.update)],
+      result: [TableUpdate('parts_fitted', kind: UpdateKind.delete)],
     ),
     WritePropagation(
       on: TableUpdateQuery.onTableName(
@@ -4250,20 +5041,19 @@ final class $$MaintenanceEntriesTableReferences
     );
   }
 
-  static MultiTypedResultKey<$PartReferencesTable, List<PartRow>>
-  _partReferencesRefsTable(_$RevizoDatabase db) =>
-      MultiTypedResultKey.fromTable(
-        db.partReferences,
-        aliasName: 'maintenance_entries__id__part_references__maintenance_id',
-      );
+  static MultiTypedResultKey<$PartsFittedTable, List<FittedRow>>
+  _partsFittedRefsTable(_$RevizoDatabase db) => MultiTypedResultKey.fromTable(
+    db.partsFitted,
+    aliasName: 'maintenance_entries__id__parts_fitted__entry_id',
+  );
 
-  $$PartReferencesTableProcessedTableManager get partReferencesRefs {
-    final manager = $$PartReferencesTableTableManager(
+  $$PartsFittedTableProcessedTableManager get partsFittedRefs {
+    final manager = $$PartsFittedTableTableManager(
       $_db,
-      $_db.partReferences,
-    ).filter((f) => f.maintenanceId.id.sqlEquals($_itemColumn<String>('id')!));
+      $_db.partsFitted,
+    ).filter((f) => f.entryId.id.sqlEquals($_itemColumn<String>('id')!));
 
-    final cache = $_typedResult.readTableOrNull(_partReferencesRefsTable($_db));
+    final cache = $_typedResult.readTableOrNull(_partsFittedRefsTable($_db));
     return ProcessedTableManager(
       manager.$state.copyWith(prefetchedData: cache),
     );
@@ -4408,22 +5198,22 @@ class $$MaintenanceEntriesTableFilterComposer
     return f(composer);
   }
 
-  Expression<bool> partReferencesRefs(
-    Expression<bool> Function($$PartReferencesTableFilterComposer f) f,
+  Expression<bool> partsFittedRefs(
+    Expression<bool> Function($$PartsFittedTableFilterComposer f) f,
   ) {
-    final $$PartReferencesTableFilterComposer composer = $composerBuilder(
+    final $$PartsFittedTableFilterComposer composer = $composerBuilder(
       composer: this,
       getCurrentColumn: (t) => t.id,
-      referencedTable: $db.partReferences,
-      getReferencedColumn: (t) => t.maintenanceId,
+      referencedTable: $db.partsFitted,
+      getReferencedColumn: (t) => t.entryId,
       builder:
           (
             joinBuilder, {
             $addJoinBuilderToRootComposer,
             $removeJoinBuilderFromRootComposer,
-          }) => $$PartReferencesTableFilterComposer(
+          }) => $$PartsFittedTableFilterComposer(
             $db: $db,
-            $table: $db.partReferences,
+            $table: $db.partsFitted,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -4648,22 +5438,22 @@ class $$MaintenanceEntriesTableAnnotationComposer
     return f(composer);
   }
 
-  Expression<T> partReferencesRefs<T extends Object>(
-    Expression<T> Function($$PartReferencesTableAnnotationComposer a) f,
+  Expression<T> partsFittedRefs<T extends Object>(
+    Expression<T> Function($$PartsFittedTableAnnotationComposer a) f,
   ) {
-    final $$PartReferencesTableAnnotationComposer composer = $composerBuilder(
+    final $$PartsFittedTableAnnotationComposer composer = $composerBuilder(
       composer: this,
       getCurrentColumn: (t) => t.id,
-      referencedTable: $db.partReferences,
-      getReferencedColumn: (t) => t.maintenanceId,
+      referencedTable: $db.partsFitted,
+      getReferencedColumn: (t) => t.entryId,
       builder:
           (
             joinBuilder, {
             $addJoinBuilderToRootComposer,
             $removeJoinBuilderFromRootComposer,
-          }) => $$PartReferencesTableAnnotationComposer(
+          }) => $$PartsFittedTableAnnotationComposer(
             $db: $db,
-            $table: $db.partReferences,
+            $table: $db.partsFitted,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -4691,7 +5481,7 @@ class $$MaintenanceEntriesTableTableManager
             bool vehicleId,
             bool maintenanceOperationsRefs,
             bool maintenanceJobsRefs,
-            bool partReferencesRefs,
+            bool partsFittedRefs,
           })
         > {
   $$MaintenanceEntriesTableTableManager(
@@ -4783,14 +5573,14 @@ class $$MaintenanceEntriesTableTableManager
                 vehicleId = false,
                 maintenanceOperationsRefs = false,
                 maintenanceJobsRefs = false,
-                partReferencesRefs = false,
+                partsFittedRefs = false,
               }) {
                 return PrefetchHooks(
                   db: db,
                   explicitlyWatchedTables: [
                     if (maintenanceOperationsRefs) db.maintenanceOperations,
                     if (maintenanceJobsRefs) db.maintenanceJobs,
-                    if (partReferencesRefs) db.partReferences,
+                    if (partsFittedRefs) db.partsFitted,
                   ],
                   addJoins:
                       <
@@ -4865,24 +5655,24 @@ class $$MaintenanceEntriesTableTableManager
                           referencedColumn: 'entry_id',
                           typedResults: items,
                         ),
-                      if (partReferencesRefs)
+                      if (partsFittedRefs)
                         await $_getPrefetchedDataByColumns<
                           MaintenanceRow,
                           $MaintenanceEntriesTable,
-                          PartRow,
-                          $PartReferencesTable
+                          FittedRow,
+                          $PartsFittedTable
                         >(
                           currentTable: table,
                           referencedTable: $$MaintenanceEntriesTableReferences
-                              ._partReferencesRefsTable(db),
+                              ._partsFittedRefsTable(db),
                           managerFromTypedResult: (p0) =>
                               $$MaintenanceEntriesTableReferences(
                                 db,
                                 table,
                                 p0,
-                              ).partReferencesRefs,
+                              ).partsFittedRefs,
                           currentColumn: 'id',
-                          referencedColumn: 'maintenance_id',
+                          referencedColumn: 'entry_id',
                           typedResults: items,
                         ),
                     ];
@@ -4909,7 +5699,7 @@ typedef $$MaintenanceEntriesTableProcessedTableManager =
         bool vehicleId,
         bool maintenanceOperationsRefs,
         bool maintenanceJobsRefs,
-        bool partReferencesRefs,
+        bool partsFittedRefs,
       })
     >;
 typedef $$MaintenanceOperationsTableCreateCompanionBuilder =
@@ -5582,9 +6372,20 @@ typedef $$PartReferencesTableCreateCompanionBuilder =
       required String vehicleId,
       required String type,
       Value<String> brand,
-      required String reference,
+      Value<String?> reference,
       Value<String> notes,
-      Value<String?> maintenanceId,
+      Value<String?> tyreSize,
+      Value<String?> loadSpeed,
+      Value<String?> model,
+      Value<String?> season,
+      Value<String?> product,
+      Value<String?> viscosity,
+      Value<String?> oilStandard,
+      Value<String?> bulbType,
+      Value<int?> lengthMm,
+      Value<int?> secondLengthMm,
+      Value<int?> capacityAh,
+      Value<int?> coldCrankingA,
       Value<int> rowid,
     });
 typedef $$PartReferencesTableUpdateCompanionBuilder =
@@ -5593,9 +6394,20 @@ typedef $$PartReferencesTableUpdateCompanionBuilder =
       Value<String> vehicleId,
       Value<String> type,
       Value<String> brand,
-      Value<String> reference,
+      Value<String?> reference,
       Value<String> notes,
-      Value<String?> maintenanceId,
+      Value<String?> tyreSize,
+      Value<String?> loadSpeed,
+      Value<String?> model,
+      Value<String?> season,
+      Value<String?> product,
+      Value<String?> viscosity,
+      Value<String?> oilStandard,
+      Value<String?> bulbType,
+      Value<int?> lengthMm,
+      Value<int?> secondLengthMm,
+      Value<int?> capacityAh,
+      Value<int?> coldCrankingA,
       Value<int> rowid,
     });
 
@@ -5624,21 +6436,21 @@ final class $$PartReferencesTableReferences
     );
   }
 
-  static $MaintenanceEntriesTable _maintenanceIdTable(_$RevizoDatabase db) => db
-      .maintenanceEntries
-      .createAlias('part_references__maintenance_id__maintenance_entries__id');
+  static MultiTypedResultKey<$PartsFittedTable, List<FittedRow>>
+  _partsFittedRefsTable(_$RevizoDatabase db) => MultiTypedResultKey.fromTable(
+    db.partsFitted,
+    aliasName: 'part_references__id__parts_fitted__part_id',
+  );
 
-  $$MaintenanceEntriesTableProcessedTableManager? get maintenanceId {
-    final $_column = $_itemColumn<String>('maintenance_id');
-    if ($_column == null) return null;
-    final manager = $$MaintenanceEntriesTableTableManager(
+  $$PartsFittedTableProcessedTableManager get partsFittedRefs {
+    final manager = $$PartsFittedTableTableManager(
       $_db,
-      $_db.maintenanceEntries,
-    ).filter((f) => f.id.sqlEquals($_column));
-    final item = $_typedResult.readTableOrNull(_maintenanceIdTable($_db));
-    if (item == null) return manager;
+      $_db.partsFitted,
+    ).filter((f) => f.partId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_partsFittedRefsTable($_db));
     return ProcessedTableManager(
-      manager.$state.copyWith(prefetchedData: [item]),
+      manager.$state.copyWith(prefetchedData: cache),
     );
   }
 }
@@ -5677,6 +6489,66 @@ class $$PartReferencesTableFilterComposer
     builder: (column) => ColumnFilters(column),
   );
 
+  ColumnFilters<String> get tyreSize => $composableBuilder(
+    column: $table.tyreSize,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get loadSpeed => $composableBuilder(
+    column: $table.loadSpeed,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get model => $composableBuilder(
+    column: $table.model,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get season => $composableBuilder(
+    column: $table.season,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get product => $composableBuilder(
+    column: $table.product,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get viscosity => $composableBuilder(
+    column: $table.viscosity,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get oilStandard => $composableBuilder(
+    column: $table.oilStandard,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get bulbType => $composableBuilder(
+    column: $table.bulbType,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get lengthMm => $composableBuilder(
+    column: $table.lengthMm,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get secondLengthMm => $composableBuilder(
+    column: $table.secondLengthMm,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get capacityAh => $composableBuilder(
+    column: $table.capacityAh,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get coldCrankingA => $composableBuilder(
+    column: $table.coldCrankingA,
+    builder: (column) => ColumnFilters(column),
+  );
+
   $$VehiclesTableFilterComposer get vehicleId {
     final $$VehiclesTableFilterComposer composer = $composerBuilder(
       composer: this,
@@ -5700,27 +6572,29 @@ class $$PartReferencesTableFilterComposer
     return composer;
   }
 
-  $$MaintenanceEntriesTableFilterComposer get maintenanceId {
-    final $$MaintenanceEntriesTableFilterComposer composer = $composerBuilder(
+  Expression<bool> partsFittedRefs(
+    Expression<bool> Function($$PartsFittedTableFilterComposer f) f,
+  ) {
+    final $$PartsFittedTableFilterComposer composer = $composerBuilder(
       composer: this,
-      getCurrentColumn: (t) => t.maintenanceId,
-      referencedTable: $db.maintenanceEntries,
-      getReferencedColumn: (t) => t.id,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.partsFitted,
+      getReferencedColumn: (t) => t.partId,
       builder:
           (
             joinBuilder, {
             $addJoinBuilderToRootComposer,
             $removeJoinBuilderFromRootComposer,
-          }) => $$MaintenanceEntriesTableFilterComposer(
+          }) => $$PartsFittedTableFilterComposer(
             $db: $db,
-            $table: $db.maintenanceEntries,
+            $table: $db.partsFitted,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
                 $removeJoinBuilderFromRootComposer,
           ),
     );
-    return composer;
+    return f(composer);
   }
 }
 
@@ -5758,6 +6632,66 @@ class $$PartReferencesTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get tyreSize => $composableBuilder(
+    column: $table.tyreSize,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get loadSpeed => $composableBuilder(
+    column: $table.loadSpeed,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get model => $composableBuilder(
+    column: $table.model,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get season => $composableBuilder(
+    column: $table.season,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get product => $composableBuilder(
+    column: $table.product,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get viscosity => $composableBuilder(
+    column: $table.viscosity,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get oilStandard => $composableBuilder(
+    column: $table.oilStandard,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get bulbType => $composableBuilder(
+    column: $table.bulbType,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get lengthMm => $composableBuilder(
+    column: $table.lengthMm,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get secondLengthMm => $composableBuilder(
+    column: $table.secondLengthMm,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get capacityAh => $composableBuilder(
+    column: $table.capacityAh,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get coldCrankingA => $composableBuilder(
+    column: $table.coldCrankingA,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   $$VehiclesTableOrderingComposer get vehicleId {
     final $$VehiclesTableOrderingComposer composer = $composerBuilder(
       composer: this,
@@ -5772,29 +6706,6 @@ class $$PartReferencesTableOrderingComposer
           }) => $$VehiclesTableOrderingComposer(
             $db: $db,
             $table: $db.vehicles,
-            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
-            joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
-          ),
-    );
-    return composer;
-  }
-
-  $$MaintenanceEntriesTableOrderingComposer get maintenanceId {
-    final $$MaintenanceEntriesTableOrderingComposer composer = $composerBuilder(
-      composer: this,
-      getCurrentColumn: (t) => t.maintenanceId,
-      referencedTable: $db.maintenanceEntries,
-      getReferencedColumn: (t) => t.id,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$MaintenanceEntriesTableOrderingComposer(
-            $db: $db,
-            $table: $db.maintenanceEntries,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -5829,6 +6740,50 @@ class $$PartReferencesTableAnnotationComposer
   GeneratedColumn<String> get notes =>
       $composableBuilder(column: $table.notes, builder: (column) => column);
 
+  GeneratedColumn<String> get tyreSize =>
+      $composableBuilder(column: $table.tyreSize, builder: (column) => column);
+
+  GeneratedColumn<String> get loadSpeed =>
+      $composableBuilder(column: $table.loadSpeed, builder: (column) => column);
+
+  GeneratedColumn<String> get model =>
+      $composableBuilder(column: $table.model, builder: (column) => column);
+
+  GeneratedColumn<String> get season =>
+      $composableBuilder(column: $table.season, builder: (column) => column);
+
+  GeneratedColumn<String> get product =>
+      $composableBuilder(column: $table.product, builder: (column) => column);
+
+  GeneratedColumn<String> get viscosity =>
+      $composableBuilder(column: $table.viscosity, builder: (column) => column);
+
+  GeneratedColumn<String> get oilStandard => $composableBuilder(
+    column: $table.oilStandard,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get bulbType =>
+      $composableBuilder(column: $table.bulbType, builder: (column) => column);
+
+  GeneratedColumn<int> get lengthMm =>
+      $composableBuilder(column: $table.lengthMm, builder: (column) => column);
+
+  GeneratedColumn<int> get secondLengthMm => $composableBuilder(
+    column: $table.secondLengthMm,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get capacityAh => $composableBuilder(
+    column: $table.capacityAh,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get coldCrankingA => $composableBuilder(
+    column: $table.coldCrankingA,
+    builder: (column) => column,
+  );
+
   $$VehiclesTableAnnotationComposer get vehicleId {
     final $$VehiclesTableAnnotationComposer composer = $composerBuilder(
       composer: this,
@@ -5852,28 +6807,29 @@ class $$PartReferencesTableAnnotationComposer
     return composer;
   }
 
-  $$MaintenanceEntriesTableAnnotationComposer get maintenanceId {
-    final $$MaintenanceEntriesTableAnnotationComposer composer =
-        $composerBuilder(
-          composer: this,
-          getCurrentColumn: (t) => t.maintenanceId,
-          referencedTable: $db.maintenanceEntries,
-          getReferencedColumn: (t) => t.id,
-          builder:
-              (
-                joinBuilder, {
-                $addJoinBuilderToRootComposer,
+  Expression<T> partsFittedRefs<T extends Object>(
+    Expression<T> Function($$PartsFittedTableAnnotationComposer a) f,
+  ) {
+    final $$PartsFittedTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.partsFitted,
+      getReferencedColumn: (t) => t.partId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PartsFittedTableAnnotationComposer(
+            $db: $db,
+            $table: $db.partsFitted,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
                 $removeJoinBuilderFromRootComposer,
-              }) => $$MaintenanceEntriesTableAnnotationComposer(
-                $db: $db,
-                $table: $db.maintenanceEntries,
-                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
-                joinBuilder: joinBuilder,
-                $removeJoinBuilderFromRootComposer:
-                    $removeJoinBuilderFromRootComposer,
-              ),
-        );
-    return composer;
+          ),
+    );
+    return f(composer);
   }
 }
 
@@ -5890,7 +6846,7 @@ class $$PartReferencesTableTableManager
           $$PartReferencesTableUpdateCompanionBuilder,
           (PartRow, $$PartReferencesTableReferences),
           PartRow,
-          PrefetchHooks Function({bool vehicleId, bool maintenanceId})
+          PrefetchHooks Function({bool vehicleId, bool partsFittedRefs})
         > {
   $$PartReferencesTableTableManager(
     _$RevizoDatabase db,
@@ -5911,9 +6867,20 @@ class $$PartReferencesTableTableManager
                 Value<String> vehicleId = const Value.absent(),
                 Value<String> type = const Value.absent(),
                 Value<String> brand = const Value.absent(),
-                Value<String> reference = const Value.absent(),
+                Value<String?> reference = const Value.absent(),
                 Value<String> notes = const Value.absent(),
-                Value<String?> maintenanceId = const Value.absent(),
+                Value<String?> tyreSize = const Value.absent(),
+                Value<String?> loadSpeed = const Value.absent(),
+                Value<String?> model = const Value.absent(),
+                Value<String?> season = const Value.absent(),
+                Value<String?> product = const Value.absent(),
+                Value<String?> viscosity = const Value.absent(),
+                Value<String?> oilStandard = const Value.absent(),
+                Value<String?> bulbType = const Value.absent(),
+                Value<int?> lengthMm = const Value.absent(),
+                Value<int?> secondLengthMm = const Value.absent(),
+                Value<int?> capacityAh = const Value.absent(),
+                Value<int?> coldCrankingA = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => PartReferencesCompanion(
                 id: id,
@@ -5922,7 +6889,18 @@ class $$PartReferencesTableTableManager
                 brand: brand,
                 reference: reference,
                 notes: notes,
-                maintenanceId: maintenanceId,
+                tyreSize: tyreSize,
+                loadSpeed: loadSpeed,
+                model: model,
+                season: season,
+                product: product,
+                viscosity: viscosity,
+                oilStandard: oilStandard,
+                bulbType: bulbType,
+                lengthMm: lengthMm,
+                secondLengthMm: secondLengthMm,
+                capacityAh: capacityAh,
+                coldCrankingA: coldCrankingA,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -5931,9 +6909,20 @@ class $$PartReferencesTableTableManager
                 required String vehicleId,
                 required String type,
                 Value<String> brand = const Value.absent(),
-                required String reference,
+                Value<String?> reference = const Value.absent(),
                 Value<String> notes = const Value.absent(),
-                Value<String?> maintenanceId = const Value.absent(),
+                Value<String?> tyreSize = const Value.absent(),
+                Value<String?> loadSpeed = const Value.absent(),
+                Value<String?> model = const Value.absent(),
+                Value<String?> season = const Value.absent(),
+                Value<String?> product = const Value.absent(),
+                Value<String?> viscosity = const Value.absent(),
+                Value<String?> oilStandard = const Value.absent(),
+                Value<String?> bulbType = const Value.absent(),
+                Value<int?> lengthMm = const Value.absent(),
+                Value<int?> secondLengthMm = const Value.absent(),
+                Value<int?> capacityAh = const Value.absent(),
+                Value<int?> coldCrankingA = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => PartReferencesCompanion.insert(
                 id: id,
@@ -5942,7 +6931,18 @@ class $$PartReferencesTableTableManager
                 brand: brand,
                 reference: reference,
                 notes: notes,
-                maintenanceId: maintenanceId,
+                tyreSize: tyreSize,
+                loadSpeed: loadSpeed,
+                model: model,
+                season: season,
+                product: product,
+                viscosity: viscosity,
+                oilStandard: oilStandard,
+                bulbType: bulbType,
+                lengthMm: lengthMm,
+                secondLengthMm: secondLengthMm,
+                capacityAh: capacityAh,
+                coldCrankingA: coldCrankingA,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
@@ -5953,7 +6953,365 @@ class $$PartReferencesTableTableManager
                 ),
               )
               .toList(),
-          prefetchHooksCallback: ({vehicleId = false, maintenanceId = false}) {
+          prefetchHooksCallback:
+              ({vehicleId = false, partsFittedRefs = false}) {
+                return PrefetchHooks(
+                  db: db,
+                  explicitlyWatchedTables: [
+                    if (partsFittedRefs) db.partsFitted,
+                  ],
+                  addJoins:
+                      <
+                        T extends TableManagerState<
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic
+                        >
+                      >(state) {
+                        if (vehicleId) {
+                          state = state.withJoin(
+                            currentTable: table,
+                            currentColumn: table.vehicleId,
+                            referencedTable: $$PartReferencesTableReferences
+                                ._vehicleIdTable(db),
+                            referencedColumn: $$PartReferencesTableReferences
+                                ._vehicleIdTable(db)
+                                .id,
+                          ) as T;
+                        }
+
+                        return state;
+                      },
+                  getPrefetchedDataCallback: (items) async {
+                    return [
+                      if (partsFittedRefs)
+                        await $_getPrefetchedDataByColumns<
+                          PartRow,
+                          $PartReferencesTable,
+                          FittedRow,
+                          $PartsFittedTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$PartReferencesTableReferences
+                              ._partsFittedRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$PartReferencesTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).partsFittedRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'part_id',
+                          typedResults: items,
+                        ),
+                    ];
+                  },
+                );
+              },
+        ),
+      );
+}
+
+typedef $$PartReferencesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$RevizoDatabase,
+      $PartReferencesTable,
+      PartRow,
+      $$PartReferencesTableFilterComposer,
+      $$PartReferencesTableOrderingComposer,
+      $$PartReferencesTableAnnotationComposer,
+      $$PartReferencesTableCreateCompanionBuilder,
+      $$PartReferencesTableUpdateCompanionBuilder,
+      (PartRow, $$PartReferencesTableReferences),
+      PartRow,
+      PrefetchHooks Function({bool vehicleId, bool partsFittedRefs})
+    >;
+typedef $$PartsFittedTableCreateCompanionBuilder =
+    PartsFittedCompanion Function({
+      required String partId,
+      required String entryId,
+      Value<int> rowid,
+    });
+typedef $$PartsFittedTableUpdateCompanionBuilder =
+    PartsFittedCompanion Function({
+      Value<String> partId,
+      Value<String> entryId,
+      Value<int> rowid,
+    });
+
+final class $$PartsFittedTableReferences
+    extends BaseReferences<_$RevizoDatabase, $PartsFittedTable, FittedRow> {
+  $$PartsFittedTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static $PartReferencesTable _partIdTable(_$RevizoDatabase db) => db
+      .partReferences
+      .createAlias('parts_fitted__part_id__part_references__id');
+
+  $$PartReferencesTableProcessedTableManager get partId {
+    final $_column = $_itemColumn<String>('part_id')!;
+
+    final manager = $$PartReferencesTableTableManager(
+      $_db,
+      $_db.partReferences,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_partIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static $MaintenanceEntriesTable _entryIdTable(_$RevizoDatabase db) => db
+      .maintenanceEntries
+      .createAlias('parts_fitted__entry_id__maintenance_entries__id');
+
+  $$MaintenanceEntriesTableProcessedTableManager get entryId {
+    final $_column = $_itemColumn<String>('entry_id')!;
+
+    final manager = $$MaintenanceEntriesTableTableManager(
+      $_db,
+      $_db.maintenanceEntries,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_entryIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$PartsFittedTableFilterComposer
+    extends Composer<_$RevizoDatabase, $PartsFittedTable> {
+  $$PartsFittedTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  $$PartReferencesTableFilterComposer get partId {
+    final $$PartReferencesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.partId,
+      referencedTable: $db.partReferences,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PartReferencesTableFilterComposer(
+            $db: $db,
+            $table: $db.partReferences,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$MaintenanceEntriesTableFilterComposer get entryId {
+    final $$MaintenanceEntriesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.entryId,
+      referencedTable: $db.maintenanceEntries,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$MaintenanceEntriesTableFilterComposer(
+            $db: $db,
+            $table: $db.maintenanceEntries,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$PartsFittedTableOrderingComposer
+    extends Composer<_$RevizoDatabase, $PartsFittedTable> {
+  $$PartsFittedTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  $$PartReferencesTableOrderingComposer get partId {
+    final $$PartReferencesTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.partId,
+      referencedTable: $db.partReferences,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PartReferencesTableOrderingComposer(
+            $db: $db,
+            $table: $db.partReferences,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$MaintenanceEntriesTableOrderingComposer get entryId {
+    final $$MaintenanceEntriesTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.entryId,
+      referencedTable: $db.maintenanceEntries,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$MaintenanceEntriesTableOrderingComposer(
+            $db: $db,
+            $table: $db.maintenanceEntries,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$PartsFittedTableAnnotationComposer
+    extends Composer<_$RevizoDatabase, $PartsFittedTable> {
+  $$PartsFittedTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  $$PartReferencesTableAnnotationComposer get partId {
+    final $$PartReferencesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.partId,
+      referencedTable: $db.partReferences,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PartReferencesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.partReferences,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$MaintenanceEntriesTableAnnotationComposer get entryId {
+    final $$MaintenanceEntriesTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.entryId,
+          referencedTable: $db.maintenanceEntries,
+          getReferencedColumn: (t) => t.id,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$MaintenanceEntriesTableAnnotationComposer(
+                $db: $db,
+                $table: $db.maintenanceEntries,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return composer;
+  }
+}
+
+class $$PartsFittedTableTableManager
+    extends
+        RootTableManager<
+          _$RevizoDatabase,
+          $PartsFittedTable,
+          FittedRow,
+          $$PartsFittedTableFilterComposer,
+          $$PartsFittedTableOrderingComposer,
+          $$PartsFittedTableAnnotationComposer,
+          $$PartsFittedTableCreateCompanionBuilder,
+          $$PartsFittedTableUpdateCompanionBuilder,
+          (FittedRow, $$PartsFittedTableReferences),
+          FittedRow,
+          PrefetchHooks Function({bool partId, bool entryId})
+        > {
+  $$PartsFittedTableTableManager(_$RevizoDatabase db, $PartsFittedTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$PartsFittedTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$PartsFittedTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$PartsFittedTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> partId = const Value.absent(),
+                Value<String> entryId = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => PartsFittedCompanion(
+                partId: partId,
+                entryId: entryId,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String partId,
+                required String entryId,
+                Value<int> rowid = const Value.absent(),
+              }) => PartsFittedCompanion.insert(
+                partId: partId,
+                entryId: entryId,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$PartsFittedTable, FittedRow>(table),
+                  $$PartsFittedTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({partId = false, entryId = false}) {
             return PrefetchHooks(
               db: db,
               explicitlyWatchedTables: [],
@@ -5973,25 +7331,25 @@ class $$PartReferencesTableTableManager
                       dynamic
                     >
                   >(state) {
-                    if (vehicleId) {
+                    if (partId) {
                       state = state.withJoin(
                         currentTable: table,
-                        currentColumn: table.vehicleId,
-                        referencedTable: $$PartReferencesTableReferences
-                            ._vehicleIdTable(db),
-                        referencedColumn: $$PartReferencesTableReferences
-                            ._vehicleIdTable(db)
+                        currentColumn: table.partId,
+                        referencedTable: $$PartsFittedTableReferences
+                            ._partIdTable(db),
+                        referencedColumn: $$PartsFittedTableReferences
+                            ._partIdTable(db)
                             .id,
                       ) as T;
                     }
-                    if (maintenanceId) {
+                    if (entryId) {
                       state = state.withJoin(
                         currentTable: table,
-                        currentColumn: table.maintenanceId,
-                        referencedTable: $$PartReferencesTableReferences
-                            ._maintenanceIdTable(db),
-                        referencedColumn: $$PartReferencesTableReferences
-                            ._maintenanceIdTable(db)
+                        currentColumn: table.entryId,
+                        referencedTable: $$PartsFittedTableReferences
+                            ._entryIdTable(db),
+                        referencedColumn: $$PartsFittedTableReferences
+                            ._entryIdTable(db)
                             .id,
                       ) as T;
                     }
@@ -6007,19 +7365,19 @@ class $$PartReferencesTableTableManager
       );
 }
 
-typedef $$PartReferencesTableProcessedTableManager =
+typedef $$PartsFittedTableProcessedTableManager =
     ProcessedTableManager<
       _$RevizoDatabase,
-      $PartReferencesTable,
-      PartRow,
-      $$PartReferencesTableFilterComposer,
-      $$PartReferencesTableOrderingComposer,
-      $$PartReferencesTableAnnotationComposer,
-      $$PartReferencesTableCreateCompanionBuilder,
-      $$PartReferencesTableUpdateCompanionBuilder,
-      (PartRow, $$PartReferencesTableReferences),
-      PartRow,
-      PrefetchHooks Function({bool vehicleId, bool maintenanceId})
+      $PartsFittedTable,
+      FittedRow,
+      $$PartsFittedTableFilterComposer,
+      $$PartsFittedTableOrderingComposer,
+      $$PartsFittedTableAnnotationComposer,
+      $$PartsFittedTableCreateCompanionBuilder,
+      $$PartsFittedTableUpdateCompanionBuilder,
+      (FittedRow, $$PartsFittedTableReferences),
+      FittedRow,
+      PrefetchHooks Function({bool partId, bool entryId})
     >;
 typedef $$TestVisitsTableCreateCompanionBuilder = TestVisitsCompanion Function({
   required String id,
@@ -6529,6 +7887,8 @@ class $RevizoDatabaseManager {
       $$MaintenanceJobsTableTableManager(_db, _db.maintenanceJobs);
   $$PartReferencesTableTableManager get partReferences =>
       $$PartReferencesTableTableManager(_db, _db.partReferences);
+  $$PartsFittedTableTableManager get partsFitted =>
+      $$PartsFittedTableTableManager(_db, _db.partsFitted);
   $$TestVisitsTableTableManager get testVisits =>
       $$TestVisitsTableTableManager(_db, _db.testVisits);
 }

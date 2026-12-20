@@ -21,6 +21,10 @@ String formatMileageIn(String locale, int kilometres) =>
 String formatMileageInput(BuildContext context, int kilometres) =>
     _spaces(NumberFormat.decimalPattern(_locale(context)).format(kilometres));
 
+/// A whole number, grouped as the language does: "1,000" / "1 000".
+String formatWhole(BuildContext context, int value) =>
+    _spaces(NumberFormat.decimalPattern(_locale(context)).format(value));
+
 /// "€89.90" / "89,90 €".
 String formatMoney(BuildContext context, Money money) =>
     formatMoneyIn(_locale(context), money);

@@ -32,8 +32,8 @@ void main() {
             vin: 'VF1RJA00X12345678',
           ),
         );
-        await r.saveEntry(oilChange());
         await r.savePart(oilFilter());
+        await r.saveEntry(oilChange());
       },
     );
   }

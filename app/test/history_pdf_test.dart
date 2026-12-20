@@ -45,6 +45,7 @@ void main() {
                   : 'Contrôle des niveaux, pièces Škoda',
               garageName: 'Garage du Château',
               cost: Money(8900 + i, Currency.eur),
+              partIds: i == 0 ? const ['p1'] : const [],
             ),
         ],
         tests: [
@@ -73,7 +74,6 @@ void main() {
             type: PartType.job(Job.oilFilter),
             brand: 'Purflux',
             reference: 'L358A',
-            maintenanceId: 'e0',
           ),
           PartReference(
             id: 'p2',

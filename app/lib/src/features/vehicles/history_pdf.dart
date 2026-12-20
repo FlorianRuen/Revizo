@@ -79,7 +79,8 @@ Future<Uint8List> buildHistoryPdf({
     ),
   );
 
-  /// The type, then the brand and reference: "Oil filter   Purflux L358A".
+  /// The type, then how the part reads (spec 0025, R4): "Oil filter
+  /// Purflux L358A", "Front tyres   Michelin CrossClimate 2 · 205/55 R16".
   pw.Widget partLine(ReportPart part) => pw.Row(
     crossAxisAlignment: pw.CrossAxisAlignment.start,
     children: [
@@ -88,10 +89,13 @@ Future<Uint8List> buildHistoryPdf({
         child: pw.Text(part.type.label(l10n), style: muted),
       ),
       pw.Expanded(
-        child: pw.Text(
-          [part.brand, part.reference].where((t) => t.isNotEmpty).join(' '),
-          style: body,
-        ),
+        child: pw.Text(switch (part.part) {
+          final whole? when PartText.hasDetails(whole) => whole.reads(l10n),
+          _ => [
+            part.brand,
+            part.reference,
+          ].where((t) => t.isNotEmpty).join(' '),
+        }, style: body),
       ),
     ],
   );

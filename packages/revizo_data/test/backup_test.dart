@@ -9,7 +9,10 @@ import 'helpers.dart';
 void main() {
   final garage = Garage(
     vehicles: [clio()],
-    entries: [oilChange(), legacyOilChange()],
+    entries: [
+      oilChange(partIds: const ['p1']),
+      legacyOilChange(),
+    ],
     parts: [
       oilFilter(),
       PartReference(
@@ -28,7 +31,7 @@ void main() {
     expect(BackupCodec.encode(read, exportedAt: today), text);
     final json = jsonDecode(text) as Map<String, Object?>;
     expect(json['format'], 'revizo-backup');
-    expect(json['version'], 6);
+    expect(json['version'], 7);
     expect(json['exportedAt'], '2026-12-17');
   });
 
@@ -112,7 +115,6 @@ void main() {
             vehicleId: 'v1',
             type: PartType.fromKey('wipers'),
             reference: 'A123',
-            maintenanceId: 'e2',
           ),
         ],
       ),
@@ -120,6 +122,9 @@ void main() {
     );
     final data = jsonDecode(text) as Map<String, Object?>;
     data['version'] = 3;
+    ((data['parts']! as List<Object?>).single!
+            as Map<String, Object?>)['maintenanceId'] =
+        'e2';
     data.remove('tests');
     final entry = (data['maintenance']! as List<Object?>).single!;
     (entry as Map<String, Object?>)['testResult'] = 'failedMajor';
@@ -130,7 +135,7 @@ void main() {
       (test.id, test.result, test.centre),
       ('e2', RoadworthinessResult.failedMajor, 'Autosur'),
     );
-    expect(read.parts.single.maintenanceId, isNull);
+    expect(read.parts.single.id, 'p1');
   });
 
   test('spec 0018: reminders round-trip; a version 2 file converts its '
@@ -223,7 +228,7 @@ void main() {
   });
 
   test('refuses a newer version', () {
-    expect(errorOf(json()..['version'] = 7), BackupError.newerVersion);
+    expect(errorOf(json()..['version'] = 8), BackupError.newerVersion);
   });
 
   test('refuses invalid records and broken links', () {
@@ -241,6 +246,19 @@ void main() {
       errorOf(withVehicle({'firstRegistration': '2026-02-30'})),
       BackupError.invalid,
     );
+
+    // Spec 0024: a part fitted that is not the car's.
+    final stranger = json();
+    ((stranger['maintenance']! as List<Object?>).first!
+        as Map<String, Object?>)['parts'] = [
+      'missing',
+    ];
+    expect(errorOf(stranger), BackupError.invalid);
+    final season = json();
+    ((season['parts']! as List<Object?>).first!
+            as Map<String, Object?>)['season'] =
+        'spring';
+    expect(errorOf(season), BackupError.invalid);
 
     final orphan = json();
     ((orphan['parts']! as List<Object?>).first!
@@ -281,7 +299,8 @@ void main() {
     expect(restored.vehicles.map((v) => v.id), ['v1']);
     expect(restored.entry('e1')!.jobs, oilChange().jobs);
     expect(restored.entry('old')!.legacyOperations, hasLength(3));
-    expect(restored.part('p1')!.maintenanceId, 'e1');
+    expect(restored.entry('e1')!.partIds, ['p1']);
+    expect(restored.fittedDuring('p1').single.id, 'e1');
     await db.close();
   });
 
@@ -389,6 +408,8 @@ void main() {
       };
       final read = BackupCodec.decode(jsonEncode(v5));
       final entry = read.entries.single;
+      // Spec 0024, R9: the old link is kept.
+      expect(entry.partIds, ['p1']);
       expect(entry.jobs, isEmpty);
       expect(entry.operations, [Operation.oilChange, Operation.ignition]);
       expect(entry.done.map((d) => d.jobs.single.job), [
@@ -435,6 +456,112 @@ void main() {
         other.entry('e1')!.jobs.single,
         const JobDone.other(Operation.other, 'Car wash'),
       );
+    });
+  });
+
+  group('specs 0024 and 0025', () {
+    const tyre = PartReference(
+      id: 'p3',
+      vehicleId: 'v1',
+      type: PartType.job(Job.frontTyres),
+      brand: 'Michelin',
+      model: 'CrossClimate 2',
+      tyreSize: '205/55 R16',
+      loadSpeed: '91V',
+      season: TyreSeason.allSeason,
+    );
+    const oil = PartReference(
+      id: 'p4',
+      vehicleId: 'v1',
+      type: PartType.job(Job.engineOil),
+      brand: 'Total',
+      product: 'Quartz Ineo ECS',
+      viscosity: '5W-30',
+      oilStandard: 'ACEA C3',
+      bulbType: 'H7',
+      length: 600,
+      secondLength: 400,
+      capacity: 70,
+      coldCranking: 640,
+    );
+
+    test('one reference fitted during two maintenances round-trips', () {
+      final text = BackupCodec.encode(
+        Garage(
+          vehicles: [clio()],
+          entries: [
+            oilChange(partIds: const ['p1', 'p3']),
+            oilChange(id: 'e2', mileage: 98400, partIds: const ['p1']),
+          ],
+          parts: [oilFilter(), tyre, oil],
+        ),
+        exportedAt: today,
+      );
+      final read = BackupCodec.decode(text);
+      expect(BackupCodec.encode(read, exportedAt: today), text);
+      expect(read.fittedDuring('p1').map((e) => e.id), ['e2', 'e1']);
+      final restoredTyre = read.part('p3')!;
+      expect(restoredTyre.reference, isEmpty);
+      expect(restoredTyre.tyreSize, '205/55 R16');
+      expect(restoredTyre.season, TyreSeason.allSeason);
+      final restoredOil = read.part('p4')!;
+      expect(
+        (
+          restoredOil.product,
+          restoredOil.viscosity,
+          restoredOil.oilStandard,
+          restoredOil.bulbType,
+          restoredOil.length,
+          restoredOil.secondLength,
+          restoredOil.capacity,
+          restoredOil.coldCranking,
+        ),
+        ('Quartz Ineo ECS', '5W-30', 'ACEA C3', 'H7', 600, 400, 70, 640),
+      );
+    });
+
+    // AC5 of 0024, R9; R7 of 0025.
+    test('a version 6 backup keeps its links and references', () async {
+      final data = jsonDecode(
+        BackupCodec.encode(garage, exportedAt: today),
+      ) as Map<String, Object?>;
+      data['version'] = 6;
+      for (final entry in data['maintenance']! as List<Object?>) {
+        (entry! as Map<String, Object?>).remove('parts');
+      }
+      for (final part in data['parts']! as List<Object?>) {
+        final map = part! as Map<String, Object?>;
+        for (final key in [
+          'tyreSize',
+          'loadSpeed',
+          'model',
+          'season',
+          'product',
+          'viscosity',
+          'oilStandard',
+          'bulbType',
+          'lengthMm',
+          'secondLengthMm',
+          'capacityAh',
+          'coldCrankingA',
+        ]) {
+          map.remove(key);
+        }
+        map['maintenanceId'] = map['id'] == 'p1' ? 'e1' : null;
+      }
+      final read = BackupCodec.decode(jsonEncode(data));
+      expect(read.entry('e1')!.partIds, ['p1']);
+      expect(read.entry('old')!.partIds, isEmpty);
+      expect(read.part('p1')!.reference, 'OC 90');
+      expect(read.part('p1')!.brand, 'Mahle');
+
+      final db = memoryDatabase();
+      final repository = GarageRepository(db);
+      await repository.replaceAll(read);
+      final restored = await repository.loadGarage();
+      expect(restored.fittedDuring('p1').single.id, 'e1');
+      expect(restored.part('p2')!.reference, '0 986 494 096');
+      await db.close();
     });
   });
 }

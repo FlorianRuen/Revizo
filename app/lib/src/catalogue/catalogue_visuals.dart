@@ -154,10 +154,33 @@ extension PartTypeVisuals on PartType {
   IconData get icon => operation.icon;
 }
 
+/// The name of a tyre season (spec 0025).
+extension TyreSeasonLabel on TyreSeason {
+  String label(AppLocalizations l10n) => switch (this) {
+    TyreSeason.summer => l10n.seasonSummer,
+    TyreSeason.winter => l10n.seasonWinter,
+    TyreSeason.allSeason => l10n.seasonAll,
+  };
+}
+
+/// How a part reads (spec 0025, R4): "Michelin CrossClimate 2 · 205/55
+/// R16 91V · All season", "Purflux · LS 973".
+extension PartReading on PartReference {
+  String reads(AppLocalizations l10n) =>
+      PartText.describe(this, season: (season) => season.label(l10n));
+
+  /// "Oil filter · Purflux · LS 973": its type, then how it reads, on a
+  /// maintenance (spec 0024, R3).
+  String readsWithType(AppLocalizations l10n) => [
+    type.label(l10n),
+    reads(l10n),
+  ].where((text) => text.isNotEmpty).join(' · ');
+}
+
 /// [name] inside a sentence: its first letter in lower case, unless the
 /// first word has other capitals ("AdBlue") or is a text typed under
 /// Other.
-String _inSentence(String name) {
+String inSentence(String name) {
   if (name.isEmpty) return name;
   final first = name.split(' ').first;
   if (first.length > 1 &&
@@ -176,7 +199,7 @@ String operationDoneText(OperationDone done, AppLocalizations l10n) {
       if (job.isOther && job.other.trim().isNotEmpty)
         job.other.trim()
       else if (!job.isOther)
-        _inSentence(job.label(l10n)),
+        inSentence(job.label(l10n)),
   ];
   // The operation Other has its text only.
   if (done.operation == Operation.other && jobs.isNotEmpty) {

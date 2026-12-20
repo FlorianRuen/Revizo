@@ -190,7 +190,12 @@ abstract final class PartBrands {
   };
 
   /// The groups of the list for a part of [job], filtered by [query]
-  /// (R2). The brands for [job] are not repeated under the others.
+  /// (spec 0010, R2). The brands for [job] are not repeated under the
+  /// others.
+  ///
+  /// For a job with makers listed, the list holds only them, then the
+  /// brands already used for this kind of part, and no other (spec 0025,
+  /// R1): [PartBrandGroups.others] is empty.
   static PartBrandGroups groups({
     required Job? job,
     required Iterable<PartReference> parts,
@@ -199,19 +204,40 @@ abstract final class PartBrands {
     final type = job == null ? null : typeOf(job);
     bool matches(String name) => NameSearch.matches(name, query);
     final sorted = [...all]..sort((a, b) => NameSearch.compare(a.name, b.name));
+    final makers = [
+      for (final brand in sorted)
+        if (type != null && brand.types.contains(type)) brand.name,
+    ];
+    if (makers.isNotEmpty) {
+      final makerKeys = {for (final name in makers) NameSearch.key(name)};
+      final seen = <String>{};
+      final used = [
+        for (final part in parts)
+          if (_typeOfPart(part) == type &&
+              part.brand.trim().isNotEmpty &&
+              !makerKeys.contains(NameSearch.key(part.brand)) &&
+              seen.add(NameSearch.key(part.brand)))
+            part.brand.trim(),
+      ]..sort(NameSearch.compare);
+      return (
+        forPart: makers.where(matches).toList(),
+        usedBefore: used.where(matches).toList(),
+        others: const [],
+      );
+    }
     return (
-      forPart: [
-        for (final brand in sorted)
-          if (type != null && brand.types.contains(type) && matches(brand.name))
-            brand.name,
-      ],
+      forPart: const [],
       usedBefore: usedBefore(parts).where(matches).toList(),
       others: [
         for (final brand in sorted)
-          if ((type == null || !brand.types.contains(type)) &&
-              matches(brand.name))
-            brand.name,
+          if (matches(brand.name)) brand.name,
       ],
     );
   }
+
+  /// The type of spec 0010 of [part]: its job's, or its old type.
+  static CatalogueItem? _typeOfPart(PartReference part) => switch (part.type) {
+    PartType(job: final job?) => typeOf(job),
+    PartType(legacy: final legacy) => legacy,
+  };
 }

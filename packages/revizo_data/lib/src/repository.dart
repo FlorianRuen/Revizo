@@ -29,6 +29,7 @@ class GarageRepository {
           _db.maintenanceOperations,
           _db.maintenanceJobs,
           _db.partReferences,
+          _db.partsFitted,
           _db.testVisits,
         },
       )
@@ -53,12 +54,24 @@ class GarageRepository {
             ]))
             .get();
     final parts = await _db.select(_db.partReferences).get();
+    final links = await _db
+        .customSelect(
+          'SELECT part_id, entry_id FROM parts_fitted ORDER BY rowid',
+          readsFrom: {_db.partsFitted},
+        )
+        .get();
     final tests = await _db.select(_db.testVisits).get();
     final byEntry = <String, List<CatalogueItem>>{};
     for (final row in operations) {
       byEntry
           .putIfAbsent(row.entryId, () => [])
           .add(CatalogueItem.fromKey(row.item));
+    }
+    final partsByEntry = <String, List<String>>{};
+    for (final row in links) {
+      partsByEntry
+          .putIfAbsent(row.read<String>('entry_id'), () => [])
+          .add(row.read<String>('part_id'));
     }
     final jobsByEntry = <String, List<JobDone>>{};
     for (final row in jobs) {
@@ -74,6 +87,7 @@ class GarageRepository {
             row,
             byEntry[row.id] ?? const [],
             jobsByEntry[row.id] ?? const [],
+            partsByEntry[row.id] ?? const [],
           ),
       ],
       parts: [for (final row in parts) _part(row)],
@@ -117,6 +131,19 @@ class GarageRepository {
     for (final row in _jobRows(entry)) {
       await _db.into(_db.maintenanceJobs).insert(row);
     }
+    // Spec 0024: the parts fitted, the car's only.
+    await (_db.delete(
+      _db.partsFitted,
+    )..where((table) => table.entryId.equals(entry.id))).go();
+    final carParts =
+        await (_db.selectOnly(_db.partReferences)
+              ..addColumns([_db.partReferences.id])
+              ..where(_db.partReferences.vehicleId.equals(entry.vehicleId)))
+            .map((row) => row.read(_db.partReferences.id)!)
+            .get();
+    for (final row in _fittedRows(entry, carParts.toSet())) {
+      await _db.into(_db.partsFitted).insert(row);
+    }
     await _raiseMileage(entry.vehicleId, entry.mileage);
   });
 
@@ -151,8 +178,8 @@ class GarageRepository {
     )..where((table) => table.id.equals(id))).go();
   });
 
-  /// Deletes an entry. Parts fitted then stay, without the link; the car's
-  /// mileage does not change.
+  /// Deletes an entry. Parts fitted then stay, without the link (spec
+  /// 0024, R7); the car's mileage does not change.
   Future<void> deleteEntry(String id) => (_db.delete(
     _db.maintenanceEntries,
   )..where((table) => table.id.equals(id))).go();
@@ -183,6 +210,16 @@ class GarageRepository {
       batch.insertAll(_db.partReferences, [
         for (final part in garage.parts) _partRow(part),
       ]);
+      final partIds = {
+        for (final part in garage.parts) part.id: part.vehicleId,
+      };
+      batch.insertAll(_db.partsFitted, [
+        for (final entry in garage.entries)
+          ..._fittedRows(entry, {
+            for (final MapEntry(:key, :value) in partIds.entries)
+              if (value == entry.vehicleId) key,
+          }),
+      ]);
       // Tests first, then their re-inspections, for the link.
       batch.insertAll(_db.testVisits, [
         for (final test in garage.tests)
@@ -198,6 +235,7 @@ class GarageRepository {
 
   Future<void> _eraseTables() async {
     await _db.delete(_db.testVisits).go();
+    await _db.delete(_db.partsFitted).go();
     await _db.delete(_db.partReferences).go();
     await _db.delete(_db.maintenanceOperations).go();
     await _db.delete(_db.maintenanceJobs).go();
@@ -267,6 +305,17 @@ class GarageRepository {
       ),
   ];
 
+  /// The links of [entry] to the parts fitted, among [carParts] (spec
+  /// 0024, R1).
+  static List<PartsFittedCompanion> _fittedRows(
+    MaintenanceEntry entry,
+    Set<String> carParts,
+  ) => [
+    for (final id in {...entry.partIds})
+      if (carParts.contains(id))
+        PartsFittedCompanion.insert(partId: id, entryId: entry.id),
+  ];
+
   /// A job row, or `null` when its operation or job is unknown.
   static JobDone? _job(JobRow row) {
     final operation = Operation.fromKey(row.operation);
@@ -286,6 +335,7 @@ class GarageRepository {
     MaintenanceRow row,
     List<CatalogueItem> operations,
     List<JobDone> jobs,
+    List<String> partIds,
   ) => MaintenanceEntry(
     id: row.id,
     vehicleId: row.vehicleId,
@@ -302,6 +352,7 @@ class GarageRepository {
     reminder: row.remindEveryKm == null && row.remindEveryMonths == null
         ? null
         : ServiceInterval(km: row.remindEveryKm, months: row.remindEveryMonths),
+    partIds: partIds,
   );
 
   static MaintenanceEntriesCompanion _entryRow(MaintenanceEntry entry) =>
@@ -327,20 +378,44 @@ class GarageRepository {
     id: row.id,
     vehicleId: row.vehicleId,
     type: PartType.fromKey(row.type),
-    reference: row.reference,
+    reference: row.reference ?? '',
     brand: row.brand,
     notes: row.notes,
-    maintenanceId: row.maintenanceId,
+    tyreSize: row.tyreSize ?? '',
+    loadSpeed: row.loadSpeed ?? '',
+    model: row.model ?? '',
+    season: TyreSeason.fromKey(row.season),
+    product: row.product ?? '',
+    viscosity: row.viscosity ?? '',
+    oilStandard: row.oilStandard ?? '',
+    bulbType: row.bulbType ?? '',
+    length: row.lengthMm,
+    secondLength: row.secondLengthMm,
+    capacity: row.capacityAh,
+    coldCranking: row.coldCrankingA,
   );
 
-  static PartReferencesCompanion _partRow(PartReference part) =>
-      PartReferencesCompanion.insert(
-        id: part.id,
-        vehicleId: part.vehicleId,
-        type: part.type.key,
-        brand: Value(part.brand.trim()),
-        reference: part.reference.trim(),
-        notes: Value(part.notes.trim()),
-        maintenanceId: Value(part.maintenanceId),
-      );
+  static PartReferencesCompanion _partRow(PartReference part) {
+    String? text(String value) => value.trim().isEmpty ? null : value.trim();
+    return PartReferencesCompanion.insert(
+      id: part.id,
+      vehicleId: part.vehicleId,
+      type: part.type.key,
+      brand: Value(part.brand.trim()),
+      reference: Value(text(part.reference)),
+      notes: Value(part.notes.trim()),
+      tyreSize: Value(text(part.tyreSize)),
+      loadSpeed: Value(text(part.loadSpeed)),
+      model: Value(text(part.model)),
+      season: Value(part.season?.key),
+      product: Value(text(part.product)),
+      viscosity: Value(text(part.viscosity)),
+      oilStandard: Value(text(part.oilStandard)),
+      bulbType: Value(text(part.bulbType)),
+      lengthMm: Value(part.length),
+      secondLengthMm: Value(part.secondLength),
+      capacityAh: Value(part.capacity),
+      coldCrankingA: Value(part.coldCranking),
+    );
+  }
 }

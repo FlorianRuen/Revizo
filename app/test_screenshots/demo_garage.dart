@@ -147,9 +147,6 @@ Future<void> createDemoGarage(GarageRepository repository) async {
       reinspectionOf: 'demo-ct-2025',
     ),
   );
-  for (final entry in entries) {
-    await repository.saveEntry(entry);
-  }
   final parts = [
     const PartReference(
       id: oilFilterPartId,
@@ -158,7 +155,6 @@ Future<void> createDemoGarage(GarageRepository repository) async {
       brand: 'Purflux',
       reference: 'LS 973',
       notes: 'With the seal',
-      maintenanceId: oilChangeId,
     ),
     const PartReference(
       id: 'demo-part-pads',
@@ -166,14 +162,35 @@ Future<void> createDemoGarage(GarageRepository repository) async {
       type: PartType.job(Job.frontPads),
       brand: 'Bosch',
       reference: '0 986 494 096',
-      maintenanceId: 'demo-brakes-2025',
     ),
+    // Spec 0025: parts with the fields of their kind.
     const PartReference(
       id: 'demo-part-wipers',
       vehicleId: clioId,
       type: PartType.job(Job.frontWiperBlades),
       brand: 'Valeo',
       reference: '577 856',
+      length: 600,
+      secondLength: 400,
+    ),
+    const PartReference(
+      id: 'demo-part-tyres',
+      vehicleId: clioId,
+      type: PartType.job(Job.frontTyres),
+      brand: 'Michelin',
+      model: 'CrossClimate 2',
+      tyreSize: '195/55 R16',
+      loadSpeed: '87H',
+      season: TyreSeason.allSeason,
+    ),
+    const PartReference(
+      id: 'demo-part-oil-5w30',
+      vehicleId: clioId,
+      type: PartType.job(Job.engineOil),
+      brand: 'TotalEnergies',
+      product: 'Quartz Ineo ECS',
+      viscosity: '5W-30',
+      oilStandard: 'ACEA C3',
     ),
     const PartReference(
       id: 'demo-part-air',
@@ -185,5 +202,14 @@ Future<void> createDemoGarage(GarageRepository repository) async {
   ];
   for (final part in parts) {
     await repository.savePart(part);
+  }
+  // Spec 0024: the parts fitted, linked once the references exist.
+  const fitted = {
+    oilChangeId: [oilFilterPartId, 'demo-part-oil-5w30'],
+    'demo-wipers-2026': ['demo-part-wipers'],
+    'demo-brakes-2025': ['demo-part-pads'],
+  };
+  for (final entry in entries) {
+    await repository.saveEntry(entry.withParts(fitted[entry.id] ?? const []));
   }
 }

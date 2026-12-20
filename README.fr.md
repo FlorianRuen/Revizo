@@ -85,15 +85,18 @@ revente ou la réparation parte de faits.
 - **Une page par voiture** : kilométrage, dernier entretien, distance par
   an, un graphique du kilométrage sur 1 an, 3 ans ou tout, et l'historique
   par année.
-- **Un entretien en quelques gestes** : date, kilométrage, les opérations
-  (vidange, freins, distribution, pneus…) et ce qui a été fait pour
-  chacune, choisi dans une liste (plaquettes avant, liquide de frein,
-  filtre à huile…), coût, garage ou fait vous-même, notes. Les
+- **Un entretien en quelques gestes** : date, kilométrage, puis une carte
+  par opération (vidange, freins, distribution, pneus…) avec ce qui a été
+  fait, coché dans une liste (plaquettes avant, liquide de frein, filtre à
+  huile…), et les pièces posées, choisies parmi les références de la
+  voiture ; puis coût, garage ou fait vous-même, notes. Les
   garages déjà utilisés viennent en premier, puis les enseignes (Norauto,
   Feu Vert, Speedy…). Le kilométrage de la voiture suit.
 - **Les références de pièces** de chaque voiture : type, marque dans une
   liste (ou la pièce d'origine), référence, notes (« à partir de
-  03/2019 »), et l'entretien où elle a été montée.
+  03/2019 »), et les entretiens lors desquels elle a été posée. Les pneus,
+  l'huile, les ampoules, les balais et les batteries ont leurs propres
+  champs : « Michelin CrossClimate 2 · 205/55 R16 91V ».
 - **Acheter** ouvre la recherche de cette référence chez Oscaro, Autodoc,
   Mister Auto, Piecesauto24 ou Carter-Cash, dans votre navigateur. Sans
   affiliation : Revizo ne gagne rien et n'envoie à la boutique que la

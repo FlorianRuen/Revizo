@@ -2,11 +2,13 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:revizo_core/revizo_core.dart';
 
+import '../../../l10n/app_localizations.dart';
 import '../../catalogue/catalogue_visuals.dart';
 import '../../routing/router.dart';
 import '../../theme/tokens.dart';
 
-/// A part reference in a list (spec 0007): brand and reference, notes.
+/// A part reference in a list (spec 0007): how it reads (spec 0025, R4),
+/// its notes.
 class PartTile extends StatelessWidget {
   const PartTile({super.key, required this.part});
 
@@ -15,10 +17,7 @@ class PartTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final title = [
-      if (part.brand.trim().isNotEmpty) part.brand.trim(),
-      part.reference,
-    ].join(' · ');
+    final title = part.reads(AppLocalizations.of(context));
     return InkWell(
       onTap: () => context.push(Routes.part(part.id)),
       child: Padding(

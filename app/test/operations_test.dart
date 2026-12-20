@@ -13,11 +13,7 @@ void main() {
     await tapIn(tester, find.byKey(const Key('addMaintenance')));
   }
 
-  Future<void> save(WidgetTester tester) async {
-    await tester.ensureVisible(find.byKey(const Key('saveEntry')));
-    await tapIn(tester, find.byKey(const Key('saveEntry')));
-    await settle(tester);
-  }
+  Future<void> save(WidgetTester tester) => saveEntry(tester);
 
   String fieldOf(WidgetTester tester, String key) =>
       tester.widget<TextField>(find.byKey(Key(key))).controller!.text;
@@ -28,8 +24,8 @@ void main() {
     await newMaintenance(tester);
     // R5: no free "What was done" field.
     expect(find.byKey(const Key('entryDescription')), findsNothing);
-    await tapIn(tester, find.byKey(const Key('op-brakes')));
-    expect(find.text('WHAT WAS DONE: BRAKES'), findsOneWidget);
+    await addOperation(tester, 'brakes', done: false);
+    expect(find.text('Brakes: what was done'), findsOneWidget);
     for (final job in Operation.brakes.jobs) {
       expect(find.byKey(Key('job-${job.key}')), findsOneWidget);
     }
@@ -38,8 +34,11 @@ void main() {
     expect(find.byKey(const Key('otherText-brakes')), findsNothing);
     await tapIn(tester, find.byKey(const Key('job-brakes-other')));
     expect(find.text('Other: Brakes'), findsOneWidget);
+    // Spec 0026, R3: closed another way, a new operation is dropped.
+    await dismissSheet(tester);
+    expect(find.byKey(const Key('card-brakes')), findsNothing);
 
-    await tapIn(tester, find.byKey(const Key('op-other')));
+    await addOperation(tester, 'other', done: false);
     expect(find.byKey(const Key('job-other-other')), findsNothing);
     expect(find.byKey(const Key('otherText-other')), findsOneWidget);
   });
@@ -49,22 +48,25 @@ void main() {
   ) async {
     final app = await pumpRevizo(tester, seed: (r) => r.saveVehicle(clio()));
     await newMaintenance(tester);
-    await tapIn(tester, find.byKey(const Key('op-brakes')));
-    await save(tester);
+    await addOperation(tester, 'brakes');
+    // Spec 0026, R3: Done with nothing checked.
     expect(find.text('Choose what was done'), findsOneWidget);
-    var garage = await tester.runAsync(app.repository.loadGarage);
-    expect(garage!.entries, isEmpty);
+    expect(find.byKey(const Key('jobsDone')), findsOneWidget);
 
     // Other with no text counts for nothing.
     await tapIn(tester, find.byKey(const Key('job-brakes-other')));
-    await save(tester);
+    await tapIn(tester, find.byKey(const Key('jobsDone')));
     expect(find.text('Choose what was done'), findsOneWidget);
+    await tapIn(tester, find.byKey(const Key('job-front_brake_pads')));
     await tester.enterText(
       find.byKey(const Key('otherText-brakes')),
       'Caliper bolts',
     );
-    await tapIn(tester, find.byKey(const Key('job-front_brake_pads')));
+    await settle(tester);
     expect(find.text('Choose what was done'), findsNothing);
+    await tapIn(tester, find.byKey(const Key('jobsDone')));
+    var garage = await tester.runAsync(app.repository.loadGarage);
+    expect(garage!.entries, isEmpty);
     await save(tester);
     garage = await tester.runAsync(app.repository.loadGarage);
     expect(garage!.entries.single.jobs, [
@@ -76,22 +78,17 @@ void main() {
   testWidgets('R4: removing an operation removes its jobs', (tester) async {
     final app = await pumpRevizo(tester, seed: (r) => r.saveVehicle(clio()));
     await newMaintenance(tester);
-    await tapIn(tester, find.byKey(const Key('op-brakes')));
-    await tapIn(tester, find.byKey(const Key('job-brake_fluid')));
-    await tapIn(tester, find.byKey(const Key('op-bulbs')));
-    expect(
-      tester.widget<FilterChip>(find.byKey(const Key('op-bulbs'))).selected,
-      isTrue,
-    );
-    await tapIn(tester, find.byKey(const Key('job-left_dipped_beam')));
-    await tapIn(tester, find.byKey(const Key('op-brakes')));
-    expect(find.byKey(const Key('job-brake_fluid')), findsNothing);
-    await tapIn(tester, find.byKey(const Key('op-brakes')));
-    final chip = tester.widget<FilterChip>(
+    await addOperation(tester, 'brakes', jobs: ['brake_fluid']);
+    await addOperation(tester, 'bulbs', jobs: ['left_dipped_beam']);
+    expect(find.byKey(const Key('card-bulbs')), findsOneWidget);
+    await tapIn(tester, find.byKey(const Key('removeOp-brakes')));
+    expect(find.byKey(const Key('card-brakes')), findsNothing);
+    await addOperation(tester, 'brakes', done: false);
+    final box = tester.widget<CheckboxListTile>(
       find.byKey(const Key('job-brake_fluid')),
     );
-    expect(chip.selected, isFalse);
-    await tapIn(tester, find.byKey(const Key('op-brakes')));
+    expect(box.value, isFalse);
+    await dismissSheet(tester);
     await save(tester);
     final garage = await tester.runAsync(app.repository.loadGarage);
     // The second example: Left dipped beam, no reminder.
@@ -105,14 +102,26 @@ void main() {
       seed: (r) => r.saveVehicle(clio(mileage: 98400)),
     );
     await newMaintenance(tester);
-    await tapIn(tester, find.byKey(const Key('op-oil_change')));
-    await tapIn(tester, find.byKey(const Key('job-engine_oil')));
-    await tapIn(tester, find.byKey(const Key('job-oil_filter')));
-    await tapIn(tester, find.byKey(const Key('job-air_filter')));
-    await tapIn(tester, find.byKey(const Key('op-brakes')));
-    await tapIn(tester, find.byKey(const Key('job-front_brake_pads')));
-    await tapIn(tester, find.byKey(const Key('job-front_brake_discs')));
+    await addOperation(
+      tester,
+      'oil_change',
+      jobs: ['engine_oil', 'oil_filter', 'air_filter'],
+    );
+    await addOperation(
+      tester,
+      'brakes',
+      jobs: ['front_brake_pads', 'front_brake_discs'],
+    );
     await tapIn(tester, find.byKey(const Key('remindNext')));
+    // Spec 0026, R8: the summary, then the rows in a sheet.
+    expect(
+      find.text(
+        'Engine oil, oil filter: 12 months or 15,000\u00A0km · '
+        'Air filter: 24 months or 30,000\u00A0km',
+      ),
+      findsOneWidget,
+    );
+    await tapIn(tester, find.byKey(const Key('reminderSummary')));
     expect(find.text('Oil change: Air filter'), findsOneWidget);
     expect(fieldOf(tester, 'reminderMonths-oil_change-engine_oil'), '12');
     expect(fieldOf(tester, 'reminderMonths-oil_change-air_filter'), '24');
@@ -122,6 +131,7 @@ void main() {
     );
     expect(fieldOf(tester, 'reminderMonths-brakes-front_brake_pads'), '');
     expect(fieldOf(tester, 'reminderKm-brakes-front_brake_discs'), '');
+    await tapIn(tester, find.byKey(const Key('remindersDone')));
     await save(tester);
     final garage = await tester.runAsync(app.repository.loadGarage);
     final jobs = garage!.entries.single.jobs;
@@ -199,9 +209,13 @@ void main() {
     await tapIn(tester, find.text(row));
     expect(find.text('Bosch pads'), findsOneWidget);
     await tapIn(tester, find.byTooltip('Edit'));
+    // Spec 0026, edge case: the card reads the operation alone.
+    expect(find.byKey(const Key('card-brakes')), findsOneWidget);
     await save(tester);
     expect(find.text('Choose what was done'), findsOneWidget);
-    await tapIn(tester, find.byKey(const Key('job-rear_brake_pads')));
+    await tapIn(tester, find.byKey(const Key('card-brakes')));
+    await checkJobs(tester, 'brakes', jobs: ['rear_brake_pads']);
+    expect(find.text('Choose what was done'), findsNothing);
     await save(tester);
     final garage = await tester.runAsync(app.repository.loadGarage);
     final entry = garage!.entry('old')!;

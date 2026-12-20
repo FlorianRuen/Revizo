@@ -40,8 +40,11 @@ abstract final class BackupCodec {
   /// `roadworthinessRule` on cars. 6 since v0.6.0 (spec 0023): `jobs` on
   /// maintenance entries, each with its reminder; `operations`,
   /// `description` and the entry's reminder stay for the entries logged
-  /// before; part types may be jobs.
-  static const version = 6;
+  /// before; part types may be jobs. 7 since v0.7.0 (specs 0024 and
+  /// 0025): `parts` on maintenance entries, the ids of the parts fitted,
+  /// and no `maintenanceId` on parts; parts get the fields of their kind,
+  /// and their `reference` may be empty.
+  static const version = 7;
 
   /// The suggested file name for a backup made on [date].
   static String fileName(CalendarDate date) => 'revizo-backup-$date.json';
@@ -96,6 +99,7 @@ abstract final class BackupCodec {
               'notes': entry.notes,
               'remindEveryMonths': entry.reminder?.months,
               'remindEveryKm': entry.reminder?.km,
+              'parts': entry.partIds,
             },
         ],
         'tests': [
@@ -122,7 +126,18 @@ abstract final class BackupCodec {
               'brand': part.brand,
               'reference': part.reference,
               'notes': part.notes,
-              'maintenanceId': part.maintenanceId,
+              'tyreSize': part.tyreSize,
+              'loadSpeed': part.loadSpeed,
+              'model': part.model,
+              'season': part.season?.key,
+              'product': part.product,
+              'viscosity': part.viscosity,
+              'oilStandard': part.oilStandard,
+              'bulbType': part.bulbType,
+              'lengthMm': part.length,
+              'secondLengthMm': part.secondLength,
+              'capacityAh': part.capacity,
+              'coldCrankingA': part.coldCranking,
             },
         ],
       });
@@ -174,27 +189,29 @@ abstract final class BackupCodec {
     }
     final entryIds = reader.unique(entries.map((e) => e.id), 'maintenance');
     final kept = {for (final entry in split.entries) entry.id};
-    final parts = [
+    final read = [
       for (final (i, item) in reader.list(json, 'parts').indexed)
         reader.part(item, 'parts[$i]', vehicleIds, entryIds),
     ];
+    final parts = [for (final (part, _) in read) part];
+    final partVehicles = {for (final part in parts) part.id: part.vehicleId};
     reader.unique(parts.map((p) => p.id), 'parts');
-    // Parts fitted during a test that is no longer a maintenance lose the
-    // link (R7).
-    final linkedParts = [
-      for (final part in parts)
-        if (part.maintenanceId == null || kept.contains(part.maintenanceId))
-          part
-        else
-          PartReference(
-            id: part.id,
-            vehicleId: part.vehicleId,
-            type: part.type,
-            reference: part.reference,
-            brand: part.brand,
-            notes: part.notes,
-          ),
-    ];
+    // Spec 0024, R9: before version 7, a part's maintenance was on the
+    // part. Parts fitted during a test that is no longer a maintenance
+    // lose the link (spec 0019, R7).
+    final oldLinks = <String, List<String>>{};
+    for (final (part, maintenanceId) in read) {
+      if (maintenanceId != null && kept.contains(maintenanceId)) {
+        oldLinks.putIfAbsent(maintenanceId, () => []).add(part.id);
+      }
+    }
+    for (final (i, entry) in entries.indexed) {
+      for (final id in entry.partIds) {
+        if (partVehicles[id] != entry.vehicleId) {
+          reader.fail('maintenance[$i].parts');
+        }
+      }
+    }
     // Spec 0017: version 2 files only; spec 0018, R11: they become
     // reminders.
     final intervals = [
@@ -211,12 +228,12 @@ abstract final class BackupCodec {
       vehicles: vehicles,
       entries: [
         for (final entry in split.entries)
-          if (converted[entry.id] case final reminder?)
-            entry.withReminder(reminder)
-          else
-            entry,
+          (converted[entry.id] == null
+                  ? entry
+                  : entry.withReminder(converted[entry.id]))
+              .withParts([...entry.partIds, ...?oldLinks[entry.id]]),
       ],
-      parts: linkedParts,
+      parts: parts,
       tests: tests,
     );
   }
@@ -335,6 +352,11 @@ class _Reader {
     // Spec 0023: absent before version 6.
     final jobs = map['jobs'] ?? const <Object?>[];
     if (jobs is! List<Object?>) _fail('$where.jobs');
+    // Spec 0024: absent before version 7.
+    final parts = map['parts'] ?? const <Object?>[];
+    if (parts is! List<Object?> || parts.any((p) => p is! String)) {
+      _fail('$where.parts');
+    }
     return MaintenanceEntry(
       id: _id(map, 'id', where),
       vehicleId: vehicleId,
@@ -356,6 +378,7 @@ class _Reader {
       reminder: everyMonths == null && everyKm == null
           ? null
           : ServiceInterval(km: everyKm, months: everyMonths),
+      partIds: [...parts.cast<String>().toSet()],
     );
   }
 
@@ -435,7 +458,9 @@ class _Reader {
     );
   }
 
-  PartReference part(
+  /// A part, and the maintenance it was fitted during in a backup made
+  /// before version 7 (spec 0024, R9).
+  (PartReference, String?) part(
     Object? item,
     String where,
     Set<String> vehicles,
@@ -444,21 +469,45 @@ class _Reader {
     final map = _map(item, where);
     final vehicleId = _id(map, 'vehicleId', where);
     if (!vehicles.contains(vehicleId)) _fail('$where.vehicleId');
-    final reference = _text(map, 'reference', where).trim();
-    if (reference.isEmpty) _fail('$where.reference');
     final maintenanceId = map['maintenanceId'];
     if (maintenanceId != null &&
         (maintenanceId is! String || !entries.contains(maintenanceId))) {
       _fail('$where.maintenanceId');
     }
-    return PartReference(
-      id: _id(map, 'id', where),
-      vehicleId: vehicleId,
-      type: PartType.fromKey(_text(map, 'type', where)),
-      reference: reference,
-      brand: _text(map, 'brand', where),
-      notes: _text(map, 'notes', where),
-      maintenanceId: maintenanceId as String?,
+    // Spec 0025: absent before version 7.
+    int? whole(String key) {
+      final value = map[key];
+      if (value == null) return null;
+      return value is int && value > 0 ? value : _fail('$where.$key');
+    }
+
+    final season = map['season'];
+    if (season != null &&
+        (season is! String || TyreSeason.fromKey(season) == null)) {
+      _fail('$where.season');
+    }
+    return (
+      PartReference(
+        id: _id(map, 'id', where),
+        vehicleId: vehicleId,
+        type: PartType.fromKey(_text(map, 'type', where)),
+        reference: _text(map, 'reference', where).trim(),
+        brand: _text(map, 'brand', where),
+        notes: _text(map, 'notes', where),
+        tyreSize: _text(map, 'tyreSize', where).trim(),
+        loadSpeed: _text(map, 'loadSpeed', where).trim(),
+        model: _text(map, 'model', where).trim(),
+        season: TyreSeason.fromKey(season as String?),
+        product: _text(map, 'product', where).trim(),
+        viscosity: _text(map, 'viscosity', where).trim(),
+        oilStandard: _text(map, 'oilStandard', where).trim(),
+        bulbType: _text(map, 'bulbType', where).trim(),
+        length: whole('lengthMm'),
+        secondLength: whole('secondLengthMm'),
+        capacity: whole('capacityAh'),
+        coldCranking: whole('coldCrankingA'),
+      ),
+      maintenanceId as String?,
     );
   }
 }

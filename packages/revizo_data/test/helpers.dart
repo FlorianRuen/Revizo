@@ -32,6 +32,7 @@ MaintenanceEntry oilChange({
   String id = 'e1',
   String vehicleId = 'v1',
   int mileage = 84200,
+  List<String> partIds = const [],
 }) => MaintenanceEntry(
   id: id,
   vehicleId: vehicleId,
@@ -49,6 +50,7 @@ MaintenanceEntry oilChange({
   cost: Money(8900, Currency.eur),
   garageName: 'Garage du Centre',
   notes: '5W30',
+  partIds: partIds,
 );
 
 /// A maintenance logged before v0.6.0 (spec 0023, R13).
@@ -69,12 +71,11 @@ MaintenanceEntry legacyOilChange({
   reminder: const ServiceInterval(km: 15000, months: 12),
 );
 
-PartReference oilFilter({String? maintenanceId = 'e1'}) => PartReference(
+PartReference oilFilter() => const PartReference(
   id: 'p1',
   vehicleId: 'v1',
-  type: const PartType.job(Job.oilFilter),
+  type: PartType.job(Job.oilFilter),
   brand: 'Mahle',
   reference: 'OC 90',
   notes: 'From 03/2019',
-  maintenanceId: maintenanceId,
 );
