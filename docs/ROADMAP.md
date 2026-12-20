@@ -12,13 +12,13 @@ changes it, as it will be once the pull request is merged.
   its usual jobs, with reminders and part references per job (#98, spec
   0023, #100). Schema 7, backups version 6; nothing logged before is
   converted.
-- **Built, to review** (maintainer): v0.7.0 in #PRNUM: parts fitted
+- **Built, to review** (maintainer): v0.7.0 in #107: parts fitted
   picked from the car's references under each job (#103, spec 0024),
   part details for tyres, oil, bulbs, wiper blades and batteries (#104,
   spec 0025), and the compact maintenance editor (#105, spec 0026).
   Schema 8, backups version 7; parts fitted before become links to their
   maintenance. Its questions are in the pull request.
-- **To test on a phone** (maintainer), once #PRNUM is merged:
+- **To test on a phone** (maintainer), once #107 is merged:
   - update from 0.6.0: a part fitted during a maintenance still shows
     under it and lists it under **Fitted during**;
   - log a maintenance: **Add an operation**, check jobs, **Choose the
@@ -37,7 +37,7 @@ changes it, as it will be once the pull request is merged.
   - #91 (the test rule of licence-free cars, `Later`), #76 (a repository
     setting, `Later`), #22 (IzzyOnDroid rejects apps written with
     generative AI tools; no request made).
-- **Next**: review and merge #PRNUM, test it on a phone, then release
+- **Next**: review and merge #107, test it on a phone, then release
   v0.7.0.
 
 ## Statuses
@@ -140,9 +140,9 @@ v0.6.0 released on 2026-12-20 ([v0.6.0](https://github.com/FlorianRuen/Revizo/re
 
 | Item | Status | Spec | Issue | PR |
 | --- | --- | --- | --- | --- |
-| Parts fitted picked from the car's references | `in progress` | [0024](specs/0024-parts-fitted.md) | #103 | #PRNUM |
-| Tyres and other parts get their own fields | `in progress` | [0025](specs/0025-part-details.md) | #104 | #PRNUM |
-| Maintenance editor: compact operations and jobs | `in progress` | [0026](specs/0026-compact-maintenance-editor.md) | #105 | #PRNUM |
+| Parts fitted picked from the car's references | `in progress` | [0024](specs/0024-parts-fitted.md) | #103 | #107 |
+| Tyres and other parts get their own fields | `in progress` | [0025](specs/0025-part-details.md) | #104 | #107 |
+| Maintenance editor: compact operations and jobs | `in progress` | [0026](specs/0026-compact-maintenance-editor.md) | #105 | #107 |
 
 ## Later
 
