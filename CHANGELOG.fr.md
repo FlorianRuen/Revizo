@@ -7,11 +7,17 @@ construites depuis ce fichier
 
 ## Pas encore publié
 
-- Les voitures sans permis sont dans la liste des marques : Aixam, Chatenet, Ligier et Microcar, avec leurs modèles
-- L'historique d'une voiture en PDF, à donner à un acheteur ou à imprimer : **Exporter en PDF** dans le menu de la voiture, avec ses entretiens, les pièces posées, les contrôles techniques et les références de pièces ; les coûts seulement si vous activez **Inclure les coûts**
+## 0.5.0 (2026-12-20)
+
+le contrôle technique à part, les coûts par année et l'historique en PDF
+
 - Le contrôle technique a maintenant sa propre fiche, à part des entretiens : date, kilométrage, résultat, et en option centre de contrôle, lieu, coût et notes. Un contrôle défavorable propose **Enregistrer la contre-visite** et montre où elle en est. Les contrôles ne sont plus dans l'historique et n'ont plus de pièces posées ; ceux notés comme entretiens passent dans la section Contrôle technique
-- Une section Coûts sur la page d'une voiture additionne les coûts saisis : le total, puis chaque année avec ses entretiens et ses contrôles techniques, et combien d'entretiens n'ont pas de coût
 - La fiche d'une voiture dit maintenant quelle règle de contrôle technique s'applique : la règle française, tous les 5 ans pour un véhicule de collection, ou Ne pas afficher. Une voiture à l'ancienne plaque française (`123 ABC 75`) peut maintenant montrer son prochain contrôle : choisissez la règle française. Tant que vous ne choisissez pas, elle suit la plaque, comme avant
+- Une section Coûts sur la page d'une voiture additionne les coûts saisis : le total, puis chaque année avec ses entretiens et ses contrôles techniques, et combien d'entretiens n'ont pas de coût
+- L'historique d'une voiture en PDF, à donner à un acheteur ou à imprimer : **Exporter en PDF** dans le menu de la voiture, avec ses entretiens, les pièces posées, les contrôles techniques et les références de pièces ; les coûts seulement si vous activez **Inclure les coûts**
+- Les voitures sans permis sont dans la liste des marques : Aixam, Chatenet, Ligier et Microcar, avec leurs modèles
+
+Vos contrôles techniques notés comme entretiens passent tout seuls dans la section Contrôle technique ; un entretien qui comportait d'autres opérations reste dans l'historique, sans le contrôle. Une sauvegarde faite avec la 0.5.0 ne peut pas être restaurée par une version plus ancienne : mettez à jour chaque téléphone sur lequel vous restaurez.
 
 ## 0.4.1 (2026-12-19)
 
