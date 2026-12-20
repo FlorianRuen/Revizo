@@ -17,12 +17,14 @@ import '../../theme/tokens.dart';
 import '../../updates/updates.dart';
 import '../../widgets/common.dart';
 
-/// How a backup file is saved: the system's save screen. False when the
+/// How a file is saved: the system's save screen. A backup by default,
+/// or another [mimeType] (the PDF history, spec 0022). False when the
 /// person cancels. Tests replace it.
 typedef SaveFile = Future<bool> Function({
   required String title,
   required String fileName,
   required Uint8List bytes,
+  String mimeType,
 });
 
 /// How a backup file is chosen: the system's file picker. `null` when the
@@ -31,11 +33,16 @@ typedef PickFile = Future<Uint8List?> Function({required String title});
 
 final saveFileProvider = Provider<SaveFile>(
   (ref) =>
-      ({required title, required fileName, required bytes}) async =>
+      ({
+        required title,
+        required fileName,
+        required bytes,
+        mimeType = 'application/json',
+      }) async =>
           await FilePicker.saveFile(
             dialogTitle: title,
             fileName: fileName,
-            mimeType: 'application/json',
+            mimeType: mimeType,
             bytes: bytes,
           ) !=
           null,

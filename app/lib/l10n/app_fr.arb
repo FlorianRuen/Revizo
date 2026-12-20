@@ -338,5 +338,19 @@
   "costsMaintenance": "Entretien",
   "costsTests": "Contrôles techniques",
   "costsNote": "Seuls les coûts saisis sont comptés : le travail fait vous-même l'est sans votre temps.",
-  "costsWithout": "{count, plural, =1{1 entretien sans coût n'est pas compté.} other{{count} entretiens sans coût ne sont pas comptés.}}"
+  "costsWithout": "{count, plural, =1{1 entretien sans coût n'est pas compté.} other{{count} entretiens sans coût ne sont pas comptés.}}",
+  "pdfExport": "Exporter en PDF",
+  "pdfExportTitle": "Exporter l’historique en PDF",
+  "pdfIncludeCosts": "Inclure les coûts",
+  "pdfExportButton": "Exporter",
+  "pdfSaveTitle": "Enregistrer l’historique",
+  "pdfSaved": "Historique exporté",
+  "pdfFailed": "Le PDF n’a pas pu être enregistré",
+  "pdfTitle": "Historique d’entretien",
+  "pdfMaintenance": "Entretiens",
+  "pdfTests": "Contrôles techniques",
+  "pdfParts": "Références des pièces",
+  "pdfPartsFitted": "Pièces posées",
+  "pdfFooter": "Exporté depuis Revizo le {date}",
+  "pdfPage": "Page {page} sur {count}"
 }

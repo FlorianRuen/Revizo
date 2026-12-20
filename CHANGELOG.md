@@ -7,6 +7,7 @@ release notes and the app's "What's new" are built from this file
 ## Unreleased
 
 - Licence-free cars are in the list of makes: Aixam, Chatenet, Ligier and Microcar, with their models
+- A car's history as a PDF, to hand to a buyer or print: **Export as PDF** in the car's menu, with its maintenance, parts fitted, roadworthiness tests and part references; costs only if you turn on **Include costs**
 - The roadworthiness test is now its own record, apart from maintenance: date, mileage, result, and optional test centre, location, cost and notes. A failed test offers **Log the re-inspection**, and shows its status. Tests no longer appear in the history or have parts fitted; those you logged as maintenance move to the Roadworthiness test section
 - A Costs section on a car's page adds up the costs you entered: the total, then each year with its maintenance and its roadworthiness tests, and how many maintenances have no cost
 - A car's editor now says which roadworthiness rule applies: the French rule, every 5 years for a collection car, or Don't show. A car with an old French plate (`123 ABC 75`) can now show its next test: choose the French rule. Until you choose, it follows the plate, as before

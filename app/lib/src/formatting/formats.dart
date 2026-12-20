@@ -22,9 +22,13 @@ String formatMileageInput(BuildContext context, int kilometres) =>
     _spaces(NumberFormat.decimalPattern(_locale(context)).format(kilometres));
 
 /// "€89.90" / "89,90 €".
-String formatMoney(BuildContext context, Money money) => _spaces(
+String formatMoney(BuildContext context, Money money) =>
+    formatMoneyIn(_locale(context), money);
+
+/// [formatMoney] in [locale], away from a widget: the PDF history.
+String formatMoneyIn(String locale, Money money) => _spaces(
   NumberFormat.simpleCurrency(
-    locale: _locale(context),
+    locale: locale,
     name: money.currency.code,
     decimalDigits: money.currency.decimals,
   ).format(money.minor / money.currency.minorPerMajor),
