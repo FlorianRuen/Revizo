@@ -113,16 +113,47 @@ class PartReferences extends Table {
       text().references(Vehicles, #id, onDelete: KeyAction.cascade)();
   TextColumn get type => text()();
   TextColumn get brand => text().withDefault(const Constant(''))();
-  TextColumn get reference => text()();
+
+  /// Optional since schema 8: a tyre has none (spec 0025, R2).
+  TextColumn get reference => text().nullable()();
   TextColumn get notes => text().withDefault(const Constant(''))();
-  TextColumn get maintenanceId => text().nullable().references(
-    MaintenanceEntries,
-    #id,
-    onDelete: KeyAction.setNull,
-  )();
+
+  // The fields of each kind of part (spec 0025, R2); schema 8.
+  TextColumn get tyreSize => text().nullable()();
+  TextColumn get loadSpeed => text().nullable()();
+  TextColumn get model => text().nullable()();
+
+  /// `summer`, `winter` or `all_season`.
+  TextColumn get season => text().nullable()();
+  TextColumn get product => text().nullable()();
+  TextColumn get viscosity => text().nullable()();
+  TextColumn get oilStandard => text().nullable()();
+  TextColumn get bulbType => text().nullable()();
+
+  /// In mm.
+  IntColumn get lengthMm => integer().nullable()();
+  IntColumn get secondLengthMm => integer().nullable()();
+
+  /// In Ah.
+  IntColumn get capacityAh => integer().nullable()();
+
+  /// In A.
+  IntColumn get coldCrankingA => integer().nullable()();
 
   @override
   Set<Column<Object>> get primaryKey => {id};
+}
+
+/// The parts fitted during a maintenance (spec 0024, R1); schema 8.
+@DataClassName('FittedRow')
+class PartsFitted extends Table {
+  TextColumn get partId =>
+      text().references(PartReferences, #id, onDelete: KeyAction.cascade)();
+  TextColumn get entryId =>
+      text().references(MaintenanceEntries, #id, onDelete: KeyAction.cascade)();
+
+  @override
+  Set<Column<Object>> get primaryKey => {partId, entryId};
 }
 
 /// A roadworthiness test or a re-inspection (spec 0019); schema 5.
@@ -160,6 +191,7 @@ class TestVisits extends Table {
     MaintenanceOperations,
     MaintenanceJobs,
     PartReferences,
+    PartsFitted,
     TestVisits,
   ],
 )
@@ -167,7 +199,7 @@ class RevizoDatabase extends _$RevizoDatabase {
   RevizoDatabase(super.executor);
 
   @override
-  int get schemaVersion => 7;
+  int get schemaVersion => 8;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -224,11 +256,55 @@ class RevizoDatabase extends _$RevizoDatabase {
       if (from < 7 && to >= 7) {
         await migrator.createTable(maintenanceJobs);
       }
+      // 7 to 8 (v0.7.0, specs 0024 and 0025): the part fitted during a
+      // maintenance becomes a link (R9 of 0024); the reference becomes
+      // optional and each kind of part gets its fields (0025).
+      if (from < 8 && to >= 8) {
+        await _partsToLinks(migrator);
+      }
     },
     beforeOpen: (details) async {
       await customStatement('PRAGMA foreign_keys = ON');
     },
   );
+
+  /// Spec 0024, R9: each part's `maintenance_id` becomes a link; then the
+  /// table is rebuilt without it, with the reference optional and the
+  /// fields of spec 0025.
+  Future<void> _partsToLinks(Migrator migrator) async {
+    // Read before the table is rebuilt: dropping it could take the links
+    // with it if foreign keys were on.
+    final links = await customSelect(
+      'SELECT id, maintenance_id FROM part_references '
+      'WHERE maintenance_id IN (SELECT id FROM maintenance_entries)',
+    ).get();
+    await migrator.alterTable(
+      TableMigration(
+        partReferences,
+        newColumns: [
+          partReferences.tyreSize,
+          partReferences.loadSpeed,
+          partReferences.model,
+          partReferences.season,
+          partReferences.product,
+          partReferences.viscosity,
+          partReferences.oilStandard,
+          partReferences.bulbType,
+          partReferences.lengthMm,
+          partReferences.secondLengthMm,
+          partReferences.capacityAh,
+          partReferences.coldCrankingA,
+        ],
+      ),
+    );
+    await migrator.createTable(partsFitted);
+    for (final row in links) {
+      await customStatement(
+        'INSERT INTO parts_fitted (part_id, entry_id) VALUES (?, ?)',
+        [row.read<String>('id'), row.read<String>('maintenance_id')],
+      );
+    }
+  }
 
   /// Spec 0018, R11: each interval changed by hand becomes a reminder on
   /// the car's latest maintenance with that operation (history order),

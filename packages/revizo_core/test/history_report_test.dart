@@ -23,6 +23,7 @@ final oilChange = MaintenanceEntry(
   garageName: 'Garage du Centre',
   cost: eur(8900),
   notes: 'Paid cash, ask for Marc',
+  partIds: const ['p1'],
 );
 
 final pads = MaintenanceEntry(
@@ -98,7 +99,6 @@ const filter = PartReference(
   brand: 'Purflux',
   reference: 'L358A',
   notes: 'Fitted note',
-  maintenanceId: 'oil',
 );
 
 // A reference logged before v0.6.0: Wipers, now an operation (spec 0023,
@@ -118,7 +118,6 @@ const orphan = PartReference(
   type: PartType.job(Job.airFilter),
   brand: 'Mann',
   reference: 'C 2433',
-  maintenanceId: 'deleted',
 );
 
 HistoryReport report({required bool costs}) => HistoryReport.of(

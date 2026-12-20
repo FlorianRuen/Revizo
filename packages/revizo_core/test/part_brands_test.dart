@@ -18,8 +18,8 @@ void main() {
         containsAll(['Bosch', 'Mann-Filter', 'Purflux', 'Mahle']),
       );
       expect(groups.forPart, isNot(contains('Michelin')));
-      expect(groups.others, contains('Michelin'));
-      expect(groups.others, isNot(contains('Purflux')));
+      // Spec 0025, R1: no All brands for a job with makers listed.
+      expect(groups.others, isEmpty);
       expect(groups.usedBefore, isEmpty);
     });
 
@@ -31,7 +31,13 @@ void main() {
       );
       expect(groups.forPart, ['Mann-Filter']);
       expect(groups.usedBefore, isEmpty);
-      expect(groups.others, ['Mannol', 'Zimmermann']);
+      expect(groups.others, isEmpty);
+      final none = PartBrands.groups(
+        job: Job.handbrakeCable,
+        parts: const [],
+        query: 'mann',
+      );
+      expect(none.others, ['Mann-Filter', 'Mannol', 'Zimmermann']);
     });
 
     test('AC3, R4: a typed brand reads as the listed one', () {

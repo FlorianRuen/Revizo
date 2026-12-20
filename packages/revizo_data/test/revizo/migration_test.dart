@@ -380,7 +380,11 @@ void main() {
 
     final db = RevizoDatabase(schema.newConnection());
     await verifier.migrateAndValidate(db, 7);
-    final garage = await GarageRepository(db).loadGarage();
+    // Read with today's tables: on to schema 8 first.
+    await db.close();
+    final latest = RevizoDatabase(schema.newConnection());
+    await verifier.migrateAndValidate(latest, 8);
+    final garage = await GarageRepository(latest).loadGarage();
     final entry = garage.entry('oil')!;
     expect(entry.jobs, isEmpty);
     expect(entry.legacyOperations, [
@@ -395,10 +399,55 @@ void main() {
     expect(garage.part('p1')!.type, const PartType.job(Job.oilFilter));
     expect(garage.part('p2')!.type.key, 'brake_pads');
     expect(garage.part('p2')!.type.operation, Operation.brakes);
-    final jobs = await db
+    final jobs = await latest
         .customSelect('SELECT COUNT(*) AS n FROM maintenance_jobs')
         .getSingle();
     expect(jobs.read<int>('n'), 0);
+    await latest.close();
+  });
+
+  // Spec 0024, AC5, R9: a 0.6.0 database keeps its links; spec 0025:
+  // the references keep their brand and reference, the new fields empty.
+  test('migration from v7 to v8 makes links of the parts fitted', () async {
+    final schema = await verifier.schemaAt(7);
+    void run(String sql) => schema.rawDatabase.execute(sql);
+    run(
+      'INSERT INTO vehicles (id, plate, plate_key, plate_format, mileage, '
+      "remind_roadworthiness) VALUES ('v1', 'AB-123-CD', 'AB123CD', "
+      "'french', 84200, 0)",
+    );
+    run(
+      'INSERT INTO maintenance_entries (id, vehicle_id, date, mileage, '
+      "performer) VALUES ('oil', 'v1', '2026-03-02', 84200, 'garage')",
+    );
+    run(
+      'INSERT INTO maintenance_jobs (entry_id, position, operation, job) '
+      "VALUES ('oil', 0, 'oil_change', 'oil_filter')",
+    );
+    run(
+      'INSERT INTO part_references (id, vehicle_id, type, brand, reference, '
+      "notes, maintenance_id) VALUES ('p1', 'v1', 'oil_filter', 'Mahle', "
+      "'OC 90', 'From 03/2019', 'oil'), "
+      "('p2', 'v1', 'front_brake_pads', 'Bosch', '0 986 494 096', '', NULL), "
+      "('p3', 'v1', 'front_tyres', 'Michelin', 'Primacy 4', '', 'gone')",
+    );
+
+    final db = RevizoDatabase(schema.newConnection());
+    await verifier.migrateAndValidate(db, 8);
+    final garage = await GarageRepository(db).loadGarage();
+    expect(garage.entry('oil')!.partIds, ['p1']);
+    expect(garage.fittedDuring('p1').single.id, 'oil');
+    expect(garage.fittedDuring('p2'), isEmpty);
+    expect(garage.fittedDuring('p3'), isEmpty);
+    final filter = garage.part('p1')!;
+    expect(
+      (filter.brand, filter.reference, filter.notes),
+      ('Mahle', 'OC 90', 'From 03/2019'),
+    );
+    expect(filter.tyreSize, isEmpty);
+    expect(filter.capacity, equals(null));
+    // R7 of 0025: an old tyre reads as before.
+    expect(garage.part('p3')!.reference, 'Primacy 4');
     await db.close();
   });
 }

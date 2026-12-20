@@ -197,6 +197,7 @@ final class MaintenanceEntry {
     this.notes = '',
     this.testResult,
     this.reminder,
+    this.partIds = const [],
   });
 
   final String id;
@@ -205,6 +206,10 @@ final class MaintenanceEntry {
 
   /// The car's mileage on that day, in km.
   final int mileage;
+
+  /// The ids of the car's part references fitted during it, each once
+  /// (spec 0024, R1).
+  final List<String> partIds;
 
   /// What was done, grouped by operation in the order the operations were
   /// chosen, each with its reminder (spec 0023, R3, R6).
@@ -298,6 +303,27 @@ final class MaintenanceEntry {
     notes: notes,
     testResult: testResult,
     reminder: reminder,
+    partIds: partIds,
+  );
+
+  /// The same entry, with [partIds] as its parts fitted (spec 0024).
+  MaintenanceEntry withParts(List<String> partIds) => MaintenanceEntry(
+    id: id,
+    vehicleId: vehicleId,
+    date: date,
+    mileage: mileage,
+    jobs: jobs,
+    legacyOperations: legacyOperations,
+    description: description,
+    cost: cost,
+    performer: performer,
+    garageName: garageName,
+    notes: notes,
+    testResult: testResult,
+    reminder: reminder,
+    partIds: [
+      ...{...partIds},
+    ],
   );
 
   /// Whether the entry says what was done: an operation or a text.
@@ -342,16 +368,29 @@ final class RoadworthinessTest {
   bool get isReinspection => reinspectionOf != null;
 }
 
-/// A part reference that fits a car (spec 0007).
+/// A part reference that fits a car (spec 0007), with the fields of its
+/// kind (spec 0025, R2). Which maintenances it was fitted during is on
+/// the maintenances (spec 0024, [MaintenanceEntry.partIds]).
 final class PartReference {
   const PartReference({
     required this.id,
     required this.vehicleId,
     required this.type,
-    required this.reference,
+    this.reference = '',
     this.brand = '',
     this.notes = '',
-    this.maintenanceId,
+    this.tyreSize = '',
+    this.loadSpeed = '',
+    this.model = '',
+    this.season,
+    this.product = '',
+    this.viscosity = '',
+    this.oilStandard = '',
+    this.bulbType = '',
+    this.length,
+    this.secondLength,
+    this.capacity,
+    this.coldCranking,
   });
 
   final String id;
@@ -360,13 +399,65 @@ final class PartReference {
   /// A job, or an old type (spec 0023, R10, R14).
   final PartType type;
 
-  /// The reference as typed, trimmed: "OC 90", "0 986 494 096".
+  /// The reference as typed, trimmed: "OC 90", "0 986 494 096". Empty for
+  /// a tyre (spec 0025, R2).
   final String reference;
   final String brand;
 
   /// "From 03/2019, VIN from …".
   final String notes;
 
-  /// The maintenance during which it was fitted, if known.
-  final String? maintenanceId;
+  /// A tyre's size, normalized: "205/55 R16" (spec 0025, R3).
+  final String tyreSize;
+
+  /// A tyre's load and speed index, upper case: "91V".
+  final String loadSpeed;
+
+  /// A tyre's model: "CrossClimate 2".
+  final String model;
+  final TyreSeason? season;
+
+  /// An engine oil's product: "Quartz Ineo ECS".
+  final String product;
+
+  /// An engine oil's viscosity: "5W-30".
+  final String viscosity;
+
+  /// An engine oil's standard: "ACEA C3, VW 504 00".
+  final String oilStandard;
+
+  /// A bulb's type: "H7".
+  final String bulbType;
+
+  /// A wiper blade's length, in mm; the driver's side for the front.
+  final int? length;
+
+  /// The front passenger side's wiper blade length, in mm.
+  final int? secondLength;
+
+  /// A battery's capacity, in Ah.
+  final int? capacity;
+
+  /// A battery's cold cranking current, in A.
+  final int? coldCranking;
+}
+
+/// A tyre's season (spec 0025, R2).
+enum TyreSeason {
+  summer('summer'),
+  winter('winter'),
+  allSeason('all_season');
+
+  const TyreSeason(this.key);
+
+  /// Stable name, stored in the database and in backups.
+  final String key;
+
+  /// `null` for an empty or unknown key.
+  static TyreSeason? fromKey(String? key) {
+    for (final season in values) {
+      if (season.key == key) return season;
+    }
+    return null;
+  }
 }

@@ -41,7 +41,8 @@ final class HistoryReport {
     final ownParts = _sortedParts(
       parts.where((part) => part.vehicleId == vehicle.id),
     );
-    final entryIds = {for (final entry in ownEntries) entry.id};
+    final partsById = {for (final part in ownParts) part.id: part};
+    final fitted = {for (final entry in ownEntries) ...entry.partIds};
     final testIds = {for (final test in ownTests) test.id};
 
     ReportTest reportTest(
@@ -80,14 +81,12 @@ final class HistoryReport {
                 ? entry.garageName.trim()
                 : '',
             cost: includeCosts ? entry.cost : null,
+            // Spec 0024, R8: the parts fitted, as on the car's parts page.
             partsFitted: [
               for (final part in ownParts)
-                if (part.maintenanceId == entry.id)
-                  ReportPart(
-                    type: part.type,
-                    brand: part.brand.trim(),
-                    reference: part.reference.trim(),
-                  ),
+                if (entry.partIds.contains(part.id) &&
+                    partsById.containsKey(part.id))
+                  ReportPart.of(part, withNotes: false),
             ],
           ),
       ],
@@ -102,17 +101,11 @@ final class HistoryReport {
               reportTest(reinspection),
           ]),
       ],
-      // R3.4: the references not linked to one of the car's maintenances.
+      // R3.4; spec 0024, R8: the references never fitted during one of
+      // the car's maintenances.
       parts: [
         for (final part in ownParts)
-          if (part.maintenanceId == null ||
-              !entryIds.contains(part.maintenanceId))
-            ReportPart(
-              type: part.type,
-              brand: part.brand.trim(),
-              reference: part.reference.trim(),
-              notes: part.notes.trim(),
-            ),
+          if (!fitted.contains(part.id)) ReportPart.of(part),
       ],
     );
   }
@@ -128,7 +121,8 @@ final class HistoryReport {
   /// Newest first, each with its re-inspections, oldest first (R3.3).
   final List<ReportTest> tests;
 
-  /// The references not linked to a maintenance (R3.4).
+  /// The references never fitted during a maintenance (R3.4; spec 0024,
+  /// R8).
   final List<ReportPart> parts;
 
   /// The costs per year of spec 0021, at the end of the PDF (R4): `null`
@@ -236,9 +230,23 @@ final class ReportPart {
     required this.reference,
     this.brand = '',
     this.notes = '',
+    this.part,
   });
 
+  /// [part] in the report, its notes left out unless [withNotes].
+  factory ReportPart.of(PartReference part, {bool withNotes = true}) =>
+      ReportPart(
+        type: part.type,
+        brand: part.brand.trim(),
+        reference: part.reference.trim(),
+        notes: withNotes ? part.notes.trim() : '',
+        part: part,
+      );
+
   final PartType type;
+
+  /// The reference whole, for how it reads (spec 0025, R4).
+  final PartReference? part;
   final String brand;
   final String reference;
 
