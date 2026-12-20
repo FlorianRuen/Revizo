@@ -6,7 +6,13 @@ release notes and the app's "What's new" are built from this file
 
 ## Unreleased
 
-- Operations in two levels: choose the part of the car (Oil change, Brakes, Lights…), then what was done from its usual jobs (engine oil, oil filter; front pads, brake fluid; left dipped beam…), or **Other** to type it. The history reads "Brakes: front pads, brake fluid", and reminders and part references are now per job. Maintenances and references logged before keep their old operations, text and reminder
+## 0.6.0 (2026-12-20)
+
+operations in two levels, with what was done picked from a list
+
+- Operations in two levels: choose the part of the car (Oil change, Brakes, Lights…), then what was done from its usual jobs (engine oil, oil filter; front pads, brake fluid; left dipped beam…), or **Other** to type it. The history reads "Brakes: front pads, brake fluid", and reminders and part references are now per job
+
+Maintenances and part references you logged before keep their operations, text and reminder as they were; editing one asks for what was done. Backups made with 0.6.0 cannot be restored by an older version: update every phone you restore on.
 
 ## 0.5.0 (2026-12-20)
 

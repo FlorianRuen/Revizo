@@ -7,7 +7,13 @@ construites depuis ce fichier
 
 ## Pas encore publié
 
-- Les opérations en deux niveaux : choisissez la partie de la voiture (Vidange, Freins, Éclairage…), puis ce qui a été fait parmi ses travaux courants (huile moteur, filtre à huile ; plaquettes avant, liquide de frein ; feu de croisement gauche…), ou **Autre** pour l'écrire. L'historique affiche « Freins : plaquettes avant, liquide de frein », et les rappels et les références de pièces sont maintenant par travail. Les entretiens et références notés avant gardent leurs anciennes opérations, leur texte et leur rappel
+## 0.6.0 (2026-12-20)
+
+les opérations en deux niveaux, avec ce qui a été fait choisi dans une liste
+
+- Les opérations en deux niveaux : choisissez la partie de la voiture (Vidange, Freins, Éclairage…), puis ce qui a été fait parmi ses travaux courants (huile moteur, filtre à huile ; plaquettes avant, liquide de frein ; feu de croisement gauche…), ou **Autre** pour l'écrire. L'historique affiche « Freins : plaquettes avant, liquide de frein », et les rappels et les références de pièces sont maintenant par travail
+
+Les entretiens et références de pièces notés avant gardent leurs opérations, leur texte et leur rappel tels quels ; en modifier un demande ce qui a été fait. Une sauvegarde faite avec la 0.6.0 ne peut pas être restaurée par une version plus ancienne : mettez à jour chaque téléphone sur lequel vous restaurez.
 
 ## 0.5.0 (2026-12-20)
 
