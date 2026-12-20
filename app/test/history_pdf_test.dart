@@ -100,6 +100,8 @@ void main() {
   test(
     'AC4, R6: Citroën, Škoda and € build a PDF, in both languages',
     () async {
+      // R4: with the costs per year at the end.
+      expect(report().costs, isNotNull);
       expect(await build(report(), 'en'), '%PDF-');
       expect(await build(report(), 'fr'), '%PDF-');
     },

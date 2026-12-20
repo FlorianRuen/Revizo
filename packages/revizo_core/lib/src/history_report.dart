@@ -1,5 +1,6 @@
 import 'calendar_date.dart';
 import 'catalogue.dart';
+import 'costs.dart';
 import 'entities.dart';
 import 'history.dart';
 import 'money.dart';
@@ -18,6 +19,7 @@ final class HistoryReport {
     required this.maintenance,
     required this.tests,
     required this.parts,
+    required this.costs,
   });
 
   /// The report of [vehicle], from its [entries], [tests] and [parts]
@@ -65,6 +67,7 @@ final class HistoryReport {
     return HistoryReport._(
       vehicle: vehicle,
       includesCosts: includeCosts,
+      costs: includeCosts ? CostSummary.of(ownEntries, ownTests) : null,
       maintenance: [
         for (final entry in ownEntries)
           ReportMaintenance(
@@ -127,6 +130,10 @@ final class HistoryReport {
 
   /// The references not linked to a maintenance (R3.4).
   final List<ReportPart> parts;
+
+  /// The costs per year of spec 0021, at the end of the PDF (R4): `null`
+  /// without costs, or when no cost was entered.
+  final CostSummary? costs;
 
   /// The PDF's file name (R2): `revizo-ab123cd-2026-12-20.pdf`, or the
   /// display name with spaces as dashes when the car has no plate.

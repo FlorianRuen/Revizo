@@ -212,7 +212,8 @@ la 0.1.0, c'est votre première voiture.
 entretiens du plus récent au plus ancien avec les pièces posées, ses
 contrôles techniques avec leurs contre-visites, et ses autres références
 de pièces. Les coûts n'y sont pas, sauf si vous activez **Inclure les
-coûts** (désactivé à chaque fois). Vous choisissez où l'enregistrer, comme
+coûts** (désactivé à chaque fois) : chaque entretien et contrôle montre
+alors son coût, et le PDF se termine par les coûts par année. Vous choisissez où l'enregistrer, comme
 une sauvegarde : par exemple `revizo-ab123cd-2026-12-20.pdf`. Les notes des
 entretiens et des contrôles n'y sont pas.
 

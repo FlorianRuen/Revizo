@@ -1,6 +1,6 @@
 # 0022. A car's history as a PDF
 
-- Status: Accepted
+- Status: Implemented
 - Roadmap: v0.5.0, "Export a car's history as a PDF"
 - ADRs: [0002](../adr/0002-units-money-dates-mileage.md) (formats), [0003](../adr/0003-data-model.md) (computed, not stored), [0007](../adr/0007-json-backups.md) (saving a file)
 - Specs: [0005](0005-vehicles.md) (the car), [0006](0006-maintenance.md) (maintenance), [0007](0007-part-references.md) (part references), [0019](0019-roadworthiness-record.md) (tests), [0021](0021-costs.md) (costs)
@@ -165,7 +165,10 @@ None.
   - an entry whose description is over 1,500 characters may be split
     around its description; any other entry stays on one page;
   - the save screen gets the type `application/pdf`, so that Android
-    does not add `.json` to the name.
+    does not add `.json` to the name;
+  - the costs per year (R4) are a **Costs** section after the part
+    references, with the labels of spec 0021; it is absent when no cost
+    was entered, as on the car's page.
 
 ## Implementation notes
 

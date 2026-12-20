@@ -219,6 +219,7 @@ void main() {
   test('AC2: without costs, no amount anywhere', () {
     final content = report(costs: false);
     expect(content.includesCosts, isFalse);
+    expect(content.costs, isNull);
     expect(content.maintenance, hasLength(3));
     expect([for (final m in content.maintenance) ?m.cost], isEmpty);
     final tests = [
@@ -226,6 +227,29 @@ void main() {
     ];
     expect(tests, hasLength(4));
     expect([for (final t in tests) ?t.cost], isEmpty);
+  });
+
+  test('R4: with costs, the costs per year of spec 0021, this car only', () {
+    final costs = report(costs: true).costs!;
+    // 89.00 + 64.90 + 78.00 + 78.00 + 25.00; the other car's 1.00 is not.
+    expect(costs.total, eur(33490));
+    expect(costs.firstYear, 2024);
+    expect(costs.years.map((y) => y.year), [2026, 2024]);
+    expect(costs.years.first.maintenance, eur(15390));
+    expect(costs.years.first.tests, eur(7800));
+    expect(costs.years.last.maintenance, isNull);
+    expect(costs.years.last.tests, eur(10300));
+    // The tyres of 2025 have no cost.
+    expect(costs.withoutCost, 1);
+  });
+
+  test('R4: no costs block when no cost was entered', () {
+    final content = HistoryReport.of(
+      vehicle: clio,
+      entries: [older],
+      includeCosts: true,
+    );
+    expect(content.costs, isNull);
   });
 
   group('R2: file name', () {

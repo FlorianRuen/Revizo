@@ -274,9 +274,66 @@ Future<Uint8List> buildHistoryPdf({
                 ),
             ]),
         ],
-        // TODO(spec 0022, R4): with costs, end with the costs per year of
-        // spec 0021 (total, years, the note), from `CostSummary.of` once
-        // it is in revizo_core (feat/costs).
+        // 5. With costs, the costs per year of spec 0021 (R4).
+        if (report.costs case final costs?) ...[
+          sectionTitle(l10n.costsTitle),
+          pw.Inseparable(
+            child: pw.Column(
+              crossAxisAlignment: pw.CrossAxisAlignment.start,
+              children: [
+                pw.Row(
+                  crossAxisAlignment: pw.CrossAxisAlignment.end,
+                  children: [
+                    pw.Expanded(
+                      child: pw.Text(
+                        l10n.costsTotal(money(costs.total)),
+                        style: body.copyWith(fontSize: 12),
+                      ),
+                    ),
+                    pw.Text(
+                      l10n.costsSince('${costs.firstYear}'),
+                      style: muted,
+                    ),
+                  ],
+                ),
+                pw.SizedBox(height: 4),
+              ],
+            ),
+          ),
+          for (final year in costs.years)
+            item([
+              pw.Row(
+                children: [
+                  pw.Expanded(child: pw.Text('${year.year}', style: strong)),
+                  pw.Text(money(year.total), style: strong),
+                ],
+              ),
+              for (final (label, amount) in [
+                (l10n.costsMaintenance, year.maintenance),
+                (l10n.costsTests, year.tests),
+              ])
+                if (amount != null)
+                  pw.Row(
+                    children: [
+                      pw.Expanded(
+                        child: pw.Padding(
+                          padding: const pw.EdgeInsets.only(left: 8),
+                          child: pw.Text(label, style: muted),
+                        ),
+                      ),
+                      pw.Text(money(amount), style: muted),
+                    ],
+                  ),
+            ]),
+          pw.SizedBox(height: 6),
+          pw.Text(
+            [
+              l10n.costsNote,
+              if (costs.withoutCost > 0) l10n.costsWithout(costs.withoutCost),
+            ].join(' '),
+            style: muted,
+          ),
+        ],
       ],
     ),
   );

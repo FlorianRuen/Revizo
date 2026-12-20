@@ -189,7 +189,8 @@ update from 0.1.0, your first car is.
 a PDF to hand to a buyer or to print: the car, its maintenance newest
 first with the parts fitted, its roadworthiness tests with their
 re-inspections, and its other part references. Costs are left out unless
-you turn on **Include costs** (off each time). You choose where to save
+you turn on **Include costs** (off each time): then each maintenance and
+test shows its cost, and the PDF ends with the costs per year. You choose where to save
 it, as a backup: for example `revizo-ab123cd-2026-12-20.pdf`. The notes
 of maintenances and tests are not in it.
 
