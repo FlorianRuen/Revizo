@@ -5,6 +5,22 @@ with the roadmap's "Now" section when resuming. One entry per session; the
 state of the project itself is in the roadmap, the issues and the pull
 requests.
 
+## 2026-12-20 (afternoon): v0.6.0, operations in two levels
+
+- The maintainer asked for operations in two levels: the part of the car,
+  then what was done from a list (#98). Lists proposed in the issue,
+  answers Q1 to Q10 in spec 0023 (#99): reminders and part references
+  per job, at least one job per operation, no conversion of old data,
+  left and right separate for the lights, no job in two operations, no
+  brake fluid default (only values true for most cars are prefilled),
+  one reminder switch per maintenance.
+- Built by an agent in #100: `Operation` and `Job` in revizo_core, schema
+  7 (`maintenance_jobs`), backups version 6; old rows read as they were.
+  Its open questions are in #100 and in the roadmap's "Now".
+- v0.6.0: notes #101 (also the store descriptions); signed tag on
+  ab558c4. 4 APKs and SHA256SUMS; arm64 checksum OK; certificate
+  unchanged; notes match the preview.
+
 ## 2026-12-20: v0.5.0, the roadworthiness test apart, costs and PDF
 
 - #89 (from the previous session) merged: the roadworthiness test as its

@@ -5,34 +5,34 @@
 _Last updated: 2026-12-20._ Update this section in every pull request that
 changes it, as it will be once the pull request is merged.
 
-- **State**: v0.5.0 is released
-  ([GitHub release](https://github.com/FlorianRuen/Revizo/releases/tag/v0.5.0)),
-  signed with the same key as every version since v0.1.0. It makes the
-  roadworthiness test its own record (#86, spec 0019), lets each car
-  choose its test rule (#59, spec 0020), adds the costs per year (#23,
-  spec 0021), the history as a PDF (#15, spec 0022) and licence-free cars
-  in the list of makes (#37). Schema 6, backups version 5.
-- **To test on a phone** (maintainer): update from 0.4.1 with tests
-  already logged, then check:
-  - the tests moved to the Roadworthiness test section and left the
-    history; log a failed test, then its re-inspection;
-  - a car with an old plate (`123 ABC 75`) set to **French rule** shows
-    its due date; **Collection car** shows 5 years; **Don't show** hides
-    the section and the reminder switch;
-  - the Costs section on a car with costs, and none on a car without;
-  - **Export as PDF** with and without **Include costs**: open it in a
-    reader, check the accents, the pages, the costs per year at the end.
-- **Waiting for the maintainer**: #91 (the test rule of licence-free
-  cars, `Later`), #76 (a repository setting, `Later`), and #22:
-  IzzyOnDroid's policy rejects apps written with generative AI tools, so
-  no request was made.
-- **v0.6.0 is built, not released**: operations in two levels (#98,
-  spec 0023, #100). Schema 7, backups version 6; nothing logged before
-  is converted.
-- **Next**: the maintainer tests v0.6.0 on a phone (log a maintenance
-  with several operations and jobs, reminders per job, a part reference
-  of each kind, the PDF; open a 0.5.0 backup), answers the questions of
-  #100, then the release of v0.6.0.
+- **State**: v0.6.0 is released
+  ([GitHub release](https://github.com/FlorianRuen/Revizo/releases/tag/v0.6.0)),
+  signed with the same key as every version since v0.1.0. Operations are
+  now in two levels: the part of the car, then what was done picked from
+  its usual jobs, with reminders and part references per job (#98, spec
+  0023, #100). Schema 7, backups version 6; nothing logged before is
+  converted.
+- **To test on a phone** (maintainer): update from 0.5.0, then check:
+  - old maintenances still show with their operations, text and
+    reminder; editing one asks for what was done;
+  - log a maintenance with several operations and jobs, and **Other**
+    with a text; saving an operation with nothing chosen is refused;
+  - **Remind me of the next one** with a row per job, prefilled where a
+    common value exists; Next maintenance lists one line per job;
+  - a part reference: the type list grouped by operation;
+  - the PDF, and restoring a 0.5.0 backup.
+  - v0.5.0's checks, not done yet: tests apart, the test rule per car,
+    costs, the PDF with and without costs.
+- **Waiting for the maintainer**:
+  - the questions of #100: R12 (spec 0023 asks for a search the app does
+    not have); a reminder on Other ends with any later Other of the same
+    operation, whatever its text; an old maintenance's text cannot be
+    edited; old reminders end with any job of their operation;
+  - #91 (the test rule of licence-free cars, `Later`), #76 (a repository
+    setting, `Later`), #22 (IzzyOnDroid rejects apps written with
+    generative AI tools; no request made).
+- **Next**: nothing planned in a milestone; the maintainer picks from
+  `Later` or answers the questions above.
 
 ## Statuses
 
@@ -123,9 +123,12 @@ v0.5.0 released on 2026-12-20 ([v0.5.0](https://github.com/FlorianRuen/Revizo/re
 
 ## v0.6.0: operations in two levels
 
+v0.6.0 released on 2026-12-20 ([v0.6.0](https://github.com/FlorianRuen/Revizo/releases/tag/v0.6.0), #101).
+
 | Item | Status | Spec | Issue | PR |
 | --- | --- | --- | --- | --- |
-| Operations in two levels: the part of the car, then what was done | `in progress` | [0023](specs/0023-operations-and-tasks.md) | #98 | #100 |
+| Operations in two levels: the part of the car, then what was done | `done`, released in v0.6.0 | [0023](specs/0023-operations-and-tasks.md) | #98 | #100 |
+| Release v0.6.0 | `done`, released 2026-12-20 | 0002 | – | #101 |
 
 ## Later
 
