@@ -41,6 +41,10 @@ changes it, as it will be once the pull request is merged.
   set to **French rule** shows its due date; **Collection car** shows 5
   years after the last test; **Don't show** hides the section and the
   reminder switch; an existing car keeps its date after the update.
+  A car's history as a PDF (#15, spec 0022): **Export as PDF** in the
+  car's menu. To test on a phone: export a car with and without
+  **Include costs**, open the PDF in a reader, check the accents, the
+  pages and, with costs, the costs per year at the end.
 
 ## Statuses
 
@@ -124,7 +128,7 @@ Released on 2026-12-18 ([v0.2.0](https://github.com/FlorianRuen/Revizo/releases/
 | Roadworthiness rule per car: old plates and collection cars | `done` | [0020](specs/0020-roadworthiness-rule.md) | #59 | #94 |
 | Licence-free cars (VSP) in the list of makes | `done`, no spec needed | [0009](specs/0009-makes-and-models.md), Decisions | #37 | #93 |
 | Costs per car and per year | `done` | [0021](specs/0021-costs.md) | #23 | #92 |
-| Export a car's history as a PDF | `ready` | [0022](specs/0022-pdf-history.md) | #15 | – |
+| Export a car's history as a PDF | `done` | [0022](specs/0022-pdf-history.md) | #15 | #95 |
 
 ## Later
 
