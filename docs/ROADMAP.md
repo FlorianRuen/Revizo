@@ -34,8 +34,7 @@ changes it, as it will be once the pull request is merged.
 - **Next**: v0.7.0: parts fitted picked from the car's references (#103,
   spec 0024), part details for tyres, oil, bulbs, wiper blades and
   batteries (#104, spec 0025), a compact maintenance editor (#105, spec
-  0026, waiting for the maintainer's look at the images). Built together
-  once 0026 is accepted.
+  0026). Built together, then released.
 
 ## Statuses
 
@@ -139,7 +138,7 @@ v0.6.0 released on 2026-12-20 ([v0.6.0](https://github.com/FlorianRuen/Revizo/re
 | --- | --- | --- | --- | --- |
 | Parts fitted picked from the car's references | `ready` | [0024](specs/0024-parts-fitted.md) | #103 | – |
 | Tyres and other parts get their own fields | `ready` | [0025](specs/0025-part-details.md) | #104 | – |
-| Maintenance editor: compact operations and jobs | `spec draft` | [0026](specs/0026-compact-maintenance-editor.md) | #105 | – |
+| Maintenance editor: compact operations and jobs | `ready` | [0026](specs/0026-compact-maintenance-editor.md) | #105 | – |
 
 ## Later
 

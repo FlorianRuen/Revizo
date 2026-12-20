@@ -1,6 +1,6 @@
 # 0026. A compact maintenance editor
 
-- Status: Draft
+- Status: Accepted
 - Roadmap: v0.7.0, "Maintenance editor: compact operations and jobs"
 - ADRs: none
 - Specs: amends [0006](0006-maintenance.md) (editor) and [0023](0023-operations-and-tasks.md) (R2, R3, R6); [0024](0024-parts-fitted.md) (parts fitted)
@@ -52,8 +52,14 @@ chosen, and one is required (#105).
 
 ### Examples
 
-The three images of #105: the empty editor, the editor with an oil change
-and front brakes, and the Brakes sheet with a part chosen.
+- New maintenance: date 12/01/2027, mileage 98,400 km, **Add an
+  operation**, the line of R6; **Save** greyed out.
+- **Add an operation** › Oil change › check Engine oil, Oil filter, Air
+  filter, choose MANN W 712/75 under Oil filter, **Done**. Then Brakes ›
+  Front pads (Bosch 0 986 494 096), Front discs, **Done**. The editor
+  shows two cards, "Oil change · Engine oil, oil filter, air filter" with
+  its parts under it, and "Brakes · Front pads, front discs", then Cost
+  289 €, Done by Garage, Garage du Centre, the reminder summary, Notes.
 
 ## Data
 
@@ -87,15 +93,17 @@ None.
 
 ## Open questions
 
-- **Q12.** Do the three images of #105 suit you, or what should change?
+None.
 
 ## Decisions
 
 - 2026-12-20, Q9: one operation at a time with **Add an operation**,
-  pending the maintainer's look at the images (Q12).
+  as in the three images shown to the maintainer.
 - 2026-12-20, Q10: cost, done by, notes and reminder hidden until an
   operation is chosen.
 - 2026-12-20, Q11: one cost per maintenance.
+- 2026-12-20, Q12: the images (empty editor, filled editor, Brakes
+  sheet with a part) are approved.
 
 ## Implementation notes
 

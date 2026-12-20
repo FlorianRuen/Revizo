@@ -113,4 +113,4 @@ Don't:
 | 0023 | [Operations in two levels](0023-operations-and-tasks.md) | Implemented | v0.6.0, Operations in two levels (#98) |
 | 0024 | [Parts fitted: picked from the car's references](0024-parts-fitted.md) | Accepted | v0.7.0, Parts fitted (#103) |
 | 0025 | [Part details: tyres, oil, bulbs, wiper blades, battery](0025-part-details.md) | Accepted | v0.7.0, Part details (#104) |
-| 0026 | [A compact maintenance editor](0026-compact-maintenance-editor.md) | Draft | v0.7.0, Compact maintenance editor (#105) |
+| 0026 | [A compact maintenance editor](0026-compact-maintenance-editor.md) | Accepted | v0.7.0, Compact maintenance editor (#105) |
