@@ -103,10 +103,18 @@ class EntryScreen extends ConsumerWidget {
             SectionLabel(l10n.operationsLabel),
             GroupCard(
               children: [
-                for (final item in entry.operations)
+                // Spec 0023, R11: one line per operation, with its jobs.
+                for (final done in entry.done)
                   ListTile(
-                    leading: CatalogueIcon(item),
-                    title: Text(item.label(l10n)),
+                    key: Key('done-${done.operation.key}'),
+                    leading: CatalogueIcon(done.operation),
+                    title: Text(done.operation.label(l10n)),
+                    subtitle: done.jobs.isEmpty
+                        ? null
+                        : Text(
+                            [for (final job in done.jobs) job.label(l10n)]
+                                .join(', '),
+                          ),
                   ),
               ],
             ),

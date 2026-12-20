@@ -8,15 +8,23 @@ import '../../formatting/formats.dart';
 import '../../routing/router.dart';
 import '../../theme/tokens.dart';
 
-/// What an entry says it did: its operations' names, then its text.
+/// What an entry says it did: its operations, each with its jobs, then
+/// the text of a maintenance logged before v0.6.0 (spec 0023, R11).
 String entrySummary(MaintenanceEntry entry, AppLocalizations l10n) {
-  final names = [for (final item in entry.operations) item.label(l10n)];
   final text = entry.description.trim();
   return [
-    if (names.isNotEmpty) names.join(', '),
+    for (final done in entry.done) operationDoneText(done, l10n),
     if (text.isNotEmpty) text,
   ].join(' · ');
 }
+
+/// What a reminder is about: "Brakes: Brake fluid" for a job's (spec
+/// 0023, R9), the maintenance for one logged before v0.6.0.
+String dueTitle(MaintenanceDue due, AppLocalizations l10n) => switch (due.job) {
+  final job? when job.operation == Operation.other => job.label(l10n),
+  final job? => l10n.operationJobs(job.operation.label(l10n), job.label(l10n)),
+  null => entrySummary(due.entry, l10n),
+};
 
 /// Who did an entry: "At Garage du Centre", "At a garage", "Done myself".
 String entryPerformer(MaintenanceEntry entry, AppLocalizations l10n) =>
@@ -42,7 +50,7 @@ class EntryTile extends StatelessWidget {
       color: theme.colorScheme.onSurfaceVariant,
     );
     final icons = entry.operations.isEmpty
-        ? const [CatalogueItem.other]
+        ? const [Operation.other]
         : entry.operations;
     return InkWell(
       onTap: () => context.push(Routes.entry(entry.id)),

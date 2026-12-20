@@ -59,17 +59,25 @@ Future<void> createDemoGarage(GarageRepository repository) async {
       vehicleId: clioId,
       date: CalendarDate(2026, 3, 2),
       mileage: 84200,
-      operations: const [CatalogueItem.oilChange, CatalogueItem.oilFilter],
+      jobs: [
+        JobDone(
+          Job.engineOil,
+          reminder: const ServiceInterval(km: 15000, months: 12),
+        ),
+        JobDone(
+          Job.oilFilter,
+          reminder: const ServiceInterval(km: 15000, months: 12),
+        ),
+      ],
       cost: _eur(89),
       garageName: 'Garage Martin',
-      reminder: const ServiceInterval(km: 15000, months: 12),
     ),
     MaintenanceEntry(
       id: 'demo-wipers-2026',
       vehicleId: clioId,
       date: CalendarDate(2026, 1, 18),
       mileage: 81900,
-      operations: const [CatalogueItem.wipers],
+      jobs: [JobDone(Job.frontWiperBlades)],
       cost: _eur(24),
       performer: Performer.myself,
     ),
@@ -78,29 +86,41 @@ Future<void> createDemoGarage(GarageRepository repository) async {
       vehicleId: clioId,
       date: CalendarDate(2025, 2, 11),
       mileage: 69800,
-      operations: const [CatalogueItem.brakePads, CatalogueItem.brakeDiscs],
+      jobs: [
+        JobDone(Job.frontPads, reminder: const ServiceInterval(km: 40000)),
+        JobDone(Job.frontDiscs),
+      ],
       cost: _eur(312),
       garageName: 'Garage Martin',
-      reminder: const ServiceInterval(km: 40000),
     ),
     MaintenanceEntry(
       id: 'demo-belt-2024',
       vehicleId: clioId,
       date: CalendarDate(2024, 5, 14),
       mileage: 61000,
-      operations: const [CatalogueItem.timingBelt],
+      jobs: [
+        JobDone(
+          Job.timingBelt,
+          reminder: const ServiceInterval(km: 120000, months: 60),
+        ),
+        JobDone(Job.timingPulleys),
+        JobDone(Job.waterPump),
+      ],
       cost: _eur(650),
       garageName: 'Garage Martin',
-      reminder: const ServiceInterval(km: 120000, months: 60),
     ),
     MaintenanceEntry(
       id: 'demo-308-oil',
       vehicleId: 'demo-2-308',
       date: CalendarDate(2026, 10, 3),
       mileage: 120400,
-      operations: const [CatalogueItem.oilChange],
+      jobs: [
+        JobDone(
+          Job.engineOil,
+          reminder: const ServiceInterval(km: 20000, months: 12),
+        ),
+      ],
       cost: _eur(115),
-      reminder: const ServiceInterval(km: 20000, months: 12),
     ),
   ];
   // Spec 0019: a failed test, then its re-inspection.
@@ -134,7 +154,7 @@ Future<void> createDemoGarage(GarageRepository repository) async {
     const PartReference(
       id: oilFilterPartId,
       vehicleId: clioId,
-      type: CatalogueItem.oilFilter,
+      type: PartType.job(Job.oilFilter),
       brand: 'Purflux',
       reference: 'LS 973',
       notes: 'With the seal',
@@ -143,7 +163,7 @@ Future<void> createDemoGarage(GarageRepository repository) async {
     const PartReference(
       id: 'demo-part-pads',
       vehicleId: clioId,
-      type: CatalogueItem.brakePads,
+      type: PartType.job(Job.frontPads),
       brand: 'Bosch',
       reference: '0 986 494 096',
       maintenanceId: 'demo-brakes-2025',
@@ -151,14 +171,14 @@ Future<void> createDemoGarage(GarageRepository repository) async {
     const PartReference(
       id: 'demo-part-wipers',
       vehicleId: clioId,
-      type: CatalogueItem.wipers,
+      type: PartType.job(Job.frontWiperBlades),
       brand: 'Valeo',
       reference: '577 856',
     ),
     const PartReference(
       id: 'demo-part-air',
       vehicleId: clioId,
-      type: CatalogueItem.airFilter,
+      type: PartType.job(Job.airFilter),
       brand: 'Mann-Filter',
       reference: 'C 25 011',
     ),

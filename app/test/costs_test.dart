@@ -13,7 +13,7 @@ void main() {
         vehicleId: 'v1',
         date: date,
         mileage: 80000,
-        operations: const [CatalogueItem.oilChange],
+        legacyOperations: const [CatalogueItem.oilChange],
         cost: cents == null ? null : Money(cents, Currency.eur),
       );
 

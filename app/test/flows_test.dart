@@ -162,7 +162,7 @@ void main() {
           vehicleId: 'v1',
           date: date,
           mileage: mileage,
-          operations: const [CatalogueItem.tyres],
+          legacyOperations: const [CatalogueItem.tyres],
         );
     await pumpRevizo(
       tester,
@@ -373,14 +373,12 @@ void main() {
     await tapIn(tester, find.byKey(const Key('addMaintenance')));
 
     await tapIn(tester, find.byKey(const Key('saveEntry')));
-    expect(
-      find.text('Choose an operation or describe what was done.'),
-      findsOneWidget,
-    );
+    expect(find.text('Choose an operation.'), findsOneWidget);
 
     await tester.enterText(find.byKey(const Key('entryMileage')), '84 200');
     await tapIn(tester, find.byKey(const Key('op-oil_change')));
-    await tapIn(tester, find.byKey(const Key('op-oil_filter')));
+    await tapIn(tester, find.byKey(const Key('job-engine_oil')));
+    await tapIn(tester, find.byKey(const Key('job-oil_filter')));
     await tester.enterText(find.byKey(const Key('entryCost')), '89,90');
     await tapIn(tester, find.byKey(const Key('entryGarage')));
     await tapIn(tester, find.byKey(const Key('garageOther')));
@@ -391,7 +389,7 @@ void main() {
     await tapIn(tester, find.byKey(const Key('otherGarageOk')));
     await tapIn(tester, find.byKey(const Key('saveEntry')));
 
-    expect(find.text('Oil change, Oil filter'), findsOneWidget);
+    expect(find.text('Oil change: engine oil, oil filter'), findsOneWidget);
     expect(find.text('At Garage du Centre'), findsOneWidget);
     await tester.scrollUntilVisible(find.text('84,200\u00A0km'), -200);
     expect(find.text('84,200\u00A0km'), findsOneWidget);
@@ -413,6 +411,7 @@ void main() {
     await tapIn(tester, find.text('Clio'));
     await tapIn(tester, find.byKey(const Key('addMaintenance')));
     await tapIn(tester, find.byKey(const Key('op-tyres')));
+    await tapIn(tester, find.byKey(const Key('job-front_tyres')));
     await tapIn(tester, find.byKey(const Key('entryGarage')));
     final used = find.byKey(const Key('pick-Garage du Centre'));
     final chain = find.byKey(const Key('pick-AD'));
@@ -459,6 +458,7 @@ void main() {
     await tapIn(tester, find.text('Clio'));
     await tapIn(tester, find.byKey(const Key('addMaintenance')));
     await tapIn(tester, find.byKey(const Key('op-tyres')));
+    await tapIn(tester, find.byKey(const Key('job-front_tyres')));
     await tapIn(tester, find.byKey(const Key('entryGarage')));
     await tester.enterText(
       find.byKey(const Key('pickerSearch')),
@@ -491,8 +491,9 @@ void main() {
     await tester.enterText(find.byKey(const Key('entryMileage')), '70000');
     await tester.pumpAndSettle();
     expect(find.textContaining('its mileage stays as it is'), findsOneWidget);
+    await tapIn(tester, find.byKey(const Key('op-other')));
     await tester.enterText(
-      find.byKey(const Key('entryDescription')),
+      find.byKey(const Key('otherText-other')),
       'Old invoice',
     );
     await tapIn(tester, find.byKey(const Key('saveEntry')));
@@ -536,13 +537,14 @@ void main() {
       },
     );
     await tapIn(tester, find.text('Clio'));
-    await tapIn(tester, find.text('Oil change, Oil filter'));
+    await tapIn(tester, find.text('Oil change: engine oil, oil filter'));
     await tapIn(tester, find.byKey(const Key('entryAddPart')));
     await tester.enterText(find.byKey(const Key('partReference')), 'OC 90');
     await tapIn(tester, find.byKey(const Key('savePart')));
     final garage = await tester.runAsync(app.repository.loadGarage);
     final part = garage!.parts.single;
-    expect(part.type, CatalogueItem.oilChange);
+    // The first job of the maintenance that is a part.
+    expect(part.type, const PartType.job(Job.engineOil));
     expect(part.maintenanceId, 'e1');
   });
 
@@ -555,7 +557,7 @@ void main() {
       },
     );
     await tapIn(tester, find.text('Clio'));
-    await tapIn(tester, find.text('Oil change, Oil filter'));
+    await tapIn(tester, find.text('Oil change: engine oil, oil filter'));
     await tapIn(tester, find.byKey(const Key('entryAddPart')));
     await tester.enterText(find.byKey(const Key('partReference')), '5W30');
 
@@ -595,7 +597,7 @@ void main() {
           const PartReference(
             id: 'p9',
             vehicleId: 'v1',
-            type: CatalogueItem.brakePads,
+            type: PartType.job(Job.frontPads),
             brand: 'Bendix',
             reference: 'DB1234',
           ),
@@ -603,7 +605,7 @@ void main() {
       },
     );
     await tapIn(tester, find.text('Clio'));
-    await tapIn(tester, find.text('Oil change, Oil filter'));
+    await tapIn(tester, find.text('Oil change: engine oil, oil filter'));
     await tapIn(tester, find.byKey(const Key('entryAddPart')));
     await tapIn(tester, find.byKey(const Key('partBrand')));
     await tester.enterText(find.byKey(const Key('pickerSearch')), 'bend');

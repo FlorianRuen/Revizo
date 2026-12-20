@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:revizo/l10n/app_localizations.dart';
 import 'package:revizo/src/features/vehicles/history_pdf.dart';
+import 'package:revizo/src/catalogue/catalogue_visuals.dart';
 import 'package:revizo_core/revizo_core.dart';
 
 import 'helpers.dart';
@@ -38,7 +39,7 @@ void main() {
               vehicleId: 'v1',
               date: CalendarDate(2026, 3, 2).addMonths(-i),
               mileage: 84200 - i * 1000,
-              operations: const [CatalogueItem.oilChange],
+              legacyOperations: const [CatalogueItem.oilChange],
               description: i == 0 && description.isNotEmpty
                   ? description
                   : 'Contrôle des niveaux, pièces Škoda',
@@ -69,7 +70,7 @@ void main() {
           PartReference(
             id: 'p1',
             vehicleId: 'v1',
-            type: CatalogueItem.oilFilter,
+            type: PartType.job(Job.oilFilter),
             brand: 'Purflux',
             reference: 'L358A',
             maintenanceId: 'e0',
@@ -77,7 +78,7 @@ void main() {
           PartReference(
             id: 'p2',
             vehicleId: 'v1',
-            type: CatalogueItem.wipers,
+            type: PartType.job(Job.frontWiperBlades),
             brand: 'Valeo',
             reference: '577 856',
             notes: 'Côté conducteur',
@@ -119,5 +120,37 @@ void main() {
       includeCosts: false,
     );
     expect(await build(empty, 'fr'), '%PDF-');
+  });
+
+  test('spec 0023, R11: one line per operation, with its jobs and a long '
+      'Other text', () async {
+    final withJobs = HistoryReport.of(
+      vehicle: skoda,
+      entries: [
+        MaintenanceEntry(
+          id: 'j',
+          vehicleId: 'v1',
+          date: CalendarDate(2027, 1, 12),
+          mileage: 98400,
+          jobs: [
+            JobDone(Job.engineOil),
+            JobDone(Job.frontPads),
+            JobDone.other(
+              Operation.brakes,
+              List.filled(80, 'Vis d’étrier changées. ').join(),
+            ),
+          ],
+        ),
+      ],
+      includeCosts: false,
+    );
+    expect(await build(withJobs, 'fr'), '%PDF-');
+    expect(
+      operationDoneText(
+        withJobs.maintenance.single.operations.first,
+        lookupAppLocalizations(const Locale('fr')),
+      ),
+      'Vidange : huile moteur',
+    );
   });
 }

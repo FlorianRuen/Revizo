@@ -184,7 +184,7 @@ MaintenanceEntry oilChange() => MaintenanceEntry(
   vehicleId: 'v1',
   date: CalendarDate(2026, 3, 2),
   mileage: 84200,
-  operations: const [CatalogueItem.oilChange, CatalogueItem.oilFilter],
+  jobs: [JobDone(Job.engineOil), JobDone(Job.oilFilter)],
   cost: Money(8900, Currency.eur),
   garageName: 'Garage du Centre',
 );
@@ -192,7 +192,7 @@ MaintenanceEntry oilChange() => MaintenanceEntry(
 PartReference oilFilter() => const PartReference(
   id: 'p1',
   vehicleId: 'v1',
-  type: CatalogueItem.oilFilter,
+  type: PartType.job(Job.oilFilter),
   brand: 'Mahle',
   reference: 'OC 90',
   maintenanceId: 'e1',

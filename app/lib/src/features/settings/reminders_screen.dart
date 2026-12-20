@@ -173,11 +173,11 @@ class _RemindersSet extends ConsumerWidget {
         for (final vehicle in tests)
           SwitchListTile(
             key: Key('reminderTest-${vehicle.id}'),
-            secondary: Icon(CatalogueItem.roadworthinessTest.icon),
+            secondary: const Icon(roadworthinessIcon),
             title: Text(
               l10n.notificationTitle(
                 vehicle.displayName,
-                CatalogueItem.roadworthinessTest.label(l10n),
+                l10n.itemRoadworthinessTest,
               ),
             ),
             subtitle: switch (RoadworthinessDue.of(
@@ -197,22 +197,20 @@ class _RemindersSet extends ConsumerWidget {
           ),
         for (final (vehicle, due) in dues)
           ListTile(
-            key: Key('reminder-${due.entry.id}'),
-            leading: due.operations.isEmpty
-                ? const Icon(Icons.build_outlined)
-                : CatalogueIcon(due.operations.first),
+            key: Key('reminder-${due.id}'),
+            leading: switch (due.operation) {
+              final operation? => CatalogueIcon(operation),
+              null => const Icon(Icons.build_outlined),
+            },
             title: Text(
-              l10n.notificationTitle(
-                vehicle.displayName,
-                entrySummary(due.entry, l10n),
-              ),
+              l10n.notificationTitle(vehicle.displayName, dueTitle(due, l10n)),
             ),
             subtitle: Text(
               dueText(l10n, locale, due),
               style: TextStyle(color: dueColor(theme, due.state)),
             ),
             trailing: const Icon(Icons.tune),
-            onTap: () => editReminder(context, ref, due.entry),
+            onTap: () => editReminder(context, ref, due),
           ),
       ],
     );

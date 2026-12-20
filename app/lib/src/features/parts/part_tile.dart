@@ -25,7 +25,7 @@ class PartTile extends StatelessWidget {
         padding: const EdgeInsets.all(Space.l),
         child: Row(
           children: [
-            CatalogueIcon(part.type),
+            CatalogueIcon(part.type.operation),
             const SizedBox(width: Space.m),
             Expanded(
               child: Column(

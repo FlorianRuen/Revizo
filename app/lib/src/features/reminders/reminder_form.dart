@@ -97,20 +97,23 @@ class ReminderFields extends StatelessWidget {
 }
 
 /// Opens a maintenance reminder to change its frequency or delete it
-/// (spec 0018, R5).
+/// (spec 0018, R5): a job's, or a maintenance's logged before v0.6.0
+/// (spec 0023, R9).
 Future<void> editReminder(
   BuildContext context,
   WidgetRef ref,
-  MaintenanceEntry entry,
+  MaintenanceDue due,
 ) async {
   final result = await showDialog<_Choice>(
     context: context,
-    builder: (context) => _ReminderDialog(entry: entry),
+    builder: (context) => _ReminderDialog(due: due),
   );
   if (result == null) return;
-  await ref
-      .read(repositoryProvider)
-      .saveEntry(entry.withReminder(result.interval));
+  final entry = due.entry;
+  await ref.read(repositoryProvider).saveEntry(switch (due.jobIndex) {
+    final index? => entry.withJobReminder(index, result.interval),
+    null => entry.withReminder(result.interval),
+  });
 }
 
 /// The dialog's answer: a new frequency, or `null` to delete.
@@ -121,9 +124,9 @@ final class _Choice {
 }
 
 class _ReminderDialog extends StatefulWidget {
-  const _ReminderDialog({required this.entry});
+  const _ReminderDialog({required this.due});
 
-  final MaintenanceEntry entry;
+  final MaintenanceDue due;
 
   @override
   State<_ReminderDialog> createState() => _ReminderDialogState();
@@ -140,7 +143,7 @@ class _ReminderDialogState extends State<_ReminderDialog> {
     super.didChangeDependencies();
     if (_filled) return;
     _filled = true;
-    ReminderFields.fill(context, _months, _km, widget.entry.reminder);
+    ReminderFields.fill(context, _months, _km, widget.due.interval);
   }
 
   @override
@@ -164,14 +167,14 @@ class _ReminderDialogState extends State<_ReminderDialog> {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     return AlertDialog(
-      title: Text(entrySummary(widget.entry, l10n)),
+      title: Text(dueTitle(widget.due, l10n)),
       content: SingleChildScrollView(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(
-              l10n.reminderOf(formatDate(context, widget.entry.date)),
+              l10n.reminderOf(formatDate(context, widget.due.entry.date)),
               style: theme.textTheme.bodyMedium?.copyWith(
                 color: theme.colorScheme.onSurfaceVariant,
               ),
