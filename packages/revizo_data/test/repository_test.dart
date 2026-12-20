@@ -88,7 +88,7 @@ void main() {
         vehicleId: 'v1',
         date: CalendarDate(2026, 3, 2),
         mileage: 84200,
-        operations: const [CatalogueItem.oilChange],
+        legacyOperations: const [CatalogueItem.oilChange],
         reminder: const ServiceInterval(km: 15000, months: 12),
       ),
     );
@@ -98,7 +98,7 @@ void main() {
         vehicleId: 'v1',
         date: CalendarDate(2025, 2, 11),
         mileage: 69800,
-        operations: const [CatalogueItem.brakePads],
+        legacyOperations: const [CatalogueItem.brakePads],
         reminder: const ServiceInterval(km: 40000),
       ),
     );
@@ -162,7 +162,7 @@ void main() {
         vehicleId: 'v1',
         date: CalendarDate(2026, 3, 2),
         mileage: 1,
-        operations: const [
+        legacyOperations: const [
           CatalogueItem.tyres,
           CatalogueItem.brakePads,
           CatalogueItem.tyres,
@@ -170,7 +170,10 @@ void main() {
       ),
     );
     final entry = (await repository.loadGarage()).entry('e1')!;
-    expect(entry.operations, [CatalogueItem.tyres, CatalogueItem.brakePads]);
+    expect(entry.legacyOperations, [
+      CatalogueItem.tyres,
+      CatalogueItem.brakePads,
+    ]);
     expect(entry.cost, isNull);
   });
 
@@ -183,13 +186,13 @@ void main() {
         vehicleId: 'v1',
         date: CalendarDate(2026, 3, 3),
         mileage: 84200,
-        operations: const [CatalogueItem.battery],
+        legacyOperations: const [CatalogueItem.battery],
         performer: Performer.myself,
         garageName: 'ignored',
       ),
     );
     final entry = (await repository.loadGarage()).entry('e1')!;
-    expect(entry.operations, [CatalogueItem.battery]);
+    expect(entry.legacyOperations, [CatalogueItem.battery]);
     expect(entry.performer, Performer.myself);
     expect(entry.garageName, '');
   });
@@ -261,5 +264,71 @@ void main() {
       (await repository.loadGarage()).vehicle('v1')!.roadworthinessRule,
       isNull,
     );
+  });
+
+  group('spec 0023', () {
+    test('jobs are stored in order, with Other and their reminders', () async {
+      await repository.saveVehicle(clio());
+      await repository.saveEntry(oilChange());
+      final entry = (await repository.loadGarage()).entry('e1')!;
+      expect(entry.jobs, oilChange().jobs);
+      expect(entry.legacyOperations, isEmpty);
+      expect(entry.operations, [Operation.oilChange, Operation.brakes]);
+      expect(entry.reminder, isNull);
+    });
+
+    test('editing replaces the jobs; an old maintenance edited keeps no '
+        'old operation', () async {
+      await repository.saveVehicle(clio());
+      await repository.saveEntry(legacyOilChange());
+      final old = (await repository.loadGarage()).entry('old')!;
+      expect(old.legacyOperations, hasLength(3));
+      expect(old.description, 'Front pads');
+      await repository.saveEntry(
+        MaintenanceEntry(
+          id: 'old',
+          vehicleId: 'v1',
+          date: old.date,
+          mileage: old.mileage,
+          jobs: [JobDone(Job.frontPads)],
+          description: old.description,
+        ),
+      );
+      final edited = (await repository.loadGarage()).entry('old')!;
+      expect(edited.legacyOperations, isEmpty);
+      expect(edited.jobs, [JobDone(Job.frontPads)]);
+      expect(edited.description, 'Front pads');
+      expect(edited.reminder, isNull);
+    });
+
+    test(
+      'deleting a maintenance deletes its jobs and their reminders',
+      () async {
+        await repository.saveVehicle(clio());
+        await repository.saveEntry(oilChange());
+        await repository.deleteEntry('e1');
+        final rows = await db.select(db.maintenanceJobs).get();
+        expect(rows, isEmpty);
+      },
+    );
+
+    test('part types: a job, or an old type kept as it was (R14)', () async {
+      await repository.saveVehicle(clio());
+      await repository.savePart(oilFilter(maintenanceId: null));
+      await repository.savePart(
+        PartReference(
+          id: 'p2',
+          vehicleId: 'v1',
+          type: PartType.fromKey('tyres'),
+          reference: 'Primacy 4',
+        ),
+      );
+      final garage = await repository.loadGarage();
+      expect(garage.part('p1')!.type.job, Job.oilFilter);
+      expect(garage.part('p2')!.type.key, 'tyres');
+      expect(garage.part('p2')!.type.job, isNull);
+      // By operation: Oil change before Tyres.
+      expect(garage.partsOf('v1').map((p) => p.id), ['p1', 'p2']);
+    });
   });
 }

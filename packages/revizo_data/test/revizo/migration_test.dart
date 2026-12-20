@@ -2,7 +2,8 @@
 // ignore_for_file: unused_local_variable, unused_import
 import 'package:drift/drift.dart';
 import 'package:drift_dev/api/migrations_native.dart';
-import 'package:revizo_data/src/database.dart';
+import 'package:revizo_core/revizo_core.dart';
+import 'package:revizo_data/revizo_data.dart';
 import 'package:test/test.dart';
 
 import 'generated/schema.dart';
@@ -346,6 +347,58 @@ void main() {
       ],
       [('v1', 84200, 1, null), ('v2', 152000, 0, null)],
     );
+    await db.close();
+  });
+
+  // Spec 0023, AC6: a 0.5.0 database opens with its maintenances,
+  // references and reminders as they were; nothing is converted (R13,
+  // R14).
+  test('migration from v6 to v7 converts nothing', () async {
+    final schema = await verifier.schemaAt(6);
+    void run(String sql) => schema.rawDatabase.execute(sql);
+    run(
+      'INSERT INTO vehicles (id, plate, plate_key, plate_format, mileage, '
+      "remind_roadworthiness) VALUES ('v1', 'AB-123-CD', 'AB123CD', "
+      "'french', 84200, 0)",
+    );
+    run(
+      'INSERT INTO maintenance_entries (id, vehicle_id, date, mileage, '
+      'description, performer, remind_every_months, remind_every_km) '
+      "VALUES ('oil', 'v1', '2026-03-02', 84200, 'Front pads', 'garage', "
+      '12, 15000)',
+    );
+    run(
+      'INSERT INTO maintenance_operations (entry_id, position, item) VALUES '
+      "('oil', 0, 'oil_change'), ('oil', 1, 'oil_filter'), "
+      "('oil', 2, 'brake_pads')",
+    );
+    run(
+      'INSERT INTO part_references (id, vehicle_id, type, reference, '
+      "maintenance_id) VALUES ('p1', 'v1', 'oil_filter', 'OC 90', 'oil'), "
+      "('p2', 'v1', 'brake_pads', '0 986 494 096', NULL)",
+    );
+
+    final db = RevizoDatabase(schema.newConnection());
+    await verifier.migrateAndValidate(db, 7);
+    final garage = await GarageRepository(db).loadGarage();
+    final entry = garage.entry('oil')!;
+    expect(entry.jobs, isEmpty);
+    expect(entry.legacyOperations, [
+      CatalogueItem.oilChange,
+      CatalogueItem.oilFilter,
+      CatalogueItem.brakePads,
+    ]);
+    expect(entry.operations, [Operation.oilChange, Operation.brakes]);
+    expect(entry.done.first.jobs.single.job, Job.oilFilter);
+    expect(entry.description, 'Front pads');
+    expect(entry.reminder, const ServiceInterval(km: 15000, months: 12));
+    expect(garage.part('p1')!.type, const PartType.job(Job.oilFilter));
+    expect(garage.part('p2')!.type.key, 'brake_pads');
+    expect(garage.part('p2')!.type.operation, Operation.brakes);
+    final jobs = await db
+        .customSelect('SELECT COUNT(*) AS n FROM maintenance_jobs')
+        .getSingle();
+    expect(jobs.read<int>('n'), 0);
     await db.close();
   });
 }

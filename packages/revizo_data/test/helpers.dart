@@ -37,16 +37,42 @@ MaintenanceEntry oilChange({
   vehicleId: vehicleId,
   date: CalendarDate(2026, 3, 2),
   mileage: mileage,
-  operations: const [CatalogueItem.oilChange, CatalogueItem.oilFilter],
+  jobs: [
+    JobDone(
+      Job.engineOil,
+      reminder: const ServiceInterval(km: 15000, months: 12),
+    ),
+    JobDone(Job.oilFilter, reminder: const ServiceInterval(months: 12)),
+    const JobDone.other(Operation.oilChange, 'Drain plug seal'),
+    JobDone(Job.frontPads),
+  ],
   cost: Money(8900, Currency.eur),
   garageName: 'Garage du Centre',
   notes: '5W30',
 );
 
+/// A maintenance logged before v0.6.0 (spec 0023, R13).
+MaintenanceEntry legacyOilChange({
+  String id = 'old',
+  String vehicleId = 'v1',
+}) => MaintenanceEntry(
+  id: id,
+  vehicleId: vehicleId,
+  date: CalendarDate(2025, 3, 2),
+  mileage: 72000,
+  legacyOperations: const [
+    CatalogueItem.oilChange,
+    CatalogueItem.oilFilter,
+    CatalogueItem.brakePads,
+  ],
+  description: 'Front pads',
+  reminder: const ServiceInterval(km: 15000, months: 12),
+);
+
 PartReference oilFilter({String? maintenanceId = 'e1'}) => PartReference(
   id: 'p1',
   vehicleId: 'v1',
-  type: CatalogueItem.oilFilter,
+  type: const PartType.job(Job.oilFilter),
   brand: 'Mahle',
   reference: 'OC 90',
   notes: 'From 03/2019',

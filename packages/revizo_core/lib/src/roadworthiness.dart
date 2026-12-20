@@ -140,7 +140,7 @@ abstract final class RoadworthinessTests {
         continue;
       }
       final others = [
-        for (final item in entry.operations)
+        for (final item in entry.legacyOperations)
           if (item != CatalogueItem.roadworthinessTest) item,
       ];
       if (others.isEmpty) continue;
@@ -150,7 +150,7 @@ abstract final class RoadworthinessTests {
           vehicleId: entry.vehicleId,
           date: entry.date,
           mileage: entry.mileage,
-          operations: others,
+          legacyOperations: others,
           description: entry.description,
           performer: entry.performer,
           notes: entry.notes,

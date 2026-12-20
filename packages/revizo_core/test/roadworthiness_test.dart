@@ -21,7 +21,7 @@ void main() {
     vehicleId: 'v1',
     date: date,
     mileage: 80000,
-    operations: const [CatalogueItem.roadworthinessTest],
+    legacyOperations: const [CatalogueItem.roadworthinessTest],
   );
 
   MaintenanceEntry oilChange(CalendarDate date) => MaintenanceEntry(
@@ -29,7 +29,7 @@ void main() {
     vehicleId: 'v1',
     date: date,
     mileage: 80000,
-    operations: const [CatalogueItem.oilChange],
+    legacyOperations: const [CatalogueItem.oilChange],
   );
 
   RoadworthinessDate dateOf(RoadworthinessDue due) => due as RoadworthinessDate;

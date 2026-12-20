@@ -7,7 +7,7 @@ MaintenanceEntry atGarage(String id, String date, String garage) =>
       vehicleId: id.startsWith('c') ? 'clio' : '308',
       date: CalendarDate.parse(date),
       mileage: 80000,
-      operations: const [CatalogueItem.oilChange],
+      legacyOperations: const [CatalogueItem.oilChange],
       garageName: garage,
     );
 

@@ -26,7 +26,7 @@ void main() {
     vehicleId: 'v1',
     date: CalendarDate(y, m, d),
     mileage: 80000,
-    operations: const [CatalogueItem.roadworthinessTest],
+    legacyOperations: const [CatalogueItem.roadworthinessTest],
     testResult: result,
   );
 

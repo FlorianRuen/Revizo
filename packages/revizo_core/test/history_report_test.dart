@@ -19,7 +19,7 @@ final oilChange = MaintenanceEntry(
   vehicleId: 'clio',
   date: CalendarDate(2026, 3, 12),
   mileage: 84200,
-  operations: const [CatalogueItem.oilChange],
+  jobs: [JobDone(Job.engineOil), JobDone(Job.oilFilter)],
   garageName: 'Garage du Centre',
   cost: eur(8900),
   notes: 'Paid cash, ask for Marc',
@@ -30,7 +30,7 @@ final pads = MaintenanceEntry(
   vehicleId: 'clio',
   date: CalendarDate(2026, 9, 4),
   mileage: 86000,
-  operations: const [CatalogueItem.brakePads],
+  legacyOperations: const [CatalogueItem.brakePads],
   description: '  Front pads  ',
   performer: Performer.myself,
   garageName: 'Ignored',
@@ -42,7 +42,7 @@ final older = MaintenanceEntry(
   vehicleId: 'clio',
   date: CalendarDate(2025, 11, 20),
   mileage: 80000,
-  operations: const [CatalogueItem.tyres],
+  legacyOperations: const [CatalogueItem.tyres],
 );
 
 final otherCar = MaintenanceEntry(
@@ -94,17 +94,19 @@ final reinspection1 = RoadworthinessTest(
 const filter = PartReference(
   id: 'p1',
   vehicleId: 'clio',
-  type: CatalogueItem.oilFilter,
+  type: PartType.job(Job.oilFilter),
   brand: 'Purflux',
   reference: 'L358A',
   notes: 'Fitted note',
   maintenanceId: 'oil',
 );
 
-const wipers = PartReference(
+// A reference logged before v0.6.0: Wipers, now an operation (spec 0023,
+// R14).
+final wipers = PartReference(
   id: 'p2',
   vehicleId: 'clio',
-  type: CatalogueItem.wipers,
+  type: PartType.fromKey('wipers'),
   brand: 'Bosch',
   reference: 'A 297 S',
   notes: 'From 03/2019',
@@ -113,7 +115,7 @@ const wipers = PartReference(
 const orphan = PartReference(
   id: 'p3',
   vehicleId: 'clio',
-  type: CatalogueItem.airFilter,
+  type: PartType.job(Job.airFilter),
   brand: 'Mann',
   reference: 'C 2433',
   maintenanceId: 'deleted',
@@ -144,12 +146,18 @@ void main() {
       ]);
       final oil = content.maintenance[1];
       expect(oil.mileage, 84200);
-      expect(oil.operations, [CatalogueItem.oilChange]);
+      // Spec 0023, R11: one line per operation, with its jobs.
+      expect(oil.operations, hasLength(1));
+      expect(oil.operations.single.operation, Operation.oilChange);
+      expect(oil.operations.single.jobs.map((j) => j.job), [
+        Job.engineOil,
+        Job.oilFilter,
+      ]);
       expect(oil.performer, Performer.garage);
       expect(oil.garageName, 'Garage du Centre');
       expect(oil.cost, eur(8900));
       expect(oil.partsFitted, hasLength(1));
-      expect(oil.partsFitted.single.type, CatalogueItem.oilFilter);
+      expect(oil.partsFitted.single.type, const PartType.job(Job.oilFilter));
       expect(oil.partsFitted.single.brand, 'Purflux');
       expect(oil.partsFitted.single.reference, 'L358A');
       // Only type, brand and reference for a fitted part.
@@ -159,6 +167,9 @@ void main() {
     test('the description trimmed, no garage name when done oneself', () {
       final mine = content.maintenance.first;
       expect(mine.description, 'Front pads');
+      // Spec 0023, R13: the old Brake pads are Brakes, with no job.
+      expect(mine.operations.single.operation, Operation.brakes);
+      expect(mine.operations.single.jobs, isEmpty);
       expect(mine.performer, Performer.myself);
       expect(mine.garageName, isEmpty);
       expect(mine.partsFitted, isEmpty);

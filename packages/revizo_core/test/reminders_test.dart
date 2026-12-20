@@ -25,7 +25,7 @@ void main() {
     vehicleId: 'v1',
     date: date,
     mileage: mileage,
-    operations: items,
+    legacyOperations: items,
     reminder: reminder,
   );
 
@@ -61,7 +61,12 @@ void main() {
       oilChange,
       tyres,
     ], today).single;
-    expect(due.operations, [CatalogueItem.oilChange, CatalogueItem.oilFilter]);
+    expect(due.entry.legacyOperations, [
+      CatalogueItem.oilChange,
+      CatalogueItem.oilFilter,
+    ]);
+    expect(due.job, isNull);
+    expect(due.operation, Operation.oilChange);
     expect(due.byDate, CalendarDate(2027, 3, 2));
     expect(due.atMileage, 99200);
     expect(due.date, CalendarDate(2027, 3, 2));
@@ -128,45 +133,30 @@ void main() {
     expect(MaintenanceDue.of(clio, [oilChange, old], today), hasLength(1));
   });
 
-  test('R1, R3: the prefill, from the reminder it ends or the common '
-      'value', () {
+  test('spec 0023, R8: a reminder logged before v0.6.0 ends with a job of '
+      'its operations, read as R13', () {
     final entries = [earlier, oilChange, pads, tyres];
-    const custom = ServiceInterval(km: 20000, months: 18);
+    // The old Oil filter is the job Oil filter.
     expect(
-      ServiceIntervals.prefill([CatalogueItem.oilChange], entries),
-      yearly,
-    );
-    expect(
-      ServiceIntervals.ended([CatalogueItem.oilFilter], entries)?.id,
+      ServiceIntervals.ended(JobDone(Job.oilFilter), entries)?.entry.id,
       'oil',
     );
-    final mine = done(
-      CalendarDate(2026, 3, 2),
-      84200,
-      [CatalogueItem.oilChange],
-      reminder: custom,
-      id: 'mine',
-    );
+    // The old Oil change is the operation: any of its jobs ends it.
     expect(
-      ServiceIntervals.prefill([CatalogueItem.oilChange], [earlier, mine]),
-      custom,
+      ServiceIntervals.ended(JobDone(Job.engineOil), entries)?.entry.id,
+      'oil',
     );
+    expect(ServiceIntervals.prefill(JobDone(Job.engineOil), entries), yearly);
+    // The old Brake pads are Brakes: rear pads end it too.
+    expect(
+      ServiceIntervals.ended(JobDone(Job.rearPads), entries)?.entry.id,
+      'pads',
+    );
+    expect(ServiceIntervals.ended(JobDone(Job.frontTyres), entries), isNull);
     // Editing the entry itself: not its own reminder.
     expect(
-      ServiceIntervals.ended(
-        [CatalogueItem.oilChange],
-        [mine],
-        excludeId: 'mine',
-      ),
+      ServiceIntervals.ended(JobDone(Job.engineOil), entries, excludeId: 'oil'),
       isNull,
-    );
-    expect(ServiceIntervals.prefill([CatalogueItem.tyres], entries), isNull);
-    expect(
-      ServiceIntervals.prefill([
-        CatalogueItem.tyres,
-        CatalogueItem.timingBelt,
-      ], entries),
-      const ServiceInterval(km: 120000, months: 60),
     );
   });
 
@@ -295,7 +285,7 @@ void main() {
           vehicleId: 'v2',
           date: CalendarDate(2026, 3, 2),
           mileage: 9000,
-          operations: const [CatalogueItem.oilChange],
+          legacyOperations: const [CatalogueItem.oilChange],
           reminder: yearly,
         ),
       ],
@@ -303,5 +293,187 @@ void main() {
       today: today,
     );
     expect(planned, isEmpty);
+  });
+
+  group('Spec 0023: reminders per job', () {
+    MaintenanceEntry visit(
+      CalendarDate date,
+      int mileage,
+      List<JobDone> jobs, {
+      required String id,
+    }) => MaintenanceEntry(
+      id: id,
+      vehicleId: 'v1',
+      date: date,
+      mileage: mileage,
+      jobs: jobs,
+    );
+
+    test('R7: the common values are the jobs\', none for brake fluid', () {
+      expect(
+        ServiceIntervals.defaultFor(Job.engineOil),
+        const ServiceInterval(km: 15000, months: 12),
+      );
+      expect(
+        ServiceIntervals.defaultFor(Job.oilFilter),
+        ServiceIntervals.defaultFor(Job.cabinFilter),
+      );
+      expect(
+        ServiceIntervals.defaultFor(Job.airFilter),
+        const ServiceInterval(km: 30000, months: 24),
+      );
+      expect(
+        ServiceIntervals.defaultFor(Job.fuelFilter),
+        const ServiceInterval(km: 60000, months: 48),
+      );
+      expect(
+        ServiceIntervals.defaultFor(Job.sparkPlugs),
+        const ServiceInterval(km: 60000, months: 48),
+      );
+      expect(
+        ServiceIntervals.defaultFor(Job.timingBelt),
+        const ServiceInterval(km: 120000, months: 60),
+      );
+      expect(
+        ServiceIntervals.defaultFor(Job.coolant),
+        const ServiceInterval(months: 60),
+      );
+      expect(
+        ServiceIntervals.defaultFor(Job.acRecharge),
+        const ServiceInterval(months: 24),
+      );
+      final withValue = {
+        Job.engineOil,
+        Job.oilFilter,
+        Job.cabinFilter,
+        Job.airFilter,
+        Job.fuelFilter,
+        Job.sparkPlugs,
+        Job.timingBelt,
+        Job.coolant,
+        Job.acRecharge,
+      };
+      for (final job in Job.values) {
+        if (withValue.contains(job)) continue;
+        expect(ServiceIntervals.defaultFor(job), isNull, reason: job.key);
+      }
+      expect(ServiceIntervals.prefill(JobDone(Job.brakeFluid), []), isNull);
+      expect(
+        ServiceIntervals.prefill(JobDone.other(Operation.brakes, 'x'), []),
+        isNull,
+      );
+    });
+
+    // The first example of the spec: 12 Jan 2027, 98,400 km.
+    final garage = visit(CalendarDate(2027, 1, 12), 98400, [
+      JobDone(Job.engineOil, reminder: yearly),
+      JobDone(Job.oilFilter, reminder: yearly),
+      JobDone(
+        Job.airFilter,
+        reminder: const ServiceInterval(km: 30000, months: 24),
+      ),
+      JobDone(Job.frontPads),
+      JobDone(Job.frontDiscs),
+    ], id: 'visit');
+
+    test('AC3, R6, R9: one reminder per job that has one', () {
+      final dues = MaintenanceDue.of(clio.copyWith(mileage: 98400), [
+        garage,
+      ], CalendarDate(2027, 1, 12));
+      expect(dues.map((d) => d.job!.job), [
+        Job.engineOil,
+        Job.oilFilter,
+        Job.airFilter,
+      ]);
+      expect(dues.map((d) => d.id), ['visit-0', 'visit-1', 'visit-2']);
+      expect(dues.first.operation, Operation.oilChange);
+      expect(dues.first.byDate, CalendarDate(2028, 1, 12));
+      expect(dues.first.atMileage, 113400);
+      expect(dues.last.byDate, CalendarDate(2029, 1, 12));
+      expect(dues.last.atMileage, 128400);
+    });
+
+    test('AC3, R8: a job\'s reminder ends when a later maintenance has '
+        'that job, the others stay', () {
+      final later = visit(CalendarDate(2027, 6, 1), 104000, [
+        JobDone(Job.oilFilter),
+        JobDone(Job.engineOil, reminder: const ServiceInterval(months: 6)),
+      ], id: 'later');
+      final active = MaintenanceDue.active([garage, later]);
+      expect(active.map((d) => d.id), ['later-1', 'visit-2']);
+      // Logging it, the row is prefilled with the ended reminder's.
+      expect(
+        ServiceIntervals.prefill(JobDone(Job.airFilter), [garage, later]),
+        const ServiceInterval(km: 30000, months: 24),
+      );
+      expect(
+        ServiceIntervals.prefill(JobDone(Job.engineOil), [garage, later]),
+        const ServiceInterval(months: 6),
+      );
+      // An earlier maintenance ends nothing.
+      final before = visit(CalendarDate(2026, 6, 1), 90000, [
+        JobDone(Job.airFilter),
+      ], id: 'before');
+      expect(MaintenanceDue.active([garage, before]), hasLength(3));
+    });
+
+    test('R8: Other is the same job within the same operation', () {
+      final first = visit(CalendarDate(2026, 1, 1), 80000, [
+        JobDone.other(
+          Operation.exhaust,
+          'Heat shield',
+          reminder: const ServiceInterval(months: 12),
+        ),
+      ], id: 'first');
+      final elsewhere = visit(CalendarDate(2026, 6, 1), 82000, [
+        JobDone.other(Operation.brakes, 'Heat shield'),
+      ], id: 'brakes');
+      expect(MaintenanceDue.active([first, elsewhere]), hasLength(1));
+      final again = visit(CalendarDate(2026, 6, 1), 82000, [
+        JobDone.other(Operation.exhaust, 'Bracket'),
+      ], id: 'again');
+      expect(MaintenanceDue.active([first, again]), isEmpty);
+    });
+
+    test('a later job ends a reminder logged before v0.6.0 (R13)', () {
+      final next = visit(CalendarDate(2026, 6, 1), 90000, [
+        JobDone(Job.engineOil),
+      ], id: 'next');
+      expect(MaintenanceDue.active([oilChange, next]), isEmpty);
+      // But the old reminders end by the old operation between old ones.
+      final discs = done(CalendarDate(2026, 6, 1), 90000, [
+        CatalogueItem.brakeDiscs,
+      ]);
+      expect(MaintenanceDue.active([pads, discs]), hasLength(1));
+    });
+
+    test('R9: withJobReminder changes that job only', () {
+      final changed = garage.withJobReminder(1, null);
+      expect(changed.jobs[1].reminder, isNull);
+      expect(changed.jobs[0].reminder, yearly);
+      expect(changed.jobs[1].job, Job.oilFilter);
+    });
+
+    test('the notifications come per job', () {
+      final planned = ReminderPlanner.plan(
+        vehicles: [clio.copyWith(mileage: 98400)],
+        entries: [garage],
+        testDelays: ReminderDelay.defaults,
+        today: CalendarDate(2027, 1, 12),
+      );
+      expect(
+        [
+          for (final p in planned)
+            if (p.subject case MaintenanceReminder(:final due))
+              '${p.day} ${due.id}',
+        ],
+        [
+          '2028-01-05 visit-0',
+          '2028-01-05 visit-1',
+          '2028-01-12 visit-0',
+          '2028-01-12 visit-1',
+        ],
+      );
+    });
   });
 }

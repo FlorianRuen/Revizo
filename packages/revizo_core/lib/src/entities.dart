@@ -178,14 +178,18 @@ final class ServiceInterval {
   String toString() => 'ServiceInterval(km: $km, months: $months)';
 }
 
-/// A maintenance done on a car (spec 0006).
+/// An operation of a maintenance, with what was done (spec 0023, R11).
+typedef OperationDone = ({Operation operation, List<JobDone> jobs});
+
+/// A maintenance done on a car (spec 0006, spec 0023).
 final class MaintenanceEntry {
   const MaintenanceEntry({
     required this.id,
     required this.vehicleId,
     required this.date,
     required this.mileage,
-    this.operations = const [],
+    this.jobs = const [],
+    this.legacyOperations = const [],
     this.description = '',
     this.cost,
     this.performer = Performer.garage,
@@ -202,11 +206,16 @@ final class MaintenanceEntry {
   /// The car's mileage on that day, in km.
   final int mileage;
 
-  /// Operations from the catalogue, in the order chosen, without
-  /// duplicates.
-  final List<CatalogueItem> operations;
+  /// What was done, grouped by operation in the order the operations were
+  /// chosen, each with its reminder (spec 0023, R3, R6).
+  final List<JobDone> jobs;
 
-  /// Free text: what is not in the catalogue, or details.
+  /// The operations of a maintenance logged before v0.6.0, from the old
+  /// catalogue, in the order chosen, without duplicates (R13). Empty for
+  /// one logged since.
+  final List<CatalogueItem> legacyOperations;
+
+  /// The free text of a maintenance logged before v0.6.0 (R5, R13).
   final String description;
   final Money? cost;
   final Performer performer;
@@ -219,21 +228,69 @@ final class MaintenanceEntry {
   /// was said (spec 0016). `null` counts as passed (R7).
   final RoadworthinessResult? testResult;
 
-  /// How often its operations are to be done again, when the person asked
-  /// to be reminded (spec 0018, R1). `null`: no reminder.
+  /// The reminder of a maintenance logged before v0.6.0, for all its
+  /// operations (spec 0018, R1). `null`: none. Since v0.6.0, reminders
+  /// are per job (spec 0023, R6).
   final ServiceInterval? reminder;
 
   /// Whether the entry is a roadworthiness test (spec 0014).
   bool get isRoadworthinessTest =>
-      operations.contains(CatalogueItem.roadworthinessTest);
+      legacyOperations.contains(CatalogueItem.roadworthinessTest);
+
+  /// What was done, the old operations included as R13 shows them: the
+  /// ones that are now jobs (oil filter, spark plugs…).
+  List<JobDone> get allJobs => [
+    ...jobs,
+    for (final item in legacyOperations)
+      if (item.job case final job?) JobDone(job),
+  ];
+
+  /// Its operations, computed (spec 0023, Data): from its jobs, then from
+  /// its old operations (R13), each once.
+  List<Operation> get operations => {
+    for (final job in jobs) job.operation,
+    for (final item in legacyOperations) item.operation,
+  }.toList();
+
+  /// Each operation with its jobs (R11).
+  List<OperationDone> get done {
+    final all = allJobs;
+    return [
+      for (final operation in operations)
+        (
+          operation: operation,
+          jobs: [
+            for (final job in all)
+              if (job.operation == operation) job,
+          ],
+        ),
+    ];
+  }
 
   /// The same entry, with [reminder] (spec 0018).
-  MaintenanceEntry withReminder(ServiceInterval? reminder) => MaintenanceEntry(
+  MaintenanceEntry withReminder(ServiceInterval? reminder) =>
+      _copy(reminder: reminder, jobs: jobs);
+
+  /// The same entry, with the reminder of its job at [index] (R9).
+  MaintenanceEntry withJobReminder(int index, ServiceInterval? reminder) =>
+      _copy(
+        reminder: this.reminder,
+        jobs: [
+          for (final (i, job) in jobs.indexed)
+            i == index ? job.withReminder(reminder) : job,
+        ],
+      );
+
+  MaintenanceEntry _copy({
+    required ServiceInterval? reminder,
+    required List<JobDone> jobs,
+  }) => MaintenanceEntry(
     id: id,
     vehicleId: vehicleId,
     date: date,
     mileage: mileage,
-    operations: operations,
+    jobs: jobs,
+    legacyOperations: legacyOperations,
     description: description,
     cost: cost,
     performer: performer,
@@ -299,7 +356,9 @@ final class PartReference {
 
   final String id;
   final String vehicleId;
-  final CatalogueItem type;
+
+  /// A job, or an old type (spec 0023, R10, R14).
+  final PartType type;
 
   /// The reference as typed, trimmed: "OC 90", "0 986 494 096".
   final String reference;

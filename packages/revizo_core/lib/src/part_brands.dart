@@ -8,7 +8,9 @@ final class PartBrand {
 
   final String name;
 
-  /// The types it is listed first for; empty for a general maker.
+  /// The types it is listed first for, from the catalogue of spec 0010;
+  /// empty for a general maker. [PartBrands.groups] reads a job as the old
+  /// type that covered it.
   final Set<CatalogueItem> types;
 }
 
@@ -164,13 +166,37 @@ abstract final class PartBrands {
     ]..sort(NameSearch.compare);
   }
 
-  /// The groups of the list for a part of [type], filtered by [query]
-  /// (R2). The brands for [type] are not repeated under the others.
+  /// The type of spec 0010 that covered [job] (spec 0023, R10): the
+  /// brands listed first for it are those of that type.
+  static CatalogueItem? typeOf(Job job) => switch (job) {
+    Job.oilFilter => CatalogueItem.oilFilter,
+    Job.airFilter => CatalogueItem.airFilter,
+    Job.cabinFilter => CatalogueItem.cabinFilter,
+    Job.fuelFilter => CatalogueItem.fuelFilter,
+    Job.engineOil => CatalogueItem.oilChange,
+    Job.frontPads || Job.rearPads => CatalogueItem.brakePads,
+    Job.frontDiscs || Job.rearDiscs => CatalogueItem.brakeDiscs,
+    Job.frontTyres || Job.rearTyres => CatalogueItem.tyres,
+    Job.frontShocks || Job.rearShocks => CatalogueItem.shockAbsorbers,
+    Job.timingBelt => CatalogueItem.timingBelt,
+    Job.batteryReplaced => CatalogueItem.battery,
+    Job.sparkPlugs => CatalogueItem.sparkPlugs,
+    Job.acCompressor => CatalogueItem.airConditioning,
+    Job.coolant => CatalogueItem.coolant,
+    Job.frontWiperBlades || Job.rearWiperBlade => CatalogueItem.wipers,
+    Job.clutchKit => CatalogueItem.clutch,
+    _ when job.operation == Operation.lights => CatalogueItem.bulbs,
+    _ => null,
+  };
+
+  /// The groups of the list for a part of [job], filtered by [query]
+  /// (R2). The brands for [job] are not repeated under the others.
   static PartBrandGroups groups({
-    required CatalogueItem? type,
+    required Job? job,
     required Iterable<PartReference> parts,
     String query = '',
   }) {
+    final type = job == null ? null : typeOf(job);
     bool matches(String name) => NameSearch.matches(name, query);
     final sorted = [...all]..sort((a, b) => NameSearch.compare(a.name, b.name));
     return (
