@@ -118,7 +118,7 @@ Released on 2026-12-18 ([v0.2.0](https://github.com/FlorianRuen/Revizo/releases/
 | Roadworthiness test as its own record | `done` | [0019](specs/0019-roadworthiness-record.md) | #86 | #89 |
 | Roadworthiness rule per car: old plates and collection cars | `ready` | [0020](specs/0020-roadworthiness-rule.md) | #59 | – |
 | Licence-free cars (VSP) in the list of makes | `done`, no spec needed | [0009](specs/0009-makes-and-models.md), Decisions | #37 | #93 |
-| Costs per car and per year | `done` | [0021](specs/0021-costs.md) | #23 | PRNUM |
+| Costs per car and per year | `done` | [0021](specs/0021-costs.md) | #23 | #92 |
 | Export a car's history as a PDF | `ready` | [0022](specs/0022-pdf-history.md) | #15 | – |
 
 ## Later
