@@ -5,6 +5,21 @@ with the roadmap's "Now" section when resuming. One entry per session; the
 state of the project itself is in the roadmap, the issues and the pull
 requests.
 
+## 2026-12-20 (evening): v0.7.0, parts fitted, part details, compact editor
+
+- The maintainer asked for parts picked from the car's references (#103),
+  fields of their own for tyres and other parts with a brand list of
+  their makers only (#104), and a compact maintenance editor with the
+  cost after the operation (#105). Answers in specs 0024 and 0025; for
+  0026, three mockups rendered with the app's theme and fonts were
+  approved.
+- Built by an agent in #107: links table, part details, schema 8,
+  backups version 7. Its open questions are in #107 and the roadmap's
+  "Now".
+- v0.7.0: notes #108 (also the store descriptions); signed tag on
+  5625daf. 4 APKs and SHA256SUMS; arm64 checksum OK; certificate
+  unchanged.
+
 ## 2026-12-20 (afternoon): v0.6.0, operations in two levels
 
 - The maintainer asked for operations in two levels: the part of the car,

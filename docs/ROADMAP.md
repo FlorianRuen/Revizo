@@ -5,20 +5,16 @@
 _Last updated: 2026-12-20._ Update this section in every pull request that
 changes it, as it will be once the pull request is merged.
 
-- **State**: v0.6.0 is released
-  ([GitHub release](https://github.com/FlorianRuen/Revizo/releases/tag/v0.6.0)),
-  signed with the same key as every version since v0.1.0. Operations are
-  now in two levels: the part of the car, then what was done picked from
-  its usual jobs, with reminders and part references per job (#98, spec
-  0023, #100). Schema 7, backups version 6; nothing logged before is
-  converted.
-- **Built, to review** (maintainer): v0.7.0 in #107: parts fitted
+- **State**: v0.7.0 is released
+  ([GitHub release](https://github.com/FlorianRuen/Revizo/releases/tag/v0.7.0)),
+  signed with the same key as every version since v0.1.0: parts fitted
   picked from the car's references under each job (#103, spec 0024),
   part details for tyres, oil, bulbs, wiper blades and batteries (#104,
-  spec 0025), and the compact maintenance editor (#105, spec 0026).
-  Schema 8, backups version 7; parts fitted before become links to their
-  maintenance. Its questions are in the pull request.
-- **To test on a phone** (maintainer), once #107 is merged:
+  spec 0025), and the compact maintenance editor (#105, spec 0026), in
+  #107. Schema 8, backups version 7; parts fitted before became links to
+  their maintenance. v0.6.0 brought operations in two levels (#98, spec
+  0023).
+- **To test on a phone** (maintainer):
   - update from 0.6.0: a part fitted during a maintenance still shows
     under it and lists it under **Fitted during**;
   - log a maintenance: **Add an operation**, check jobs, **Choose the
@@ -36,9 +32,13 @@ changes it, as it will be once the pull request is merged.
     edited; old reminders end with any job of their operation;
   - #91 (the test rule of licence-free cars, `Later`), #76 (a repository
     setting, `Later`), #22 (IzzyOnDroid rejects apps written with
-    generative AI tools; no request made).
-- **Next**: review and merge #107, test it on a phone, then release
-  v0.7.0.
+    generative AI tools; no request made);
+  - the questions of #107: Buy for the other parts searches the
+    reference alone; the error "Between {min} and {max}" for lengths,
+    capacity and cold cranking; where a part picked with Show all shows
+    when the maintenance is reopened; ZR stored as "97ZR".
+- **Next**: nothing planned in a milestone; the maintainer tests v0.7.0
+  and picks from `Later`.
 
 ## Statuses
 
@@ -138,11 +138,14 @@ v0.6.0 released on 2026-12-20 ([v0.6.0](https://github.com/FlorianRuen/Revizo/re
 
 ## v0.7.0: parts fitted, part details, a compact editor
 
+v0.7.0 released on 2026-12-20 ([v0.7.0](https://github.com/FlorianRuen/Revizo/releases/tag/v0.7.0), #108).
+
 | Item | Status | Spec | Issue | PR |
 | --- | --- | --- | --- | --- |
-| Parts fitted picked from the car's references | `in progress` | [0024](specs/0024-parts-fitted.md) | #103 | #107 |
-| Tyres and other parts get their own fields | `in progress` | [0025](specs/0025-part-details.md) | #104 | #107 |
-| Maintenance editor: compact operations and jobs | `in progress` | [0026](specs/0026-compact-maintenance-editor.md) | #105 | #107 |
+| Parts fitted picked from the car's references | `done`, released in v0.7.0 | [0024](specs/0024-parts-fitted.md) | #103 | #107 |
+| Tyres and other parts get their own fields | `done`, released in v0.7.0 | [0025](specs/0025-part-details.md) | #104 | #107 |
+| Maintenance editor: compact operations and jobs | `done`, released in v0.7.0 | [0026](specs/0026-compact-maintenance-editor.md) | #105 | #107 |
+| Release v0.7.0 | `done`, released 2026-12-20 | 0002 | – | #108 |
 
 ## Later
 
