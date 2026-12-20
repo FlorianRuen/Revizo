@@ -187,6 +187,8 @@ MaintenanceEntry oilChange() => MaintenanceEntry(
   jobs: [JobDone(Job.engineOil), JobDone(Job.oilFilter)],
   cost: Money(8900, Currency.eur),
   garageName: 'Garage du Centre',
+  // Spec 0024: linked when the reference is saved first.
+  partIds: const ['p1'],
 );
 
 PartReference oilFilter() => const PartReference(
@@ -195,7 +197,6 @@ PartReference oilFilter() => const PartReference(
   type: PartType.job(Job.oilFilter),
   brand: 'Mahle',
   reference: 'OC 90',
-  maintenanceId: 'e1',
 );
 
 /// Taps [finder] after scrolling it into view.
@@ -220,10 +221,62 @@ Future<void> tapIn(WidgetTester tester, Finder finder) async {
   final height =
       (tester.view.physicalSize.height - tester.view.viewInsets.bottom) /
       tester.view.devicePixelRatio;
-  if (rect.top < 0 || rect.bottom > height) {
+  // Or under something else: the end of a sheet's list, behind its
+  // button.
+  if (rect.top < 0 ||
+      rect.bottom > height ||
+      finder.hitTestable().evaluate().isEmpty) {
     await tester.ensureVisible(finder);
     await tester.pumpAndSettle();
   }
   await tester.tap(finder);
+  await settle(tester);
+}
+
+/// Spec 0026: **Add an operation**, then [operation]'s jobs sheet: checks
+/// [jobs] (by key), types [other] under Other, and taps **Done** unless
+/// [done] is false.
+Future<void> addOperation(
+  WidgetTester tester,
+  String operation, {
+  List<String> jobs = const [],
+  String? other,
+  bool done = true,
+}) async {
+  await tapIn(tester, find.byKey(const Key('addOperation')));
+  await tapIn(tester, find.byKey(Key('addOp-$operation')));
+  await checkJobs(tester, operation, jobs: jobs, other: other, done: done);
+}
+
+/// In the jobs sheet of [operation]: checks [jobs], types [other], Done.
+Future<void> checkJobs(
+  WidgetTester tester,
+  String operation, {
+  List<String> jobs = const [],
+  String? other,
+  bool done = true,
+}) async {
+  for (final job in jobs) {
+    await tapIn(tester, find.byKey(Key('job-$job')));
+  }
+  if (other != null) {
+    if (operation != 'other') {
+      await tapIn(tester, find.byKey(Key('job-$operation-other')));
+    }
+    await tester.enterText(find.byKey(Key('otherText-$operation')), other);
+    await settle(tester);
+  }
+  if (done) await tapIn(tester, find.byKey(const Key('jobsDone')));
+}
+
+/// Closes the sheet on top without Done: a tap above it.
+Future<void> dismissSheet(WidgetTester tester) async {
+  await tester.tapAt(const Offset(20, 20));
+  await settle(tester);
+}
+
+/// Taps **Save** in the maintenance editor's bar.
+Future<void> saveEntry(WidgetTester tester) async {
+  await tester.tap(find.byKey(const Key('saveEntry')));
   await settle(tester);
 }

@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:revizo_core/revizo_core.dart';
+import 'package:revizo_data/revizo_data.dart';
 
 import '../../../l10n/app_localizations.dart';
 import '../../catalogue/catalogue_visuals.dart';
@@ -12,9 +13,11 @@ import '../../theme/tokens.dart';
 import '../../widgets/common.dart';
 import '../reminders/reminder_form.dart';
 import 'garage_name_field.dart';
+import 'jobs_sheet.dart';
 
-/// Adds a maintenance to a car, or edits one (spec 0006, spec 0023). Give
-/// [vehicleId] to add, [entryId] to edit.
+/// Adds a maintenance to a car, or edits one (spec 0006, spec 0023), as
+/// the list of what was done (spec 0026). Give [vehicleId] to add,
+/// [entryId] to edit.
 class EntryEditor extends ConsumerStatefulWidget {
   const EntryEditor({super.key, this.vehicleId, this.entryId});
 
@@ -32,21 +35,20 @@ class _EntryEditorState extends ConsumerState<EntryEditor> {
   final _garage = TextEditingController();
   final _notes = TextEditingController();
 
-  /// Spec 0023, R2: the operations, in the order chosen.
+  /// Spec 0026, R1: the operations, in the order chosen, each with what
+  /// was done (spec 0023, R3) and the parts fitted (spec 0024, R2).
   final _operations = <Operation>[];
+  final _done = <Operation, JobsChoice>{};
 
-  /// R3: the jobs of each operation, in the order chosen.
-  final _jobs = <Operation, List<Job>>{};
+  /// Parts fitted of a maintenance being edited that no chosen job takes:
+  /// kept as they were.
+  final _looseParts = <String>[];
 
-  /// R3: the operations with Other chosen; the operation Other always.
-  final _otherOn = <Operation>{};
-  final _otherText = <Operation, TextEditingController>{};
-
-  /// R6: the reminder of each chosen job, by [_rowId].
+  /// Spec 0023, R6: the reminder of each chosen job, by [_rowId].
   final _reminders =
       <String, ({TextEditingController months, TextEditingController km})>{};
 
-  /// R4: the operations shown with "Choose what was done".
+  /// Spec 0023, R4: the operations shown with "Choose what was done".
   var _missing = <Operation>{};
 
   /// Spec 0018, R1; spec 0023, R6: the reminder of the next one.
@@ -64,7 +66,6 @@ class _EntryEditorState extends ConsumerState<EntryEditor> {
   Vehicle? _vehicle;
   MaintenanceEntry? _editing;
   bool _loaded = false;
-  bool _showEmptyError = false;
   bool _saving = false;
 
   @override
@@ -84,9 +85,15 @@ class _EntryEditorState extends ConsumerState<EntryEditor> {
       _mileage.text = formatMileageInput(context, entry.mileage);
       // Spec 0023, R13: an old maintenance shows its old operations as
       // operations and jobs; R4 applies when it is saved.
-      _operations.addAll(entry.operations);
+      for (final operation in entry.operations) {
+        _operations.add(operation);
+        _done[operation] = const JobsChoice();
+      }
       for (final job in entry.allJobs) {
         _addJob(job);
+      }
+      for (final id in entry.partIds) {
+        if (garage?.part(id) case final part?) _placePart(part);
       }
       // A job's row starts with its reminder, empty when it has none.
       for (final job in entry.jobs) {
@@ -114,25 +121,46 @@ class _EntryEditorState extends ConsumerState<EntryEditor> {
   /// Puts [job] in the editor, without its reminder.
   void _addJob(JobDone job) {
     if (!_operations.contains(job.operation)) _operations.add(job.operation);
-    if (job.job case final chosen?) {
-      _jobs.putIfAbsent(job.operation, () => []).add(chosen);
-    } else {
-      _otherOn.add(job.operation);
-      _otherController(job.operation).text = job.other;
-    }
+    final choice = _done[job.operation] ?? const JobsChoice();
+    _done[job.operation] = switch (job.job) {
+      final chosen? when !choice.jobs.contains(chosen) => choice.copyWith(
+        jobs: [...choice.jobs, chosen],
+      ),
+      null => choice.copyWith(other: true, otherText: job.other),
+      _ => choice,
+    };
   }
 
-  TextEditingController _otherController(Operation operation) =>
-      _otherText.putIfAbsent(operation, TextEditingController.new);
+  /// Puts a part fitted under the job it is of; else under a job of its
+  /// operation, else under the first job that can be a part.
+  void _placePart(PartReference part) {
+    final jobs = [
+      for (final operation in _operations)
+        for (final job in _done[operation]!.jobs)
+          if (job.isPart) job,
+    ];
+    final job =
+        jobs.where((job) => job == part.type.job).firstOrNull ??
+        jobs.where((job) => job.operation == part.type.operation).firstOrNull ??
+        jobs.firstOrNull;
+    if (job == null) {
+      _looseParts.add(part.id);
+      return;
+    }
+    final choice = _done[job.operation]!;
+    _done[job.operation] = choice.copyWith(
+      parts: {
+        ...choice.parts,
+        job: [...?choice.parts[job], part.id],
+      },
+    );
+  }
 
   /// The jobs chosen, in order, without reminders: by operation, then as
-  /// tapped, Other last (R3).
+  /// checked, Other last (spec 0023, R3).
   List<JobDone> get _chosen => [
-    for (final operation in _operations) ...[
-      for (final job in _jobs[operation] ?? const <Job>[]) JobDone(job),
-      if (_otherOn.contains(operation) || operation == Operation.other)
-        JobDone.other(operation, _otherController(operation).text.trim()),
-    ],
+    for (final operation in _operations)
+      ..._done[operation]!.jobsDone(operation),
   ];
 
   static String _rowId(JobDone job) => '${job.operation.key}-${job.key}';
@@ -154,7 +182,8 @@ class _EntryEditorState extends ConsumerState<EntryEditor> {
 
   /// After a change of operations or jobs: a row per chosen job, a new
   /// one prefilled with the reminder it ends or the job's common value
-  /// (R7, R8); the switch on when one ends a reminder (spec 0018, R3).
+  /// (spec 0023, R7, R8); the switch on when one ends a reminder (spec
+  /// 0018, R3).
   void _jobsChanged() {
     final chosen = _chosen;
     final ids = {for (final job in chosen) _rowId(job)};
@@ -197,38 +226,74 @@ class _EntryEditorState extends ConsumerState<EntryEditor> {
     }
   }
 
-  void _toggleOperation(Operation operation, bool selected) => setState(() {
-    if (selected) {
-      _operations.add(operation);
-    } else {
-      // R4: removing an operation removes its jobs.
-      _operations.remove(operation);
-      _jobs.remove(operation);
-      _otherOn.remove(operation);
-      _otherText.remove(operation)?.dispose();
-      _missing.remove(operation);
-    }
-    _showEmptyError = false;
-    _jobsChanged();
-  });
+  /// Spec 0026, R2: the operations not chosen yet, then the jobs of the
+  /// one picked, at once.
+  Future<void> _addOperation() async {
+    final l10n = AppLocalizations.of(context);
+    final operation = await showModalBottomSheet<Operation>(
+      context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
+      showDragHandle: true,
+      builder: (context) => ConstrainedBox(
+        constraints: BoxConstraints(
+          maxHeight: MediaQuery.sizeOf(context).height * 0.85,
+        ),
+        child: ListView(
+          shrinkWrap: true,
+          padding: const EdgeInsets.only(bottom: Space.l),
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(
+                Space.screen,
+                0,
+                Space.screen,
+                Space.s,
+              ),
+              child: Text(
+                l10n.addOperation,
+                style: Theme.of(context).textTheme.titleLarge,
+              ),
+            ),
+            for (final operation in Operation.values)
+              if (!_operations.contains(operation))
+                ListTile(
+                  key: Key('addOp-${operation.key}'),
+                  leading: CatalogueIcon(operation, size: 36),
+                  title: Text(operation.label(l10n)),
+                  onTap: () => Navigator.of(context).pop(operation),
+                ),
+          ],
+        ),
+      ),
+    );
+    if (operation == null || !mounted) return;
+    // R3: closing the jobs sheet another way drops a new operation.
+    await _openJobs(operation, isNew: true);
+  }
 
-  void _toggleJob(Operation operation, Job job, bool selected) => setState(() {
-    final jobs = _jobs.putIfAbsent(operation, () => []);
-    if (selected) {
-      jobs.add(job);
-    } else {
-      jobs.remove(job);
-    }
-    _jobsChanged();
-  });
+  /// Spec 0026, R3, R4: what was done in [operation], and its parts.
+  Future<void> _openJobs(Operation operation, {bool isNew = false}) async {
+    final vehicle = _vehicle!;
+    final result = await showJobsSheet(
+      context,
+      operation: operation,
+      vehicleId: vehicle.id,
+      initial: _done[operation] ?? const JobsChoice(),
+    );
+    if (result == null || !mounted) return;
+    setState(() {
+      if (isNew) _operations.add(operation);
+      _done[operation] = result;
+      _jobsChanged();
+    });
+  }
 
-  void _toggleOther(Operation operation, bool selected) => setState(() {
-    if (selected) {
-      _otherOn.add(operation);
-    } else {
-      _otherOn.remove(operation);
-      _otherText.remove(operation)?.dispose();
-    }
+  void _removeOperation(Operation operation) => setState(() {
+    // Spec 0023, R4: removing an operation removes its jobs.
+    _operations.remove(operation);
+    _done.remove(operation);
+    _missing.remove(operation);
     _jobsChanged();
   });
 
@@ -239,7 +304,6 @@ class _EntryEditorState extends ConsumerState<EntryEditor> {
       _cost,
       _garage,
       _notes,
-      ..._otherText.values,
       for (final row in _reminders.values) ...[row.months, row.km],
     ]) {
       controller.dispose();
@@ -270,114 +334,172 @@ class _EntryEditorState extends ConsumerState<EntryEditor> {
     return money == null || money.minor < 0 ? null : money;
   }
 
+  /// The jobs with their reminders, as they will be saved.
+  List<JobDone> get _jobsWithReminders => [
+    for (final job in _chosen)
+      if (!job.isOther || job.other.isNotEmpty)
+        job.withReminder(
+          _remind
+              ? ReminderFields.read(
+                  _reminders[_rowId(job)]!.months,
+                  _reminders[_rowId(job)]!.km,
+                )
+              : null,
+        ),
+  ];
+
   Future<void> _save() async {
     final chosen = _chosen;
-    final empty = _operations.isEmpty;
     final missing = JobsRule.missing(_operations, chosen).toSet();
-    final jobs = [
-      for (final job in chosen)
-        if (!job.isOther || job.other.isNotEmpty)
-          job.withReminder(
-            _remind
-                ? ReminderFields.read(
-                    _reminders[_rowId(job)]!.months,
-                    _reminders[_rowId(job)]!.km,
-                  )
-                : null,
-          ),
-    ];
-    // R6: at least one job with a reminder, or the switch off.
+    final jobs = _jobsWithReminders;
+    // Spec 0023, R6: at least one job with a reminder, or the switch off.
     final reminderMissing =
         _remind && jobs.every((job) => job.reminder == null);
     setState(() {
-      _showEmptyError = empty;
       _missing = missing;
       _showReminderError = reminderMissing;
     });
     if (!_form.currentState!.validate() ||
-        empty ||
+        _operations.isEmpty ||
         missing.isNotEmpty ||
         reminderMissing ||
         _saving) {
       return;
     }
     final vehicle = _vehicle!;
-    final entry = MaintenanceEntry(
-      id: _editing?.id ?? RevizoIds.newId(),
-      vehicleId: vehicle.id,
-      date: _date,
-      mileage: Mileage.tryParse(_mileage.text)!,
-      jobs: jobs,
-      // R5, R13: the text of an old maintenance stays; no field edits it.
-      description: _editing?.description ?? '',
-      cost: _parsedCost(),
-      performer: _performer,
-      garageName: _performer == Performer.garage ? _garage.text.trim() : '',
-      notes: _notes.text.trim(),
-    );
+    final entry =
+        MaintenanceEntry(
+          id: _editing?.id ?? RevizoIds.newId(),
+          vehicleId: vehicle.id,
+          date: _date,
+          mileage: Mileage.tryParse(_mileage.text)!,
+          jobs: jobs,
+          // Spec 0023, R5, R13: the text of an old maintenance stays; no field
+          // edits it.
+          description: _editing?.description ?? '',
+          cost: _parsedCost(),
+          performer: _performer,
+          garageName: _performer == Performer.garage ? _garage.text.trim() : '',
+          notes: _notes.text.trim(),
+        ).withParts([
+          // Spec 0024: the parts of the jobs still checked, each once.
+          for (final operation in _operations) ..._done[operation]!.partIds,
+          ..._looseParts,
+        ]);
     setState(() => _saving = true);
-    final repository = ref.read(repositoryProvider);
-    await repository.saveEntry(entry);
+    await ref.read(repositoryProvider).saveEntry(entry);
     if (mounted) context.pop();
   }
 
-  /// R3, R4: the jobs of [operation], its Other and the error.
-  List<Widget> _workDone(Operation operation) {
-    final l10n = AppLocalizations.of(context);
-    final theme = Theme.of(context);
-    final name = operation.label(l10n);
-    final chosen = _jobs[operation] ?? const <Job>[];
-    final otherOn =
-        _otherOn.contains(operation) || operation == Operation.other;
+  /// Spec 0026, R8: "Engine oil, oil filter: 12 months or 15,000 km",
+  /// the jobs with the same frequency together; `null` when none has one.
+  String? _reminderSummary(AppLocalizations l10n) {
+    final groups = <ServiceInterval, List<String>>{};
+    for (final job in _chosen) {
+      if (job.isOther && job.other.isEmpty) continue;
+      final row = _reminders[_rowId(job)];
+      if (row == null) continue;
+      final interval = ReminderFields.read(row.months, row.km);
+      if (interval == null) continue;
+      groups.putIfAbsent(interval, () => []).add(job.label(l10n));
+    }
+    if (groups.isEmpty) return null;
+    String every(ServiceInterval interval) {
+      final months = interval.months == null
+          ? null
+          : l10n.reminderEveryMonthsValue(interval.months!);
+      final km = interval.km == null
+          ? null
+          : formatMileage(context, interval.km!);
+      return months != null && km != null
+          ? l10n.reminderEveryBoth(months, km)
+          : (months ?? km)!;
+    }
+
     return [
-      SectionLabelInline(l10n.workDoneLabel(name)),
-      if (operation != Operation.other)
-        Wrap(
-          spacing: Space.s,
-          runSpacing: Space.s,
-          children: [
-            for (final job in operation.jobs)
-              FilterChip(
-                key: Key('job-${job.key}'),
-                label: Text(job.label(l10n)),
-                selected: chosen.contains(job),
-                onSelected: (selected) => _toggleJob(operation, job, selected),
-              ),
-            FilterChip(
-              key: Key('job-${operation.key}-other'),
-              label: Text(l10n.jobOther),
-              selected: otherOn,
-              onSelected: (selected) => _toggleOther(operation, selected),
+      for (final MapEntry(key: interval, value: names) in groups.entries)
+        l10n.reminderSummary(
+          [
+            names.first,
+            for (final name in names.skip(1)) inSentence(name),
+          ].join(', '),
+          every(interval),
+        ),
+    ].join(' · ');
+  }
+
+  /// Spec 0026, R8: the reminder rows of spec 0023, R6, in a sheet.
+  Future<void> _openReminders() async {
+    final l10n = AppLocalizations.of(context);
+    await showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
+      showDragHandle: true,
+      builder: (context) => StatefulBuilder(
+        builder: (context, setSheetState) => Padding(
+          padding: EdgeInsets.only(
+            bottom: MediaQuery.viewInsetsOf(context).bottom,
+          ),
+          child: ConstrainedBox(
+            constraints: BoxConstraints(
+              maxHeight: MediaQuery.sizeOf(context).height * 0.85,
             ),
-          ],
-        ),
-      if (otherOn) ...[
-        const SizedBox(height: Space.m),
-        TextField(
-          key: Key('otherText-${operation.key}'),
-          controller: _otherController(operation),
-          textCapitalization: TextCapitalization.sentences,
-          maxLines: null,
-          decoration: InputDecoration(labelText: l10n.workDoneOtherLabel(name)),
-          onChanged: (_) => setState(_jobsChanged),
-        ),
-      ],
-      if (_missing.contains(operation))
-        Padding(
-          padding: const EdgeInsets.only(top: Space.s),
-          child: Text(
-            l10n.workDoneRequired,
-            key: Key('workDoneRequired-${operation.key}'),
-            style: theme.textTheme.bodySmall?.copyWith(
-              color: theme.colorScheme.error,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: Space.screen),
+                  child: Row(
+                    children: [
+                      Icon(
+                        Icons.notifications_outlined,
+                        color: Theme.of(context).colorScheme.primary,
+                      ),
+                      const SizedBox(width: Space.m),
+                      Expanded(
+                        child: Text(
+                          l10n.reminderSwitch,
+                          style: Theme.of(context).textTheme.titleLarge,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                Flexible(
+                  child: ListView(
+                    shrinkWrap: true,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: Space.screen,
+                    ),
+                    children: _reminderRows(
+                      onChanged: () => setSheetState(() {}),
+                    ),
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.all(Space.screen),
+                  child: Align(
+                    alignment: Alignment.centerRight,
+                    child: FilledButton(
+                      key: const Key('remindersDone'),
+                      onPressed: () => Navigator.of(context).pop(),
+                      child: Text(l10n.jobsDone),
+                    ),
+                  ),
+                ),
+              ],
             ),
           ),
         ),
-    ];
+      ),
+    );
+    if (mounted) setState(() => _showReminderError = false);
   }
 
-  /// R6: a row per chosen job, every … months and every … km.
-  List<Widget> _reminderRows() {
+  /// Spec 0023, R6: a row per chosen job, every … months and every … km.
+  List<Widget> _reminderRows({required VoidCallback onChanged}) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final muted = theme.textTheme.bodySmall?.copyWith(
@@ -409,7 +531,7 @@ class _EntryEditorState extends ConsumerState<EntryEditor> {
                   decoration: InputDecoration(
                     labelText: l10n.reminderEveryMonths,
                   ),
-                  onChanged: (_) => setState(() => _showReminderError = false),
+                  onChanged: (_) => onChanged(),
                 ),
               ),
               const SizedBox(width: Space.m),
@@ -422,26 +544,121 @@ class _EntryEditorState extends ConsumerState<EntryEditor> {
                     labelText: l10n.reminderEveryKm,
                     suffixText: 'km',
                   ),
-                  onChanged: (_) => setState(() => _showReminderError = false),
+                  onChanged: (_) => onChanged(),
                 ),
               ),
             ],
           ),
         ],
-      if (_showReminderError)
-        Padding(
-          padding: const EdgeInsets.only(top: Space.s),
-          child: Text(
-            l10n.reminderEmpty,
-            key: const Key('reminderEmptyError'),
-            style: theme.textTheme.bodySmall?.copyWith(
-              color: theme.colorScheme.error,
-            ),
-          ),
-        ),
       const SizedBox(height: Space.s),
       Text('${l10n.reminderJobsHint} ${l10n.reminderHint}', style: muted),
     ];
+  }
+
+  /// Spec 0026, R5: the operation's icon and name, its jobs, each part
+  /// fitted on its own line, and a cross to remove it.
+  Widget _card(Operation operation, Garage? garage) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final choice = _done[operation]!;
+    final muted = theme.textTheme.bodySmall?.copyWith(
+      color: theme.colorScheme.onSurfaceVariant,
+    );
+    final names = [
+      for (final job in choice.jobsDone(operation))
+        if (!job.isOther || job.other.isNotEmpty) job.label(l10n),
+    ];
+    final jobs = [
+      ?names.firstOrNull,
+      for (final name in names.skip(1)) inSentence(name),
+    ].join(', ');
+    final parts = [for (final id in choice.partIds) ?garage?.part(id)];
+    return Card(
+      key: Key('card-${operation.key}'),
+      margin: const EdgeInsets.only(bottom: Space.s),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: () => _openJobs(operation),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(
+            Space.l,
+            Space.m,
+            Space.xs,
+            Space.m,
+          ),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Padding(
+                padding: const EdgeInsets.only(top: 2),
+                child: Icon(operation.icon, color: theme.colorScheme.primary),
+              ),
+              const SizedBox(width: Space.l),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      operation.label(l10n),
+                      style: theme.textTheme.titleMedium,
+                    ),
+                    if (jobs.isNotEmpty)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 2),
+                        child: Text(
+                          jobs,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: theme.textTheme.bodyMedium,
+                        ),
+                      ),
+                    for (final part in parts)
+                      Padding(
+                        padding: const EdgeInsets.only(top: Space.xs),
+                        child: Row(
+                          children: [
+                            Icon(
+                              Icons.inventory_2_outlined,
+                              size: 14,
+                              color: theme.colorScheme.onSurfaceVariant,
+                            ),
+                            const SizedBox(width: Space.xs),
+                            Expanded(
+                              child: Text(
+                                part.readsWithType(l10n),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: muted,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    if (_missing.contains(operation))
+                      Padding(
+                        padding: const EdgeInsets.only(top: Space.xs),
+                        child: Text(
+                          l10n.workDoneRequired,
+                          key: Key('workDoneRequired-${operation.key}'),
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            color: theme.colorScheme.error,
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+              IconButton(
+                key: Key('removeOp-${operation.key}'),
+                tooltip: l10n.removeOperation(operation.label(l10n)),
+                icon: const Icon(Icons.close),
+                onPressed: () => _removeOperation(operation),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
   }
 
   @override
@@ -454,13 +671,25 @@ class _EntryEditorState extends ConsumerState<EntryEditor> {
         widget.entryId == null ? l10n.vehicleNotFound : l10n.entryNotFound,
       );
     }
+    final garage = ref.watch(garageProvider).value;
     final mileage = Mileage.tryParse(_mileage.text);
     final lower = mileage != null && mileage < vehicle.mileage;
+    final started = _operations.isNotEmpty;
+    final summary = _remind ? _reminderSummary(l10n) : null;
     return Scaffold(
       appBar: AppBar(
         title: Text(
           _editing == null ? l10n.entryNewTitle : l10n.entryEditTitle,
         ),
+        actions: [
+          // R6: greyed out until an operation is chosen.
+          TextButton(
+            key: const Key('saveEntry'),
+            onPressed: started && !_saving ? _save : null,
+            child: Text(l10n.save),
+          ),
+          const SizedBox(width: Space.s),
+        ],
       ),
       body: SafeArea(
         child: Form(
@@ -470,6 +699,7 @@ class _EntryEditorState extends ConsumerState<EntryEditor> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
+                // R1: date and mileage side by side.
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -517,43 +747,77 @@ class _EntryEditorState extends ConsumerState<EntryEditor> {
                       ),
                     ),
                   ),
-                SectionLabelInline(l10n.operationsLabel),
-                Wrap(
-                  spacing: Space.s,
-                  runSpacing: Space.s,
-                  children: [
-                    for (final operation in Operation.values)
-                      FilterChip(
-                        key: Key('op-${operation.key}'),
-                        avatar: Icon(
-                          operation.icon,
-                          size: 18,
-                          color: _operations.contains(operation)
-                              ? theme.colorScheme.onPrimary
-                              : theme.colorScheme.onSurfaceVariant,
-                        ),
-                        label: Text(operation.label(l10n)),
-                        selected: _operations.contains(operation),
-                        onSelected: (selected) =>
-                            _toggleOperation(operation, selected),
-                      ),
-                  ],
-                ),
-                if (_showEmptyError)
+                SectionLabelInline(l10n.fieldDescription),
+                for (final operation in _operations) _card(operation, garage),
+                // Edge case: all 15 chosen, nothing left to add.
+                if (_operations.length < Operation.values.length)
+                  Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: OutlinedButton.icon(
+                      key: const Key('addOperation'),
+                      onPressed: _addOperation,
+                      icon: const Icon(Icons.add),
+                      label: Text(l10n.addOperation),
+                    ),
+                  ),
+                if (!started)
                   Padding(
-                    padding: const EdgeInsets.only(top: Space.s),
+                    padding: const EdgeInsets.only(top: Space.m),
                     child: Text(
-                      l10n.errorEntryEmpty,
-                      key: const Key('entryEmptyError'),
-                      style: theme.textTheme.bodySmall?.copyWith(
-                        color: theme.colorScheme.error,
+                      l10n.addOperationFirst,
+                      key: const Key('addOperationFirst'),
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        color: theme.colorScheme.onSurfaceVariant,
                       ),
                     ),
                   ),
-                for (final operation in _operations) ..._workDone(operation),
-                if (_operations.isNotEmpty) ...[
+                // R7: once something was done.
+                if (started) ...[
+                  const SizedBox(height: Space.xl),
+                  TextFormField(
+                    key: const Key('entryCost'),
+                    controller: _cost,
+                    keyboardType: const TextInputType.numberWithOptions(
+                      decimal: true,
+                    ),
+                    decoration: InputDecoration(
+                      labelText: l10n.fieldCost,
+                      helperText: l10n.optional,
+                      suffixText: '€',
+                    ),
+                    validator: (value) =>
+                        (value ?? '').trim().isNotEmpty && _parsedCost() == null
+                        ? l10n.errorCost
+                        : null,
+                  ),
+                  SectionLabelInline(l10n.doneBy),
+                  SegmentedButton<Performer>(
+                    segments: [
+                      ButtonSegment(
+                        value: Performer.garage,
+                        icon: const Icon(Icons.store_outlined),
+                        label: Text(l10n.performerGarage),
+                      ),
+                      ButtonSegment(
+                        value: Performer.myself,
+                        icon: const Icon(Icons.handyman_outlined),
+                        label: Text(l10n.performerMyself),
+                      ),
+                    ],
+                    selected: {_performer},
+                    showSelectedIcon: false,
+                    onSelectionChanged: (selection) =>
+                        setState(() => _performer = selection.single),
+                  ),
+                  if (_performer == Performer.garage) ...[
+                    const SizedBox(height: Space.m),
+                    GarageNameField(
+                      controller: _garage,
+                      entries: garage?.entries ?? const [],
+                    ),
+                  ],
                   const SizedBox(height: Space.s),
-                  // Spec 0018, R1; spec 0023, R6.
+                  // Spec 0018, R1; spec 0023, R6; R8: a one-line summary.
                   SwitchListTile(
                     key: const Key('remindNext'),
                     contentPadding: EdgeInsets.zero,
@@ -567,69 +831,46 @@ class _EntryEditorState extends ConsumerState<EntryEditor> {
                       if (on) _prefillEmptyRows();
                     }),
                   ),
-                  if (_remind) ..._reminderRows(),
-                ],
-                const SizedBox(height: Space.l),
-                TextFormField(
-                  key: const Key('entryCost'),
-                  controller: _cost,
-                  keyboardType: const TextInputType.numberWithOptions(
-                    decimal: true,
-                  ),
-                  decoration: InputDecoration(
-                    labelText: l10n.fieldCost,
-                    helperText: l10n.optional,
-                    suffixText: '€',
-                  ),
-                  validator: (value) =>
-                      (value ?? '').trim().isNotEmpty && _parsedCost() == null
-                      ? l10n.errorCost
-                      : null,
-                ),
-                SectionLabelInline(l10n.doneBy),
-                SegmentedButton<Performer>(
-                  segments: [
-                    ButtonSegment(
-                      value: Performer.garage,
-                      icon: const Icon(Icons.store_outlined),
-                      label: Text(l10n.performerGarage),
+                  if (_remind)
+                    ListTile(
+                      key: const Key('reminderSummary'),
+                      contentPadding: const EdgeInsetsDirectional.only(
+                        start: 40,
+                      ),
+                      title: Text(
+                        summary ?? l10n.reminderEmpty,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.bodyMedium?.copyWith(
+                          color: summary == null
+                              ? theme.colorScheme.onSurfaceVariant
+                              : null,
+                        ),
+                      ),
+                      subtitle: _showReminderError
+                          ? Text(
+                              l10n.reminderEmpty,
+                              key: const Key('reminderEmptyError'),
+                              style: theme.textTheme.bodySmall?.copyWith(
+                                color: theme.colorScheme.error,
+                              ),
+                            )
+                          : null,
+                      trailing: const Icon(Icons.chevron_right),
+                      onTap: _openReminders,
                     ),
-                    ButtonSegment(
-                      value: Performer.myself,
-                      icon: const Icon(Icons.handyman_outlined),
-                      label: Text(l10n.performerMyself),
-                    ),
-                  ],
-                  selected: {_performer},
-                  showSelectedIcon: false,
-                  onSelectionChanged: (selection) =>
-                      setState(() => _performer = selection.single),
-                ),
-                if (_performer == Performer.garage) ...[
                   const SizedBox(height: Space.m),
-                  GarageNameField(
-                    controller: _garage,
-                    entries:
-                        ref.watch(garageProvider).value?.entries ?? const [],
+                  TextFormField(
+                    key: const Key('entryNotes'),
+                    controller: _notes,
+                    textCapitalization: TextCapitalization.sentences,
+                    maxLines: null,
+                    decoration: InputDecoration(
+                      labelText: l10n.fieldNotes,
+                      hintText: l10n.entryNotesHint,
+                    ),
                   ),
                 ],
-                const SizedBox(height: Space.m),
-                TextFormField(
-                  key: const Key('entryNotes'),
-                  controller: _notes,
-                  textCapitalization: TextCapitalization.sentences,
-                  maxLines: null,
-                  decoration: InputDecoration(
-                    labelText: l10n.fieldNotes,
-                    hintText: l10n.entryNotesHint,
-                  ),
-                ),
-                const SizedBox(height: Space.xl),
-                FilledButton(
-                  key: const Key('saveEntry'),
-                  onPressed: _saving ? null : _save,
-                  child: Text(l10n.save),
-                ),
               ],
             ),
           ),

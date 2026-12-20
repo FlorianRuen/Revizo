@@ -448,15 +448,6 @@
   "@jobOther": {
     "description": "The last choice of every operation's jobs: shows a text field (spec 0023, R3)."
   },
-  "workDoneLabel": "What was done: {operation}",
-  "@workDoneLabel": {
-    "description": "Title of the block listing the jobs of a chosen operation in the maintenance editor (spec 0023, R3)",
-    "placeholders": {
-      "operation": {
-        "type": "String"
-      }
-    }
-  },
   "workDoneOtherLabel": "Other: {operation}",
   "@workDoneOtherLabel": {
     "description": "Label of the text field shown when Other is chosen within an operation (spec 0023, R3)",
@@ -794,10 +785,6 @@
   "@fieldDescription": {
     "description": "Label of the free text of a maintenance logged before v0.6.0, on its detail (spec 0023, R13)."
   },
-  "errorEntryEmpty": "Choose an operation.",
-  "@errorEntryEmpty": {
-    "description": "Error."
-  },
   "fieldCost": "Cost",
   "@fieldCost": {
     "description": "Field label."
@@ -902,10 +889,6 @@
   "fieldFittedDuring": "Fitted during",
   "@fieldFittedDuring": {
     "description": "Field: the maintenance where the part was fitted."
-  },
-  "fittedNone": "Not linked",
-  "@fittedNone": {
-    "description": "Choice: no maintenance."
   },
   "entryOn": "{date} · {mileage}",
   "@entryOn": {
@@ -2031,6 +2014,198 @@
       },
       "count": {
         "type": "int"
+      }
+    }
+  },
+  "partFittedLabel": "Part fitted",
+  "@partFittedLabel": {
+    "description": "Spec 0024: label of the parts fitted under a job, and title of the picker"
+  },
+  "partFittedChoose": "Choose the part fitted",
+  "@partFittedChoose": {
+    "description": "Spec 0024: chip under a job that can be a part, before one is chosen"
+  },
+  "partFittedShowAll": "Show all",
+  "@partFittedShowAll": {
+    "description": "Spec 0024: in the picker of the part fitted, shows the car's other references"
+  },
+  "partFittedNew": "New reference",
+  "@partFittedNew": {
+    "description": "Spec 0024: in the picker of the part fitted, adds a reference of the job"
+  },
+  "partFittedNone": "Not fitted during a logged maintenance",
+  "@partFittedNone": {
+    "description": "Spec 0024: on a part's screen, when no maintenance has it"
+  },
+  "partDeleteFitted": "Delete this reference? It is removed from {count, plural, =1{1 maintenance} other{{count} maintenances}}.",
+  "@partDeleteFitted": {
+    "description": "Spec 0024, R7: confirmation when deleting a reference fitted during maintenances",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "fieldTyreSize": "Size",
+  "@fieldTyreSize": {
+    "description": "Spec 0025: a tyre's size field"
+  },
+  "tyreSizeHint": "205/55 R16",
+  "@tyreSizeHint": {
+    "description": "Spec 0025: example in the tyre size field"
+  },
+  "errorTyreSize": "Type a size like 205/55 R16",
+  "@errorTyreSize": {
+    "description": "Spec 0025: error under a tyre size that is not one"
+  },
+  "fieldLoadSpeed": "Load and speed index",
+  "@fieldLoadSpeed": {
+    "description": "Spec 0025: a tyre's load and speed index field"
+  },
+  "errorLoadSpeed": "Type an index like 91V",
+  "@errorLoadSpeed": {
+    "description": "Spec 0025: error under an index that is not one"
+  },
+  "fieldSeason": "Season",
+  "@fieldSeason": {
+    "description": "Spec 0025: a tyre's season"
+  },
+  "seasonSummer": "Summer",
+  "@seasonSummer": {
+    "description": "Spec 0025: tyre season"
+  },
+  "seasonWinter": "Winter",
+  "@seasonWinter": {
+    "description": "Spec 0025: tyre season"
+  },
+  "seasonAll": "All season",
+  "@seasonAll": {
+    "description": "Spec 0025: tyre season"
+  },
+  "fieldProduct": "Product",
+  "@fieldProduct": {
+    "description": "Spec 0025: an engine oil's product name, such as Quartz Ineo ECS"
+  },
+  "fieldViscosity": "Viscosity",
+  "@fieldViscosity": {
+    "description": "Spec 0025: an engine oil's viscosity, such as 5W-30"
+  },
+  "fieldOilStandard": "Standard",
+  "@fieldOilStandard": {
+    "description": "Spec 0025: an engine oil's standard, such as ACEA C3"
+  },
+  "fieldBulbType": "Bulb type",
+  "@fieldBulbType": {
+    "description": "Spec 0025: a bulb's type, such as H7"
+  },
+  "fieldLength": "Length",
+  "@fieldLength": {
+    "description": "Spec 0025: a wiper blade's length, in mm"
+  },
+  "fieldPassengerLength": "Passenger side length",
+  "@fieldPassengerLength": {
+    "description": "Spec 0025: the second front wiper blade's length, in mm"
+  },
+  "fieldCapacity": "Capacity",
+  "@fieldCapacity": {
+    "description": "Spec 0025: a battery's capacity, in Ah"
+  },
+  "fieldColdCranking": "Cold cranking",
+  "@fieldColdCranking": {
+    "description": "Spec 0025: a battery's cold cranking current, in A"
+  },
+  "errorRequired": "Required",
+  "@errorRequired": {
+    "description": "Spec 0025: error under a required field left empty"
+  },
+  "carTyres": "Tyres",
+  "@carTyres": {
+    "description": "Spec 0025, R6: the car's tyre size, in its details"
+  },
+  "carTyresFrontRear": "Front {front}, rear {rear}",
+  "@carTyresFrontRear": {
+    "description": "Spec 0025, R6: the car's tyre sizes when the front and the rear differ",
+    "placeholders": {
+      "front": {
+        "type": "String"
+      },
+      "rear": {
+        "type": "String"
+      }
+    }
+  },
+  "addOperation": "Add an operation",
+  "@addOperation": {
+    "description": "Spec 0026: button of the maintenance editor that adds an operation"
+  },
+  "addOperationFirst": "Add an operation to enter the cost, who did it and a reminder.",
+  "@addOperationFirst": {
+    "description": "Spec 0026, R6: hint of the maintenance editor before an operation is chosen"
+  },
+  "jobsSheetTitle": "{operation}: what was done",
+  "@jobsSheetTitle": {
+    "description": "Spec 0026, R3: title of the sheet listing an operation's jobs",
+    "placeholders": {
+      "operation": {
+        "type": "String"
+      }
+    }
+  },
+  "jobsDone": "Done",
+  "@jobsDone": {
+    "description": "Spec 0026, R3: button closing the jobs sheet"
+  },
+  "removeOperation": "Remove {operation}",
+  "@removeOperation": {
+    "description": "Spec 0026, R5: tooltip of the cross on an operation's card",
+    "placeholders": {
+      "operation": {
+        "type": "String"
+      }
+    }
+  },
+  "errorRange": "Between {min} and {max}",
+  "@errorRange": {
+    "description": "Spec 0025, R3: error under a length, capacity or current out of its range",
+    "placeholders": {
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderSummary": "{jobs}: {every}",
+  "@reminderSummary": {
+    "description": "Spec 0026, R8: one group of the reminder summary, \"Engine oil, oil filter: 12 months or 15,000 km\"",
+    "placeholders": {
+      "jobs": {
+        "type": "String"
+      },
+      "every": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderEveryMonthsValue": "{months, plural, =1{1 month} other{{months} months}}",
+  "@reminderEveryMonthsValue": {
+    "description": "Spec 0026, R8: a reminder's frequency in months, in the summary",
+    "placeholders": {
+      "months": {
+        "type": "int"
+      }
+    }
+  },
+  "reminderEveryBoth": "{months} or {km}",
+  "@reminderEveryBoth": {
+    "description": "Spec 0026, R8: a reminder's frequency by time or distance, in the summary",
+    "placeholders": {
+      "months": {
+        "type": "String"
+      },
+      "km": {
+        "type": "String"
       }
     }
   }

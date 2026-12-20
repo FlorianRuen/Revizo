@@ -142,11 +142,7 @@ void main() {
     await tapIn(tester, find.byKey(const Key('addMaintenance')));
   }
 
-  Future<void> save(WidgetTester tester) async {
-    await tester.ensureVisible(find.byKey(const Key('saveEntry')));
-    await tapIn(tester, find.byKey(const Key('saveEntry')));
-    await settle(tester);
-  }
+  Future<void> save(WidgetTester tester) => saveEntry(tester);
 
   SwitchListTile switchOf(WidgetTester tester, String key) =>
       tester.widget<SwitchListTile>(find.byKey(Key(key)));
@@ -158,10 +154,9 @@ void main() {
       'prefilled', (tester) async {
     final app = await pumpRevizo(tester, seed: seed);
     await newMaintenance(tester);
-    await tapIn(tester, find.byKey(const Key('op-oil_change')));
-    expect(switchOf(tester, 'remindNext').value, isFalse);
-    await tapIn(tester, find.byKey(const Key('job-engine_oil')));
+    await addOperation(tester, 'oil_change', jobs: ['engine_oil']);
     expect(switchOf(tester, 'remindNext').value, isTrue);
+    await tapIn(tester, find.byKey(const Key('reminderSummary')));
     const months = 'reminderMonths-oil_change-engine_oil';
     expect(fieldOf(tester, months), '12');
     expect(
@@ -169,6 +164,12 @@ void main() {
       15000,
     );
     await tester.enterText(find.byKey(const Key(months)), '18');
+    await tapIn(tester, find.byKey(const Key('remindersDone')));
+    // Spec 0026, R8: the summary follows.
+    expect(
+      find.text('Engine oil: 18 months or 15,000\u00A0km'),
+      findsOneWidget,
+    );
     await save(tester);
     final garage = await tester.runAsync(app.repository.loadGarage);
     final saved = garage!.entries.firstWhere(
@@ -197,17 +198,18 @@ void main() {
     final app = await pumpRevizo(tester, seed: seed);
     await newMaintenance(tester);
     expect(find.byKey(const Key('remindNext')), findsNothing);
-    await tapIn(tester, find.byKey(const Key('op-tyres')));
-    await tapIn(tester, find.byKey(const Key('job-front_tyres')));
+    await addOperation(tester, 'tyres', jobs: ['front_tyres']);
     expect(switchOf(tester, 'remindNext').value, isFalse);
     await tapIn(tester, find.byKey(const Key('remindNext')));
-    expect(fieldOf(tester, 'reminderMonths-tyres-front_tyres'), '');
     await save(tester);
-    expect(find.text('Enter a distance or a number of months'), findsOneWidget);
+    expect(find.byKey(const Key('reminderEmptyError')), findsOneWidget);
+    await tapIn(tester, find.byKey(const Key('reminderSummary')));
+    expect(fieldOf(tester, 'reminderMonths-tyres-front_tyres'), '');
     await tester.enterText(
       find.byKey(const Key('reminderKm-tyres-front_tyres')),
       '40000',
     );
+    await tapIn(tester, find.byKey(const Key('remindersDone')));
     await save(tester);
     final garage = await tester.runAsync(app.repository.loadGarage);
     expect(

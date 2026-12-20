@@ -145,12 +145,12 @@ class EntryScreen extends ConsumerWidget {
           GroupCard(
             children: [
               for (final part in parts) PartTile(part: part),
+              // Spec 0024, R6: the parts are chosen in the editor.
               ListTile(
-                key: const Key('entryAddPart'),
-                leading: const Icon(Icons.add),
-                title: Text(l10n.addPart),
-                onTap: () =>
-                    context.push(Routes.newPart(vehicle.id, entryId: entry.id)),
+                key: const Key('entryEditParts'),
+                leading: const Icon(Icons.edit_outlined),
+                title: Text(l10n.edit),
+                onTap: () => context.push(Routes.editEntry(entry.id)),
               ),
             ],
           ),

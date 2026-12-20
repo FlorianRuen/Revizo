@@ -194,7 +194,12 @@ class _VehicleScreenState extends ConsumerState<VehicleScreen> {
               ),
             ],
           ),
-          _Details(vehicle: vehicle, due: due, today: today),
+          _Details(
+            vehicle: vehicle,
+            due: due,
+            today: today,
+            tyres: CarTyres.of(parts, entries),
+          ),
         ],
       ),
     );
@@ -790,9 +795,13 @@ class _Details extends StatelessWidget {
     required this.vehicle,
     required this.due,
     required this.today,
+    required this.tyres,
   });
 
   final Vehicle vehicle;
+
+  /// Spec 0025, R6: the tyres last fitted.
+  final CarTyresText tyres;
   final RoadworthinessDue due;
   final CalendarDate today;
 
@@ -815,6 +824,19 @@ class _Details extends StatelessWidget {
             if (context.mounted) showMessage(context, l10n.vinCopied);
           },
           child: DetailRow(label: l10n.fieldVin, value: vehicle.vin),
+        ),
+      if (switch (tyres) {
+            (front: final front?, rear: final rear?) when front != rear =>
+              l10n.carTyresFrontRear(front, rear),
+            (front: final front?, rear: _) => front,
+            (front: null, rear: final rear?) => rear,
+            _ => null,
+          }
+          case final text?)
+        DetailRow(
+          key: const Key('carTyres'),
+          label: l10n.carTyres,
+          value: text,
         ),
     ];
     // R1 of spec 0013: the card always shows, ending with See it online.

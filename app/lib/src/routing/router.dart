@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:revizo_core/revizo_core.dart';
 
 import '../features/garage/garage_screen.dart';
 import '../features/intro/intro_screen.dart';
@@ -39,8 +40,10 @@ abstract final class Routes {
   static String newTest(String vehicleId, {String? of}) =>
       '/vehicle/$vehicleId/test/new${of == null ? '' : '?of=$of'}';
   static String test(String id) => '/test/$id';
-  static String newPart(String vehicleId, {String? entryId}) =>
-      '/vehicle/$vehicleId/part/new${entryId == null ? '' : '?entry=$entryId'}';
+
+  /// A new part reference, of [job] when given (spec 0024, R2).
+  static String newPart(String vehicleId, {Job? job}) =>
+      '/vehicle/$vehicleId/part/new${job == null ? '' : '?job=${job.key}'}';
   static String entry(String id) => '/entry/$id';
   static String editEntry(String id) => '/entry/$id/edit';
   static String part(String id) => '/part/$id';
@@ -134,7 +137,7 @@ GoRouter buildRouter(WidgetRef ref) {
                 path: 'part/new',
                 builder: (context, state) => PartEditor(
                   vehicleId: state.pathParameters['id']!,
-                  entryId: state.uri.queryParameters['entry'],
+                  job: Job.fromKey(state.uri.queryParameters['job'] ?? ''),
                 ),
               ),
             ],
