@@ -1,6 +1,6 @@
 # 0023. Operations in two levels: the part of the car, then what was done
 
-- Status: Accepted
+- Status: Implemented
 - Roadmap: v0.6.0, "Operations in two levels"
 - ADRs: [0003](../adr/0003-data-model.md) (computed, not stored; stable keys), [0007](../adr/0007-json-backups.md) (backups)
 - Specs: [0006](0006-maintenance.md) (maintenance), [0007](0007-part-references.md) (part references), [0017](0017-reminders.md) and [0018](0018-reminders-opt-in.md) (reminders), [0022](0022-pdf-history.md) (PDF)

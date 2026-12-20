@@ -142,16 +142,19 @@ Tap a car to open its page, one screen that scrolls:
   test to change it, or delete it from its menu (its re-inspections go
   with it). Tests logged as maintenance before v0.5.0 moved here, with
   their date, mileage, result, cost and garage as centre;
-- **Next maintenance**: the reminders you asked for, soonest first. When
-  you log a maintenance, turn on **Remind me of the next one** and say
-  how often: **Every … months** and/or **Every … km**, filled with a
-  common value you can change (oil change: 12 months or 15,000 km; check
-  your service book). Oil change on 2 Mar 2026 at 84,200 km: "By
-  2 Mar 2027 or 99,200 km", whichever comes first; the mileage turns into
-  a date at the car's distance per year. Amber 1 month or 1,000 km
-  before, red when late. Tap one to change how often, or **Delete** it.
-  When you log the next oil change, the reminder is offered again with
-  the same values, and the old one ends;
+- **Next maintenance**: the reminders you asked for, one line per job,
+  soonest first. When you log a maintenance, turn on **Remind me of the
+  next one**: each job you chose gets its own **Every … months** and
+  **Every … km**, filled with a common value when there is one (engine
+  oil and oil filter: 12 months or 15,000 km; air filter: 24 months or
+  30,000 km; check your service book), empty otherwise (front pads, brake
+  fluid). Leave both empty for no reminder on that job. Engine oil on
+  2 Mar 2026 at 84,200 km: "Oil change: Engine oil, by 2 Mar 2027 or
+  99,200 km", whichever comes first; the mileage turns into a date at the
+  car's distance per year. Amber 1 month or 1,000 km before, red when
+  late. Tap one to change how often, or **Delete** it. When you log that
+  job again, its reminder is offered with the same values, and the old
+  one ends; the other jobs' reminders stay;
 - **Mileage**: a chart of the mileage at each maintenance, over **1
   year**, **3 years** or **All**. Tap a point to read its date and
   mileage. It needs two entries in the period;
@@ -203,12 +206,18 @@ On a car's page, tap **+ Maintenance**:
 
 - **Date**: today by default.
 - **Mileage**: the car's current mileage by default.
-- **Operations**: tap the ones done, among oil change, oil filter, air
-  filter, cabin filter, fuel filter, brake pads, brake discs, tyres, shock
-  absorbers, timing belt, battery, spark plugs, air conditioning, coolant,
-  wipers, bulbs, clutch and other. Tap again to
-  remove one.
-- **What was done**: free text, required if you chose no operation.
+- **Operations**: the part of the car, tap the ones done: oil change,
+  brakes, tyres, timing, cooling, air conditioning, ignition, battery,
+  lights, wipers, suspension, clutch, gearbox and drivetrain, exhaust, and
+  other. Tap again to remove one, with what you chose under it.
+- **What was done**: under each operation, its usual jobs. Brakes: front
+  pads, rear pads, front discs, rear discs, rear drums, rear brake shoes,
+  brake fluid, calipers, brake hoses, handbrake cable. Oil change: engine
+  oil, oil filter, air filter, fuel filter, cabin filter, service
+  indicator reset. Lights: each bulb, left and right apart. Tap the ones
+  done. **Other** opens a text field for what is not listed; the
+  operation **Other** has the text field only. Each operation needs at
+  least one job or a text: "Choose what was done" otherwise.
 - **Cost**, in euros, optional: `89` or `89,90`.
 - **Done by**: **Garage**, with its name if you want, or **Myself**. The
   name opens a list: the garages you used before, most recent first, then
@@ -217,28 +226,42 @@ On a car's page, tap **+ Maintenance**:
   Martin" or "Norauto Cesson".
 - **Notes**.
 
-Example: the Clio is at 80,000 km. You log an oil change and an oil filter
-on 2 March 2026, at 84,200 km, at Garage Martin, for 89 €. The Clio now
-shows 84,200 km.
+Example: the Clio is at 80,000 km. You log an **Oil change** (engine oil,
+oil filter) and **Brakes** (front pads) on 2 March 2026, at 84,200 km, at
+Garage Martin, for 189 €. The history shows "Oil change: engine oil, oil
+filter · Brakes: front pads", and the Clio now shows 84,200 km.
 
 **The mileage rule.** Saving a maintenance raises the car's mileage when
 the maintenance's is higher. It never lowers it. You can log an old
-invoice (14 May 2024, 61,000 km, timing belt, 650 €): Revizo says the
+invoice (14 May 2024, 61,000 km, Timing: timing belt, 650 €): Revizo says the
 mileage is lower than the car's, and saves it; the Clio stays at
 84,200 km. Editing or deleting a maintenance never changes the car's
 mileage either: correct it in the car's **Edit** if needed.
 
 The history is grouped by year, newest first. Each line shows the date,
-mileage, operations with their icons, the text, the cost and who did it.
-Tap one to see everything, the parts fitted during it, and **Add a part**.
-**Delete** keeps the parts fitted then, without the link.
+mileage, the operations with their icons and what was done, the cost and
+who did it. Tap one to see everything, one line per operation with its
+jobs, the parts fitted during it, and **Add a part**. **Delete** keeps
+the parts fitted then, without the link.
+
+**Logged before v0.6.0.** Maintenances logged with an older version are
+not converted. They keep their operations, their text and their reminder.
+An old operation that is now a job shows under its operation: oil filter
+as "Oil change: oil filter", spark plugs under Ignition, timing belt
+under Timing; brake pads and brake discs show as Brakes, shock absorbers
+as Suspension, with no job. Editing one asks what was done for each
+operation, as for a new one.
 
 ## Part references and Buy
 
 A car's **Parts** page lists the references that fit it, grouped by type:
-oil filter, brake pads, tyres… **Add a part** asks for:
+oil filter, front pads, front tyres… **Add a part** asks for:
 
-- the **type**;
+- the **type**: a job, listed under its operation (Brakes › Front pads).
+  Jobs that are not parts, such as wheel alignment or gas recharge, are
+  not in the list. A reference added before v0.6.0 keeps its type: an oil
+  filter stays an oil filter; brake pads, tyres, wipers, bulbs, battery
+  and clutch show as their operation, and editing one asks for a job;
 - the **brand** ("Purflux") and the **reference** ("LS 973"), as written
   on the box or the invoice. The brand is chosen from a list: the brands
   that make this type of part come first, then the ones you typed before,

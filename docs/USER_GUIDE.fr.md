@@ -159,17 +159,21 @@ Touchez une voiture pour ouvrir sa page, un seul écran qui défile :
   depuis son menu (ses contre-visites partent avec lui). Les contrôles
   notés comme entretiens avant la v0.5.0 ont été déplacés ici, avec leur
   date, kilométrage, résultat, coût et garage comme centre ;
-- **Prochains entretiens** : les rappels que vous avez demandés, du plus
-  proche au plus lointain. En notant un entretien, activez **Me rappeler
-  le prochain** et dites tous les combien : **Tous les … mois** et/ou
-  **Tous les … km**, remplis avec une valeur courante modifiable
-  (vidange : 12 mois ou 15 000 km ; vérifiez votre carnet d'entretien).
-  Vidange le 2 mars 2026 à 84 200 km : « Avant le 2 mars 2027 ou
-  99 200 km », au premier des deux ; le kilométrage devient une date
-  selon les kilomètres par an de la voiture. En orange 1 mois ou
-  1 000 km avant, en rouge en retard. Touchez-en un pour changer la
-  fréquence, ou le **Supprimer**. En notant la vidange suivante, le
-  rappel est reproposé avec les mêmes valeurs, et l'ancien s'arrête ;
+- **Prochains entretiens** : les rappels que vous avez demandés, une
+  ligne par travail, du plus proche au plus lointain. En notant un
+  entretien, activez **Me rappeler le prochain** : chaque travail choisi
+  a ses propres **Tous les … mois** et **Tous les … km**, remplis avec une
+  valeur courante quand il y en a une (huile moteur et filtre à huile :
+  12 mois ou 15 000 km ; filtre à air : 24 mois ou 30 000 km ; vérifiez
+  votre carnet d'entretien), vides sinon (plaquettes avant, liquide de
+  frein). Laissez les deux vides pour ne pas avoir de rappel pour ce
+  travail. Huile moteur le 2 mars 2026 à 84 200 km : « Vidange : Huile
+  moteur, avant le 2 mars 2027 ou 99 200 km », au premier des deux ; le
+  kilométrage devient une date selon les kilomètres par an de la voiture.
+  En orange 1 mois ou 1 000 km avant, en rouge en retard. Touchez-en un
+  pour changer la fréquence, ou le **Supprimer**. En notant à nouveau ce
+  travail, son rappel est reproposé avec les mêmes valeurs, et l'ancien
+  s'arrête ; les rappels des autres travaux restent ;
 - **Kilométrage** : un graphique du kilométrage à chaque entretien, sur
   **1 an**, **3 ans** ou **Tout**. Touchez un point pour lire sa date et
   son kilométrage. Il faut deux entretiens dans la période ;
@@ -227,13 +231,23 @@ Sur la page d'une voiture, touchez **+ Entretien** :
 
 - **Date** : aujourd'hui par défaut.
 - **Kilométrage** : celui de la voiture par défaut.
-- **Opérations** : touchez celles qui ont été faites, parmi vidange,
-  filtre à huile, filtre à air, filtre d'habitacle, filtre à carburant,
-  plaquettes de frein, disques de frein, pneus, amortisseurs, courroie de
-  distribution, batterie, bougies, climatisation, liquide de
-  refroidissement, essuie-glaces, ampoules, embrayage et autre. Touchez-la à nouveau pour la retirer.
-- **Ce qui a été fait** : texte libre, obligatoire si vous n'avez choisi
-  aucune opération.
+- **Opérations** : la partie de la voiture, touchez celles qui ont été
+  faites : vidange, freins, pneus, distribution, refroidissement,
+  climatisation, allumage, batterie, éclairage, essuie-glaces,
+  suspension, embrayage, boîte et transmission, échappement, et autre.
+  Touchez-la à nouveau pour la retirer, avec ce que vous avez choisi
+  dessous.
+- **Ce qui a été fait** : sous chaque opération, ses travaux courants.
+  Freins : plaquettes avant, plaquettes arrière, disques avant, disques
+  arrière, tambours arrière, mâchoires arrière, liquide de frein,
+  étriers, flexibles de frein, câble de frein à main. Vidange : huile
+  moteur, filtre à huile, filtre à air, filtre à carburant, filtre
+  d'habitacle, remise à zéro de l'indicateur d'entretien. Éclairage :
+  chaque ampoule, gauche et droite à part. Touchez ceux qui ont été
+  faits. **Autre** ouvre un champ de texte pour ce qui n'est pas dans la
+  liste ; l'opération **Autre** n'a que le champ de texte. Chaque
+  opération demande au moins un travail ou un texte : « Choisissez ce qui
+  a été fait » sinon.
 - **Coût**, en euros, facultatif : `89` ou `89,90`.
 - **Fait par** : **Garage**, avec son nom si vous voulez, ou **Moi-même**.
   Le nom ouvre une liste : les garages déjà utilisés, du plus récent au
@@ -243,32 +257,50 @@ Sur la page d'une voiture, touchez **+ Entretien** :
   Cesson ».
 - **Notes**.
 
-Exemple : la Clio est à 80 000 km. Vous notez une vidange et un filtre à
-huile le 2 mars 2026, à 84 200 km, au Garage Martin, pour 89 €. La Clio
-affiche maintenant 84 200 km.
+Exemple : la Clio est à 80 000 km. Vous notez une **Vidange** (huile
+moteur, filtre à huile) et des **Freins** (plaquettes avant) le 2 mars
+2026, à 84 200 km, au Garage Martin, pour 189 €. L'historique affiche
+« Vidange : huile moteur, filtre à huile · Freins : plaquettes avant »,
+et la Clio affiche maintenant 84 200 km.
 
 **La règle du kilométrage.** Enregistrer un entretien augmente le
 kilométrage de la voiture quand celui de l'entretien est plus élevé. Il
 ne le baisse jamais. Vous pouvez noter une vieille facture (14 mai 2024,
-61 000 km, courroie de distribution, 650 €) : Revizo signale que le
+61 000 km, Distribution : courroie de distribution, 650 €) : Revizo signale que le
 kilométrage est inférieur à celui de la voiture, et l'enregistre ; la Clio
 reste à 84 200 km. Modifier ou supprimer un entretien ne change pas non
 plus le kilométrage de la voiture : corrigez-le dans **Modifier** si
 besoin.
 
 L'historique est rangé par année, le plus récent en premier. Chaque ligne
-montre la date, le kilométrage, les opérations avec leurs icônes, le
-texte, le coût et qui l'a fait. Touchez-en une pour tout voir, avec les
-pièces posées lors de cet entretien et **Ajouter une pièce**.
-**Supprimer** garde les pièces posées, sans le lien.
+montre la date, le kilométrage, les opérations avec leurs icônes et ce
+qui a été fait, le coût et qui l'a fait. Touchez-en une pour tout voir,
+une ligne par opération avec ses travaux, les pièces posées lors de cet
+entretien et **Ajouter une pièce**. **Supprimer** garde les pièces
+posées, sans le lien.
+
+**Notés avant la v0.6.0.** Les entretiens notés avec une version
+précédente ne sont pas convertis. Ils gardent leurs opérations, leur
+texte et leur rappel. Une ancienne opération qui est devenue un travail
+s'affiche sous son opération : le filtre à huile en « Vidange : filtre à
+huile », les bougies sous Allumage, la courroie de distribution sous
+Distribution ; les plaquettes et les disques de frein s'affichent en
+Freins, les amortisseurs en Suspension, sans travail. En modifier un
+demande ce qui a été fait pour chaque opération, comme pour un nouveau.
 
 ## Références de pièces et Acheter
 
 La page **Pièces** d'une voiture liste les références qui vont dessus, rangées
-par type : filtre à huile, plaquettes de frein, pneus… **Ajouter une
+par type : filtre à huile, plaquettes avant, pneus avant… **Ajouter une
 pièce** demande :
 
-- le **type** ;
+- le **type** : un travail, rangé sous son opération (Freins ›
+  Plaquettes avant). Les travaux qui ne sont pas des pièces, comme la
+  géométrie ou la recharge de gaz, ne sont pas dans la liste. Une
+  référence ajoutée avant la v0.6.0 garde son type : un filtre à huile
+  reste un filtre à huile ; plaquettes, pneus, essuie-glaces, ampoules,
+  batterie et embrayage s'affichent comme leur opération, et la modifier
+  demande un travail ;
 - la **marque** (« Purflux ») et la **référence** (« LS 973 »), telles
   qu'écrites sur la boîte ou la facture. La marque se choisit dans une
   liste : d'abord les marques qui font ce type de pièce, puis celles que
