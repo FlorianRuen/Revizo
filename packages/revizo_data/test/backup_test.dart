@@ -20,7 +20,7 @@ void main() {
     expect(BackupCodec.encode(read, exportedAt: today), text);
     final json = jsonDecode(text) as Map<String, Object?>;
     expect(json['format'], 'revizo-backup');
-    expect(json['version'], 4);
+    expect(json['version'], 5);
     expect(json['exportedAt'], '2026-12-17');
   });
 
@@ -215,7 +215,7 @@ void main() {
   });
 
   test('refuses a newer version', () {
-    expect(errorOf(json()..['version'] = 5), BackupError.newerVersion);
+    expect(errorOf(json()..['version'] = 6), BackupError.newerVersion);
   });
 
   test('refuses invalid records and broken links', () {
@@ -274,5 +274,51 @@ void main() {
     expect(restored.entries.single.operations, hasLength(2));
     expect(restored.parts.single.maintenanceId, 'e1');
     await db.close();
+  });
+
+  // Spec 0020, AC3: version 5 keeps the rule; older files load not chosen.
+  test('spec 0020: the roadworthiness rule of a car', () {
+    final text = BackupCodec.encode(
+      Garage(
+        vehicles: [
+          clio(roadworthinessRule: RoadworthinessRule.collection),
+          Vehicle(
+            id: 'v2',
+            plate: Plate.parse('123 ABC 75', PlateFormat.other).plate!,
+            mileage: 152000,
+          ),
+        ],
+      ),
+      exportedAt: today,
+    );
+    final read = BackupCodec.decode(text);
+    expect(BackupCodec.encode(read, exportedAt: today), text);
+    expect(
+      [for (final vehicle in read.vehicles) vehicle.roadworthinessRule],
+      [RoadworthinessRule.collection, null],
+    );
+
+    final old = jsonDecode(text) as Map<String, Object?>;
+    old['version'] = 4;
+    for (final vehicle
+        in (old['vehicles']! as List<Object?>).cast<Map<String, Object?>>()) {
+      vehicle.remove('roadworthinessRule');
+    }
+    expect(
+      [
+        for (final vehicle in BackupCodec.decode(jsonEncode(old)).vehicles)
+          vehicle.roadworthinessRule,
+      ],
+      [null, null],
+    );
+
+    final broken = jsonDecode(text) as Map<String, Object?>;
+    ((broken['vehicles']! as List<Object?>).first!
+            as Map<String, Object?>)['roadworthinessRule'] =
+        'weekly';
+    expect(
+      () => BackupCodec.decode(jsonEncode(broken)),
+      throwsA(isA<BackupException>()),
+    );
   });
 }

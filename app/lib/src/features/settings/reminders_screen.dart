@@ -142,7 +142,10 @@ class _RemindersSet extends ConsumerWidget {
     if (garage == null) return const SizedBox.shrink();
     final tests = [
       for (final vehicle in garage.vehicles)
-        if (vehicle.remindRoadworthiness) vehicle,
+        // Spec 0020, R6: not scheduled on Don't show.
+        if (vehicle.remindRoadworthiness &&
+            vehicle.roadworthinessRuleInForce != RoadworthinessRule.none)
+          vehicle,
     ];
     final dues = [
       for (final vehicle in garage.vehicles)

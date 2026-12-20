@@ -1469,6 +1469,22 @@
   "@remindRoadworthiness": {
     "description": "Switch, in the car's editor and a test's editor: notifications before the car's roadworthiness test (spec 0018, R6)"
   },
+  "roadworthinessRule": "Roadworthiness test",
+  "@roadworthinessRule": {
+    "description": "Drop-down label, in the car's editor: which roadworthiness rule applies to the car (spec 0020, R1)"
+  },
+  "roadworthinessRuleFrench": "French rule: 4 years, then every 2 years",
+  "@roadworthinessRuleFrench": {
+    "description": "Option of the roadworthiness rule drop-down: the French rule, first test before the 4th anniversary, then every 2 years (spec 0020, R1)"
+  },
+  "roadworthinessRuleCollection": "Collection car: every 5 years",
+  "@roadworthinessRuleCollection": {
+    "description": "Option of the roadworthiness rule drop-down: a car registered as a collection car, tested every 5 years (spec 0020, R1)"
+  },
+  "roadworthinessRuleNone": "Don't show",
+  "@roadworthinessRuleNone": {
+    "description": "Option of the roadworthiness rule drop-down: no due date, no section, no reminder for the test (spec 0020, R1, R6)"
+  },
   "remindersTestWhen": "Roadworthiness test",
   "@remindersTestWhen": {
     "description": "Section of the Reminders page: when the roadworthiness test notifications come"

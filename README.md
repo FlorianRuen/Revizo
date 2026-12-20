@@ -93,7 +93,8 @@ fit them, so that the next service, sale or repair starts from facts.
   Revizo earns nothing and sends the shop only the reference.
 - **The roadworthiness test**: each test with its result (passed, or
   failed with a re-inspection within 2 months), and the last day for the
-  next one under the French rule.
+  next one under the French rule, or every 5 years for a collection
+  car.
 - **Reminders you ask for**: turn on "Remind me of the next one" when
   you log a maintenance and say how often; the car shows when it is next
   due ("By 2 Mar 2027 or 99,200 km"), and a notification comes 1 week

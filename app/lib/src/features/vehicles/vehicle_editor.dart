@@ -43,6 +43,9 @@ class _VehicleEditorState extends ConsumerState<VehicleEditor> {
 
   /// Spec 0018, R6: off by default.
   bool _remindTest = false;
+
+  /// Spec 0020, R2, R3: `null` until the person chooses a rule.
+  RoadworthinessRule? _rule;
   Vehicle? _editing;
   bool _loaded = false;
   bool _duplicate = false;
@@ -70,7 +73,14 @@ class _VehicleEditorState extends ConsumerState<VehicleEditor> {
     _fuel = vehicle.fuel;
     _firstRegistration = vehicle.firstRegistration;
     _remindTest = vehicle.remindRoadworthiness;
+    _rule = vehicle.roadworthinessRule;
   }
+
+  /// The rule shown: the one chosen, else the default from the plate's
+  /// format and the first registration as they are in the form (spec
+  /// 0020, R2).
+  RoadworthinessRule get _ruleInForce =>
+      _rule ?? RoadworthinessRule.defaultFor(_format, _firstRegistration);
 
   @override
   void dispose() {
@@ -261,6 +271,7 @@ class _VehicleEditorState extends ConsumerState<VehicleEditor> {
       firstRegistration: _firstRegistration,
       vin: Vin.normalize(_vin.text),
       remindRoadworthiness: _remindTest,
+      roadworthinessRule: _rule,
     );
     setState(() => _saving = true);
     final first =
@@ -472,16 +483,41 @@ class _VehicleEditorState extends ConsumerState<VehicleEditor> {
           validator: (value) =>
               Vin.isValidOrEmpty(value ?? '') ? null : l10n.errorVin,
         ),
-        const SizedBox(height: Space.s),
-        // Spec 0018, R6.
-        SwitchListTile(
-          key: const Key('remindTest'),
-          contentPadding: EdgeInsets.zero,
-          secondary: const Icon(Icons.notifications_outlined),
-          title: Text(l10n.remindRoadworthiness),
-          value: _remindTest,
-          onChanged: (on) => setState(() => _remindTest = on),
+        const SizedBox(height: Space.m),
+        // Spec 0020, R1, R2: rebuilt when the default follows the plate or
+        // the first registration.
+        KeyedSubtree(
+          key: ValueKey(_ruleInForce),
+          child: DropdownButtonFormField<RoadworthinessRule>(
+            key: const Key('roadworthinessRule'),
+            initialValue: _ruleInForce,
+            isExpanded: true,
+            decoration: InputDecoration(labelText: l10n.roadworthinessRule),
+            items: [
+              for (final rule in RoadworthinessRule.values)
+                DropdownMenuItem(
+                  value: rule,
+                  child: Text(
+                    _ruleLabel(rule, l10n),
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+            ],
+            onChanged: (rule) => setState(() => _rule = rule),
+          ),
         ),
+        // Spec 0018, R6; spec 0020, R6: not on Don't show.
+        if (_ruleInForce != RoadworthinessRule.none) ...[
+          const SizedBox(height: Space.s),
+          SwitchListTile(
+            key: const Key('remindTest'),
+            contentPadding: EdgeInsets.zero,
+            secondary: const Icon(Icons.notifications_outlined),
+            title: Text(l10n.remindRoadworthiness),
+            value: _remindTest,
+            onChanged: (on) => setState(() => _remindTest = on),
+          ),
+        ],
       ],
       const SizedBox(height: Space.xl),
       FilledButton(
@@ -570,3 +606,10 @@ class _OtherVersionDialogState extends State<_OtherVersionDialog> {
     );
   }
 }
+
+String _ruleLabel(RoadworthinessRule rule, AppLocalizations l10n) =>
+    switch (rule) {
+      RoadworthinessRule.french => l10n.roadworthinessRuleFrench,
+      RoadworthinessRule.collection => l10n.roadworthinessRuleCollection,
+      RoadworthinessRule.none => l10n.roadworthinessRuleNone,
+    };

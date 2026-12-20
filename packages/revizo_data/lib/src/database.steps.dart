@@ -890,11 +890,167 @@ i1.GeneratedColumn<String> _column_36(String aliasedName) =>
       $customConstraints:
           'NULL REFERENCES roadworthiness_tests(id) ON DELETE CASCADE',
     );
+
+final class Schema6 extends i0.VersionedSchema {
+  Schema6({required super.database}) : super(version: 6);
+  @override
+  late final List<i1.DatabaseSchemaEntity> entities = [
+    vehicles,
+    maintenanceEntries,
+    maintenanceOperations,
+    partReferences,
+    roadworthinessTests,
+  ];
+  late final Shape8 vehicles = Shape8(
+    source: i0.VersionedTable(
+      entityName: 'vehicles',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY (id)'],
+      columns: [
+        _column_0,
+        _column_1,
+        _column_2,
+        _column_3,
+        _column_4,
+        _column_5,
+        _column_6,
+        _column_7,
+        _column_8,
+        _column_9,
+        _column_10,
+        _column_11,
+        _column_30,
+        _column_37,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape6 maintenanceEntries = Shape6(
+    source: i0.VersionedTable(
+      entityName: 'maintenance_entries',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY (id)'],
+      columns: [
+        _column_0,
+        _column_12,
+        _column_13,
+        _column_11,
+        _column_14,
+        _column_15,
+        _column_16,
+        _column_17,
+        _column_18,
+        _column_19,
+        _column_31,
+        _column_32,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape2 maintenanceOperations = Shape2(
+    source: i0.VersionedTable(
+      entityName: 'maintenance_operations',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY (entry_id, position)'],
+      columns: [_column_20, _column_21, _column_22],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape3 partReferences = Shape3(
+    source: i0.VersionedTable(
+      entityName: 'part_references',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY (id)'],
+      columns: [
+        _column_0,
+        _column_12,
+        _column_23,
+        _column_24,
+        _column_25,
+        _column_18,
+        _column_26,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape7 roadworthinessTests = Shape7(
+    source: i0.VersionedTable(
+      entityName: 'roadworthiness_tests',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY (id)'],
+      columns: [
+        _column_0,
+        _column_12,
+        _column_13,
+        _column_11,
+        _column_33,
+        _column_34,
+        _column_35,
+        _column_15,
+        _column_18,
+        _column_36,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+}
+
+class Shape8 extends i0.VersionedTable {
+  Shape8({required super.source, required super.alias}) : super.aliased();
+  i1.GeneratedColumn<String> get id =>
+      columnsByName['id']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get plate =>
+      columnsByName['plate']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get plateKey =>
+      columnsByName['plate_key']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get plateFormat =>
+      columnsByName['plate_format']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get nickname =>
+      columnsByName['nickname']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get make =>
+      columnsByName['make']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get model =>
+      columnsByName['model']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get version =>
+      columnsByName['version']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get fuel =>
+      columnsByName['fuel']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get firstRegistration =>
+      columnsByName['first_registration']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get vin =>
+      columnsByName['vin']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<int> get mileage =>
+      columnsByName['mileage']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get remindRoadworthiness =>
+      columnsByName['remind_roadworthiness']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<String> get roadworthinessRule =>
+      columnsByName['roadworthiness_rule']! as i1.GeneratedColumn<String>;
+}
+
+i1.GeneratedColumn<String> _column_37(String aliasedName) =>
+    i1.GeneratedColumn<String>(
+      'roadworthiness_rule',
+      aliasedName,
+      true,
+      type: i1.DriftSqlType.string,
+      $customConstraints: 'NULL',
+    );
 i0.MigrationStepWithVersion migrationSteps({
   required Future<void> Function(i1.Migrator m, Schema2 schema) from1To2,
   required Future<void> Function(i1.Migrator m, Schema3 schema) from2To3,
   required Future<void> Function(i1.Migrator m, Schema4 schema) from3To4,
   required Future<void> Function(i1.Migrator m, Schema5 schema) from4To5,
+  required Future<void> Function(i1.Migrator m, Schema6 schema) from5To6,
 }) {
   return (currentVersion, database) async {
     switch (currentVersion) {
@@ -918,6 +1074,11 @@ i0.MigrationStepWithVersion migrationSteps({
         final migrator = i1.Migrator(database, schema);
         await from4To5(migrator, schema);
         return 5;
+      case 5:
+        final schema = Schema6(database: database);
+        final migrator = i1.Migrator(database, schema);
+        await from5To6(migrator, schema);
+        return 6;
       default:
         throw ArgumentError.value('Unknown migration from $currentVersion');
     }
@@ -929,11 +1090,13 @@ i1.OnUpgrade stepByStep({
   required Future<void> Function(i1.Migrator m, Schema3 schema) from2To3,
   required Future<void> Function(i1.Migrator m, Schema4 schema) from3To4,
   required Future<void> Function(i1.Migrator m, Schema5 schema) from4To5,
+  required Future<void> Function(i1.Migrator m, Schema6 schema) from5To6,
 }) => i0.VersionedSchema.stepByStepHelper(
   step: migrationSteps(
     from1To2: from1To2,
     from2To3: from2To3,
     from3To4: from3To4,
     from4To5: from4To5,
+    from5To6: from5To6,
   ),
 );

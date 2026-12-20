@@ -206,6 +206,7 @@ class GarageRepository {
         : CalendarDate.parse(row.firstRegistration!),
     vin: row.vin,
     remindRoadworthiness: row.remindRoadworthiness,
+    roadworthinessRule: RoadworthinessRule.fromKey(row.roadworthinessRule),
   );
 
   static VehiclesCompanion _vehicleRow(Vehicle vehicle) =>
@@ -223,6 +224,7 @@ class GarageRepository {
         vin: Value(vehicle.vin),
         mileage: vehicle.mileage,
         remindRoadworthiness: Value(vehicle.remindRoadworthiness),
+        roadworthinessRule: Value(vehicle.roadworthinessRule?.key),
       );
 
   static MaintenanceEntry _entry(

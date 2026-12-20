@@ -36,6 +36,11 @@ changes it, as it will be once the pull request is merged.
   What a car costs, per year (#23, spec 0021): a Costs section on the
   car's page. To test on a phone: the totals of a car with costs, the
   section absent on a car without any.
+  The roadworthiness rule per car (#59, spec 0020): schema 6 and backups
+  version 5. To test on a phone: a car with an old plate (`123 ABC 75`)
+  set to **French rule** shows its due date; **Collection car** shows 5
+  years after the last test; **Don't show** hides the section and the
+  reminder switch; an existing car keeps its date after the update.
 
 ## Statuses
 
@@ -116,7 +121,7 @@ Released on 2026-12-18 ([v0.2.0](https://github.com/FlorianRuen/Revizo/releases/
 | Settings: Reminders in the App card | `done`, released in v0.4.1 | [0017](specs/0017-reminders.md), R7 | #80 | #81 |
 | Reminders asked for, per maintenance and per car | `done`, released in v0.4.1 | [0018](specs/0018-reminders-opt-in.md) | #82 | #84 |
 | Roadworthiness test as its own record | `done` | [0019](specs/0019-roadworthiness-record.md) | #86 | #89 |
-| Roadworthiness rule per car: old plates and collection cars | `ready` | [0020](specs/0020-roadworthiness-rule.md) | #59 | – |
+| Roadworthiness rule per car: old plates and collection cars | `done` | [0020](specs/0020-roadworthiness-rule.md) | #59 | #PRNUM |
 | Licence-free cars (VSP) in the list of makes | `done`, no spec needed | [0009](specs/0009-makes-and-models.md), Decisions | #37 | #93 |
 | Costs per car and per year | `done` | [0021](specs/0021-costs.md) | #23 | #92 |
 | Export a car's history as a PDF | `ready` | [0022](specs/0022-pdf-history.md) | #15 | – |

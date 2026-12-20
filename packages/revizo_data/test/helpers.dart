@@ -10,7 +10,11 @@ RevizoDatabase memoryDatabase() {
 
 Plate french(String plate) => Plate.parse(plate, PlateFormat.french).plate!;
 
-Vehicle clio({String id = 'v1', int mileage = 80000}) => Vehicle(
+Vehicle clio({
+  String id = 'v1',
+  int mileage = 80000,
+  RoadworthinessRule? roadworthinessRule,
+}) => Vehicle(
   id: id,
   plate: french('AB-123-CD'),
   mileage: mileage,
@@ -21,6 +25,7 @@ Vehicle clio({String id = 'v1', int mileage = 80000}) => Vehicle(
   fuel: Fuel.diesel,
   firstRegistration: CalendarDate(2016, 5, 12),
   vin: 'VF15RJB0X12345678',
+  roadworthinessRule: roadworthinessRule,
 );
 
 MaintenanceEntry oilChange({

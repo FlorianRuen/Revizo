@@ -77,6 +77,8 @@ void main() {
     expect(find.textContaining('cannot exist'), findsOneWidget);
 
     await tester.enterText(find.byKey(const Key('plate')), 'ab 123 cd');
+    // The field scrolls into view as it gets the focus: let it end.
+    await tester.pumpAndSettle();
     await tapIn(tester, find.byKey(const Key('saveVehicle')));
     expect(find.text('Another car already has this plate.'), findsOneWidget);
 

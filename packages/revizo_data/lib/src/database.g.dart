@@ -150,6 +150,17 @@ class $VehiclesTable extends Vehicles
     ),
     defaultValue: const Constant(false),
   );
+  static const VerificationMeta _roadworthinessRuleMeta =
+      const VerificationMeta('roadworthinessRule');
+  @override
+  late final GeneratedColumn<String> roadworthinessRule =
+      GeneratedColumn<String>(
+        'roadworthiness_rule',
+        aliasedName,
+        true,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+      );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -165,6 +176,7 @@ class $VehiclesTable extends Vehicles
     vin,
     mileage,
     remindRoadworthiness,
+    roadworthinessRule,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -272,6 +284,15 @@ class $VehiclesTable extends Vehicles
         ),
       );
     }
+    if (data.containsKey('roadworthiness_rule')) {
+      context.handle(
+        _roadworthinessRuleMeta,
+        roadworthinessRule.isAcceptableOrUnknown(
+          data['roadworthiness_rule']!,
+          _roadworthinessRuleMeta,
+        ),
+      );
+    }
     return context;
   }
 
@@ -333,6 +354,10 @@ class $VehiclesTable extends Vehicles
         DriftSqlType.bool,
         data['${effectivePrefix}remind_roadworthiness'],
       )!,
+      roadworthinessRule: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}roadworthiness_rule'],
+      ),
     );
   }
 
@@ -362,6 +387,10 @@ class VehicleRow extends DataClass implements Insertable<VehicleRow> {
 
   /// Spec 0018, R6; schema 4.
   final bool remindRoadworthiness;
+
+  /// The roadworthiness rule chosen, by its key, or null when not chosen
+  /// (spec 0020); schema 6.
+  final String? roadworthinessRule;
   const VehicleRow({
     required this.id,
     required this.plate,
@@ -376,6 +405,7 @@ class VehicleRow extends DataClass implements Insertable<VehicleRow> {
     required this.vin,
     required this.mileage,
     required this.remindRoadworthiness,
+    this.roadworthinessRule,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -397,6 +427,9 @@ class VehicleRow extends DataClass implements Insertable<VehicleRow> {
     map['vin'] = Variable<String>(vin);
     map['mileage'] = Variable<int>(mileage);
     map['remind_roadworthiness'] = Variable<bool>(remindRoadworthiness);
+    if (!nullToAbsent || roadworthinessRule != null) {
+      map['roadworthiness_rule'] = Variable<String>(roadworthinessRule);
+    }
     return map;
   }
 
@@ -417,6 +450,9 @@ class VehicleRow extends DataClass implements Insertable<VehicleRow> {
       vin: Value(vin),
       mileage: Value(mileage),
       remindRoadworthiness: Value(remindRoadworthiness),
+      roadworthinessRule: roadworthinessRule == null && nullToAbsent
+          ? const Value.absent()
+          : Value(roadworthinessRule),
     );
   }
 
@@ -443,6 +479,9 @@ class VehicleRow extends DataClass implements Insertable<VehicleRow> {
       remindRoadworthiness: serializer.fromJson<bool>(
         json['remindRoadworthiness'],
       ),
+      roadworthinessRule: serializer.fromJson<String?>(
+        json['roadworthinessRule'],
+      ),
     );
   }
   @override
@@ -462,6 +501,7 @@ class VehicleRow extends DataClass implements Insertable<VehicleRow> {
       'vin': serializer.toJson<String>(vin),
       'mileage': serializer.toJson<int>(mileage),
       'remindRoadworthiness': serializer.toJson<bool>(remindRoadworthiness),
+      'roadworthinessRule': serializer.toJson<String?>(roadworthinessRule),
     };
   }
 
@@ -479,6 +519,7 @@ class VehicleRow extends DataClass implements Insertable<VehicleRow> {
     String? vin,
     int? mileage,
     bool? remindRoadworthiness,
+    Value<String?> roadworthinessRule = const Value.absent(),
   }) => VehicleRow(
     id: id ?? this.id,
     plate: plate ?? this.plate,
@@ -495,6 +536,9 @@ class VehicleRow extends DataClass implements Insertable<VehicleRow> {
     vin: vin ?? this.vin,
     mileage: mileage ?? this.mileage,
     remindRoadworthiness: remindRoadworthiness ?? this.remindRoadworthiness,
+    roadworthinessRule: roadworthinessRule.present
+        ? roadworthinessRule.value
+        : this.roadworthinessRule,
   );
   VehicleRow copyWithCompanion(VehiclesCompanion data) {
     return VehicleRow(
@@ -517,6 +561,9 @@ class VehicleRow extends DataClass implements Insertable<VehicleRow> {
       remindRoadworthiness: data.remindRoadworthiness.present
           ? data.remindRoadworthiness.value
           : this.remindRoadworthiness,
+      roadworthinessRule: data.roadworthinessRule.present
+          ? data.roadworthinessRule.value
+          : this.roadworthinessRule,
     );
   }
 
@@ -535,7 +582,8 @@ class VehicleRow extends DataClass implements Insertable<VehicleRow> {
           ..write('firstRegistration: $firstRegistration, ')
           ..write('vin: $vin, ')
           ..write('mileage: $mileage, ')
-          ..write('remindRoadworthiness: $remindRoadworthiness')
+          ..write('remindRoadworthiness: $remindRoadworthiness, ')
+          ..write('roadworthinessRule: $roadworthinessRule')
           ..write(')'))
         .toString();
   }
@@ -555,6 +603,7 @@ class VehicleRow extends DataClass implements Insertable<VehicleRow> {
     vin,
     mileage,
     remindRoadworthiness,
+    roadworthinessRule,
   );
   @override
   bool operator ==(Object other) =>
@@ -572,7 +621,8 @@ class VehicleRow extends DataClass implements Insertable<VehicleRow> {
           other.firstRegistration == this.firstRegistration &&
           other.vin == this.vin &&
           other.mileage == this.mileage &&
-          other.remindRoadworthiness == this.remindRoadworthiness);
+          other.remindRoadworthiness == this.remindRoadworthiness &&
+          other.roadworthinessRule == this.roadworthinessRule);
 }
 
 class VehiclesCompanion extends UpdateCompanion<VehicleRow> {
@@ -589,6 +639,7 @@ class VehiclesCompanion extends UpdateCompanion<VehicleRow> {
   final Value<String> vin;
   final Value<int> mileage;
   final Value<bool> remindRoadworthiness;
+  final Value<String?> roadworthinessRule;
   final Value<int> rowid;
   const VehiclesCompanion({
     this.id = const Value.absent(),
@@ -604,6 +655,7 @@ class VehiclesCompanion extends UpdateCompanion<VehicleRow> {
     this.vin = const Value.absent(),
     this.mileage = const Value.absent(),
     this.remindRoadworthiness = const Value.absent(),
+    this.roadworthinessRule = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   VehiclesCompanion.insert({
@@ -620,6 +672,7 @@ class VehiclesCompanion extends UpdateCompanion<VehicleRow> {
     this.vin = const Value.absent(),
     required int mileage,
     this.remindRoadworthiness = const Value.absent(),
+    this.roadworthinessRule = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id),
        plate = Value(plate),
@@ -640,6 +693,7 @@ class VehiclesCompanion extends UpdateCompanion<VehicleRow> {
     Expression<String>? vin,
     Expression<int>? mileage,
     Expression<bool>? remindRoadworthiness,
+    Expression<String>? roadworthinessRule,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -657,6 +711,7 @@ class VehiclesCompanion extends UpdateCompanion<VehicleRow> {
       if (mileage != null) 'mileage': mileage,
       if (remindRoadworthiness != null)
         'remind_roadworthiness': remindRoadworthiness,
+      if (roadworthinessRule != null) 'roadworthiness_rule': roadworthinessRule,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -675,6 +730,7 @@ class VehiclesCompanion extends UpdateCompanion<VehicleRow> {
     Value<String>? vin,
     Value<int>? mileage,
     Value<bool>? remindRoadworthiness,
+    Value<String?>? roadworthinessRule,
     Value<int>? rowid,
   }) {
     return VehiclesCompanion(
@@ -691,6 +747,7 @@ class VehiclesCompanion extends UpdateCompanion<VehicleRow> {
       vin: vin ?? this.vin,
       mileage: mileage ?? this.mileage,
       remindRoadworthiness: remindRoadworthiness ?? this.remindRoadworthiness,
+      roadworthinessRule: roadworthinessRule ?? this.roadworthinessRule,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -737,6 +794,9 @@ class VehiclesCompanion extends UpdateCompanion<VehicleRow> {
     if (remindRoadworthiness.present) {
       map['remind_roadworthiness'] = Variable<bool>(remindRoadworthiness.value);
     }
+    if (roadworthinessRule.present) {
+      map['roadworthiness_rule'] = Variable<String>(roadworthinessRule.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -759,6 +819,7 @@ class VehiclesCompanion extends UpdateCompanion<VehicleRow> {
           ..write('vin: $vin, ')
           ..write('mileage: $mileage, ')
           ..write('remindRoadworthiness: $remindRoadworthiness, ')
+          ..write('roadworthinessRule: $roadworthinessRule, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -2915,6 +2976,7 @@ typedef $$VehiclesTableCreateCompanionBuilder = VehiclesCompanion Function({
   Value<String> vin,
   required int mileage,
   Value<bool> remindRoadworthiness,
+  Value<String?> roadworthinessRule,
   Value<int> rowid,
 });
 typedef $$VehiclesTableUpdateCompanionBuilder = VehiclesCompanion Function({
@@ -2931,6 +2993,7 @@ typedef $$VehiclesTableUpdateCompanionBuilder = VehiclesCompanion Function({
   Value<String> vin,
   Value<int> mileage,
   Value<bool> remindRoadworthiness,
+  Value<String?> roadworthinessRule,
   Value<int> rowid,
 });
 
@@ -3068,6 +3131,11 @@ class $$VehiclesTableFilterComposer
 
   ColumnFilters<bool> get remindRoadworthiness => $composableBuilder(
     column: $table.remindRoadworthiness,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get roadworthinessRule => $composableBuilder(
+    column: $table.roadworthinessRule,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -3220,6 +3288,11 @@ class $$VehiclesTableOrderingComposer
     column: $table.remindRoadworthiness,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<String> get roadworthinessRule => $composableBuilder(
+    column: $table.roadworthinessRule,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$VehiclesTableAnnotationComposer
@@ -3273,6 +3346,11 @@ class $$VehiclesTableAnnotationComposer
 
   GeneratedColumn<bool> get remindRoadworthiness => $composableBuilder(
     column: $table.remindRoadworthiness,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get roadworthinessRule => $composableBuilder(
+    column: $table.roadworthinessRule,
     builder: (column) => column,
   );
 
@@ -3398,6 +3476,7 @@ class $$VehiclesTableTableManager
                 Value<String> vin = const Value.absent(),
                 Value<int> mileage = const Value.absent(),
                 Value<bool> remindRoadworthiness = const Value.absent(),
+                Value<String?> roadworthinessRule = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => VehiclesCompanion(
                 id: id,
@@ -3413,6 +3492,7 @@ class $$VehiclesTableTableManager
                 vin: vin,
                 mileage: mileage,
                 remindRoadworthiness: remindRoadworthiness,
+                roadworthinessRule: roadworthinessRule,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -3430,6 +3510,7 @@ class $$VehiclesTableTableManager
                 Value<String> vin = const Value.absent(),
                 required int mileage,
                 Value<bool> remindRoadworthiness = const Value.absent(),
+                Value<String?> roadworthinessRule = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => VehiclesCompanion.insert(
                 id: id,
@@ -3445,6 +3526,7 @@ class $$VehiclesTableTableManager
                 vin: vin,
                 mileage: mileage,
                 remindRoadworthiness: remindRoadworthiness,
+                roadworthinessRule: roadworthinessRule,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
