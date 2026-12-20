@@ -1,6 +1,6 @@
 # 0026. A compact maintenance editor
 
-- Status: Accepted
+- Status: Implemented
 - Roadmap: v0.7.0, "Maintenance editor: compact operations and jobs"
 - ADRs: none
 - Specs: amends [0006](0006-maintenance.md) (editor) and [0023](0023-operations-and-tasks.md) (R2, R3, R6); [0024](0024-parts-fitted.md) (parts fitted)

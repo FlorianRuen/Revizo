@@ -189,7 +189,10 @@ Touchez une voiture pour ouvrir sa page, un seul écran qui défile :
 - **Pièces**, avec le nombre de références, qui ouvre les pièces de la
   voiture ;
 - **Détails** : énergie, première immatriculation et VIN. Un appui long
-  sur le VIN le copie. **Voir en ligne** ouvre, dans votre navigateur :
+  sur le VIN le copie. **Pneus** affiche la dimension des derniers pneus
+  posés : « 205/55 R16 91V », ou « Avant 225/40 R18 92Y, arrière 255/35
+  R18 94Y » quand ils diffèrent ; sans pneu posé, la dernière référence
+  de pneu ajoutée. **Voir en ligne** ouvre, dans votre navigateur :
   - **HistoVec**, le service de l'État où le propriétaire obtient
     l'historique de la voiture et ses contrôles techniques, avec la carte
     grise ;
@@ -227,39 +230,63 @@ confirmation.
 
 ## Noter un entretien
 
-Sur la page d'une voiture, touchez **+ Entretien** :
+Sur la page d'une voiture, touchez **+ Entretien**. L'éditeur commence
+par la **Date** (aujourd'hui par défaut) et le **Kilométrage** (celui de
+la voiture par défaut), côte à côte, puis **Ce qui a été fait** et
+**Ajouter une opération**. **Enregistrer** reste grisé tant qu'aucune
+opération n'est ajoutée.
 
-- **Date** : aujourd'hui par défaut.
-- **Kilométrage** : celui de la voiture par défaut.
-- **Opérations** : la partie de la voiture, touchez celles qui ont été
-  faites : vidange, freins, pneus, distribution, refroidissement,
-  climatisation, allumage, batterie, éclairage, essuie-glaces,
-  suspension, embrayage, boîte et transmission, échappement, et autre.
-  Touchez-la à nouveau pour la retirer, avec ce que vous avez choisi
-  dessous.
-- **Ce qui a été fait** : sous chaque opération, ses travaux courants.
-  Freins : plaquettes avant, plaquettes arrière, disques avant, disques
-  arrière, tambours arrière, mâchoires arrière, liquide de frein,
-  étriers, flexibles de frein, câble de frein à main. Vidange : huile
-  moteur, filtre à huile, filtre à air, filtre à carburant, filtre
-  d'habitacle, remise à zéro de l'indicateur d'entretien. Éclairage :
-  chaque ampoule, gauche et droite à part. Touchez ceux qui ont été
-  faits. **Autre** ouvre un champ de texte pour ce qui n'est pas dans la
-  liste ; l'opération **Autre** n'a que le champ de texte. Chaque
-  opération demande au moins un travail ou un texte : « Choisissez ce qui
-  a été fait » sinon.
-- **Coût**, en euros, facultatif : `89` ou `89,90`.
+- **Ajouter une opération** liste les parties de la voiture pas encore
+  choisies, avec leurs icônes : vidange, freins, pneus, distribution,
+  refroidissement, climatisation, allumage, batterie, éclairage,
+  essuie-glaces, suspension, embrayage, boîte et transmission,
+  échappement, et autre.
+- En choisir une ouvre sa feuille, « Freins : ce qui a été fait », avec
+  ses travaux courants à cocher. Freins : plaquettes avant, plaquettes
+  arrière, disques avant, disques arrière, tambours arrière, mâchoires
+  arrière, liquide de frein, étriers, flexibles de frein, câble de frein
+  à main. Vidange : huile moteur, filtre à huile, filtre à air, filtre à
+  carburant, filtre d'habitacle, remise à zéro de l'indicateur
+  d'entretien. Éclairage : chaque ampoule, gauche et droite à part.
+  **Autre** ouvre un champ de texte pour ce qui n'est pas dans la liste ;
+  l'opération **Autre** n'a que le champ de texte. **Valider** demande au
+  moins un travail ou un texte : « Choisissez ce qui a été fait » sinon.
+  Fermer la feuille autrement abandonne l'opération.
+- Sous chaque travail coché qui est une pièce (filtre à huile,
+  plaquettes avant, pneus avant…), **Choisir la pièce posée** ouvre les
+  références de la voiture pour ce travail, la dernière posée en premier
+  (« Posée le 2 mars 2026 à 84 200 km »), puis les autres. Cochez-en une
+  ou plusieurs. **Tout afficher** ajoute les autres références de la
+  voiture, par travail. **Nouvelle référence** ouvre l'éditeur de pièce
+  avec le travail déjà choisi ; enregistrée, elle revient cochée. Rien
+  n'est obligatoire.
+- Chaque opération s'affiche ensuite en carte : son icône, son nom, ce
+  qui a été fait (« Plaquettes avant, disques avant »), et chaque pièce
+  posée sur sa ligne (« Plaquettes avant · Bosch · 0 986 494 096 »).
+  Touchez la carte pour la modifier ; la croix la retire, avec ce qui
+  était coché dessous. Une fois les 15 choisies, **Ajouter une
+  opération** disparaît.
+
+Une fois une opération ajoutée, le reste du formulaire apparaît :
+
+- **Coût**, en euros, facultatif : `89` ou `89,90`. Un seul coût pour
+  tout l'entretien.
 - **Fait par** : **Garage**, avec son nom si vous voulez, ou **Moi-même**.
   Le nom ouvre une liste : les garages déjà utilisés, du plus récent au
   plus ancien, puis les chaînes nationales (Feu Vert, Midas, Norauto…).
   Tapez `nor` dans sa recherche pour trouver Norauto. **Autre** permet de
   saisir n'importe quel nom, comme « Garage Martin » ou « Norauto
   Cesson ».
+- **Me rappeler le prochain** : activé, une ligne le résume (« Huile
+  moteur, filtre à huile : 12 mois ou 15 000 km ») ; touchez-la pour
+  changer les mois et les kilomètres de chaque travail (voir Prochain
+  entretien plus haut).
 - **Notes**.
 
 Exemple : la Clio est à 80 000 km. Vous notez une **Vidange** (huile
-moteur, filtre à huile) et des **Freins** (plaquettes avant) le 2 mars
-2026, à 84 200 km, au Garage Martin, pour 189 €. L'historique affiche
+moteur, filtre à huile, avec le Purflux LS 973 sous Filtre à huile) et
+des **Freins** (plaquettes avant) le 2 mars 2026, à 84 200 km, au Garage
+Martin, pour 189 €. L'historique affiche
 « Vidange : huile moteur, filtre à huile · Freins : plaquettes avant »,
 et la Clio affiche maintenant 84 200 km.
 
@@ -276,8 +303,8 @@ L'historique est rangé par année, le plus récent en premier. Chaque ligne
 montre la date, le kilométrage, les opérations avec leurs icônes et ce
 qui a été fait, le coût et qui l'a fait. Touchez-en une pour tout voir,
 une ligne par opération avec ses travaux, les pièces posées lors de cet
-entretien et **Ajouter une pièce**. **Supprimer** garde les pièces
-posées, sans le lien.
+entretien et **Modifier** pour les changer. **Supprimer** garde les
+références de pièces : elles ne sont plus posées lors de cet entretien.
 
 **Notés avant la v0.6.0.** Les entretiens notés avec une version
 précédente ne sont pas convertis. Ils gardent leurs opérations, leur
@@ -301,24 +328,63 @@ pièce** demande :
   reste un filtre à huile ; plaquettes, pneus, essuie-glaces, ampoules,
   batterie et embrayage s'affichent comme leur opération, et la modifier
   demande un travail ;
-- la **marque** (« Purflux ») et la **référence** (« LS 973 »), telles
-  qu'écrites sur la boîte ou la facture. La marque se choisit dans une
-  liste : d'abord les marques qui font ce type de pièce, puis celles que
-  vous avez déjà saisies, puis toutes les autres. « Renault (pièce
-  d'origine) » enregistre la marque de votre voiture. **Autre**, en bas,
-  permet de saisir une marque absente de la liste ;
+- puis les champs de ce genre de pièce :
+  - **pneus** : la **Dimension** (`205/55 R16`, obligatoire ; `205/55r16`
+    ou `205 55 16` se lisent pareil), l'**Indice de charge et de
+    vitesse** (`91V`), la **Marque**, le **Modèle** (`CrossClimate 2`) et
+    la **Saison** (Été, Hiver, Toutes saisons). Pas de référence ;
+  - **huile moteur** : la **Marque**, le **Produit** (`Quartz Ineo ECS`),
+    la **Viscosité** (obligatoire, de 0W-16 à 15W-40, ou **Autre**), la
+    **Norme** (`ACEA C3`) et la **Référence** ;
+  - **ampoules** : le **Type d'ampoule** (obligatoire : H7, H4, W5W,
+    LED… ou **Autre**), la **Marque** et la **Référence** ;
+  - **balais d'essuie-glace** : la **Longueur** en mm (obligatoire), et
+    à l'avant la **Longueur côté passager** (`600` et `400`), la
+    **Marque** et la **Référence** ;
+  - **batterie** : la **Capacité** en Ah (obligatoire, `70`), le
+    **Courant de démarrage** en A (`640`), la **Marque** et la
+    **Référence** ;
+  - toute autre pièce : la **Référence** (« LS 973 », obligatoire) et la
+    **Marque** (« Purflux »), telles qu'écrites sur la boîte ou la
+    facture ;
+- la marque se choisit dans une liste. Pour une pièce dont les
+  fabricants sont listés (pneus, filtres, plaquettes, huile…), la liste
+  ne contient qu'eux (« Renault (pièce d'origine) » d'abord, puis
+  Michelin, Continental… pour les pneus), puis les marques que vous avez
+  déjà saisies pour ce genre de pièce. Pour les autres, les fabricants de
+  la pièce viennent d'abord, puis celles déjà saisies, puis toutes les
+  autres. **Autre**, en bas, permet de saisir une marque absente de la
+  liste ;
 - des **notes** : « à partir de 03/2019 », la plage de VIN, avant ou
-  arrière ;
-- **Posée lors de** : l'entretien où elle a été posée, si vous voulez.
+  arrière.
 
-Sur une pièce, **Acheter sur Oscaro** ouvre la recherche d'Oscaro pour
-cette référence dans votre navigateur : pour `LS 973`,
-`https://www.oscaro.com/search?q=LS+973`. Le menu à côté cherche plutôt
-sur Autodoc, Mister Auto, Piecesauto24 ou Carter-Cash, ou **copie la
-référence**.
-Revizo ne gagne rien sur ces liens, et ils ne contiennent que la
-référence. Choisissez la boutique du bouton dans **Réglages → Boutique
-préférée**.
+Une pièce se lit comme sur l'étagère : « Michelin CrossClimate 2 ·
+205/55 R16 91V · Toutes saisons », « Total Quartz Ineo ECS · 5W-30 »,
+« Philips H7 », « Bosch · 600 + 400 mm », « Varta · 70 Ah, 640 A »,
+« Purflux · LS 973 ». Une référence ajoutée avant la v0.7.0 se lit comme
+avant ; la modifier affiche les champs de son genre, vides, avec son
+ancienne référence gardée dans **Référence**.
+
+Les entretiens lors desquels une pièce a été posée se choisissent dans
+l'éditeur d'entretien, sous chaque travail. La page de la pièce les liste
+sous **Posée lors de**, du plus récent au plus ancien (« 2 mars 2026 ·
+84 200 km · Vidange »), chacun ouvrant cet entretien, ou « Pas posée lors
+d'un entretien noté ». Modifier une référence la change dans tous les
+entretiens où elle a été posée : une pièce vraiment différente est une
+nouvelle référence. Supprimer une référence posée lors d'entretiens dit
+de combien elle est retirée.
+
+Sur une pièce, **Acheter chez Oscaro** ouvre la recherche d'Oscaro dans
+votre navigateur : pour un filtre à huile, sa référence (`LS 973`,
+`https://www.oscaro.com/search?q=LS+973`) ; pour les pneus, l'huile et
+les ampoules, la marque, puis le modèle ou le produit, puis la
+dimension, la viscosité ou le type d'ampoule (`Michelin CrossClimate 2
+205/55 R16 91V`, `Total Quartz Ineo ECS 5W-30`, `Philips H7`) ; pour les
+balais et les batteries, la marque et la référence. Le menu à côté
+cherche plutôt sur Autodoc, Mister Auto, Piecesauto24 ou Carter-Cash, ou
+**copie la référence** (le même texte). Revizo ne gagne rien sur ces
+liens, et ils ne contiennent que ce texte. Choisissez la boutique du
+bouton dans **Réglages → Boutique préférée**.
 
 ## Réglages
 

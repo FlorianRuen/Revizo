@@ -12,17 +12,23 @@ changes it, as it will be once the pull request is merged.
   its usual jobs, with reminders and part references per job (#98, spec
   0023, #100). Schema 7, backups version 6; nothing logged before is
   converted.
-- **To test on a phone** (maintainer): update from 0.5.0, then check:
-  - old maintenances still show with their operations, text and
-    reminder; editing one asks for what was done;
-  - log a maintenance with several operations and jobs, and **Other**
-    with a text; saving an operation with nothing chosen is refused;
-  - **Remind me of the next one** with a row per job, prefilled where a
-    common value exists; Next maintenance lists one line per job;
-  - a part reference: the type list grouped by operation;
-  - the PDF, and restoring a 0.5.0 backup.
-  - v0.5.0's checks, not done yet: tests apart, the test rule per car,
-    costs, the PDF with and without costs.
+- **Built, to review** (maintainer): v0.7.0 in #PRNUM: parts fitted
+  picked from the car's references under each job (#103, spec 0024),
+  part details for tyres, oil, bulbs, wiper blades and batteries (#104,
+  spec 0025), and the compact maintenance editor (#105, spec 0026).
+  Schema 8, backups version 7; parts fitted before become links to their
+  maintenance. Its questions are in the pull request.
+- **To test on a phone** (maintainer), once #PRNUM is merged:
+  - update from 0.6.0: a part fitted during a maintenance still shows
+    under it and lists it under **Fitted during**;
+  - log a maintenance: **Add an operation**, check jobs, **Choose the
+    part fitted**, **New reference** from the sheet; Save greyed out
+    until an operation is added; the reminder line;
+  - add tyres (size `205/55r16` becomes `205/55 R16`), an engine oil, a
+    bulb, wiper blades, a battery; **Buy** searches for them; the car's
+    details show the tyre size;
+  - restore a 0.6.0 backup;
+  - v0.6.0's and v0.5.0's checks, not done yet.
 - **Waiting for the maintainer**:
   - the questions of #100: R12 (spec 0023 asks for a search the app does
     not have); a reminder on Other ends with any later Other of the same
@@ -31,10 +37,8 @@ changes it, as it will be once the pull request is merged.
   - #91 (the test rule of licence-free cars, `Later`), #76 (a repository
     setting, `Later`), #22 (IzzyOnDroid rejects apps written with
     generative AI tools; no request made).
-- **Next**: v0.7.0: parts fitted picked from the car's references (#103,
-  spec 0024), part details for tyres, oil, bulbs, wiper blades and
-  batteries (#104, spec 0025), a compact maintenance editor (#105, spec
-  0026). Built together, then released.
+- **Next**: review and merge #PRNUM, test it on a phone, then release
+  v0.7.0.
 
 ## Statuses
 
@@ -136,9 +140,9 @@ v0.6.0 released on 2026-12-20 ([v0.6.0](https://github.com/FlorianRuen/Revizo/re
 
 | Item | Status | Spec | Issue | PR |
 | --- | --- | --- | --- | --- |
-| Parts fitted picked from the car's references | `ready` | [0024](specs/0024-parts-fitted.md) | #103 | – |
-| Tyres and other parts get their own fields | `ready` | [0025](specs/0025-part-details.md) | #104 | – |
-| Maintenance editor: compact operations and jobs | `ready` | [0026](specs/0026-compact-maintenance-editor.md) | #105 | – |
+| Parts fitted picked from the car's references | `in progress` | [0024](specs/0024-parts-fitted.md) | #103 | #PRNUM |
+| Tyres and other parts get their own fields | `in progress` | [0025](specs/0025-part-details.md) | #104 | #PRNUM |
+| Maintenance editor: compact operations and jobs | `in progress` | [0026](specs/0026-compact-maintenance-editor.md) | #105 | #PRNUM |
 
 ## Later
 

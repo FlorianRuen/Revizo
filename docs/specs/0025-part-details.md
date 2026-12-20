@@ -1,6 +1,6 @@
 # 0025. Part details: tyres, oil, bulbs, wiper blades, battery
 
-- Status: Accepted
+- Status: Implemented
 - Roadmap: v0.7.0, "Tyres and other parts get their own fields"
 - ADRs: [0003](../adr/0003-data-model.md), [0006](../adr/0006-shop-links.md) (shop links), [0007](../adr/0007-json-backups.md)
 - Specs: amends [0007](0007-part-references.md) (R2, R4, R5) and [0010](0010-part-brands.md) (R2); [0023](0023-operations-and-tasks.md) (jobs); [0005](0005-vehicles.md) (car details)
