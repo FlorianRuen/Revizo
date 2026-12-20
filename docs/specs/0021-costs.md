@@ -1,6 +1,6 @@
 # 0021. What a car costs, per year
 
-- Status: Accepted
+- Status: Implemented
 - Roadmap: v0.5.0, "Costs per car and per year"
 - ADRs: [0002](../adr/0002-units-money-dates-mileage.md) (money), [0003](../adr/0003-data-model.md) (computed, not stored)
 - Specs: [0006](0006-maintenance.md) (a maintenance's cost), [0012](0012-car-screen.md) (the car's page), [0019](0019-roadworthiness-record.md) (a test's cost)
@@ -119,6 +119,11 @@ None.
   costs on their own line; the note and the count of maintenances without
   a cost, so that the total does not look complete when it is not. Parts
   have no cost in Revizo, so nothing to add for them.
+- 2026-12-20 (agent, build): "since {year}" sits on the right of the
+  total line, in the secondary colour; the count of maintenances without a
+  cost follows the note in the same paragraph. The section is its own
+  widget (`costs_section.dart`), with its label, so that the car's page
+  only gains one line.
 
 ## Implementation notes
 

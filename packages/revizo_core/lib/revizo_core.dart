@@ -8,6 +8,7 @@ export 'src/car_engines.dart';
 export 'src/car_generations.dart';
 export 'src/car_makes.dart';
 export 'src/catalogue.dart';
+export 'src/costs.dart';
 export 'src/entities.dart';
 export 'src/fuel.dart';
 export 'src/garages.dart';

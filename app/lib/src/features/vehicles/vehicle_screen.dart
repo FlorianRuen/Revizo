@@ -18,6 +18,7 @@ import '../garage/garage_screen.dart';
 import '../maintenance/entry_tile.dart';
 import '../parts/part_tile.dart';
 import 'car_lookup_sheet.dart';
+import 'costs_section.dart';
 import 'mileage_chart.dart';
 import '../reminders/next_maintenance.dart';
 
@@ -132,6 +133,7 @@ class _VehicleScreenState extends ConsumerState<VehicleScreen> {
           ),
           SectionLabel(l10n.tabHistory),
           _History(entries: entries),
+          CostsSection(entries: entries, tests: tests),
           SectionLabel(l10n.tabParts),
           GroupCard(
             children: [

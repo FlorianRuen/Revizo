@@ -144,6 +144,13 @@ Tap a car to open its page, one screen that scrolls:
   year**, **3 years** or **All**. Tap a point to read its date and
   mileage. It needs two entries in the period;
 - the **History**, grouped by year;
+- **Costs**, once a maintenance or a roadworthiness test has a cost: the
+  total since the first year with a cost ("Total: €668.90, since 2025"),
+  then each year, newest first, with its **Maintenance** and
+  **Roadworthiness tests** (re-inspections included). A cost of 0 counts.
+  Only the costs you entered are counted: work you did yourself counts
+  for the parts you paid, not your time. A line says how many maintenances
+  have no cost ("1 maintenance without a cost is not counted");
 - **Parts**, with the number of references, which opens the car's parts;
 - **Details**: fuel, first registration and VIN. A long press on the VIN
   copies it. **See it online** opens, in your browser:

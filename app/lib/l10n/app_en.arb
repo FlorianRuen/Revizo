@@ -1530,5 +1530,48 @@
   "testNotFound": "This test no longer exists.",
   "@testNotFound": {
     "description": "Shown when a roadworthiness test was deleted while open (spec 0019)"
+  },
+  "costsTitle": "Costs",
+  "@costsTitle": {
+    "description": "Title of the costs section on a car's page (spec 0021)."
+  },
+  "costsTotal": "Total: {amount}",
+  "@costsTotal": {
+    "description": "Total of every cost entered for the car. amount is formatted money.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "costsSince": "since {year}",
+  "@costsSince": {
+    "description": "After the total: the year of the oldest cost.",
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "costsMaintenance": "Maintenance",
+  "@costsMaintenance": {
+    "description": "Under a year: the costs of its maintenances."
+  },
+  "costsTests": "Roadworthiness tests",
+  "@costsTests": {
+    "description": "Under a year: the costs of its roadworthiness tests and re-inspections."
+  },
+  "costsNote": "Only the costs you entered are counted, so work you did yourself is counted without your time.",
+  "@costsNote": {
+    "description": "Note under the costs: what is counted."
+  },
+  "costsWithout": "{count, plural, =1{1 maintenance without a cost is not counted.} other{{count} maintenances without a cost are not counted.}}",
+  "@costsWithout": {
+    "description": "After the costs note: how many maintenances have no cost.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }
