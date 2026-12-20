@@ -31,8 +31,10 @@ changes it, as it will be once the pull request is merged.
   - #91 (the test rule of licence-free cars, `Later`), #76 (a repository
     setting, `Later`), #22 (IzzyOnDroid rejects apps written with
     generative AI tools; no request made).
-- **Next**: nothing planned in a milestone; the maintainer picks from
-  `Later` or answers the questions above.
+- **Next**: v0.7.0: parts fitted picked from the car's references (#103,
+  spec 0024), part details for tyres, oil, bulbs, wiper blades and
+  batteries (#104, spec 0025), a compact maintenance editor (#105, spec
+  0026). Built together, then released.
 
 ## Statuses
 
@@ -129,6 +131,14 @@ v0.6.0 released on 2026-12-20 ([v0.6.0](https://github.com/FlorianRuen/Revizo/re
 | --- | --- | --- | --- | --- |
 | Operations in two levels: the part of the car, then what was done | `done`, released in v0.6.0 | [0023](specs/0023-operations-and-tasks.md) | #98 | #100 |
 | Release v0.6.0 | `done`, released 2026-12-20 | 0002 | – | #101 |
+
+## v0.7.0: parts fitted, part details, a compact editor
+
+| Item | Status | Spec | Issue | PR |
+| --- | --- | --- | --- | --- |
+| Parts fitted picked from the car's references | `ready` | [0024](specs/0024-parts-fitted.md) | #103 | – |
+| Tyres and other parts get their own fields | `ready` | [0025](specs/0025-part-details.md) | #104 | – |
+| Maintenance editor: compact operations and jobs | `ready` | [0026](specs/0026-compact-maintenance-editor.md) | #105 | – |
 
 ## Later
 
