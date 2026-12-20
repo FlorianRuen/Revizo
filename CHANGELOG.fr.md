@@ -7,6 +7,7 @@ construites depuis ce fichier
 
 ## Pas encore publié
 
+- Les voitures sans permis sont dans la liste des marques : Aixam, Chatenet, Ligier et Microcar, avec leurs modèles
 - Le contrôle technique a maintenant sa propre fiche, à part des entretiens : date, kilométrage, résultat, et en option centre de contrôle, lieu, coût et notes. Un contrôle défavorable propose **Enregistrer la contre-visite** et montre où elle en est. Les contrôles ne sont plus dans l'historique et n'ont plus de pièces posées ; ceux notés comme entretiens passent dans la section Contrôle technique
 
 ## 0.4.1 (2026-12-19)

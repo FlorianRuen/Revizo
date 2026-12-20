@@ -150,6 +150,10 @@ None.
   of v0.1.0 beyond R7, since the maintainer resets his test data.
 - 2026-12-18 (maintainer, #34), Q2: makes sold since 1990, as listed in
   Data.
+- 2026-12-20 (maintainer, #37): licence-free cars are in the list: Aixam
+  (City, Coupé, Crossline, Crossover, e-Aixam, Minauto), Chatenet (CH26,
+  CH40, CH46), Ligier (JS50, JS60, Myli, Pulse, X-Too), Microcar (Dué,
+  M.Go, M8, MC). The Citroën Ami stays a Citroën model.
 - 2026-12-18 (maintainer, #34), Q3: "Make or model missing?" links to a
   feature request (R8).
 - 2026-12-18 (agent, implementation): a second review of the list against

@@ -6,6 +6,7 @@ release notes and the app's "What's new" are built from this file
 
 ## Unreleased
 
+- Licence-free cars are in the list of makes: Aixam, Chatenet, Ligier and Microcar, with their models
 - The roadworthiness test is now its own record, apart from maintenance: date, mileage, result, and optional test centre, location, cost and notes. A failed test offers **Log the re-inspection**, and shows its status. Tests no longer appear in the history or have parts fitted; those you logged as maintenance move to the Roadworthiness test section
 
 ## 0.4.1 (2026-12-19)
