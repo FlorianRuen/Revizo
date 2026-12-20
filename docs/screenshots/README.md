@@ -44,7 +44,7 @@ git status ../docs ../fastlane android
 
 | Folder | What |
 | --- | --- |
-| `en/light`, `en/dark`, `fr/light`, `fr/dark` | intro-1 to intro-4, onboarding-vehicle, vehicle-model-picker, engine-picker, garage, vehicle, next-maintenance, vehicle-parts, part-brand-picker, garage-picker, car-lookup, maintenance-editor, maintenance, part, settings, reminders, data-backup, about |
+| `en/light`, `en/dark`, `fr/light`, `fr/dark` | intro-1 to intro-4, onboarding-vehicle, vehicle-model-picker, engine-picker, garage, vehicle, next-maintenance, costs, vehicle-parts, part-brand-picker, garage-picker, car-lookup, maintenance-editor, maintenance, part, settings, reminders, data-backup, about |
 | [`../brand/`](../brand/) | the mark and the wordmark |
 | `app/android/app/src/main/res/` | launcher icons and launch screen mark |
 | `fastlane/metadata/android/*/images/icon.png` | the 512 px store icon |

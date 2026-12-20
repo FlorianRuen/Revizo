@@ -327,5 +327,12 @@
   "reinspectionPassedOn": "Contre-visite favorable le {date}",
   "testDeleteConfirm": "Supprimer ce contrôle et ses contre-visites ?",
   "reinspectionDeleteConfirm": "Supprimer cette contre-visite ?",
-  "testNotFound": "Ce contrôle n’existe plus."
+  "testNotFound": "Ce contrôle n’existe plus.",
+  "costsTitle": "Coûts",
+  "costsTotal": "Total : {amount}",
+  "costsSince": "depuis {year}",
+  "costsMaintenance": "Entretien",
+  "costsTests": "Contrôles techniques",
+  "costsNote": "Seuls les coûts saisis sont comptés : le travail fait vous-même l'est sans votre temps.",
+  "costsWithout": "{count, plural, =1{1 entretien sans coût n'est pas compté.} other{{count} entretiens sans coût ne sont pas comptés.}}"
 }

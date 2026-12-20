@@ -232,6 +232,26 @@ List<Shot> shots() => [
     },
   ),
   (
+    name: 'costs',
+    withGarage: true,
+    intro: false,
+    go: (screen) async {
+      await screen.go(Routes.vehicle(clioId));
+      final tester = screen.tester;
+      // Spec 0021: the costs, per year, with the note.
+      await tester.scrollUntilVisible(
+        find.byKey(const Key('costsNote')),
+        300,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await Scrollable.ensureVisible(
+        tester.element(find.byKey(const Key('costsSection'))),
+        alignment: 0.2,
+      );
+      await screen.settle();
+    },
+  ),
+  (
     name: 'roadworthiness-editor',
     withGarage: true,
     intro: false,

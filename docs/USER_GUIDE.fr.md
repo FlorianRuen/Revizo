@@ -160,6 +160,14 @@ Touchez une voiture pour ouvrir sa page, un seul écran qui défile :
   **1 an**, **3 ans** ou **Tout**. Touchez un point pour lire sa date et
   son kilométrage. Il faut deux entretiens dans la période ;
 - l'**Historique**, rangé par année ;
+- **Coûts**, dès qu'un entretien ou un contrôle technique a un coût : le
+  total depuis la première année avec un coût (« Total : 668,90 €,
+  depuis 2025 »), puis chaque année, la plus récente en premier, avec son
+  **Entretien** et ses **Contrôles techniques** (contre-visites
+  comprises). Un coût de 0 compte. Seuls les coûts saisis sont comptés :
+  le travail fait vous-même compte pour les pièces payées, pas pour votre
+  temps. Une ligne dit combien d'entretiens n'ont pas de coût (« 1
+  entretien sans coût n'est pas compté ») ;
 - **Pièces**, avec le nombre de références, qui ouvre les pièces de la
   voiture ;
 - **Détails** : énergie, première immatriculation et VIN. Un appui long
