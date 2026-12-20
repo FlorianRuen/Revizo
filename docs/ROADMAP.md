@@ -5,46 +5,29 @@
 _Last updated: 2026-12-20._ Update this section in every pull request that
 changes it, as it will be once the pull request is merged.
 
-- **State**: v0.4.1 is released
-  ([GitHub release](https://github.com/FlorianRuen/Revizo/releases/tag/v0.4.1)),
-  signed with the same key as every version since v0.1.0. It replaces
-  v0.4.0's reminders with the ones people ask for (#82, spec 0018): a
-  maintenance reminder set when logging it, the roadworthiness test
-  reminder per car, and Settings → Reminders listing them. It also puts
-  the Reminders row in the App card of Settings (#80).
-- **To test on a phone** (maintainer): update from 0.4.0, then check:
-  - intervals changed by hand in 0.4.0 became reminders (Next
-    maintenance on the car), and nothing else is reminded;
-  - log an oil change with **Remind me of the next one**: the values are
-    prefilled; log the next one: the reminder is offered again;
-  - **Remind me of the roadworthiness test** in the car's editor, then
-    Settings → Reminders lists it with the maintenance reminders;
-  - notifications: permission refused then allowed, one arriving at 9:00
-    and opening the car, and after a restart.
-- **Decisions** (maintainer, 2026-12-20): #59 (a rule per car), #37
-  (licence-free cars), #23 (costs) and #15 (PDF) go in v0.5.0, specs 0020
-  to 0022. #57 (L'argus links), #12 (VIN, HistoVec), #14 (invoices), #20,
-  #16 and #17 wait (`Later`). #22: ask IzzyOnDroid first. #76 waits for
-  the maintainer (a repository setting).
-- **Done, not released** (v0.5.0): the roadworthiness test as its own
-  record (#86, spec 0019): its own editor, re-inspections, out of the
-  history; schema 5 and backups version 4 move the tests logged as
-  maintenance. To test on a phone after the update: the tests moved, the
-  history without them, logging a re-inspection.
-  Licence-free cars in the list of makes (#37): Aixam, Chatenet, Ligier,
-  Microcar. Their own roadworthiness rule is a question (#91).
-  What a car costs, per year (#23, spec 0021): a Costs section on the
-  car's page. To test on a phone: the totals of a car with costs, the
-  section absent on a car without any.
-  The roadworthiness rule per car (#59, spec 0020): schema 6 and backups
-  version 5. To test on a phone: a car with an old plate (`123 ABC 75`)
-  set to **French rule** shows its due date; **Collection car** shows 5
-  years after the last test; **Don't show** hides the section and the
-  reminder switch; an existing car keeps its date after the update.
-  A car's history as a PDF (#15, spec 0022): **Export as PDF** in the
-  car's menu. To test on a phone: export a car with and without
-  **Include costs**, open the PDF in a reader, check the accents, the
-  pages and, with costs, the costs per year at the end.
+- **State**: v0.5.0 is released
+  ([GitHub release](https://github.com/FlorianRuen/Revizo/releases/tag/v0.5.0)),
+  signed with the same key as every version since v0.1.0. It makes the
+  roadworthiness test its own record (#86, spec 0019), lets each car
+  choose its test rule (#59, spec 0020), adds the costs per year (#23,
+  spec 0021), the history as a PDF (#15, spec 0022) and licence-free cars
+  in the list of makes (#37). Schema 6, backups version 5.
+- **To test on a phone** (maintainer): update from 0.4.1 with tests
+  already logged, then check:
+  - the tests moved to the Roadworthiness test section and left the
+    history; log a failed test, then its re-inspection;
+  - a car with an old plate (`123 ABC 75`) set to **French rule** shows
+    its due date; **Collection car** shows 5 years; **Don't show** hides
+    the section and the reminder switch;
+  - the Costs section on a car with costs, and none on a car without;
+  - **Export as PDF** with and without **Include costs**: open it in a
+    reader, check the accents, the pages, the costs per year at the end.
+- **Waiting for the maintainer**: #91 (the test rule of licence-free
+  cars, `Later`), #76 (a repository setting, `Later`), and #22:
+  IzzyOnDroid's policy rejects apps written with generative AI tools, so
+  no request was made.
+- **Next**: nothing planned in a milestone; the maintainer picks from
+  `Later`.
 
 ## Statuses
 
@@ -118,17 +101,20 @@ Released on 2026-12-18 ([v0.2.0](https://github.com/FlorianRuen/Revizo/releases/
 | Present the repository: screenshot gallery, badges | `done`, released in v0.4.0, no spec needed | – | #71 | #75 |
 | Release v0.4.0 | `done`, released 2026-12-19 | 0002 | – | #77 |
 
-## v0.4.1 and v0.5.0: reminders asked for, the roadworthiness test apart
+## v0.4.1 and v0.5.0: reminders asked for, the roadworthiness test apart, costs and PDF
+
+v0.5.0 released on 2026-12-20 ([v0.5.0](https://github.com/FlorianRuen/Revizo/releases/tag/v0.5.0), #96).
 
 | Item | Status | Spec | Issue | PR |
 | --- | --- | --- | --- | --- |
 | Settings: Reminders in the App card | `done`, released in v0.4.1 | [0017](specs/0017-reminders.md), R7 | #80 | #81 |
 | Reminders asked for, per maintenance and per car | `done`, released in v0.4.1 | [0018](specs/0018-reminders-opt-in.md) | #82 | #84 |
-| Roadworthiness test as its own record | `done` | [0019](specs/0019-roadworthiness-record.md) | #86 | #89 |
-| Roadworthiness rule per car: old plates and collection cars | `done` | [0020](specs/0020-roadworthiness-rule.md) | #59 | #94 |
-| Licence-free cars (VSP) in the list of makes | `done`, no spec needed | [0009](specs/0009-makes-and-models.md), Decisions | #37 | #93 |
-| Costs per car and per year | `done` | [0021](specs/0021-costs.md) | #23 | #92 |
-| Export a car's history as a PDF | `done` | [0022](specs/0022-pdf-history.md) | #15 | #95 |
+| Roadworthiness test as its own record | `done`, released in v0.5.0 | [0019](specs/0019-roadworthiness-record.md) | #86 | #89 |
+| Roadworthiness rule per car: old plates and collection cars | `done`, released in v0.5.0 | [0020](specs/0020-roadworthiness-rule.md) | #59 | #94 |
+| Licence-free cars (VSP) in the list of makes | `done`, released in v0.5.0, no spec needed | [0009](specs/0009-makes-and-models.md), Decisions | #37 | #93 |
+| Costs per car and per year | `done`, released in v0.5.0 | [0021](specs/0021-costs.md) | #23 | #92 |
+| Export a car's history as a PDF | `done`, released in v0.5.0 | [0022](specs/0022-pdf-history.md) | #15 | #95 |
+| Release v0.5.0 | `done`, released 2026-12-20 | 0002 | – | #96 |
 
 ## Later
 
@@ -141,4 +127,6 @@ Ideas, not planned (milestone `Later`). The maintainer chooses.
 - Miles (#18), other currencies (#19)
 - Custom operations and part types (#20)
 - Drawn icons for every operation (#21)
-- IzzyOnDroid and F-Droid (#22)
+- IzzyOnDroid and F-Droid (#22): IzzyOnDroid rejects apps written with
+  generative AI tools
+- The roadworthiness test of licence-free cars (#91)

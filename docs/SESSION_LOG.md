@@ -5,6 +5,26 @@ with the roadmap's "Now" section when resuming. One entry per session; the
 state of the project itself is in the roadmap, the issues and the pull
 requests.
 
+## 2026-12-20: v0.5.0, the roadworthiness test apart, costs and PDF
+
+- #89 (from the previous session) merged: the roadworthiness test as its
+  own record, schema 5, backups version 4.
+- The maintainer answered the `needs decision` issues: #59 option A, #37
+  yes, #23 on the car's page only when costs were entered, #15 with costs
+  as a choice, in v0.5.0; #57, #12, #14, #20, #16, #17 later; #76
+  explained, waits for the maintainer.
+- Specs 0020 (test rule per car), 0021 (costs), 0022 (PDF) in #90; built
+  by three agents in parallel: #94 (schema 6, backups version 5), #92,
+  #95 (the `pdf` package, Apache-2.0; the app's Archivo font embedded).
+  #93: licence-free cars in the list of makes. Found on the way: their
+  own test rule (5 years, then 3), #91, later.
+- #22: IzzyOnDroid's inclusion policy, read on 2026-12-20, says
+  "Vibe-coded apps will be rejected" and that the code should be free of
+  generative AI output. No request made; the maintainer decides.
+- v0.5.0: notes #96 (also the store descriptions and READMEs: 71 makes);
+  signed tag on de1736b. 4 APKs and SHA256SUMS; arm64 checksum OK;
+  certificate unchanged; notes match the preview, plus Screens.
+
 ## 2026-12-19 (evening): v0.4.1, reminders asked for
 
 - The maintainer found the Reminders row stuck to the App card (#80):
