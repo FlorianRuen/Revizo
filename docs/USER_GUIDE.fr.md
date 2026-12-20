@@ -205,7 +205,19 @@ carte dans le garage, en fait la favorite : Revizo s'ouvre sur elle, et
 Retour mène au garage, où elle vient en premier. Une seule voiture est
 favorite ; touchez à nouveau son étoile pour n'en avoir aucune. La
 première voiture ajoutée est la favorite ; après la mise à jour depuis
-la 0.1.0, c'est votre première voiture. **Supprimer**, dans le menu, supprime la
+la 0.1.0, c'est votre première voiture.
+
+**L'historique en PDF.** **Exporter en PDF**, dans le menu de la voiture
+(⋮), crée un PDF à donner à un acheteur ou à imprimer : la voiture, ses
+entretiens du plus récent au plus ancien avec les pièces posées, ses
+contrôles techniques avec leurs contre-visites, et ses autres références
+de pièces. Les coûts n'y sont pas, sauf si vous activez **Inclure les
+coûts** (désactivé à chaque fois) : chaque entretien et contrôle montre
+alors son coût, et le PDF se termine par les coûts par année. Vous choisissez où l'enregistrer, comme
+une sauvegarde : par exemple `revizo-ab123cd-2026-12-20.pdf`. Les notes des
+entretiens et des contrôles n'y sont pas.
+
+**Supprimer**, dans le menu, supprime la
 voiture **avec ses entretiens et ses références de pièces**, après
 confirmation.
 

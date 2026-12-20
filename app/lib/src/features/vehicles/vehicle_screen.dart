@@ -17,8 +17,10 @@ import '../../widgets/plate_badge.dart';
 import '../garage/garage_screen.dart';
 import '../maintenance/entry_tile.dart';
 import '../parts/part_tile.dart';
+import '../settings/data_screen.dart' show saveFileProvider;
 import 'car_lookup_sheet.dart';
 import 'costs_section.dart';
+import 'history_pdf.dart';
 import 'mileage_chart.dart';
 import '../reminders/next_maintenance.dart';
 
@@ -55,6 +57,43 @@ class _VehicleScreenState extends ConsumerState<VehicleScreen> {
     context.pop();
     await repository.deleteVehicle(vehicle.id);
     messenger.showSnackBar(SnackBar(content: Text(l10n.vehicleDeleted)));
+  }
+
+  /// Spec 0022: the history as a PDF, saved where the person chooses.
+  Future<void> _exportPdf(Vehicle vehicle) async {
+    final includeCosts = await showDialog<bool>(
+      context: context,
+      builder: (context) => const _PdfExportDialog(),
+    );
+    if (includeCosts == null || !mounted) return;
+    final l10n = AppLocalizations.of(context);
+    final locale = Localizations.localeOf(context).toLanguageTag();
+    try {
+      final garage = await ref.read(repositoryProvider).loadGarage();
+      final today = ref.read(clockProvider)();
+      final bytes = await buildHistoryPdf(
+        report: HistoryReport.of(
+          vehicle: garage.vehicle(vehicle.id) ?? vehicle,
+          entries: garage.entries,
+          tests: garage.tests,
+          parts: garage.parts,
+          includeCosts: includeCosts,
+        ),
+        l10n: l10n,
+        locale: locale,
+        today: today,
+        font: await loadHistoryPdfFont(),
+      );
+      final saved = await ref.read(saveFileProvider)(
+        title: l10n.pdfSaveTitle,
+        fileName: HistoryReport.fileName(vehicle, today),
+        bytes: bytes,
+        mimeType: 'application/pdf',
+      );
+      if (saved && mounted) showMessage(context, l10n.pdfSaved);
+    } on Object {
+      if (mounted) showMessage(context, l10n.pdfFailed);
+    }
   }
 
   @override
@@ -100,6 +139,11 @@ class _VehicleScreenState extends ConsumerState<VehicleScreen> {
           ),
           PopupMenuButton<void>(
             itemBuilder: (context) => [
+              PopupMenuItem(
+                key: const Key('exportPdf'),
+                onTap: () => _exportPdf(vehicle),
+                child: Text(l10n.pdfExport),
+              ),
               PopupMenuItem(
                 onTap: () => _delete(vehicle),
                 child: Text(l10n.delete),
@@ -153,6 +197,44 @@ class _VehicleScreenState extends ConsumerState<VehicleScreen> {
           _Details(vehicle: vehicle, due: due, today: today),
         ],
       ),
+    );
+  }
+}
+
+/// Spec 0022, R1: whether to include the costs, off each time. Pops
+/// `true` or `false` on Export, `null` on Cancel.
+class _PdfExportDialog extends StatefulWidget {
+  const _PdfExportDialog();
+
+  @override
+  State<_PdfExportDialog> createState() => _PdfExportDialogState();
+}
+
+class _PdfExportDialogState extends State<_PdfExportDialog> {
+  bool _includeCosts = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return AlertDialog(
+      title: Text(l10n.pdfExportTitle),
+      contentPadding: const EdgeInsets.symmetric(vertical: Space.l),
+      content: SwitchListTile(
+        key: const Key('pdfIncludeCosts'),
+        title: Text(l10n.pdfIncludeCosts),
+        value: _includeCosts,
+        onChanged: (value) => setState(() => _includeCosts = value),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: Text(l10n.cancel),
+        ),
+        FilledButton(
+          onPressed: () => Navigator.pop(context, _includeCosts),
+          child: Text(l10n.pdfExportButton),
+        ),
+      ],
     );
   }
 }

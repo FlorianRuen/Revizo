@@ -25,6 +25,13 @@ class Outside {
   bool canOpen = true;
   Uint8List? saved;
   String? savedName;
+  String? savedType;
+
+  /// False: the person cancels the save screen.
+  bool saves = true;
+
+  /// True: the save screen fails.
+  bool saveFails = false;
   Uint8List? toPick;
 }
 
@@ -125,10 +132,14 @@ pumpRevizo(
           required title,
           required fileName,
           required bytes,
+          mimeType = 'application/json',
         }) async {
+          if (outside.saveFails) throw StateError('No room left');
+          if (!outside.saves) return false;
           outside
             ..saved = bytes
-            ..savedName = fileName;
+            ..savedName = fileName
+            ..savedType = mimeType;
           return true;
         }),
         localNotificationsProvider.overrideWithValue(outside.notifications),

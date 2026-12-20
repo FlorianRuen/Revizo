@@ -13,6 +13,7 @@ export 'src/entities.dart';
 export 'src/fuel.dart';
 export 'src/garages.dart';
 export 'src/history.dart';
+export 'src/history_report.dart';
 export 'src/ids.dart';
 export 'src/mileage.dart';
 export 'src/money.dart';

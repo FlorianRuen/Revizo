@@ -1589,5 +1589,75 @@
         "type": "int"
       }
     }
+  },
+  "pdfExport": "Export as PDF",
+  "@pdfExport": {
+    "description": "Car page menu: exports the car's history as a PDF (spec 0022)"
+  },
+  "pdfExportTitle": "Export the history as PDF",
+  "@pdfExportTitle": {
+    "description": "Title of the PDF export dialog (spec 0022)"
+  },
+  "pdfIncludeCosts": "Include costs",
+  "@pdfIncludeCosts": {
+    "description": "Switch of the PDF export dialog: amounts in the PDF, off each time (spec 0022, R4)"
+  },
+  "pdfExportButton": "Export",
+  "@pdfExportButton": {
+    "description": "Button of the PDF export dialog (spec 0022)"
+  },
+  "pdfSaveTitle": "Save the history",
+  "@pdfSaveTitle": {
+    "description": "Title of the system's save screen for the PDF (spec 0022)"
+  },
+  "pdfSaved": "History exported",
+  "@pdfSaved": {
+    "description": "Message after the PDF is saved (spec 0022)"
+  },
+  "pdfFailed": "The PDF could not be saved",
+  "@pdfFailed": {
+    "description": "Message when the PDF could not be built or saved (spec 0022)"
+  },
+  "pdfTitle": "Maintenance history",
+  "@pdfTitle": {
+    "description": "Title of the PDF (spec 0022)"
+  },
+  "pdfMaintenance": "Maintenance",
+  "@pdfMaintenance": {
+    "description": "Section of the PDF: the maintenance history (spec 0022)"
+  },
+  "pdfTests": "Roadworthiness tests",
+  "@pdfTests": {
+    "description": "Section of the PDF: the roadworthiness tests (spec 0022)"
+  },
+  "pdfParts": "Part references",
+  "@pdfParts": {
+    "description": "Section of the PDF: the part references not linked to a maintenance (spec 0022)"
+  },
+  "pdfPartsFitted": "Parts fitted",
+  "@pdfPartsFitted": {
+    "description": "Line of a maintenance in the PDF: the parts fitted during it (spec 0022)"
+  },
+  "pdfFooter": "Exported from Revizo on {date}",
+  "@pdfFooter": {
+    "description": "Footer of each PDF page (spec 0022)",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "example": "20 Dec 2026"
+      }
+    }
+  },
+  "pdfPage": "Page {page} of {count}",
+  "@pdfPage": {
+    "description": "Page number at the foot of each PDF page (spec 0022)",
+    "placeholders": {
+      "page": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

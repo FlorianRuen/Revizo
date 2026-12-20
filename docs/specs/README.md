@@ -109,4 +109,4 @@ Don't:
 | 0019 | [The roadworthiness test, its own record](0019-roadworthiness-record.md) | Implemented | v0.5.0, Roadworthiness test as its own record (#86) |
 | 0020 | [Which roadworthiness rule applies to a car](0020-roadworthiness-rule.md) | Implemented | v0.5.0, Roadworthiness rule per car (#59) |
 | 0021 | [What a car costs, per year](0021-costs.md) | Implemented | v0.5.0, Costs per car and per year (#23) |
-| 0022 | [A car's history as a PDF](0022-pdf-history.md) | Accepted | v0.5.0, Export a car's history as a PDF (#15) |
+| 0022 | [A car's history as a PDF](0022-pdf-history.md) | Implemented | v0.5.0, Export a car's history as a PDF (#15) |

@@ -8,6 +8,7 @@ construites depuis ce fichier
 ## Pas encore publié
 
 - Les voitures sans permis sont dans la liste des marques : Aixam, Chatenet, Ligier et Microcar, avec leurs modèles
+- L'historique d'une voiture en PDF, à donner à un acheteur ou à imprimer : **Exporter en PDF** dans le menu de la voiture, avec ses entretiens, les pièces posées, les contrôles techniques et les références de pièces ; les coûts seulement si vous activez **Inclure les coûts**
 - Le contrôle technique a maintenant sa propre fiche, à part des entretiens : date, kilométrage, résultat, et en option centre de contrôle, lieu, coût et notes. Un contrôle défavorable propose **Enregistrer la contre-visite** et montre où elle en est. Les contrôles ne sont plus dans l'historique et n'ont plus de pièces posées ; ceux notés comme entretiens passent dans la section Contrôle technique
 - Une section Coûts sur la page d'une voiture additionne les coûts saisis : le total, puis chaque année avec ses entretiens et ses contrôles techniques, et combien d'entretiens n'ont pas de coût
 - La fiche d'une voiture dit maintenant quelle règle de contrôle technique s'applique : la règle française, tous les 5 ans pour un véhicule de collection, ou Ne pas afficher. Une voiture à l'ancienne plaque française (`123 ABC 75`) peut maintenant montrer son prochain contrôle : choisissez la règle française. Tant que vous ne choisissez pas, elle suit la plaque, comme avant

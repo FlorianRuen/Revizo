@@ -1,6 +1,6 @@
 # 0022. A car's history as a PDF
 
-- Status: Accepted
+- Status: Implemented
 - Roadmap: v0.5.0, "Export a car's history as a PDF"
 - ADRs: [0002](../adr/0002-units-money-dates-mileage.md) (formats), [0003](../adr/0003-data-model.md) (computed, not stored), [0007](../adr/0007-json-backups.md) (saving a file)
 - Specs: [0005](0005-vehicles.md) (the car), [0006](0006-maintenance.md) (maintenance), [0007](0007-part-references.md) (part references), [0019](0019-roadworthiness-record.md) (tests), [0021](0021-costs.md) (costs)
@@ -143,6 +143,32 @@ None.
   sharing package is added; the notes are left out (R5), since a buyer
   reads the PDF and notes are often personal. The maintainer can ask for
   them in a later issue.
+- 2026-12-20 (agent, while implementing):
+  - the font is the app's own, Archivo, embedded from
+    `assets/fonts/archivo/` (OFL, its licence is there): no new font
+    file. The `pdf` package reads the default instance of the variable
+    font only, weight 600, so the PDF has one weight; titles differ by
+    size and colour. It covers Š, ë, € and Latin Extended (R6);
+  - the file name: the display name is lower case too, without the
+    characters a file name cannot have (`\ / : * ? " < > |`), repeated
+    dashes made one; `revizo-<date>.pdf` when nothing is left;
+  - a maintenance at a garage with no name shows "At a garage", the
+    label the app already uses (no "Garage" label exists); a car with no
+    maintenance shows "No maintenance yet", the app's label;
+  - re-inspections are under their test, oldest first; a re-inspection
+    whose test no longer exists is listed as a test;
+  - the part references of R3.4 are those with no maintenance, or with a
+    maintenance that no longer exists; parts are in the order of the
+    car's parts page; a part shows its type, then its brand and reference
+    in a second column (no colon, which French writes with a space);
+  - the current mileage is always shown, since a car always has one;
+  - an entry whose description is over 1,500 characters may be split
+    around its description; any other entry stays on one page;
+  - the save screen gets the type `application/pdf`, so that Android
+    does not add `.json` to the name;
+  - the costs per year (R4) are a **Costs** section after the part
+    references, with the labels of spec 0021; it is absent when no cost
+    was entered, as on the car's page.
 
 ## Implementation notes
 
