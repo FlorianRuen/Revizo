@@ -31,6 +31,8 @@ changes it, as it will be once the pull request is merged.
   history; schema 5 and backups version 4 move the tests logged as
   maintenance. To test on a phone after the update: the tests moved, the
   history without them, logging a re-inspection.
+  Licence-free cars in the list of makes (#37): Aixam, Chatenet, Ligier,
+  Microcar. Their own roadworthiness rule is a question (#91).
 
 ## Statuses
 
@@ -112,7 +114,7 @@ Released on 2026-12-18 ([v0.2.0](https://github.com/FlorianRuen/Revizo/releases/
 | Reminders asked for, per maintenance and per car | `done`, released in v0.4.1 | [0018](specs/0018-reminders-opt-in.md) | #82 | #84 |
 | Roadworthiness test as its own record | `done` | [0019](specs/0019-roadworthiness-record.md) | #86 | #89 |
 | Roadworthiness rule per car: old plates and collection cars | `ready` | [0020](specs/0020-roadworthiness-rule.md) | #59 | – |
-| Licence-free cars (VSP) in the list of makes | `ready`, no spec needed ([0009](specs/0009-makes-and-models.md), Decisions) | – | #37 | – |
+| Licence-free cars (VSP) in the list of makes | `done`, no spec needed | [0009](specs/0009-makes-and-models.md), Decisions | #37 | #93 |
 | Costs per car and per year | `ready` | [0021](specs/0021-costs.md) | #23 | – |
 | Export a car's history as a PDF | `ready` | [0022](specs/0022-pdf-history.md) | #15 | – |
 
