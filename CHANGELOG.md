@@ -6,9 +6,15 @@ release notes and the app's "What's new" are built from this file
 
 ## Unreleased
 
+## 0.7.0 (2026-12-20)
+
+a compact maintenance editor, parts picked from the car's references, and tyres by their size
+
 - A compact maintenance editor: date and mileage, then one card per operation with what was done and the parts fitted. **Add an operation** opens a list, then a sheet to check what was done; the cost, who did it, the reminder and the notes come once an operation is chosen, and the reminder reads on one line ("Engine oil, oil filter: 12 months or 15,000 km")
 - The parts fitted are picked from the car's references, under each job of a maintenance: **Choose the part fitted** offers the last one fitted first, or a **New reference**. One reference can be fitted during several maintenances, and its page lists them all
 - Tyres, engine oil, bulbs, wiper blades and batteries get their own fields: a tyre has its size, index, model and season ("Michelin CrossClimate 2 · 205/55 R16 91V · All season"), an oil its product and viscosity. **Buy at…** searches for them, the brand list shows only the makers of the part, and the car's details show its tyre size
+
+Your maintenances and references do not change: a part linked to a maintenance stays linked to it, and a reference added before keeps its brand and reference. Backups made with 0.7.0 cannot be restored by an older version: update every phone you restore on.
 
 ## 0.6.0 (2026-12-20)
 

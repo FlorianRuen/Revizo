@@ -11,7 +11,7 @@ What it does:
 - A maintenance history per car: date, mileage, operations chosen from a catalogue with icons (oil change, brakes, timing, tyres, lights…), then what was done picked from each one's usual jobs (oil filter, front pads, left dipped beam…), with reminders per job, cost, garage or done yourself (the garages you used come first, then the chains), notes.
 - Reminders you ask for: when you log a maintenance, "Remind me of the next one" every so many months or km; the car shows when it is due (by 2 Mar 2027 or 99,200 km) and a notification comes 1 week before. The roadworthiness test can remind you 3 months, 1 month and 1 week before, car by car. Your phone plans them: nothing is sent.
 - The car's mileage follows: a maintenance at 84,200 km raises it, an old invoice never lowers it.
-- Part references per car: type, brand from a list or the original part, reference, notes such as "from 03/2019", and the maintenance where the part was fitted.
+- Part references per car: type, brand from a list of its makers or the original part, reference, notes such as "from 03/2019", and every maintenance where the part was fitted, picked when you log one. Tyres by their size, index, model and season (205/55 R16 91V); engine oil by its viscosity; bulbs by their type; wiper blades by their length; batteries by their capacity.
 - Buy: opens the search of Oscaro, Autodoc, Mister Auto, Piecesauto24 or Carter-Cash for the reference in your browser. No affiliation, nothing but the reference in the link. Or copy the reference.
 - A car's history as a PDF, to hand to a buyer or print, with or without the costs.
 - Backups to one file you keep, and restore from it on another phone.
