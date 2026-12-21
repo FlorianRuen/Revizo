@@ -30,9 +30,8 @@ changes it, as it will be once the pull request is merged.
     not have); a reminder on Other ends with any later Other of the same
     operation, whatever its text; an old maintenance's text cannot be
     edited; old reminders end with any job of their operation;
-  - #91 (the test rule of licence-free cars, `Later`), #76 (a repository
-    setting, `Later`), #22 (IzzyOnDroid rejects apps written with
-    generative AI tools; no request made);
+  - #76 (a repository setting, `Later`), #22 (IzzyOnDroid rejects apps
+    written with generative AI tools; no request made);
   - the questions of #107: Buy for the other parts searches the
     reference alone; the error "Between {min} and {max}" for lengths,
     capacity and cold cranking; where a part picked with Show all shows
@@ -152,6 +151,7 @@ v0.7.0 released on 2026-12-20 ([v0.7.0](https://github.com/FlorianRuen/Revizo/re
 | Item | Status | Spec | Issue | PR |
 | --- | --- | --- | --- | --- |
 | One sheet for an operation, parts under each job | `ready` | [0027](specs/0027-one-sheet-editor.md) | #110 | – |
+| Roadworthiness test of licence-free cars: 5 years, then every 3 years | `ready` | [0028](specs/0028-licence-free-cars.md) | #91 | – |
 
 ## Later
 
@@ -166,4 +166,3 @@ Ideas, not planned (milestone `Later`). The maintainer chooses.
 - Drawn icons for every operation (#21)
 - IzzyOnDroid and F-Droid (#22): IzzyOnDroid rejects apps written with
   generative AI tools
-- The roadworthiness test of licence-free cars (#91)
