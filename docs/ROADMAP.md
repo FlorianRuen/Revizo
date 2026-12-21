@@ -13,13 +13,16 @@ changes it, as it will be once the pull request is merged.
   spec 0025), and the compact maintenance editor (#105, spec 0026), in
   #107. Schema 8, backups version 7; parts fitted before became links to
   their maintenance. v0.6.0 brought operations in two levels (#98, spec
-  0023).
+  0023). For v0.8.0, in `main`: one sheet for an operation, the parts
+  picked as chips under each job (#110, spec 0027, #112).
 - **To test on a phone** (maintainer):
   - update from 0.6.0: a part fitted during a maintenance still shows
     under it and lists it under **Fitted during**;
-  - log a maintenance: **Add an operation**, check jobs, **Choose the
-    part fitted**, **New reference** from the sheet; Save greyed out
-    until an operation is added; the reminder line;
+  - log a maintenance (v0.8.0): **Add an operation**, the grid, the
+    jobs in the same sheet and its back arrow; the last part fitted
+    checked under its job; **+** and a new reference in place, the tyre
+    size prefilled; a card opens its jobs without back arrow (spec 0027,
+    Q5); Save greyed out until an operation is added; the reminder line;
   - add tyres (size `205/55r16` becomes `205/55 R16`), an engine oil, a
     bulb, wiper blades, a battery; **Buy** searches for them; the car's
     details show the tyre size;
@@ -36,10 +39,8 @@ changes it, as it will be once the pull request is merged.
     reference alone; the error "Between {min} and {max}" for lengths,
     capacity and cold cranking; where a part picked with Show all shows
     when the maintenance is reopened; ZR stored as "97ZR".
-- **Next**: v0.8.0: one sheet for an operation (#110, spec 0027), the
-  roadworthiness test of licence-free cars (#91, spec 0028, in `main`),
-  the answers to the questions of #100 and #107 (#114), then the
-  release.
+- **Next**: v0.8.0: the answers to the questions of #100 and #107
+  (#114), then the release.
 
 ## Statuses
 
@@ -152,7 +153,7 @@ v0.7.0 released on 2026-12-20 ([v0.7.0](https://github.com/FlorianRuen/Revizo/re
 
 | Item | Status | Spec | Issue | PR |
 | --- | --- | --- | --- | --- |
-| One sheet for an operation, parts under each job | `ready` | [0027](specs/0027-one-sheet-editor.md) | #110 | – |
+| One sheet for an operation, parts under each job | `done` | [0027](specs/0027-one-sheet-editor.md) | #110 | #112 |
 | Roadworthiness test of licence-free cars: 5 years, then every 3 years | `done` | [0028](specs/0028-licence-free-cars.md) | #91 | #115 |
 
 ## Later

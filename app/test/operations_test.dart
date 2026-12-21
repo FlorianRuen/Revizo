@@ -25,7 +25,7 @@ void main() {
     // R5: no free "What was done" field.
     expect(find.byKey(const Key('entryDescription')), findsNothing);
     await addOperation(tester, 'brakes', done: false);
-    expect(find.text('Brakes: what was done'), findsOneWidget);
+    expect(find.text('Add an operation › Brakes'), findsOneWidget);
     for (final job in Operation.brakes.jobs) {
       expect(find.byKey(Key('job-${job.key}')), findsOneWidget);
     }

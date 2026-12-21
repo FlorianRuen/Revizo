@@ -119,21 +119,16 @@ List<Shot> shots() => [
         await screen.settle();
       }
 
+      // Spec 0027, R6: the parts last fitted come checked.
       await tap('addOperation');
       await tap('addOp-oil_change');
       await tap('job-engine_oil');
       await tap('job-oil_filter');
-      await tap('choosePart-oil_filter');
-      await tap('pickPart-$oilFilterPartId');
-      await tap('partsDone');
       await tap('jobsDone');
       await tap('addOperation');
       await tap('addOp-brakes');
       await tap('job-front_brake_pads');
       await tap('job-front_brake_discs');
-      await tap('choosePart-front_brake_pads');
-      await tap('pickPart-demo-part-pads');
-      await tap('partsDone');
       await tap('jobsDone');
       await tester.enterText(find.byKey(const Key('entryCost')), '289');
       FocusManager.instance.primaryFocus?.unfocus();
@@ -141,7 +136,8 @@ List<Shot> shots() => [
     },
   ),
   (
-    // Spec 0026, R3, R4: the jobs sheet, with a part fitted.
+    // Spec 0027: the operation sheet, a part checked under its job, the
+    // form of a new reference under another.
     name: 'maintenance-jobs',
     withGarage: true,
     intro: false,
@@ -157,9 +153,7 @@ List<Shot> shots() => [
       await tap('addOp-brakes');
       await tap('job-front_brake_pads');
       await tap('job-front_brake_discs');
-      await tap('choosePart-front_brake_pads');
-      await tap('pickPart-demo-part-pads');
-      await tap('partsDone');
+      await tap('partNew-front_brake_discs');
     },
   ),
   (

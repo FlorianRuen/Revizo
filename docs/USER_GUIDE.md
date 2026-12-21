@@ -212,31 +212,40 @@ On a car's page, tap **+ Maintenance**. The editor starts with the
 mileage by default), side by side, then **What was done** and **Add an
 operation**. **Save** stays greyed out until an operation is added.
 
-- **Add an operation** lists the parts of the car not chosen yet, with
-  their icons: oil change, brakes, tyres, timing, cooling, air
-  conditioning, ignition, battery, lights, wipers, suspension, clutch,
-  gearbox and drivetrain, exhaust, and other.
-- Picking one opens its sheet, "Brakes: what was done", with its usual
-  jobs to check. Brakes: front pads, rear pads, front discs, rear discs,
-  rear drums, rear brake shoes, brake fluid, calipers, brake hoses,
-  handbrake cable. Oil change: engine oil, oil filter, air filter, fuel
-  filter, cabin filter, service indicator reset. Lights: each bulb, left
-  and right apart. **Other** opens a text field for what is not listed;
-  the operation **Other** has the text field only. **Done** needs at
-  least one job or a text: "Choose what was done" otherwise. Closing the
-  sheet another way drops the operation.
+- **Add an operation** opens one sheet, nearly the screen's height, with
+  the parts of the car not chosen yet as a grid of icons: oil change,
+  brakes, tyres, timing, cooling, air conditioning, ignition, battery,
+  lights, wipers, suspension, clutch, gearbox and drivetrain, exhaust,
+  and other. Nothing opens over this sheet until **Done**.
+- Picking one shows its usual jobs to check, in the same sheet, under
+  "Add an operation › Brakes"; the back arrow returns to the grid and
+  drops it. Brakes: front pads, rear pads, front discs, rear discs, rear
+  drums, rear brake shoes, brake fluid, calipers, brake hoses, handbrake
+  cable. Oil change: engine oil, oil filter, air filter, fuel filter,
+  cabin filter, service indicator reset. Lights: each bulb, left and
+  right apart. **Other** opens a text field for what is not listed; the
+  operation **Other** has the text field only. **Done** needs at least
+  one job or a text: "Choose what was done" otherwise. Closing the sheet
+  another way drops the operation.
 - Under each job checked that is a part (oil filter, front pads, front
-  tyres…), **Choose the part fitted** opens the car's references of that
-  job, the last one fitted first ("Fitted on 2 Mar 2026 at 84,200 km"),
-  then the others. Check one or several. **Show all** adds the car's
-  other references, by job. **New reference** opens the part editor with
-  the job already chosen; saved, it comes back checked. Nothing is
-  required.
+  tyres…), the car's references of that job show as chips, the last one
+  fitted first. It comes checked: the same oil filter is usually fitted
+  each time. Tap another chip to fit that one instead; one reference per
+  job. Tap the checked chip to fit none.
+- **+** at the end of the chips adds a new reference, in place: the
+  **Brand** (type a few letters, or tap the car maker's original part or
+  a brand made for this part), and what tells it apart: the size and
+  model of a tyre (the size starts with the car's), the product and
+  viscosity of an oil, the bulb type, the length of a wiper blade, the
+  capacity of a battery, the reference of any other part. **Add** saves
+  it and checks it. Its other details (index, season, notes…) are added
+  later from the part's screen.
 - Each operation then shows as a card: its icon, its name, what was done
   ("Front pads, front discs"), and each part fitted on its own line
-  ("Front pads · Bosch · 0 986 494 096"). Tap the card to change it; the
-  cross removes it, with what was checked under it. Once all 15 are
-  chosen, **Add an operation** is hidden.
+  ("Front pads · Bosch · 0 986 494 096"). Tap the card to change what
+  was done: the sheet opens on its jobs; the cross removes it, with what
+  was checked under it. Once all 15 are chosen, **Add an operation** is
+  hidden.
 
 Once an operation is added, the rest of the form appears:
 

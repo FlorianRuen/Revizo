@@ -13,7 +13,7 @@ import '../../theme/tokens.dart';
 import '../../widgets/common.dart';
 import '../reminders/reminder_form.dart';
 import 'garage_name_field.dart';
-import 'jobs_sheet.dart';
+import 'operation_sheet.dart';
 
 /// Adds a maintenance to a car, or edits one (spec 0006, spec 0023), as
 /// the list of what was done (spec 0026). Give [vehicleId] to add,
@@ -226,65 +226,33 @@ class _EntryEditorState extends ConsumerState<EntryEditor> {
     }
   }
 
-  /// Spec 0026, R2: the operations not chosen yet, then the jobs of the
-  /// one picked, at once.
+  /// Spec 0027, R1 to R3: one sheet, the operations not chosen yet, then
+  /// the jobs of the one picked. Closed another way, nothing is added.
   Future<void> _addOperation() async {
-    final l10n = AppLocalizations.of(context);
-    final operation = await showModalBottomSheet<Operation>(
-      context: context,
-      isScrollControlled: true,
-      useSafeArea: true,
-      showDragHandle: true,
-      builder: (context) => ConstrainedBox(
-        constraints: BoxConstraints(
-          maxHeight: MediaQuery.sizeOf(context).height * 0.85,
-        ),
-        child: ListView(
-          shrinkWrap: true,
-          padding: const EdgeInsets.only(bottom: Space.l),
-          children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(
-                Space.screen,
-                0,
-                Space.screen,
-                Space.s,
-              ),
-              child: Text(
-                l10n.addOperation,
-                style: Theme.of(context).textTheme.titleLarge,
-              ),
-            ),
-            for (final operation in Operation.values)
-              if (!_operations.contains(operation))
-                ListTile(
-                  key: Key('addOp-${operation.key}'),
-                  leading: CatalogueIcon(operation, size: 36),
-                  title: Text(operation.label(l10n)),
-                  onTap: () => Navigator.of(context).pop(operation),
-                ),
-          ],
-        ),
-      ),
+    final result = await showOperationSheet(
+      context,
+      vehicleId: _vehicle!.id,
+      chosen: {..._operations},
     );
-    if (operation == null || !mounted) return;
-    // R3: closing the jobs sheet another way drops a new operation.
-    await _openJobs(operation, isNew: true);
+    if (result == null || !mounted) return;
+    setState(() {
+      _operations.add(result.operation);
+      _done[result.operation] = result.choice;
+      _jobsChanged();
+    });
   }
 
-  /// Spec 0026, R3, R4: what was done in [operation], and its parts.
-  Future<void> _openJobs(Operation operation, {bool isNew = false}) async {
-    final vehicle = _vehicle!;
-    final result = await showJobsSheet(
+  /// Spec 0027, R4: a card opens its jobs, the operation fixed.
+  Future<void> _openJobs(Operation operation) async {
+    final result = await showOperationSheet(
       context,
+      vehicleId: _vehicle!.id,
       operation: operation,
-      vehicleId: vehicle.id,
       initial: _done[operation] ?? const JobsChoice(),
     );
     if (result == null || !mounted) return;
     setState(() {
-      if (isNew) _operations.add(operation);
-      _done[operation] = result;
+      _done[operation] = result.choice;
       _jobsChanged();
     });
   }
