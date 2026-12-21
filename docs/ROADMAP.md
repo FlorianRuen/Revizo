@@ -39,7 +39,7 @@ changes it, as it will be once the pull request is merged.
     when the maintenance is reopened; ZR stored as "97ZR".
 - **Next**: v0.8.0, one sheet for an operation with the parts picked
   under each job (#110, spec 0027): the maintainer answers the spec's
-  questions Q1 to Q5 and merges it, then it is built.
+  questions Q4 and Q6 and merges it, then it is built.
 
 ## Statuses
 

@@ -47,7 +47,9 @@ one is. The flow is right (spec 0026); the stacking is not.
   operation's icon ("Brakes"), check boxes, **Other** with its text
   field, **Done**, and "Choose what was done" when nothing is checked.
 - **R4.** Tapping an operation's card in the editor opens the same sheet
-  directly on its jobs (Q5).
+  directly on its jobs, without back arrow: the operation cannot be
+  changed there; it is removed with the cross of its card (Decisions,
+  Q5).
 
 ### Parts under each job
 
@@ -56,25 +58,27 @@ one is. The flow is right (spec 0026); the stacking is not.
   the last fitted first, then the others alphabetically (spec 0024, R2.1).
   A chip reads as the part reads (spec 0025, R4). Tapping it checks or
   unchecks it; checked, it is filled and has a tick. None, one or several
-  can be checked. Unchecked jobs show nothing under them.
+  can be checked (Q6). Unchecked jobs show nothing under them.
 - **R6.** Checking a job checks its last fitted reference, if it has one
-  (Q1). The person can uncheck it.
+  (Decisions, Q1). The person can uncheck it.
 - **R7.** The row ends with a **+** chip, "New reference" for screen
   readers. When the job has no reference on the car, the chip reads
   **New reference** in full.
 - **R8.** When the car has references of other jobs, the row also has a
   **More** chip, which adds them in place under the job, grouped by job
-  (spec 0024, R2.2) (Q4).
+  (spec 0024, R2.2). To be confirmed (Q4).
 
 ### A new reference, in place
 
 - **R9.** **+** opens, under the job and inside the sheet, a short form
   titled **New reference**, its type already the job:
-  - **Brand**: chips of the brands offered for this part (spec 0025,
-    R1: original part, for this part, already used), then **Other**,
-    which becomes a text field (Q3);
-  - the fields that tell the reference apart, by kind (Q2): tyre: Size,
-    Model; engine oil: Product, Viscosity; bulb: Bulb type; wiper blade:
+  - **Brand**: a field that searches the brand list (spec 0010) as one
+    types. Before anything is typed, it shows as chips the original part
+    ("Renault (original part)") and the brands **For this part** (spec
+    0025, R1). Not **Already used**. A brand not in the list is kept as
+    typed, as with **Other** today (Decisions, Q3);
+  - the fields that tell the reference apart, by kind (Decisions, Q2):
+    tyre: Size, Model; engine oil: Product, Viscosity; bulb: Bulb type; wiper blade:
     Length (and Passenger side length for the front); battery: Capacity;
     other kinds: Reference;
   - **Cancel** and **Add**.
@@ -177,39 +181,42 @@ labels of spec 0025. No longer used: `partFittedChoose`,
 - [ ] **AC5.** A tyre without a size cannot be added: "Required" (R9).
 - [ ] **AC6.** The tyre form opens with the car's front size (R11).
 - [ ] **AC7.** **Cancel** saves nothing (R12).
+- [ ] **AC8.** Typing "Conti" in Brand offers Continental (R9).
 
 ## Open questions
 
-- **Q1.** When a job is checked, is its last fitted reference checked with
-  it? Options: (a) checked, the person unchecks it if another part was
-  fitted; (b) first in the row, not checked. Recommendation: (a), as in
-  the approved images: the same oil filter is fitted each time, and it
-  saves a tap per part.
-- **Q2.** Which fields in the short form (R9)? Options: (a) the required
-  field only (Size, Viscosity…; Reference for the others) and the brand;
-  (b) (a) plus what makes the part read well: Model for a tyre, Product
-  for an oil; (c) every field of spec 0025. Recommendation: (b): the chip
-  reads "Continental PremiumContact 7 · 205/55 R16", the rest (index,
-  season, standard, notes) is added from the part's screen.
-- **Q3.** Brands in the form: (a) chips of the brands for this part and
-  already used, then **Other** as a text field; (b) a search field
-  suggesting brands as one types. Recommendation: (a), shown in the
-  images; with **Other** typed, the brand is kept as typed (spec 0010).
-- **Q4.** References of other jobs (**Show all** today): (a) a **More**
-  chip that adds them under the job; (b) left out of the editor, since a
-  front pad is rarely fitted as a rear one. Recommendation: (a), so that
-  nothing possible today is lost.
-- **Q5.** Tapping a card of the editor: (a) the sheet opens on its jobs,
-  without back arrow, the operation cannot be changed there (remove it
-  with its cross); (b) on its jobs with a back arrow to the grid to
-  change the operation. Recommendation: (a): changing Brakes into Tyres
-  drops every job and part anyway.
+- **Q4.** References of other jobs (**Show all** today, spec 0024,
+  R2.2). They are used when the reference wanted was saved under another
+  job: a kit "pads and discs" saved as Front discs and fitted for Front
+  pads; a part saved with the wrong type; a part of a maintenance from
+  before v0.6.0 (no jobs). Options: (a) a **More** chip that adds them
+  under the job; (b) left out of the sheet: the person changes the
+  reference's type from its screen if needed. Either way, a reference
+  already linked to the maintenance shows checked under its job, even
+  when it was saved under another one. Recommendation: (b): these cases
+  are rare, and the row stays short.
+- **Q6.** One reference per job, or several? A car has one oil filter:
+  several references for it exist only because the brand or the
+  reference changed over time (Purflux LS 973, then Bosch F 026 407 078).
+  Options: (a) one per job: checking a chip unchecks the other one of the
+  job, and a new reference replaces it; (b) several, as today (spec 0024,
+  R2). Recommendation: (a): it matches the car, and the history keeps
+  which one was fitted at each maintenance. A pad set, a pair of tyres or
+  two bulbs of the same type are one reference.
 
 ## Decisions
 
 - 2026-12-21: option B of the images ("parts under the job, in one
   sheet") is chosen over A (the part as a step of the sheet) and C (no
   sheet).
+- 2026-12-21, Q1: the last fitted reference is checked with its job.
+- 2026-12-21, Q2: the short form has the brand, the required field of
+  the kind, and Model for a tyre, Product for an oil.
+- 2026-12-21, Q3: brands are searched as one types, with the original
+  part and the brands for this part as chips; not the brands already
+  used.
+- 2026-12-21, Q5: a card opens its jobs without back arrow. To confirm
+  on a phone.
 
 ## Implementation notes
 
