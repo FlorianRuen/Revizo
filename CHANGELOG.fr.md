@@ -7,6 +7,10 @@ construites depuis ce fichier
 
 ## Pas encore publié
 
+## 0.8.0 (2026-12-21)
+
+une seule feuille pour noter un entretien, avec les pièces choisies sous chaque travail, et le contrôle des voitures sans permis
+
 - Noter un entretien tient dans une seule feuille, sans rien qui s'ouvre par-dessus : choisissez l'opération dans une grille, cochez ce qui a été fait, et la pièce posée est une puce sous son travail, la dernière posée déjà cochée. **+** ajoute une nouvelle référence sur place, avec sa marque et ce qui la distingue (la dimension d'un pneu part de celle de la voiture) ; ses autres détails se complètent ensuite depuis la fiche de la pièce. Une référence par travail
 - Les voitures sans permis ont leur règle de contrôle technique : **Voiture sans permis : 5 ans, puis tous les 3 ans**, choisie par défaut pour une Aixam, Chatenet, Ligier, Microcar ou Citroën Ami. Immatriculée le 2 mars 2023 : premier contrôle au plus tard le 1er mars 2028
 - **Acheter chez…** pour un filtre, des plaquettes, des disques et les autres pièces sans champs propres cherche la marque et la référence : « Purflux LS 973 »

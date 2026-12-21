@@ -6,6 +6,10 @@ release notes and the app's "What's new" are built from this file
 
 ## Unreleased
 
+## 0.8.0 (2026-12-21)
+
+one sheet to log a maintenance, with the parts picked under each job, and the test of licence-free cars
+
 - Logging a maintenance takes one sheet, with nothing opening over it: pick the operation from a grid, check what was done, and the part fitted is a chip under its job, the last one fitted already checked. **+** adds a new reference right there, with its brand and what tells it apart (a tyre's size starts with the car's); its other details come later from the part's screen. One reference per job
 - Licence-free cars get their own roadworthiness rule: **Licence-free car: 5 years, then every 3 years**, chosen by default for an Aixam, Chatenet, Ligier, Microcar or Citroën Ami. Registered on 2 March 2023: first test by 1 March 2028
 - **Buy at…** for a filter, pads, discs and the other parts without their own fields searches for the brand and the reference: "Purflux LS 973"
