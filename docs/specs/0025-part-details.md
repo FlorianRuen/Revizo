@@ -74,7 +74,9 @@ and Bosch for a tyre, after the tyre makers (#104).
 - **R5.** **Buy on…** (spec 0007, R5) searches for the brand, then the
   model or product, then the size, viscosity, bulb type or reference:
   `Michelin CrossClimate 2 205/55 R16 91V`, `Total Quartz Ineo ECS 5W-30`,
-  `Philips H7`. **Copy the reference** copies the same text.
+  `Philips H7`. **Copy the reference** copies the same text. Any other
+  part searches for its brand and reference: `Purflux LS 973` (amended
+  on 2026-12-21, see Decisions).
 
 ### The car's tyres
 
@@ -172,6 +174,15 @@ None.
 - 2026-12-20, Q3: engine oil, bulbs, wiper blades and batteries get their
   fields now too; other parts later.
 - 2026-12-20, Q4: the car's tyre size on its page.
+- 2026-12-21, #107 question 1: amends R5. A kind without its own fields
+  (filters, pads, discs…) searches brand + reference: `Purflux LS 973`,
+  not `LS 973`. **Copy the reference** copies the same text. A reference
+  added before with no details searches as before (R7).
+- 2026-12-21, #107 question 2, confirmed as built: a length, capacity or
+  cold cranking out of range reads "Between {min} and {max}" ("Entre
+  {min} et {max}").
+- 2026-12-21, #107 question 4, confirmed as built: the ZR speed rating is
+  stored as typed, upper case, no space: `97ZR`.
 
 ## Implementation notes
 

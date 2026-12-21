@@ -388,8 +388,8 @@ nouvelle référence. Supprimer une référence posée lors d'entretiens dit
 de combien elle est retirée.
 
 Sur une pièce, **Acheter chez Oscaro** ouvre la recherche d'Oscaro dans
-votre navigateur : pour un filtre à huile, sa référence (`LS 973`,
-`https://www.oscaro.com/search?q=LS+973`) ; pour les pneus, l'huile et
+votre navigateur : pour un filtre à huile, sa marque et sa référence
+(`Purflux LS 973`, `https://www.oscaro.com/search?q=Purflux+LS+973`) ; pour les pneus, l'huile et
 les ampoules, la marque, puis le modèle ou le produit, puis la
 dimension, la viscosité ou le type d'ampoule (`Michelin CrossClimate 2
 205/55 R16 91V`, `Total Quartz Ineo ECS 5W-30`, `Philips H7`) ; pour les
@@ -484,8 +484,8 @@ Revizo redémarre ensuite comme au premier jour, avec les diapositives.
 - Les rappels sont prévus et affichés par votre téléphone : rien ne passe
   par un serveur, et sur un téléphone verrouillé qui masque le contenu,
   seul « Revizo » s'affiche.
-- **Acheter** ouvre votre navigateur sur le site de la boutique, avec la
-  référence seulement : à partir de là, c'est le site de la boutique, avec
+- **Acheter** ouvre votre navigateur sur le site de la boutique, avec le
+  texte de la pièce seulement (marque, référence, dimension) : à partir de là, c'est le site de la boutique, avec
   ses propres règles.
 
 ## Signaler un bug

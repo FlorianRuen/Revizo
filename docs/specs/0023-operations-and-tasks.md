@@ -109,8 +109,9 @@ a reminder for "Brake pads" cannot tell the brake fluid apart (#98).
   front pads, brake fluid · Oil change: engine oil, oil filter". The
   maintenance detail and the PDF (spec 0022, R3) show one line per
   operation with its jobs, and the Other text.
-- **R12.** Search (spec 0006) finds a maintenance by its operations, its
-  jobs and its Other texts.
+- **R12.** Removed on 2026-12-21: the app has no search of the history
+  (spec 0006 has none). "Search in the history" is on the roadmap,
+  `Later`.
 
 ### Data logged before this version
 
@@ -216,6 +217,19 @@ None.
   hold for most cars are prefilled; the others start empty (R7).
 - 2026-12-20, Q10: one **Remind me of the next one** switch per
   maintenance, with a row per chosen job (R6).
+- 2026-12-21, #100 question 1: R12 is removed; a search of the history
+  is a later item of its own.
+- 2026-12-21, #100 question 2, confirmed as built: a reminder on
+  **Other** ends with any later **Other** of the same operation,
+  whatever its text (R8).
+- 2026-12-21, #100 question 3, confirmed as built: the free text of a
+  maintenance logged before v0.6.0 is kept and shown, not editable; its
+  reminder prefills every job row (R13).
+- 2026-12-21, #100 question 4, confirmed as built: an old reminder ends
+  with any later job of its operation (Oil change, Brakes); Oil filter
+  only with the job Oil filter (R13).
+- 2026-12-21, #100 question 5, confirmed as built: the history row is
+  limited to 3 lines in all, not the Other text to one line.
 
 ## Implementation notes
 
