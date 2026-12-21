@@ -2,7 +2,7 @@
 
 ## Now
 
-_Last updated: 2026-12-20._ Update this section in every pull request that
+_Last updated: 2026-12-21._ Update this section in every pull request that
 changes it, as it will be once the pull request is merged.
 
 - **State**: v0.7.0 is released
@@ -37,8 +37,9 @@ changes it, as it will be once the pull request is merged.
     reference alone; the error "Between {min} and {max}" for lengths,
     capacity and cold cranking; where a part picked with Show all shows
     when the maintenance is reopened; ZR stored as "97ZR".
-- **Next**: nothing planned in a milestone; the maintainer tests v0.7.0
-  and picks from `Later`.
+- **Next**: v0.8.0, one sheet for an operation with the parts picked
+  under each job (#110, spec 0027): the maintainer answers the spec's
+  questions Q1 to Q5 and merges it, then it is built.
 
 ## Statuses
 
@@ -146,6 +147,12 @@ v0.7.0 released on 2026-12-20 ([v0.7.0](https://github.com/FlorianRuen/Revizo/re
 | Tyres and other parts get their own fields | `done`, released in v0.7.0 | [0025](specs/0025-part-details.md) | #104 | #107 |
 | Maintenance editor: compact operations and jobs | `done`, released in v0.7.0 | [0026](specs/0026-compact-maintenance-editor.md) | #105 | #107 |
 | Release v0.7.0 | `done`, released 2026-12-20 | 0002 | – | #108 |
+
+## v0.8.0: a lighter maintenance editor
+
+| Item | Status | Spec | Issue | PR |
+| --- | --- | --- | --- | --- |
+| One sheet for an operation, parts under each job | `spec draft` | [0027](specs/0027-one-sheet-editor.md) | #110 | – |
 
 ## Later
 
