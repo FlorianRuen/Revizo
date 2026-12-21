@@ -115,3 +115,4 @@ Don't:
 | 0025 | [Part details: tyres, oil, bulbs, wiper blades, battery](0025-part-details.md) | Implemented | v0.7.0, Part details (#104) |
 | 0026 | [A compact maintenance editor](0026-compact-maintenance-editor.md) | Implemented | v0.7.0, Compact maintenance editor (#105) |
 | 0027 | [One sheet for an operation, parts picked under each job](0027-one-sheet-editor.md) | Accepted | v0.8.0, One sheet for an operation (#110) |
+| 0028 | [The roadworthiness test of licence-free cars](0028-licence-free-cars.md) | Accepted | v0.8.0, Roadworthiness test of licence-free cars (#91) |
