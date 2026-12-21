@@ -88,8 +88,8 @@ void main() {
       // R2: the operations not chosen yet, with their icons.
       expect(find.byKey(const Key('addOp-brakes')), findsOneWidget);
       await tapIn(tester, find.byKey(const Key('addOp-brakes')));
-      // R3: its jobs sheet at once.
-      expect(find.text('Brakes: what was done'), findsOneWidget);
+      // R3: its jobs at once (spec 0027: in the same sheet).
+      expect(find.text('Add an operation › Brakes'), findsOneWidget);
       await checkJobs(tester, 'brakes', jobs: ['front_brake_pads']);
 
       expect(inCard('brakes', find.text('Brakes')), findsOneWidget);
@@ -161,84 +161,6 @@ void main() {
   });
 
   group('spec 0024', () {
-    testWidgets('AC2, R2, R3: the job\'s references, the last fitted on top; '
-        'Show all; saved with the maintenance', (tester) async {
-      final app = await pumpRevizo(tester, seed: seedParts);
-      await newMaintenance(tester);
-      await addOperation(
-        tester,
-        'oil_change',
-        jobs: ['engine_oil', 'oil_filter'],
-        done: false,
-      );
-      // R2: Part fitted only under a job that can be a part.
-      expect(find.byKey(const Key('choosePart-oil_filter')), findsOneWidget);
-      await tapIn(tester, find.byKey(const Key('choosePart-oil_filter')));
-      final last = tester.getTopLeft(find.byKey(const Key('pickPart-p-mann')));
-      final other = tester.getTopLeft(
-        find.byKey(const Key('pickPart-p-purflux')),
-      );
-      expect(last.dy, lessThan(other.dy));
-      expect(
-        find.text('Fitted on Feb 3, 2026 at 84,000\u00A0km'),
-        findsOneWidget,
-      );
-      // Show all: the car's other references, by job.
-      expect(find.byKey(const Key('pickPart-p-pads')), findsNothing);
-      await tapIn(tester, find.byKey(const Key('partFittedShowAll')));
-      expect(find.byKey(const Key('pickPart-p-pads')), findsOneWidget);
-      await tapIn(tester, find.byKey(const Key('pickPart-p-mann')));
-      await tapIn(tester, find.byKey(const Key('partsDone')));
-      expect(find.text('Mann-Filter · W 712/75'), findsOneWidget);
-      await tapIn(tester, find.byKey(const Key('jobsDone')));
-      // R3: the part under the job, on the card.
-      expect(
-        inCard('oil_change', find.text('Oil filter · Mann-Filter · W 712/75')),
-        findsOneWidget,
-      );
-      await saveEntry(tester);
-      final garage = await tester.runAsync(app.repository.loadGarage);
-      // AC1, R1: one reference, two maintenances.
-      expect(garage!.fittedDuring('p-mann'), hasLength(2));
-    });
-
-    testWidgets('AC3, R2: New reference from the sheet comes back checked', (
-      tester,
-    ) async {
-      final app = await pumpRevizo(tester, seed: seedParts);
-      await newMaintenance(tester);
-      await addOperation(
-        tester,
-        'brakes',
-        jobs: ['front_brake_pads'],
-        done: false,
-      );
-      await tapIn(tester, find.byKey(const Key('choosePart-front_brake_pads')));
-      await tapIn(tester, find.byKey(const Key('partFittedNew')));
-      // The job is the type already.
-      expect(find.text('Brakes: Front pads'), findsOneWidget);
-      await tester.enterText(find.byKey(const Key('partReference')), 'GDB1234');
-      await tapIn(tester, find.byKey(const Key('savePart')));
-      final garage = await tester.runAsync(app.repository.loadGarage);
-      final added = garage!.parts.singleWhere(
-        (part) => part.reference == 'GDB1234',
-      );
-      expect(added.type, const PartType.job(Job.frontPads));
-      expect(
-        tester
-            .widget<CheckboxListTile>(find.byKey(Key('pickPart-${added.id}')))
-            .value,
-        isTrue,
-      );
-      await tapIn(tester, find.byKey(const Key('partsDone')));
-      await tapIn(tester, find.byKey(const Key('jobsDone')));
-      await saveEntry(tester);
-      final saved = await tester.runAsync(app.repository.loadGarage);
-      expect(saved!.entries.singleWhere((e) => e.id != 'feb').partIds, [
-        added.id,
-      ]);
-    });
-
     testWidgets('edge case: a job unchecked loses its parts when saving', (
       tester,
     ) async {
@@ -289,6 +211,260 @@ void main() {
       expect(garage!.part('p-mann'), isNull);
       // AC4: the maintenance stays.
       expect(garage.entry('feb')!.partIds, isEmpty);
+    });
+  });
+
+  group('spec 0027', () {
+    /// The chip of [partId] under [job].
+    Finder chip(String job, String partId) =>
+        find.byKey(Key('part-$job-$partId'));
+
+    bool selected(WidgetTester tester, String job, String partId) =>
+        tester.widget<FilterChip>(chip(job, partId)).selected;
+
+    testWidgets('AC1, R1, R2: the jobs in the same sheet, a back arrow to '
+        'the grid that drops the operation', (tester) async {
+      await pumpRevizo(tester, seed: seedParts);
+      await newMaintenance(tester);
+      await tapIn(tester, find.byKey(const Key('addOperation')));
+      await tapIn(tester, find.byKey(const Key('addOp-brakes')));
+      expect(find.text('Add an operation › Brakes'), findsOneWidget);
+      // One sheet: the grid is gone, nothing over it.
+      expect(find.byKey(const Key('addOp-oil_change')), findsNothing);
+      expect(find.byType(BottomSheet), findsOneWidget);
+      await tapIn(tester, find.byKey(const Key('job-front_brake_pads')));
+      await tapIn(tester, find.byKey(const Key('operationBack')));
+      expect(find.byKey(const Key('addOp-oil_change')), findsOneWidget);
+      await tapIn(tester, find.byKey(const Key('addOp-brakes')));
+      // Dropped: nothing checked any more.
+      expect(
+        tester
+            .widget<CheckboxListTile>(
+              find.byKey(const Key('job-front_brake_pads')),
+            )
+            .value,
+        isFalse,
+      );
+    });
+
+    testWidgets('AC2, R5, R6: the job\'s references as chips, the last '
+        'fitted first and checked; saved with the maintenance', (tester) async {
+      final app = await pumpRevizo(tester, seed: seedParts);
+      await newMaintenance(tester);
+      await addOperation(
+        tester,
+        'oil_change',
+        jobs: ['engine_oil', 'oil_filter'],
+        done: false,
+      );
+      // R5: only under a checked job that can be a part, only its own.
+      expect(find.byKey(const Key('partNew-engine_oil')), findsOneWidget);
+      expect(chip('oil_filter', 'p-pads'), findsNothing);
+      final last = tester.getTopLeft(chip('oil_filter', 'p-mann'));
+      final other = tester.getTopLeft(chip('oil_filter', 'p-purflux'));
+      // Reading order: above, or on the same line before.
+      expect(
+        last.dy < other.dy || (last.dy == other.dy && last.dx < other.dx),
+        isTrue,
+      );
+      // R6: the last fitted comes checked.
+      expect(selected(tester, 'oil_filter', 'p-mann'), isTrue);
+      expect(selected(tester, 'oil_filter', 'p-purflux'), isFalse);
+      await tapIn(tester, find.byKey(const Key('jobsDone')));
+      expect(
+        inCard('oil_change', find.text('Oil filter · Mann-Filter · W 712/75')),
+        findsOneWidget,
+      );
+      await saveEntry(tester);
+      final garage = await tester.runAsync(app.repository.loadGarage);
+      // Spec 0024, AC1, R1: one reference, two maintenances.
+      expect(garage!.fittedDuring('p-mann'), hasLength(2));
+    });
+
+    testWidgets('AC9, R5: one reference at most per job', (tester) async {
+      final app = await pumpRevizo(tester, seed: seedParts);
+      await newMaintenance(tester);
+      await addOperation(
+        tester,
+        'oil_change',
+        jobs: ['oil_filter'],
+        done: false,
+      );
+      await tapIn(tester, chip('oil_filter', 'p-purflux'));
+      expect(selected(tester, 'oil_filter', 'p-purflux'), isTrue);
+      expect(selected(tester, 'oil_filter', 'p-mann'), isFalse);
+      // The one checked, tapped again: none.
+      await tapIn(tester, chip('oil_filter', 'p-purflux'));
+      expect(selected(tester, 'oil_filter', 'p-purflux'), isFalse);
+      await tapIn(tester, chip('oil_filter', 'p-purflux'));
+      await tapIn(tester, find.byKey(const Key('jobsDone')));
+      await saveEntry(tester);
+      final garage = await tester.runAsync(app.repository.loadGarage);
+      expect(garage!.entries.singleWhere((e) => e.id != 'feb').partIds, [
+        'p-purflux',
+      ]);
+    });
+
+    testWidgets('AC3, AC4, AC8, R7, R9, R10: a new reference in place, '
+        'brand searched, checked when added', (tester) async {
+      final app = await pumpRevizo(tester, seed: seedParts);
+      await newMaintenance(tester);
+      await addOperation(
+        tester,
+        'brakes',
+        jobs: ['front_brake_discs'],
+        done: false,
+      );
+      // R7: no reference for the job: New reference in full.
+      expect(
+        find.descendant(
+          of: find.byKey(const Key('partNew-front_brake_discs')),
+          matching: find.text('New reference'),
+        ),
+        findsOneWidget,
+      );
+      await tapIn(tester, find.byKey(const Key('partNew-front_brake_discs')));
+      // AC3: nothing opens over the sheet.
+      expect(find.byType(BottomSheet), findsOneWidget);
+      expect(find.byKey(const Key('savePart')), findsNothing);
+      // Decisions, Q3: the original part and the brands for this part.
+      expect(find.text('Renault (original part)'), findsOneWidget);
+      await tester.enterText(find.byKey(const Key('newPartBrand')), 'brem');
+      await settle(tester);
+      await tapIn(tester, find.byKey(const Key('brand-Brembo')));
+      // Reference required for this kind.
+      await tapIn(tester, find.byKey(const Key('newPartAdd')));
+      expect(find.text('Enter the reference.'), findsOneWidget);
+      await tester.enterText(
+        find.byKey(const Key('partReference')),
+        '09.A820.11',
+      );
+      await tapIn(tester, find.byKey(const Key('newPartAdd')));
+      final garage = await tester.runAsync(app.repository.loadGarage);
+      final added = garage!.parts.singleWhere(
+        (part) => part.reference == '09.A820.11',
+      );
+      expect(added.type, const PartType.job(Job.frontDiscs));
+      expect(added.brand, 'Brembo');
+      expect(selected(tester, 'front_brake_discs', added.id), isTrue);
+      expect(
+        find.text('The other details can be added from the part\'s screen.'),
+        findsOneWidget,
+      );
+      await tapIn(tester, find.byKey(const Key('jobsDone')));
+      await saveEntry(tester);
+      final saved = await tester.runAsync(app.repository.loadGarage);
+      expect(saved!.entries.singleWhere((e) => e.id != 'feb').partIds, [
+        added.id,
+      ]);
+    });
+
+    testWidgets('AC5, AC6, AC7, R11, R12: a tyre starts with the car\'s '
+        'size, needs one; Cancel saves nothing', (tester) async {
+      final app = await pumpRevizo(
+        tester,
+        seed: (r) async {
+          await seedParts(r);
+          await r.savePart(
+            const PartReference(
+              id: 't1',
+              vehicleId: 'v1',
+              type: PartType.job(Job.frontTyres),
+              brand: 'Michelin',
+              model: 'Primacy 4',
+              tyreSize: '205/55 R16',
+            ),
+          );
+        },
+      );
+      await newMaintenance(tester);
+      await addOperation(tester, 'tyres', jobs: ['front_tyres'], done: false);
+      // Never fitted: not checked.
+      expect(selected(tester, 'front_tyres', 't1'), isFalse);
+      await tapIn(tester, find.byKey(const Key('partNew-front_tyres')));
+      expect(
+        tester
+            .widget<TextField>(
+              find.descendant(
+                of: find.byKey(const Key('partTyreSize')),
+                matching: find.byType(TextField),
+              ),
+            )
+            .controller!
+            .text,
+        '205/55 R16',
+      );
+      await tester.enterText(find.byKey(const Key('partTyreSize')), '');
+      await tapIn(tester, find.byKey(const Key('newPartAdd')));
+      expect(find.text('Required'), findsOneWidget);
+      await tapIn(tester, find.byKey(const Key('newPartCancel')));
+      expect(find.byKey(const Key('partTyreSize')), findsNothing);
+      final garage = await tester.runAsync(app.repository.loadGarage);
+      expect(garage!.parts, hasLength(4));
+
+      await tapIn(tester, find.byKey(const Key('partNew-front_tyres')));
+      await tapIn(tester, find.byKey(const Key('brand-Continental')));
+      await tester.enterText(
+        find.byKey(const Key('partModel')),
+        'PremiumContact 7',
+      );
+      await tapIn(tester, find.byKey(const Key('newPartAdd')));
+      final after = await tester.runAsync(app.repository.loadGarage);
+      final tyre = after!.parts.singleWhere(
+        (part) =>
+            part.id != 't1' && part.type == const PartType.job(Job.frontTyres),
+      );
+      expect(
+        (tyre.brand, tyre.model, tyre.tyreSize),
+        ('Continental', 'PremiumContact 7', '205/55 R16'),
+      );
+      expect(selected(tester, 'front_tyres', tyre.id), isTrue);
+      expect(selected(tester, 'front_tyres', 't1'), isFalse);
+    });
+
+    testWidgets('R4: a card opens its jobs, without back arrow', (
+      tester,
+    ) async {
+      await pumpRevizo(tester, seed: seedParts);
+      await newMaintenance(tester);
+      await addOperation(tester, 'brakes', jobs: ['front_brake_pads']);
+      await tapIn(tester, find.byKey(const Key('card-brakes')));
+      expect(find.byKey(const Key('operationBack')), findsNothing);
+      expect(find.byKey(const Key('operationPath')), findsNothing);
+      expect(selected(tester, 'front_brake_pads', 'p-pads'), isFalse);
+    });
+
+    testWidgets('edge case: a maintenance saved with two references under '
+        'one job keeps both until one is tapped', (tester) async {
+      final app = await pumpRevizo(
+        tester,
+        seed: (r) async {
+          await seedParts(r);
+          await r.saveEntry(
+            MaintenanceEntry(
+              id: 'two',
+              vehicleId: 'v1',
+              date: CalendarDate(2026, 6, 1),
+              mileage: 90000,
+              jobs: [JobDone(Job.oilFilter)],
+              partIds: const ['p-mann', 'p-purflux'],
+            ),
+          );
+        },
+      );
+      await tapIn(tester, find.text('Clio'));
+      await tapIn(tester, find.text('Oil change: oil filter'));
+      await tapIn(tester, find.byKey(const Key('entryEditParts')));
+      await tapIn(tester, find.byKey(const Key('card-oil_change')));
+      expect(selected(tester, 'oil_filter', 'p-mann'), isTrue);
+      expect(selected(tester, 'oil_filter', 'p-purflux'), isTrue);
+      await tapIn(tester, chip('oil_filter', 'p-purflux'));
+      expect(selected(tester, 'oil_filter', 'p-mann'), isFalse);
+      expect(selected(tester, 'oil_filter', 'p-purflux'), isTrue);
+      await tapIn(tester, find.byKey(const Key('jobsDone')));
+      await saveEntry(tester);
+      final garage = await tester.runAsync(app.repository.loadGarage);
+      expect(garage!.entry('two')!.partIds, ['p-purflux']);
     });
   });
 

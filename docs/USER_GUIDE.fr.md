@@ -240,36 +240,45 @@ la voiture par défaut), côte à côte, puis **Ce qui a été fait** et
 **Ajouter une opération**. **Enregistrer** reste grisé tant qu'aucune
 opération n'est ajoutée.
 
-- **Ajouter une opération** liste les parties de la voiture pas encore
-  choisies, avec leurs icônes : vidange, freins, pneus, distribution,
+- **Ajouter une opération** ouvre une seule feuille, presque de la
+  hauteur de l'écran, avec les parties de la voiture pas encore choisies
+  en grille d'icônes : vidange, freins, pneus, distribution,
   refroidissement, climatisation, allumage, batterie, éclairage,
   essuie-glaces, suspension, embrayage, boîte et transmission,
-  échappement, et autre.
-- En choisir une ouvre sa feuille, « Freins : ce qui a été fait », avec
-  ses travaux courants à cocher. Freins : plaquettes avant, plaquettes
-  arrière, disques avant, disques arrière, tambours arrière, mâchoires
-  arrière, liquide de frein, étriers, flexibles de frein, câble de frein
-  à main. Vidange : huile moteur, filtre à huile, filtre à air, filtre à
-  carburant, filtre d'habitacle, remise à zéro de l'indicateur
+  échappement, et autre. Rien ne s'ouvre par-dessus jusqu'à **Valider**.
+- En choisir une affiche ses travaux courants à cocher, dans la même
+  feuille, sous « Ajouter une opération › Freins » ; la flèche retour
+  revient à la grille et l'abandonne. Freins : plaquettes avant,
+  plaquettes arrière, disques avant, disques arrière, tambours arrière,
+  mâchoires arrière, liquide de frein, étriers, flexibles de frein, câble
+  de frein à main. Vidange : huile moteur, filtre à huile, filtre à air,
+  filtre à carburant, filtre d'habitacle, remise à zéro de l'indicateur
   d'entretien. Éclairage : chaque ampoule, gauche et droite à part.
   **Autre** ouvre un champ de texte pour ce qui n'est pas dans la liste ;
   l'opération **Autre** n'a que le champ de texte. **Valider** demande au
   moins un travail ou un texte : « Choisissez ce qui a été fait » sinon.
   Fermer la feuille autrement abandonne l'opération.
 - Sous chaque travail coché qui est une pièce (filtre à huile,
-  plaquettes avant, pneus avant…), **Choisir la pièce posée** ouvre les
-  références de la voiture pour ce travail, la dernière posée en premier
-  (« Posée le 2 mars 2026 à 84 200 km »), puis les autres. Cochez-en une
-  ou plusieurs. **Tout afficher** ajoute les autres références de la
-  voiture, par travail. **Nouvelle référence** ouvre l'éditeur de pièce
-  avec le travail déjà choisi ; enregistrée, elle revient cochée. Rien
-  n'est obligatoire.
+  plaquettes avant, pneus avant…), les références de la voiture pour ce
+  travail s'affichent en puces, la dernière posée en premier. Elle est
+  déjà cochée : c'est souvent le même filtre à chaque fois. Touchez une
+  autre puce pour poser celle-là ; une référence par travail. Touchez la
+  puce cochée pour n'en poser aucune.
+- **+** au bout des puces ajoute une nouvelle référence, sur place : la
+  **Marque** (tapez quelques lettres, ou touchez la pièce d'origine du
+  constructeur ou une marque qui fait cette pièce), et ce qui la
+  distingue : la dimension et le modèle d'un pneu (la dimension part de
+  celle de la voiture), le produit et la viscosité d'une huile, le type
+  d'ampoule, la longueur d'un balai, la capacité d'une batterie, la
+  référence de toute autre pièce. **Ajouter** l'enregistre et la coche.
+  Ses autres détails (indice, saison, notes…) se complètent ensuite
+  depuis la fiche de la pièce.
 - Chaque opération s'affiche ensuite en carte : son icône, son nom, ce
   qui a été fait (« Plaquettes avant, disques avant »), et chaque pièce
   posée sur sa ligne (« Plaquettes avant · Bosch · 0 986 494 096 »).
-  Touchez la carte pour la modifier ; la croix la retire, avec ce qui
-  était coché dessous. Une fois les 15 choisies, **Ajouter une
-  opération** disparaît.
+  Touchez la carte pour changer ce qui a été fait : la feuille s'ouvre
+  sur ses travaux ; la croix la retire, avec ce qui était coché dessous.
+  Une fois les 15 choisies, **Ajouter une opération** disparaît.
 
 Une fois une opération ajoutée, le reste du formulaire apparaît :
 

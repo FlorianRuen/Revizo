@@ -1,6 +1,6 @@
 # 0027. One sheet for an operation, parts picked under each job
 
-- Status: Accepted
+- Status: Implemented
 - Roadmap: v0.8.0, "One sheet for an operation, parts under each job"
 - ADRs: [0003](../adr/0003-data-model.md) (UUIDs, computed not stored)
 - Specs: amends [0024](0024-parts-fitted.md) (R1 within one job, R2, R3) and [0026](0026-compact-maintenance-editor.md) (R2, R3, R4); keeps [0025](0025-part-details.md) (fields per kind)
@@ -176,19 +176,19 @@ labels of spec 0025. No longer used: `partFittedChoose`,
 
 ## Acceptance criteria
 
-- [ ] **AC1.** **Add an operation** › Brakes shows the jobs in the same
+- [x] **AC1.** **Add an operation** › Brakes shows the jobs in the same
   sheet, with a back arrow that comes back to the grid (R1, R2).
-- [ ] **AC2.** Checking Oil filter on a car where Purflux LS 973 was
+- [x] **AC2.** Checking Oil filter on a car where Purflux LS 973 was
   fitted last shows its chip checked; saving links it (R5, R6).
-- [ ] **AC3.** No sheet or screen opens over the operation sheet, from
+- [x] **AC3.** No sheet or screen opens over the operation sheet, from
   **Add an operation** to **Done**, new reference included (R1, R9).
-- [ ] **AC4.** **+** › Brand Bosch, Reference 0 986 494 096 › **Add**
+- [x] **AC4.** **+** › Brand Bosch, Reference 0 986 494 096 › **Add**
   creates the reference on the car and shows its chip checked (R9, R10).
-- [ ] **AC5.** A tyre without a size cannot be added: "Required" (R9).
-- [ ] **AC6.** The tyre form opens with the car's front size (R11).
-- [ ] **AC7.** **Cancel** saves nothing (R12).
-- [ ] **AC8.** Typing "Conti" in Brand offers Continental (R9).
-- [ ] **AC9.** Oil filter with Purflux LS 973 checked: tapping "Bosch F
+- [x] **AC5.** A tyre without a size cannot be added: "Required" (R9).
+- [x] **AC6.** The tyre form opens with the car's front size (R11).
+- [x] **AC7.** **Cancel** saves nothing (R12).
+- [x] **AC8.** Typing "Conti" in Brand offers Continental (R9).
+- [x] **AC9.** Oil filter with Purflux LS 973 checked: tapping "Bosch F
   026 407 078" checks it and unchecks Purflux (R5).
 
 ## Open questions

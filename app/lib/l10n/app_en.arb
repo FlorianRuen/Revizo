@@ -2021,21 +2021,26 @@
       }
     }
   },
-  "partFittedLabel": "Part fitted",
-  "@partFittedLabel": {
-    "description": "Spec 0024: label of the parts fitted under a job, and title of the picker"
-  },
-  "partFittedChoose": "Choose the part fitted",
-  "@partFittedChoose": {
-    "description": "Spec 0024: chip under a job that can be a part, before one is chosen"
-  },
-  "partFittedShowAll": "Show all",
-  "@partFittedShowAll": {
-    "description": "Spec 0024: in the picker of the part fitted, shows the car's other references"
-  },
   "partFittedNew": "New reference",
   "@partFittedNew": {
     "description": "Spec 0024: in the picker of the part fitted, adds a reference of the job"
+  },
+  "operationPath": "Add an operation › {operation}",
+  "@operationPath": {
+    "description": "Spec 0027, R2: under the jobs of a new operation, the way back to the operations",
+    "placeholders": {
+      "operation": {
+        "type": "String"
+      }
+    }
+  },
+  "partFittedAdd": "Add",
+  "@partFittedAdd": {
+    "description": "Spec 0027, R9: button of the short form that adds a new reference"
+  },
+  "partFittedLater": "The other details can be added from the part's screen.",
+  "@partFittedLater": {
+    "description": "Spec 0027, R10: under a reference just added from the maintenance editor"
   },
   "partFittedNone": "Not fitted during a logged maintenance",
   "@partFittedNone": {
@@ -2145,15 +2150,6 @@
   "addOperationFirst": "Add an operation to enter the cost, who did it and a reminder.",
   "@addOperationFirst": {
     "description": "Spec 0026, R6: hint of the maintenance editor before an operation is chosen"
-  },
-  "jobsSheetTitle": "{operation}: what was done",
-  "@jobsSheetTitle": {
-    "description": "Spec 0026, R3: title of the sheet listing an operation's jobs",
-    "placeholders": {
-      "operation": {
-        "type": "String"
-      }
-    }
   },
   "jobsDone": "Done",
   "@jobsDone": {

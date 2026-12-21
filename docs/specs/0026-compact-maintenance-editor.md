@@ -104,6 +104,9 @@ None.
 - 2026-12-20, Q11: one cost per maintenance.
 - 2026-12-20, Q12: the images (empty editor, filled editor, Brakes
   sheet with a part) are approved.
+- 2026-12-21: R2, R3 and R4 replaced by spec 0027 (R1 to R4): one sheet
+  for the grid of operations and the jobs, a back arrow to the grid, the
+  title the operation's name; the parts under the jobs are spec 0027's.
 
 ## Implementation notes
 

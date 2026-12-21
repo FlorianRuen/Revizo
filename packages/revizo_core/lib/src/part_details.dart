@@ -124,6 +124,17 @@ abstract final class PartValues {
   static const coldCrankingMin = 100;
   static const coldCrankingMax = 1500;
 
+  /// [typed] as the value of [values] it reads as, case and spaces
+  /// ignored ("5w-30" reads "5W-30", "h7" reads "H7"), else as typed,
+  /// trimmed: a value typed with **Other**
+  /// (spec 0025, R3; spec 0027, R9).
+  static String listedOr(String typed, List<String> values) {
+    String key(String text) => text.replaceAll(' ', '').toUpperCase();
+    final wanted = key(typed);
+    return values.where((value) => key(value) == wanted).firstOrNull ??
+        typed.trim();
+  }
+
   /// [typed] as a whole number between [min] and [max], or `null`.
   static int? whole(String typed, int min, int max) {
     final value = int.tryParse(typed.trim().replaceAll(RegExp(r'[\s.,]'), ''));
@@ -280,22 +291,33 @@ abstract final class PartsFitted {
     return own;
   }
 
-  /// The car's other references, for **Show all** (R2): grouped by type,
-  /// in catalogue order, each group alphabetical.
-  static List<({PartType type, List<PartReference> parts})> others(
+  /// The reference of [job]'s type fitted during the newest of
+  /// [entries], or `null` when none was (spec 0027, R6). [parts] and
+  /// [entries] are the car's.
+  static PartReference? lastFitted(
     Job job,
     Iterable<PartReference> parts,
+    Iterable<MaintenanceEntry> entries,
   ) {
-    final byType = <PartType, List<PartReference>>{};
-    for (final part in parts) {
-      if (part.type.job == job) continue;
-      byType.putIfAbsent(part.type, () => []).add(part);
+    final own = {
+      for (final part in parts)
+        if (part.type.job == job) part.id: part,
+    };
+    for (final entry in History.timeline(entries)) {
+      for (final id in entry.partIds) {
+        if (own[id] case final part?) return part;
+      }
     }
-    final types = byType.keys.toList()..sort();
-    return [
-      for (final type in types)
-        (type: type, parts: byType[type]!..sort(PartText.compare)),
-    ];
+    return null;
+  }
+
+  /// The references checked under one job after a tap on [id] (spec 0027,
+  /// R5): one at most. Tapping one not checked keeps it alone; tapping
+  /// the only one checked leaves none; tapping one of several checked
+  /// (a maintenance saved before) keeps it alone.
+  static List<String> tap(List<String> checked, String id) {
+    if (checked.length == 1 && checked.single == id) return const [];
+    return [id];
   }
 }
 
@@ -311,6 +333,35 @@ abstract final class CarTyres {
     Iterable<PartReference> parts,
     Iterable<MaintenanceEntry> entries,
   ) {
+    String text(PartReference part) =>
+        [part.tyreSize, part.loadSpeed].where((t) => t.isNotEmpty).join(' ');
+    final axles = _axles(parts, entries);
+    return (
+      front: axles.front == null ? null : text(axles.front!),
+      rear: axles.rear == null ? null : text(axles.rear!),
+    );
+  }
+
+  /// The size of the car's tyres on the axle of [job] (Front tyres or
+  /// Rear tyres), as [of] reads it, or `null`: what a new tyre reference
+  /// starts with (spec 0027, R11).
+  static String? sizeFor(
+    Job job,
+    Iterable<PartReference> parts,
+    Iterable<MaintenanceEntry> entries,
+  ) {
+    final axles = _axles(parts, entries);
+    return switch (job) {
+      Job.frontTyres => axles.front?.tyreSize,
+      Job.rearTyres => axles.rear?.tyreSize,
+      _ => null,
+    };
+  }
+
+  static ({PartReference? front, PartReference? rear}) _axles(
+    Iterable<PartReference> parts,
+    Iterable<MaintenanceEntry> entries,
+  ) {
     final tyres = {
       for (final part in parts)
         if (PartKind.of(part.type.job) == PartKind.tyre &&
@@ -318,8 +369,6 @@ abstract final class CarTyres {
           part.id: part,
     };
     if (tyres.isEmpty) return (front: null, rear: null);
-    String text(PartReference part) =>
-        [part.tyreSize, part.loadSpeed].where((t) => t.isNotEmpty).join(' ');
     PartReference? lastFitted(Job job) {
       for (final entry in History.timeline(entries)) {
         for (final id in entry.partIds) {
@@ -337,11 +386,8 @@ abstract final class CarTyres {
       final last = tyres.values.reduce(
         (a, b) => a.id.compareTo(b.id) >= 0 ? a : b,
       );
-      return (front: text(last), rear: null);
+      return (front: last, rear: null);
     }
-    return (
-      front: front == null ? null : text(front),
-      rear: rear == null ? null : text(rear),
-    );
+    return (front: front, rear: rear);
   }
 }

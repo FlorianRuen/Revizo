@@ -119,6 +119,10 @@ None.
 - 2026-12-20, Q2: the job's references first, then **Show all**.
 - 2026-12-20, Q3: editing a reference changes it everywhere.
 - 2026-12-20, Q4: today's links are kept.
+- 2026-12-21: R2 and R3 replaced by spec 0027 (R5 to R12): the parts are
+  chips under the job, one reference per job (R1 within one job), the
+  last fitted checked; **Show all** removed; a new reference is added in
+  place.
 
 ## Implementation notes
 

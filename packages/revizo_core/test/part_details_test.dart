@@ -80,6 +80,12 @@ void main() {
     });
   });
 
+  test('spec 0027, R9: a viscosity or bulb type typed reads as listed', () {
+    expect(PartValues.listedOr('5w-30', PartValues.viscosities), '5W-30');
+    expect(PartValues.listedOr(' h7 ', PartValues.bulbTypes), 'H7');
+    expect(PartValues.listedOr('5W-50', PartValues.viscosities), '5W-50');
+  });
+
   group('Spec 0025, R3: formats', () {
     test('AC1: a size is stored in one form', () {
       for (final typed in [
@@ -301,6 +307,33 @@ void main() {
       expect(tyres, (front: '225/40 R18 92Y', rear: null));
     });
 
+    test('spec 0027, R11: the size a new tyre starts with, per axle', () {
+      final entries = [
+        entry('a', CalendarDate(2026, 1, 1), ['01']),
+        entry('b', CalendarDate(2026, 2, 1), ['02']),
+      ];
+      expect(
+        CarTyres.sizeFor(Job.frontTyres, [front, rear], entries),
+        '225/40 R18',
+      );
+      expect(
+        CarTyres.sizeFor(Job.rearTyres, [front, rear], entries),
+        '255/35 R18',
+      );
+      // Front fitted, rear never: nothing for the rear.
+      expect(
+        CarTyres.sizeFor(Job.rearTyres, [front, rear], [entries.first]),
+        isNull,
+      );
+      // None fitted: the last added, as the front.
+      expect(
+        CarTyres.sizeFor(Job.frontTyres, [front, rear], const []),
+        '255/35 R18',
+      );
+      expect(CarTyres.sizeFor(Job.frontTyres, const [], const []), isNull);
+      expect(CarTyres.sizeFor(Job.oilFilter, [front], const []), isNull);
+    });
+
     test('none fitted: the last added; none at all: nothing', () {
       expect(CarTyres.of([rear, front], const []), (
         front: '255/35 R18 94Y',
@@ -365,17 +398,33 @@ void main() {
       );
     });
 
-    test('R2: Show all groups the others by job, in catalogue order', () {
-      final others = PartsFitted.others(Job.oilFilter, [
-        pads,
-        mann,
-        air,
-        bosch,
-      ]);
-      expect(others.map((group) => group.type), [
-        const PartType.job(Job.airFilter),
-        const PartType.job(Job.frontPads),
-      ]);
+    test('spec 0027, R6: the last fitted of the job, or none', () {
+      final entries = [
+        entry('old', CalendarDate(2025, 2, 3), ['c']),
+        entry('new', CalendarDate(2026, 2, 3), ['a', 'd']),
+      ];
+      expect(
+        PartsFitted.lastFitted(Job.oilFilter, [
+          bosch,
+          purflux,
+          mann,
+        ], entries)?.id,
+        'a',
+      );
+      expect(PartsFitted.lastFitted(Job.airFilter, [air], entries), isNull);
+      expect(PartsFitted.lastFitted(Job.oilFilter, [bosch], entries), isNull);
+    });
+
+    test('spec 0027, R5: one reference at most per job', () {
+      // Purflux checked, Bosch tapped: Bosch alone.
+      expect(PartsFitted.tap(['c'], 'b'), ['b']);
+      // The only one checked, tapped again: none.
+      expect(PartsFitted.tap(['c'], 'c'), isEmpty);
+      // Nothing checked: the one tapped.
+      expect(PartsFitted.tap(const [], 'a'), ['a']);
+      // Two checked, saved with v0.7.0: the one tapped stays alone.
+      expect(PartsFitted.tap(['a', 'c'], 'c'), ['c']);
+      expect(PartsFitted.tap(['a', 'c'], 'b'), ['b']);
     });
 
     test('AC1, R1, R5: one reference, two maintenances, newest first', () {
