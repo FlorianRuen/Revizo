@@ -7,6 +7,9 @@ construites depuis ce fichier
 
 ## Pas encore publié
 
+- Les voitures sans permis ont leur règle de contrôle technique : **Voiture sans permis : 5 ans, puis tous les 3 ans**, choisie par défaut pour une Aixam, Chatenet, Ligier, Microcar ou Citroën Ami. Immatriculée le 2 mars 2023 : premier contrôle au plus tard le 1er mars 2028
+Les sauvegardes faites avec la 0.8.0 ne se restaurent pas dans une version plus ancienne : mettez à jour chaque téléphone où vous restaurez.
+
 ## 0.7.0 (2026-12-20)
 
 un éditeur d'entretien compact, les pièces choisies parmi celles de la voiture, et les pneus par leur dimension

@@ -151,7 +151,7 @@ v0.7.0 released on 2026-12-20 ([v0.7.0](https://github.com/FlorianRuen/Revizo/re
 | Item | Status | Spec | Issue | PR |
 | --- | --- | --- | --- | --- |
 | One sheet for an operation, parts under each job | `ready` | [0027](specs/0027-one-sheet-editor.md) | #110 | – |
-| Roadworthiness test of licence-free cars: 5 years, then every 3 years | `ready` | [0028](specs/0028-licence-free-cars.md) | #91 | – |
+| Roadworthiness test of licence-free cars: 5 years, then every 3 years | `done` | [0028](specs/0028-licence-free-cars.md) | #91 | #114 |
 
 ## Later
 

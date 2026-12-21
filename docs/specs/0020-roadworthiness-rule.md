@@ -165,6 +165,10 @@ None.
 - 2026-12-20 (agent, build): a backup whose `roadworthinessRule` is not
   one of the three keys is refused as invalid, like any other bad value.
 
+- 2026-12-21, #91: a fourth rule, **Licence-free car**, and its default
+  from the make and model: see spec 0028, which amends R1, R2 and the
+  backups (version 8).
+
 ## Implementation notes
 
 - `revizo_core`: a `RoadworthinessRule` enum, the field on `Vehicle`, a

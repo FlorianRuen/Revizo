@@ -110,10 +110,14 @@ plaque. La roue dentée en haut ouvre les Réglages.
   **Véhicule de collection : tous les 5 ans**, pour une voiture
   immatriculée en collection (contrôlée le 14 mai 2025 : au plus tard le
   13 mai 2030 ; rien pour une voiture mise en circulation avant 1960) ;
-  ou **Ne pas afficher**, qui masque la date, la partie **Contrôle
+  **Voiture sans permis : 5 ans, puis tous les 3 ans**, pour une voiture
+  sans permis (immatriculée le 2 mars 2023 : premier contrôle au plus
+  tard le 1er mars 2028 ; contrôlée le 14 mai 2025 : au plus tard le
+  13 mai 2028) ; ou **Ne pas afficher**, qui masque la date, la partie **Contrôle
   technique** et son rappel (les contrôles notés sont gardés). Tant que
   vous ne choisissez pas, elle suit la plaque : règle française pour une
-  plaque française, véhicule de collection pour une plaque française mise
+  plaque française, voiture sans permis pour une Aixam, Chatenet, Ligier,
+  Microcar ou Citroën Ami à plaque française, véhicule de collection pour une plaque française mise
   en circulation avant 1960, ne pas afficher pour toute autre plaque. Une
   voiture à l'ancienne plaque française (`123 ABC 75`) est classée en
   Autre : choisissez la règle française pour voir sa date.

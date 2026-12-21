@@ -78,9 +78,15 @@ class _VehicleEditorState extends ConsumerState<VehicleEditor> {
 
   /// The rule shown: the one chosen, else the default from the plate's
   /// format and the first registration as they are in the form (spec
-  /// 0020, R2).
+  /// 0020, R2), and the make and model (spec 0028, R2).
   RoadworthinessRule get _ruleInForce =>
-      _rule ?? RoadworthinessRule.defaultFor(_format, _firstRegistration);
+      _rule ??
+      RoadworthinessRule.defaultFor(
+        _format,
+        _firstRegistration,
+        make: _make.text,
+        model: _model.text,
+      );
 
   @override
   void dispose() {
@@ -611,5 +617,6 @@ String _ruleLabel(RoadworthinessRule rule, AppLocalizations l10n) =>
     switch (rule) {
       RoadworthinessRule.french => l10n.roadworthinessRuleFrench,
       RoadworthinessRule.collection => l10n.roadworthinessRuleCollection,
+      RoadworthinessRule.licenceFree => l10n.roadworthinessRuleLicenceFree,
       RoadworthinessRule.none => l10n.roadworthinessRuleNone,
     };

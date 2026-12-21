@@ -1,6 +1,6 @@
 # 0028. The roadworthiness test of licence-free cars
 
-- Status: Accepted
+- Status: Implemented
 - Roadmap: v0.8.0, "Roadworthiness test of licence-free cars"
 - ADRs: [0002](../adr/0002-units-money-dates-mileage.md) (dates), [0007](../adr/0007-json-backups.md) (backups)
 - Specs: amends [0020](0020-roadworthiness-rule.md) (R1, R2, Data); keeps [0014](0014-roadworthiness-due-date.md), [0016](0016-roadworthiness-tests.md) and [0019](0019-roadworthiness-record.md)
@@ -105,11 +105,11 @@ drop-down.
 
 ## Acceptance criteria
 
-- [ ] **AC1.** R2 and R3 with the examples above, in `revizo_core`
+- [x] **AC1.** R2 and R3 with the examples above, in `revizo_core`
   tests.
-- [ ] **AC2.** A version 8 backup keeps `licence_free`; a version 7 one
+- [x] **AC2.** A version 8 backup keeps `licence_free`; a version 7 one
   restores as before.
-- [ ] **AC3.** The editor shows **Licence-free car** selected for a new
+- [x] **AC3.** The editor shows **Licence-free car** selected for a new
   Aixam with a French plate, and saves another option chosen.
 
 ## Open questions

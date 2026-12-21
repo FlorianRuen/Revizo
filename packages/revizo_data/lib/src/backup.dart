@@ -43,8 +43,9 @@ abstract final class BackupCodec {
   /// before; part types may be jobs. 7 since v0.7.0 (specs 0024 and
   /// 0025): `parts` on maintenance entries, the ids of the parts fitted,
   /// and no `maintenanceId` on parts; parts get the fields of their kind,
-  /// and their `reference` may be empty.
-  static const version = 7;
+  /// and their `reference` may be empty. 8 since v0.8.0 (spec 0028): a
+  /// car's `roadworthinessRule` may be `licence_free`.
+  static const version = 8;
 
   /// The suggested file name for a backup made on [date].
   static String fileName(CalendarDate date) => 'revizo-backup-$date.json';

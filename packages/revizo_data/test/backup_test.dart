@@ -31,7 +31,7 @@ void main() {
     expect(BackupCodec.encode(read, exportedAt: today), text);
     final json = jsonDecode(text) as Map<String, Object?>;
     expect(json['format'], 'revizo-backup');
-    expect(json['version'], 7);
+    expect(json['version'], 8);
     expect(json['exportedAt'], '2026-12-17');
   });
 
@@ -228,7 +228,7 @@ void main() {
   });
 
   test('refuses a newer version', () {
-    expect(errorOf(json()..['version'] = 8), BackupError.newerVersion);
+    expect(errorOf(json()..['version'] = 9), BackupError.newerVersion);
   });
 
   test('refuses invalid records and broken links', () {
@@ -347,6 +347,40 @@ void main() {
     expect(
       () => BackupCodec.decode(jsonEncode(broken)),
       throwsA(isA<BackupException>()),
+    );
+  });
+
+  // Spec 0028, AC2: version 8 keeps a licence-free car; version 7 files
+  // restore as before.
+  test('spec 0028: a licence-free car', () {
+    final text = BackupCodec.encode(
+      Garage(
+        vehicles: [clio(roadworthinessRule: RoadworthinessRule.licenceFree)],
+      ),
+      exportedAt: today,
+    );
+    final json = jsonDecode(text) as Map<String, Object?>;
+    expect(json['version'], 8);
+    expect(
+      ((json['vehicles']! as List<Object?>).single!
+          as Map<String, Object?>)['roadworthinessRule'],
+      'licence_free',
+    );
+    expect(
+      BackupCodec.decode(text).vehicles.single.roadworthinessRule,
+      RoadworthinessRule.licenceFree,
+    );
+
+    final seven = jsonDecode(
+      BackupCodec.encode(
+        Garage(vehicles: [clio(roadworthinessRule: RoadworthinessRule.french)]),
+        exportedAt: today,
+      ),
+    ) as Map<String, Object?>;
+    seven['version'] = 7;
+    expect(
+      BackupCodec.decode(jsonEncode(seven)).vehicles.single.roadworthinessRule,
+      RoadworthinessRule.french,
     );
   });
 

@@ -6,6 +6,9 @@ release notes and the app's "What's new" are built from this file
 
 ## Unreleased
 
+- Licence-free cars get their own roadworthiness rule: **Licence-free car: 5 years, then every 3 years**, chosen by default for an Aixam, Chatenet, Ligier, Microcar or Citroën Ami. Registered on 2 March 2023: first test by 1 March 2028
+Backups made with 0.8.0 cannot be restored by an older version: update every phone you restore on.
+
 ## 0.7.0 (2026-12-20)
 
 a compact maintenance editor, parts picked from the car's references, and tyres by their size

@@ -98,11 +98,14 @@ the plate. The gear at the top opens Settings.
   **French rule: 4 years, then every 2 years**; **Collection car: every 5
   years**, for a car registered as a collection car (tested on 14 May
   2025: by 13 May 2030; nothing for a car put on the road before 1960);
-  or **Don't show**, which hides the due date, the **Roadworthiness
+  **Licence-free car: 5 years, then every 3 years**, for a licence-free
+  car (registered on 2 March 2023: first test by 1 March 2028; tested on
+  14 May 2025: by 13 May 2028); or **Don't show**, which hides the due date, the **Roadworthiness
   test** section and its reminder (the tests logged are kept). Until you
-  choose, it follows the plate: French rule for a French plate, Collection
-  car for a French plate put on the road before 1960, Don't show for any
-  other plate. A car with an old French plate (`123 ABC 75`) is filed as
+  choose, it follows the plate: French rule for a French plate,
+  Licence-free car for an Aixam, Chatenet, Ligier, Microcar or Citroën
+  Ami with a French plate, Collection car for a French plate put on the
+  road before 1960, Don't show for any other plate. A car with an old French plate (`123 ABC 75`) is filed as
   Other: choose French rule to see its date.
 - **Mileage**, required: `84200`, `84 200` and `84.200` all read
   84,200 km.
