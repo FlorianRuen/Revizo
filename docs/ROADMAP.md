@@ -5,19 +5,15 @@
 _Last updated: 2026-12-21._ Update this section in every pull request that
 changes it, as it will be once the pull request is merged.
 
-- **State**: v0.7.0 is released
-  ([GitHub release](https://github.com/FlorianRuen/Revizo/releases/tag/v0.7.0)),
-  signed with the same key as every version since v0.1.0: parts fitted
-  picked from the car's references under each job (#103, spec 0024),
-  part details for tyres, oil, bulbs, wiper blades and batteries (#104,
-  spec 0025), and the compact maintenance editor (#105, spec 0026), in
-  #107. Schema 8, backups version 7; parts fitted before became links to
-  their maintenance. v0.6.0 brought operations in two levels (#98, spec
-  0023). For v0.8.0, in `main`: one sheet for an operation, the parts
-  picked as chips under each job (#110, spec 0027, #112); the
-  roadworthiness test of licence-free cars (#91, spec 0028, #115;
-  backups version 8); **Buy** searches brand + reference, and the
-  answers to the questions of #100 and #107 (#114, #117).
+- **State**: v0.8.0 is released
+  ([GitHub release](https://github.com/FlorianRuen/Revizo/releases/tag/v0.8.0)),
+  signed with the same key as every version since v0.1.0: one sheet to
+  log an operation, the parts picked as chips under each job (#110, spec
+  0027, #112); the roadworthiness test of licence-free cars (#91, spec
+  0028, #115); **Buy** searches brand + reference, and the answers to the
+  questions of #100 and #107 (#114, #117). Schema 8, backups version 8.
+  v0.7.0 brought parts fitted, part details and the compact editor
+  (#107).
 - **To test on a phone** (maintainer):
   - update from 0.6.0: a part fitted during a maintenance still shows
     under it and lists it under **Fitted during**;
@@ -33,14 +29,16 @@ changes it, as it will be once the pull request is merged.
     **Licence-free car** by default, the first test 5 years after the
     first registration (v0.8.0);
   - **Buy** on a filter searches `Purflux LS 973` (v0.8.0);
-  - restore a 0.6.0 backup;
+  - restore a 0.6.0 and a 0.7.0 backup;
   - v0.6.0's and v0.5.0's checks, not done yet.
 - **Waiting for the maintainer**:
+  - #119: the French fastlane description is over 3,500 characters;
   - #21: the board of drawn icons for the 15 operations, to validate,
     with its questions in the issue (not in v0.8.0);
   - #76 (a repository setting, `Later`), #22 (IzzyOnDroid rejects apps
     written with generative AI tools; no request made);
-- **Next**: release v0.8.0: every item is in `main`.
+- **Next**: the maintainer tests v0.8.0 on a phone and reviews the icon
+  board of #21; nothing else is planned (milestone `Later`).
 
 ## Statuses
 
@@ -151,11 +149,14 @@ v0.7.0 released on 2026-12-20 ([v0.7.0](https://github.com/FlorianRuen/Revizo/re
 
 ## v0.8.0: a lighter maintenance editor
 
+v0.8.0 released on 2026-12-21 ([v0.8.0](https://github.com/FlorianRuen/Revizo/releases/tag/v0.8.0), #118).
+
 | Item | Status | Spec | Issue | PR |
 | --- | --- | --- | --- | --- |
-| One sheet for an operation, parts under each job | `done` | [0027](specs/0027-one-sheet-editor.md) | #110 | #112 |
-| Roadworthiness test of licence-free cars: 5 years, then every 3 years | `done` | [0028](specs/0028-licence-free-cars.md) | #91 | #115 |
-| Answers to the questions of #100 and #107: Buy searches brand + reference | `done` | [0023](specs/0023-operations-and-tasks.md), [0025](specs/0025-part-details.md) | #114 | #117 |
+| One sheet for an operation, parts under each job | `done`, released in v0.8.0 | [0027](specs/0027-one-sheet-editor.md) | #110 | #112 |
+| Roadworthiness test of licence-free cars: 5 years, then every 3 years | `done`, released in v0.8.0 | [0028](specs/0028-licence-free-cars.md) | #91 | #115 |
+| Answers to the questions of #100 and #107: Buy searches brand + reference | `done`, released in v0.8.0 | [0023](specs/0023-operations-and-tasks.md), [0025](specs/0025-part-details.md) | #114 | #117 |
+| Release v0.8.0 | `done`, released 2026-12-21 | 0002 | – | #118 |
 
 ## Later
 

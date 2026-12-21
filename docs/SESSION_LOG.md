@@ -5,6 +5,28 @@ with the roadmap's "Now" section when resuming. One entry per session; the
 state of the project itself is in the roadmap, the issues and the pull
 requests.
 
+## 2026-12-21: v0.8.0, one sheet, licence-free cars, icon board
+
+- The maintainer found v0.7.0's stacked sheets awkward. Three proposals,
+  then full flows A and B, were drawn on a design canvas
+  (https://claude.ai/artifact/QcH14JzA6BLZBWdu6FR4Mo); B was chosen.
+  Spec 0027 (#111) records Q1 to Q6: the last fitted part checked, a
+  short form, brands searched as one types, no Show all, a card opens
+  its jobs, one reference per job.
+- Then, working alone with go-aheads to merge and release:
+  #112 (one sheet, #110); spec 0028 #113 and #115 (licence-free cars,
+  option A of #91, backups version 8); #117 (Buy searches brand +
+  reference; answers to the questions of #100 and #107 recorded, spec
+  0023 R12 removed, #116 for a history search later).
+- v0.8.0: notes #118 (also the store descriptions); signed tag on
+  1f2eec5. 4 APKs and SHA256SUMS all OK; certificate unchanged
+  (a77c84d9…); notes match the preview.
+- #21: a board of drawn icons for the 15 operations, on the canvas's
+  page "Icônes (#21)", with questions in the issue. No code.
+- Opened #119: the French store description was already over 3,500
+  characters.
+- Not verified: nothing was tried on a phone.
+
 ## 2026-12-20 (evening): v0.7.0, parts fitted, part details, compact editor
 
 - The maintainer asked for parts picked from the car's references (#103),
