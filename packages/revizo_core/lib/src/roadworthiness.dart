@@ -27,8 +27,14 @@ sealed class RoadworthinessDue {
     if (collection && registered != null && registered.year < 1960) {
       return const RoadworthinessNotShown();
     }
-    // Valid 2 years (5 for a collection car) from the counted test.
-    final validMonths = collection ? 60 : 24;
+    final licenceFree = rule == RoadworthinessRule.licenceFree;
+    // Valid 2 years (5 for a collection car, 3 for a licence-free car,
+    // spec 0028, R3) from the counted test.
+    final validMonths = collection
+        ? 60
+        : licenceFree
+        ? 36
+        : 24;
     final counted = lastTest(tests);
     if (counted != null) {
       final reinspections = reinspectionsOf(counted, tests);
@@ -55,8 +61,9 @@ sealed class RoadworthinessDue {
     // Spec 0020, R5: a collection car has always been tested before.
     if (collection) return const RoadworthinessNeedsLastTest();
     if (registered == null) return const RoadworthinessUnknown();
-    // Spec 0014, R1: before the 4th anniversary of the first registration.
-    final first = registered.addMonths(48).addDays(-1);
+    // Spec 0014, R1: before the 4th anniversary of the first registration;
+    // the 5th for a licence-free car (spec 0028, R3).
+    final first = registered.addMonths(licenceFree ? 60 : 48).addDays(-1);
     if (first < today) return const RoadworthinessNeedsLastTest();
     return RoadworthinessDate(first, today, first: true);
   }

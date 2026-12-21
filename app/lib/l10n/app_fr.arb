@@ -403,6 +403,7 @@
   "roadworthinessRule": "Contrôle technique",
   "roadworthinessRuleFrench": "Règle française : 4 ans, puis tous les 2 ans",
   "roadworthinessRuleCollection": "Véhicule de collection : tous les 5 ans",
+  "roadworthinessRuleLicenceFree": "Voiture sans permis : 5 ans, puis tous les 3 ans",
   "roadworthinessRuleNone": "Ne pas afficher",
   "remindersTestWhen": "Contrôle technique",
   "remindersSet": "Rappels en place",

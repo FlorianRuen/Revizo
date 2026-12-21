@@ -3,6 +3,7 @@ import 'catalogue.dart';
 import 'fuel.dart';
 import 'money.dart';
 import 'plate.dart';
+import 'search.dart';
 
 /// A car (spec 0005).
 final class Vehicle {
@@ -50,7 +51,12 @@ final class Vehicle {
   /// R2, R3).
   RoadworthinessRule get roadworthinessRuleInForce =>
       roadworthinessRule ??
-      RoadworthinessRule.defaultFor(plate.format, firstRegistration);
+      RoadworthinessRule.defaultFor(
+        plate.format,
+        firstRegistration,
+        make: make,
+        model: model,
+      );
 
   /// The name shown first: the nickname, else make and model, else the
   /// plate.
@@ -88,6 +94,9 @@ enum RoadworthinessRule {
   /// A collection car: every 5 years, none before 1960.
   collection('collection'),
 
+  /// A licence-free car: 5 years, then every 3 years (spec 0028).
+  licenceFree('licence_free'),
+
   /// Nothing shown.
   none('none');
 
@@ -105,17 +114,33 @@ enum RoadworthinessRule {
   }
 
   /// The rule of a car whose person has not chosen one (spec 0020, R2):
-  /// a French plate gives the French rule, or the collection rule when put
-  /// on the road before 1960; any other plate gives none.
+  /// a French plate gives the French rule, the licence-free rule for the
+  /// makes of licence-free cars (spec 0028, R2), or the collection rule
+  /// when put on the road before 1960; any other plate gives none.
   static RoadworthinessRule defaultFor(
     PlateFormat format,
-    CalendarDate? firstRegistration,
-  ) {
+    CalendarDate? firstRegistration, {
+    String make = '',
+    String model = '',
+  }) {
     if (format != PlateFormat.french) return none;
+    if (isLicenceFree(make, model)) return licenceFree;
     if (firstRegistration != null && firstRegistration.year < 1960) {
       return collection;
     }
     return french;
+  }
+
+  /// Makes that only build licence-free cars (spec 0028, R2).
+  static const _licenceFreeMakes = {'aixam', 'chatenet', 'ligier', 'microcar'};
+
+  /// Whether [make] and [model] are a licence-free car (spec 0028, R2):
+  /// Aixam, Chatenet, Ligier, Microcar, or the Citroën Ami; case and
+  /// accents ignored.
+  static bool isLicenceFree(String make, String model) {
+    final key = NameSearch.key(make);
+    return _licenceFreeMakes.contains(key) ||
+        (key == 'citroen' && NameSearch.key(model) == 'ami');
   }
 }
 

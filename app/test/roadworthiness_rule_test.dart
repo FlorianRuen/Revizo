@@ -15,13 +15,15 @@ void main() {
     CalendarDate? registered,
     RoadworthinessRule? rule,
     bool remind = false,
+    String make = 'Renault',
+    String model = 'Clio',
   }) => Vehicle(
     id: 'v1',
     plate: plate ?? french('AB-123-CD'),
     mileage: 84200,
     nickname: 'Clio',
-    make: 'Renault',
-    model: 'Clio',
+    make: make,
+    model: model,
     firstRegistration: registered,
     remindRoadworthiness: remind,
     roadworthinessRule: rule,
@@ -162,5 +164,58 @@ void main() {
       findsNothing,
     );
     expect(find.text('Roadworthiness test', skipOffstage: false), findsNothing);
+  });
+
+  // Spec 0028, AC3: a licence-free car.
+  testWidgets('spec 0028, AC3: an Aixam defaults to Licence-free car, due '
+      '3 years after its test', (tester) async {
+    final app = await openEditor(
+      tester,
+      car(make: 'Aixam', model: 'City', registered: CalendarDate(2019, 1, 10)),
+    );
+    expect(
+      shown('Licence-free car: 5 years, then every 3 years'),
+      findsOneWidget,
+    );
+    expect(find.byKey(const Key('remindTest')), findsOneWidget);
+    final vehicle = await saved(tester, app.repository);
+    expect(vehicle.roadworthinessRule, isNull);
+    expect(
+      find.textContaining('Next roadworthiness test by May 13, 2028'),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('spec 0028, AC3: another rule chosen for an Aixam is saved', (
+    tester,
+  ) async {
+    final app = await openEditor(
+      tester,
+      car(make: 'Aixam', model: 'City', registered: CalendarDate(2019, 1, 10)),
+    );
+    await choose(tester, 'French rule: 4 years, then every 2 years');
+    final vehicle = await saved(tester, app.repository);
+    expect(vehicle.roadworthinessRule, RoadworthinessRule.french);
+    expect(
+      find.textContaining('Next roadworthiness test by May 13, 2027'),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('spec 0028, R1: the four options, licence-free after '
+      'collection', (tester) async {
+    await openEditor(tester, car(registered: CalendarDate(2019, 3, 2)));
+    await tester.tap(find.byKey(const Key('roadworthinessRule')));
+    await tester.pumpAndSettle();
+    final y = [
+      for (final text in [
+        'French rule: 4 years, then every 2 years',
+        'Collection car: every 5 years',
+        'Licence-free car: 5 years, then every 3 years',
+        "Don't show",
+      ])
+        tester.getTopLeft(find.text(text).last).dy,
+    ];
+    expect([...y]..sort(), y);
   });
 }

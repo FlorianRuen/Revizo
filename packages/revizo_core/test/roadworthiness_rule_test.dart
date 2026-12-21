@@ -241,4 +241,177 @@ void main() {
       RoadworthinessRule.collection,
     );
   });
+
+  // Spec 0028: licence-free cars.
+  group('spec 0028, licence-free cars', () {
+    final day = CalendarDate(2026, 12, 21);
+
+    Vehicle quad(
+      String make,
+      String model,
+      CalendarDate? registered, {
+      Plate? plate,
+      RoadworthinessRule? rule,
+    }) => Vehicle(
+      id: 'v1',
+      plate: plate ?? current,
+      mileage: 12000,
+      make: make,
+      model: model,
+      firstRegistration: registered,
+      roadworthinessRule: rule,
+    );
+
+    test('R2: the makes of licence-free cars and the Citroën Ami', () {
+      for (final (make, model) in [
+        ('Aixam', 'City'),
+        ('AIXAM', 'e-Aixam'),
+        ('Chatenet', 'CH40'),
+        ('Ligier', 'JS50'),
+        ('microcar', 'M.Go'),
+        ('Citroën', 'Ami'),
+        ('Citroen', 'AMI'),
+      ]) {
+        expect(
+          quad(make, model, CalendarDate(2023, 3, 2)).roadworthinessRuleInForce,
+          RoadworthinessRule.licenceFree,
+          reason: '$make $model',
+        );
+      }
+      for (final (make, model) in [
+        ('Citroën', 'C3'),
+        ('Renault', 'Clio'),
+        ('', ''),
+      ]) {
+        expect(
+          quad(make, model, CalendarDate(2019, 3, 2)).roadworthinessRuleInForce,
+          RoadworthinessRule.french,
+          reason: '$make $model',
+        );
+      }
+    });
+
+    test('R2: a plate that is not French still shows nothing', () {
+      expect(
+        quad(
+          'Aixam',
+          'City',
+          CalendarDate(2023, 3, 2),
+          plate: old,
+        ).roadworthinessRuleInForce,
+        RoadworthinessRule.none,
+      );
+    });
+
+    test('R2: a chosen rule wins over the make', () {
+      expect(
+        quad(
+          'Aixam',
+          'City',
+          CalendarDate(2023, 3, 2),
+          rule: RoadworthinessRule.french,
+        ).roadworthinessRuleInForce,
+        RoadworthinessRule.french,
+      );
+    });
+
+    test('R3: no test, by the day before the 5th anniversary', () {
+      final due = RoadworthinessDue.of(
+        quad('Aixam', 'City', CalendarDate(2023, 3, 2)),
+        const [],
+        day,
+      );
+      expect(dateOf(due), CalendarDate(2028, 3, 1));
+      expect((due as RoadworthinessDate).first, isTrue);
+    });
+
+    test('R3: no test and the 5th anniversary passed: log the last test', () {
+      expect(
+        RoadworthinessDue.of(
+          quad('Citroën', 'Ami', CalendarDate(2021, 9, 15)),
+          const [],
+          day,
+        ),
+        isA<RoadworthinessNeedsLastTest>(),
+      );
+    });
+
+    test('R3: tested, by the day before the 3rd anniversary', () {
+      expect(
+        dateOf(
+          RoadworthinessDue.of(
+            quad('Ligier', 'JS50', CalendarDate(2019, 1, 10)),
+            tested,
+            day,
+          ),
+        ),
+        CalendarDate(2028, 5, 13),
+      );
+    });
+
+    test('R3: a failed test is re-inspected within 2 months', () {
+      final failed = [
+        visit(
+          'f',
+          CalendarDate(2026, 6, 5),
+          result: RoadworthinessResult.failedMajor,
+        ),
+      ];
+      final car = quad('Microcar', 'M.Go', CalendarDate(2020, 4, 4));
+      final due = RoadworthinessDue.of(car, failed, CalendarDate(2026, 7, 18));
+      expect(dateOf(due), CalendarDate(2026, 8, 4));
+      expect((due as RoadworthinessDate).reinspection, isTrue);
+      final passed = [
+        ...failed,
+        visit('r', CalendarDate(2026, 7, 20), of: 'f'),
+      ];
+      expect(
+        dateOf(RoadworthinessDue.of(car, passed, day)),
+        CalendarDate(2029, 6, 4),
+      );
+    });
+
+    test('R3: no first registration and no test, as the French rule', () {
+      expect(
+        RoadworthinessDue.of(quad('Aixam', 'City', null), const [], day),
+        isA<RoadworthinessUnknown>(),
+      );
+    });
+
+    test('examples: a Clio keeps 2 years; an Aixam set to French, 4', () {
+      expect(
+        dateOf(
+          RoadworthinessDue.of(
+            quad('Renault', 'Clio', CalendarDate(2019, 3, 2)),
+            tested,
+            day,
+          ),
+        ),
+        CalendarDate(2027, 5, 13),
+      );
+      expect(
+        dateOf(
+          RoadworthinessDue.of(
+            quad(
+              'Aixam',
+              'City',
+              CalendarDate(2023, 3, 2),
+              rule: RoadworthinessRule.french,
+            ),
+            const [],
+            day,
+          ),
+        ),
+        CalendarDate(2027, 3, 1),
+      );
+    });
+
+    test('the key is stored as licence_free', () {
+      expect(RoadworthinessRule.licenceFree.key, 'licence_free');
+      expect(
+        RoadworthinessRule.fromKey('licence_free'),
+        RoadworthinessRule.licenceFree,
+      );
+    });
+  });
 }

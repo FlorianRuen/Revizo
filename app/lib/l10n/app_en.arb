@@ -1838,6 +1838,10 @@
   "@roadworthinessRuleCollection": {
     "description": "Option of the roadworthiness rule drop-down: a car registered as a collection car, tested every 5 years (spec 0020, R1)"
   },
+  "roadworthinessRuleLicenceFree": "Licence-free car: 5 years, then every 3 years",
+  "@roadworthinessRuleLicenceFree": {
+    "description": "Option of the roadworthiness rule drop-down: a licence-free car (light quadricycle), tested 5 years after its first registration, then every 3 years (spec 0028, R1)"
+  },
   "roadworthinessRuleNone": "Don't show",
   "@roadworthinessRuleNone": {
     "description": "Option of the roadworthiness rule drop-down: no due date, no section, no reminder for the test (spec 0020, R1, R6)"
