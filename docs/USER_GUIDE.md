@@ -338,8 +338,8 @@ during: a part that really changed is a new reference. Deleting a
 reference fitted during maintenances says from how many it is removed.
 
 On a part, **Buy at Oscaro** opens Oscaro's search in your browser: for
-an oil filter, its reference (`LS 973`,
-`https://www.oscaro.com/search?q=LS+973`); for tyres, oil and bulbs, the
+an oil filter, its brand and reference (`Purflux LS 973`,
+`https://www.oscaro.com/search?q=Purflux+LS+973`); for tyres, oil and bulbs, the
 brand, then the model or product, then the size, viscosity or bulb type
 (`Michelin CrossClimate 2 205/55 R16 91V`, `Total Quartz Ineo ECS 5W-30`,
 `Philips H7`); for wiper blades and batteries, the brand and the
@@ -425,7 +425,8 @@ touched. Revizo then starts as on the first day, with the slides.
 - Reminders are planned and shown by your phone: nothing goes through a
   server, and on a locked phone that hides content, only "Revizo"
   shows.
-- **Buy** opens your browser on the shop's site, with the reference only:
+- **Buy** opens your browser on the shop's site, with the part's text only
+  (brand, reference, size):
   from there, it is the shop's site, under its own rules.
 
 ## Reporting a bug

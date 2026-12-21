@@ -520,7 +520,8 @@ void main() {
     await tapIn(tester, find.byKey(const Key('buy')));
     expect(
       app.outside.opened.single.toString(),
-      'https://www.oscaro.com/search?q=OC+90',
+      // Spec 0025, R5 (2026-12-21): brand + reference.
+      'https://www.oscaro.com/search?q=Mahle+OC+90',
     );
 
     await tapIn(tester, find.byKey(const Key('otherShops')));
@@ -626,7 +627,7 @@ void main() {
     await tapIn(tester, find.byKey(const Key('buy')));
     expect(
       app.outside.opened.single.toString(),
-      'https://www.carter-cash.com/recherche?query=OC+90',
+      'https://www.carter-cash.com/recherche?query=Mahle+OC+90',
     );
   });
 

@@ -231,7 +231,9 @@ void main() {
       expect(PartText.search(old), 'Q 5W30');
       final filter = part(Job.oilFilter, brand: 'Purflux', reference: 'LS 973');
       expect(read(filter), 'Purflux · LS 973');
-      expect(PartText.search(filter), 'LS 973');
+      // Decision of 2026-12-21 on R5: a kind without its own fields
+      // searches brand + reference.
+      expect(PartText.search(filter), 'Purflux LS 973');
       final legacy = PartReference(
         id: 'old',
         vehicleId: 'clio',

@@ -220,9 +220,11 @@ abstract final class PartText {
         .join(' ')
         .replaceAll(RegExp(r'\s+'), ' ');
     final kind = PartKind.of(part.type.job);
-    if (kind == PartKind.other || !hasDetails(part)) {
-      return words([part.reference]);
-    }
+    // Spec 0025, R5, decision of 2026-12-21: a kind without its own
+    // fields (filters, pads…) searches brand + reference: "Purflux LS 973".
+    if (kind == PartKind.other) return words([part.brand, part.reference]);
+    // R7: a reference added before searches as before.
+    if (!hasDetails(part)) return words([part.reference]);
     return switch (kind) {
       PartKind.tyre => words([
         part.brand,

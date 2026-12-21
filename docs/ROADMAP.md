@@ -14,7 +14,10 @@ changes it, as it will be once the pull request is merged.
   #107. Schema 8, backups version 7; parts fitted before became links to
   their maintenance. v0.6.0 brought operations in two levels (#98, spec
   0023). For v0.8.0, in `main`: one sheet for an operation, the parts
-  picked as chips under each job (#110, spec 0027, #112).
+  picked as chips under each job (#110, spec 0027, #112); the
+  roadworthiness test of licence-free cars (#91, spec 0028, #115;
+  backups version 8); **Buy** searches brand + reference, and the
+  answers to the questions of #100 and #107 (#114, #117).
 - **To test on a phone** (maintainer):
   - update from 0.6.0: a part fitted during a maintenance still shows
     under it and lists it under **Fitted during**;
@@ -26,21 +29,18 @@ changes it, as it will be once the pull request is merged.
   - add tyres (size `205/55r16` becomes `205/55 R16`), an engine oil, a
     bulb, wiper blades, a battery; **Buy** searches for them; the car's
     details show the tyre size;
+  - a licence-free car (an Aixam with a French plate): the rule
+    **Licence-free car** by default, the first test 5 years after the
+    first registration (v0.8.0);
+  - **Buy** on a filter searches `Purflux LS 973` (v0.8.0);
   - restore a 0.6.0 backup;
   - v0.6.0's and v0.5.0's checks, not done yet.
 - **Waiting for the maintainer**:
-  - the questions of #100: R12 (spec 0023 asks for a search the app does
-    not have); a reminder on Other ends with any later Other of the same
-    operation, whatever its text; an old maintenance's text cannot be
-    edited; old reminders end with any job of their operation;
+  - #21: the board of drawn icons for the 15 operations, to validate,
+    with its questions in the issue (not in v0.8.0);
   - #76 (a repository setting, `Later`), #22 (IzzyOnDroid rejects apps
     written with generative AI tools; no request made);
-  - the questions of #107: Buy for the other parts searches the
-    reference alone; the error "Between {min} and {max}" for lengths,
-    capacity and cold cranking; where a part picked with Show all shows
-    when the maintenance is reopened; ZR stored as "97ZR".
-- **Next**: v0.8.0: the answers to the questions of #100 and #107
-  (#114), then the release.
+- **Next**: release v0.8.0: every item is in `main`.
 
 ## Statuses
 
@@ -155,6 +155,7 @@ v0.7.0 released on 2026-12-20 ([v0.7.0](https://github.com/FlorianRuen/Revizo/re
 | --- | --- | --- | --- | --- |
 | One sheet for an operation, parts under each job | `done` | [0027](specs/0027-one-sheet-editor.md) | #110 | #112 |
 | Roadworthiness test of licence-free cars: 5 years, then every 3 years | `done` | [0028](specs/0028-licence-free-cars.md) | #91 | #115 |
+| Answers to the questions of #100 and #107: Buy searches brand + reference | `done` | [0023](specs/0023-operations-and-tasks.md), [0025](specs/0025-part-details.md) | #114 | #117 |
 
 ## Later
 
@@ -167,5 +168,7 @@ Ideas, not planned (milestone `Later`). The maintainer chooses.
 - Miles (#18), other currencies (#19)
 - Custom operations and part types (#20)
 - Drawn icons for every operation (#21)
+- Search in the history (#116): by operation, job, Other text, part or
+  note (was spec 0023, R12)
 - IzzyOnDroid and F-Droid (#22): IzzyOnDroid rejects apps written with
   generative AI tools
