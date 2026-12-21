@@ -1,9 +1,9 @@
 # 0027. One sheet for an operation, parts picked under each job
 
-- Status: Draft
+- Status: Accepted
 - Roadmap: v0.8.0, "One sheet for an operation, parts under each job"
 - ADRs: [0003](../adr/0003-data-model.md) (UUIDs, computed not stored)
-- Specs: amends [0024](0024-parts-fitted.md) (R2, R3) and [0026](0026-compact-maintenance-editor.md) (R2, R3, R4); keeps [0025](0025-part-details.md) (fields per kind)
+- Specs: amends [0024](0024-parts-fitted.md) (R1 within one job, R2, R3) and [0026](0026-compact-maintenance-editor.md) (R2, R3, R4); keeps [0025](0025-part-details.md) (fields per kind)
 - Date: 2026-12-21
 
 ## Problem
@@ -56,17 +56,20 @@ one is. The flow is right (spec 0026); the stacking is not.
 - **R5.** Under each checked job that can be a part (spec 0023, R10), the
   sheet shows a row of chips, one per reference of the car for that job,
   the last fitted first, then the others alphabetically (spec 0024, R2.1).
-  A chip reads as the part reads (spec 0025, R4). Tapping it checks or
-  unchecks it; checked, it is filled and has a tick. None, one or several
-  can be checked (Q6). Unchecked jobs show nothing under them.
+  A chip reads as the part reads (spec 0025, R4). One reference at most
+  per job (Decisions, Q6): tapping a chip checks it and unchecks the
+  other one of the job; tapping the checked chip unchecks it, and the job
+  has no part. Checked, a chip is filled and has a tick. Unchecked jobs
+  show nothing under them.
 - **R6.** Checking a job checks its last fitted reference, if it has one
   (Decisions, Q1). The person can uncheck it.
 - **R7.** The row ends with a **+** chip, "New reference" for screen
   readers. When the job has no reference on the car, the chip reads
   **New reference** in full.
-- **R8.** When the car has references of other jobs, the row also has a
-  **More** chip, which adds them in place under the job, grouped by job
-  (spec 0024, R2.2). To be confirmed (Q4).
+- **R8.** Only the references of the job are offered: **Show all**
+  (spec 0024, R2.2) is gone (Decisions, Q4). A reference saved under
+  another type is changed from its screen. A reference already linked to
+  the maintenance under this job shows checked, whatever its type.
 
 ### A new reference, in place
 
@@ -85,7 +88,8 @@ one is. The flow is right (spec 0026); the stacking is not.
   The required field of spec 0025, R2 is still required, with the same
   formats and errors (spec 0025, R3).
 - **R10.** **Add** saves the reference on the car, closes the form, and
-  shows its chip checked under the job. The line "The other details can
+  shows its chip checked under the job, in place of the one checked
+  before (R5). The line "The other details can
   be added from the part's screen." shows under the row until the sheet
   is closed.
 - **R11.** A tyre's Size is filled in with the car's size for that axle
@@ -140,7 +144,6 @@ stored. "Last fitted" and the order of the chips are computed (spec 0024).
 | Key | English | French |
 | --- | --- | --- |
 | `operationPath` | Add an operation › {operation} | Ajouter une opération › {operation} |
-| `partFittedMore` | More | Autres |
 | `partFittedAdd` | Add | Ajouter |
 | `partFittedLater` | The other details can be added from the part's screen. | Les autres détails se complètent depuis la fiche de la pièce. |
 
@@ -154,8 +157,8 @@ labels of spec 0025. No longer used: `partFittedChoose`,
   alone.
 - A long reading ("Michelin CrossClimate 2 · 205/55 R16 91V · All
   season"): the chip takes two lines at most, then ends with "…".
-- Many references for one job (8 oil filters): the chips wrap on several
-  lines; the sheet scrolls.
+- Many references for one job (8 oil filters over the years): the chips
+  wrap on several lines; the sheet scrolls.
 - The same reference checked under two jobs of one maintenance: one link
   (spec 0024).
 - A job unchecked after its form was filled but not added: the form is
@@ -163,8 +166,11 @@ labels of spec 0025. No longer used: `partFittedChoose`,
 - A new tyre whose size does not match the car's: accepted; the car's
   size does not change.
 - An old maintenance reopened (before v0.7.0) whose part belongs to
-  another job: its chip shows under the job it was fitted for, checked,
-  with **More** open (spec 0024).
+  another job: its chip shows under the job it was fitted for, checked
+  (R8).
+- A maintenance saved with v0.7.0 with two references under one job:
+  both show checked until one chip is tapped; then only that one stays
+  (R5).
 - The keyboard open on the form: the sheet scrolls so that **Add** stays
   visible.
 
@@ -182,27 +188,12 @@ labels of spec 0025. No longer used: `partFittedChoose`,
 - [ ] **AC6.** The tyre form opens with the car's front size (R11).
 - [ ] **AC7.** **Cancel** saves nothing (R12).
 - [ ] **AC8.** Typing "Conti" in Brand offers Continental (R9).
+- [ ] **AC9.** Oil filter with Purflux LS 973 checked: tapping "Bosch F
+  026 407 078" checks it and unchecks Purflux (R5).
 
 ## Open questions
 
-- **Q4.** References of other jobs (**Show all** today, spec 0024,
-  R2.2). They are used when the reference wanted was saved under another
-  job: a kit "pads and discs" saved as Front discs and fitted for Front
-  pads; a part saved with the wrong type; a part of a maintenance from
-  before v0.6.0 (no jobs). Options: (a) a **More** chip that adds them
-  under the job; (b) left out of the sheet: the person changes the
-  reference's type from its screen if needed. Either way, a reference
-  already linked to the maintenance shows checked under its job, even
-  when it was saved under another one. Recommendation: (b): these cases
-  are rare, and the row stays short.
-- **Q6.** One reference per job, or several? A car has one oil filter:
-  several references for it exist only because the brand or the
-  reference changed over time (Purflux LS 973, then Bosch F 026 407 078).
-  Options: (a) one per job: checking a chip unchecks the other one of the
-  job, and a new reference replaces it; (b) several, as today (spec 0024,
-  R2). Recommendation: (a): it matches the car, and the history keeps
-  which one was fitted at each maintenance. A pad set, a pair of tyres or
-  two bulbs of the same type are one reference.
+None.
 
 ## Decisions
 
@@ -217,6 +208,10 @@ labels of spec 0025. No longer used: `partFittedChoose`,
   used.
 - 2026-12-21, Q5: a card opens its jobs without back arrow. To confirm
   on a phone.
+- 2026-12-21, Q4: **Show all** is removed; a reference with the wrong
+  type is changed from its screen.
+- 2026-12-21, Q6: one reference per job: a car has one oil filter; other
+  references of the job are the ones fitted before.
 
 ## Implementation notes
 
