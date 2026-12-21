@@ -36,8 +36,10 @@ changes it, as it will be once the pull request is merged.
     reference alone; the error "Between {min} and {max}" for lengths,
     capacity and cold cranking; where a part picked with Show all shows
     when the maintenance is reopened; ZR stored as "97ZR".
-- **Next**: v0.8.0, one sheet for an operation with the parts picked
-  under each job (#110, spec 0027, accepted): build it.
+- **Next**: v0.8.0: one sheet for an operation (#110, spec 0027), the
+  roadworthiness test of licence-free cars (#91, spec 0028, in `main`),
+  the answers to the questions of #100 and #107 (#114), then the
+  release.
 
 ## Statuses
 
@@ -151,7 +153,7 @@ v0.7.0 released on 2026-12-20 ([v0.7.0](https://github.com/FlorianRuen/Revizo/re
 | Item | Status | Spec | Issue | PR |
 | --- | --- | --- | --- | --- |
 | One sheet for an operation, parts under each job | `ready` | [0027](specs/0027-one-sheet-editor.md) | #110 | – |
-| Roadworthiness test of licence-free cars: 5 years, then every 3 years | `done` | [0028](specs/0028-licence-free-cars.md) | #91 | #114 |
+| Roadworthiness test of licence-free cars: 5 years, then every 3 years | `done` | [0028](specs/0028-licence-free-cars.md) | #91 | #115 |
 
 ## Later
 
