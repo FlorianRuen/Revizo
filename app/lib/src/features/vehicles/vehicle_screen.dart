@@ -6,6 +6,7 @@ import 'package:revizo_core/revizo_core.dart';
 
 import '../../../l10n/app_localizations.dart';
 import '../../catalogue/catalogue_visuals.dart';
+import '../../catalogue/drawn_icons.dart';
 import '../../data/providers.dart';
 import '../../formatting/formats.dart';
 import '../../routing/router.dart';
@@ -353,9 +354,9 @@ class _Tests extends StatelessWidget {
         start: indented ? Space.xxl : Space.l,
         end: Space.l,
       ),
-      leading: Icon(
-        indented ? Icons.subdirectory_arrow_right : Icons.fact_check_outlined,
-      ),
+      leading: indented
+          ? const Icon(Icons.subdirectory_arrow_right)
+          : const RoadworthinessIcon(),
       title: Text(
         [
           if (indented) l10n.reinspectionNew,
@@ -399,7 +400,7 @@ class _Tests extends StatelessWidget {
       if (counted.isEmpty)
         ListTile(
           key: const Key('testsEmpty'),
-          leading: const Icon(Icons.fact_check_outlined),
+          leading: const RoadworthinessIcon(),
           title: Text(l10n.testsEmpty),
         ),
     ];
@@ -518,12 +519,12 @@ class _Roadworthiness extends StatelessWidget {
           RoadworthinessState.late => theme.colorScheme.error,
         };
     }
-    Widget line(Key key, IconData icon, String text, Color color) => Padding(
+    Widget line(Key key, Widget icon, String text, Color color) => Padding(
       key: key,
       padding: const EdgeInsets.only(top: Space.s),
       child: Row(
         children: [
-          Icon(icon, color: color),
+          icon,
           const SizedBox(width: Space.s),
           Expanded(
             child: Text(
@@ -536,7 +537,7 @@ class _Roadworthiness extends StatelessWidget {
     );
     final dueLine = line(
       const Key('roadworthiness'),
-      Icons.fact_check_outlined,
+      RoadworthinessIcon(color: color),
       text,
       color,
     );
@@ -548,7 +549,7 @@ class _Roadworthiness extends StatelessWidget {
         dueLine,
         line(
           const Key('roadworthinessCritical'),
-          Icons.warning_amber_rounded,
+          Icon(Icons.warning_amber_rounded, color: theme.colorScheme.error),
           l10n.roadworthinessCritical,
           theme.colorScheme.error,
         ),
@@ -854,7 +855,7 @@ class _Details extends StatelessWidget {
             if (due is RoadworthinessUnknown)
               ListTile(
                 key: const Key('roadworthinessHint'),
-                leading: const Icon(Icons.fact_check_outlined),
+                leading: const RoadworthinessIcon(),
                 title: Text(l10n.roadworthinessHint),
                 trailing: const Icon(Icons.chevron_right),
                 onTap: () => context.push(Routes.editVehicle(vehicle.id)),

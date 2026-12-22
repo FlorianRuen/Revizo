@@ -6,6 +6,7 @@ import 'package:revizo_core/revizo_core.dart';
 
 import '../../../l10n/app_localizations.dart';
 import '../../catalogue/catalogue_visuals.dart';
+import '../../catalogue/drawn_icons.dart';
 import '../../data/providers.dart';
 import '../../formatting/formats.dart';
 import '../../theme/tokens.dart';
@@ -533,7 +534,7 @@ class _PartEditorState extends ConsumerState<PartEditor> {
                           ? const SizedBox.shrink()
                           : Row(
                               children: [
-                                Icon(operation.icon, size: 20),
+                                OperationIcon(operation, size: 20),
                                 const SizedBox(width: Space.m),
                                 Flexible(
                                   child: Text(
@@ -554,7 +555,7 @@ class _PartEditorState extends ConsumerState<PartEditor> {
                           enabled: false,
                           child: Row(
                             children: [
-                              Icon(operation.icon, size: 20),
+                              OperationIcon(operation, size: 20),
                               const SizedBox(width: Space.m),
                               Flexible(
                                 child: Text(

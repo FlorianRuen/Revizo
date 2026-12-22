@@ -2,28 +2,11 @@ import 'package:material_ui/material_ui.dart';
 import 'package:revizo_core/revizo_core.dart';
 
 import '../../l10n/app_localizations.dart';
+import 'drawn_icons.dart';
 
-/// The icon and the name of each operation (spec 0023, R1). Material
-/// Symbols for now; drawn icons later (#21).
+/// The name of each operation (spec 0023, R1). Its icon is an
+/// [OperationIcon].
 extension OperationVisuals on Operation {
-  IconData get icon => switch (this) {
-    Operation.oilChange => Icons.oil_barrel_outlined,
-    Operation.brakes => Icons.disc_full_outlined,
-    Operation.tyres => Icons.tire_repair,
-    Operation.timing => Icons.settings_backup_restore,
-    Operation.cooling => Icons.thermostat,
-    Operation.airConditioning => Icons.ac_unit,
-    Operation.ignition => Icons.bolt,
-    Operation.battery => Icons.battery_charging_full,
-    Operation.lights => Icons.lightbulb_outline,
-    Operation.wipers => Icons.water_drop_outlined,
-    Operation.suspension => Icons.compress,
-    Operation.clutch => Icons.settings_outlined,
-    Operation.drivetrain => Icons.settings_input_component_outlined,
-    Operation.exhaust => Icons.co2,
-    Operation.other => Icons.build_outlined,
-  };
-
   String label(AppLocalizations l10n) => switch (this) {
     Operation.oilChange => l10n.opOilChange,
     Operation.brakes => l10n.opBrakes,
@@ -150,8 +133,6 @@ extension JobDoneLabel on JobDone {
 extension PartTypeVisuals on PartType {
   String label(AppLocalizations l10n) =>
       job?.label(l10n) ?? operation.label(l10n);
-
-  IconData get icon => operation.icon;
 }
 
 /// The name of a tyre season (spec 0025).
@@ -210,9 +191,6 @@ String operationDoneText(OperationDone done, AppLocalizations l10n) {
       : l10n.operationJobs(operation, jobs.join(', '));
 }
 
-/// The icon of the roadworthiness test (spec 0014).
-const roadworthinessIcon = Icons.fact_check_outlined;
-
 extension FuelLabel on Fuel {
   String label(AppLocalizations l10n) => switch (this) {
     Fuel.petrol => l10n.fuelPetrol,
@@ -246,12 +224,13 @@ class CatalogueIcon extends StatelessWidget {
     return Container(
       width: size,
       height: size,
+      alignment: Alignment.center,
       decoration: BoxDecoration(
         color: colors.primaryContainer,
         borderRadius: BorderRadius.circular(size * 0.32),
       ),
-      child: Icon(
-        operation.icon,
+      child: OperationIcon(
+        operation,
         size: size * 0.55,
         color: colors.onPrimaryContainer,
       ),
