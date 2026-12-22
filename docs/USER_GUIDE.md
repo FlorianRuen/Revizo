@@ -160,7 +160,8 @@ Tap a car to open its page, one screen that scrolls:
   one ends; the other jobs' reminders stay;
 - **Mileage**: a chart of the mileage at each maintenance, over **1
   year**, **3 years** or **All**. Tap a point to read its date and
-  mileage. It needs two entries in the period;
+  mileage. With several readings on one day, it shows the highest. It
+  needs maintenance on two different dates in the period;
 - the **History**, grouped by year;
 - **Costs**, once a maintenance or a roadworthiness test has a cost: the
   total since the first year with a cost ("Total: €668.90, since 2025"),

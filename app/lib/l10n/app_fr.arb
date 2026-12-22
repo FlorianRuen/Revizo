@@ -324,7 +324,7 @@
   "periodOneYear": "1 an",
   "periodThreeYears": "3 ans",
   "periodAll": "Tout",
-  "mileageChartEmpty": "Le graphique apparaît après deux entretiens.",
+  "mileageChartEmpty": "Le graphique apparaît après des entretiens à deux dates différentes.",
   "vinCopied": "VIN copié",
   "partsCount": "{count, plural, =0{Aucune référence} =1{1 référence} other{{count} références}}",
   "mileageChartDescription": "Kilométrage de {first} le {firstDate} à {last} le {lastDate}",

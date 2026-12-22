@@ -180,7 +180,9 @@ Touchez une voiture pour ouvrir sa page, un seul écran qui défile :
   s'arrête ; les rappels des autres travaux restent ;
 - **Kilométrage** : un graphique du kilométrage à chaque entretien, sur
   **1 an**, **3 ans** ou **Tout**. Touchez un point pour lire sa date et
-  son kilométrage. Il faut deux entretiens dans la période ;
+  son kilométrage. Avec plusieurs relevés le même jour, il montre le plus
+  élevé. Il faut des entretiens à deux dates différentes dans la
+  période ;
 - l'**Historique**, rangé par année ;
 - **Coûts**, dès qu'un entretien ou un contrôle technique a un coût : le
   total depuis la première année avec un coût (« Total : 668,90 €,

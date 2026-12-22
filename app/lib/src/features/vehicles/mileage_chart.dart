@@ -5,13 +5,14 @@ import '../../../l10n/app_localizations.dart';
 import '../../formatting/formats.dart';
 import '../../theme/tokens.dart';
 
-/// The car's mileage at each maintenance, as a line (spec 0012, R4).
+/// The car's mileage over time, as a line, one point per day (spec 0012,
+/// R4, #122).
 /// Drawn with a [CustomPaint], as Envelo draws its charts: no charting
 /// package.
 class MileageChart extends StatefulWidget {
   const MileageChart({super.key, required this.points});
 
-  /// Oldest first, at least two.
+  /// Oldest first, at least two, each on its own day.
   final List<MileagePoint> points;
 
   @override
@@ -126,11 +127,9 @@ List<Offset> _positions(List<MileagePoint> points, Rect plot) {
   final low = _minOf(points);
   final high = _maxOf(points);
   return [
-    for (final (index, point) in points.indexed)
+    for (final point in points)
       Offset(
-        days == 0
-            ? plot.left + plot.width * index / (points.length - 1)
-            : plot.left + plot.width * start.daysUntil(point.date) / days,
+        plot.left + plot.width * start.daysUntil(point.date) / days,
         high == low
             ? plot.center.dy
             : plot.bottom - plot.height * (point.mileage - low) / (high - low),
