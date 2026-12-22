@@ -6,9 +6,15 @@ release notes and the app's "What's new" are built from this file
 
 ## Unreleased
 
-- The mileage chart shows one point per day, the highest mileage, and no line when everything is on the same date: 202,325, 202,500 and 245,000 km logged on one day no longer draw a square
-- Icons drawn for Revizo: each operation shows its part, a brake disc and its caliper, a belt on its pulleys, a thermometer in the coolant, and the roadworthiness test a car with a tick
+## 0.9.0 (2026-12-22)
+
+a new part added without the wrong button, icons drawn for Revizo, and a mileage chart with one point per day
+
 - Adding a new part while logging a maintenance: **Add the reference** takes the place of **Done** at the bottom of the sheet, above the keyboard, so the wrong button is no longer the one in view. The brand is chosen from a list with a search, and **Other** takes a brand that is not in it. Going back or closing the sheet asks before dropping what was typed
+- Icons drawn for Revizo: each operation shows its part, a brake disc and its caliper, a belt on its pulleys, a thermometer in the coolant, and the roadworthiness test a car with a tick
+- The mileage chart shows one point per day, the highest mileage, and no line when everything is on the same date: 202,325, 202,500 and 245,000 km logged on one day no longer draw a square
+
+Your cars, their history and your backups do not change.
 
 ## 0.8.0 (2026-12-21)
 
