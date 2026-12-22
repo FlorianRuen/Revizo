@@ -105,6 +105,14 @@ garage, phone in one hand.
 
   The implementation may pick a closer Material icon for an item; the
   screenshots show the choice.
+- **R12. Drawn icons** (amendment of 2026-12-22, #21). The 15 operations
+  (spec 0023) and the roadworthiness test have icons drawn for Revizo, in
+  place of their Material icons, everywhere those showed. The sources are
+  the 16 SVG files of [docs/design/icons](../design/icons/README.md): 2 px
+  stroke on a 24 px grid, no fill, one colour, the one the Material icon
+  had in that place. They scale with the size asked for and add no
+  dependency. A part shows its operation's icon, as today, so the drawn
+  one. Jobs have no icon of their own (spec 0023): none is drawn.
 
 ### Examples
 
@@ -155,6 +163,9 @@ and names are in the app.
   reader reads "Plate …" (R8).
 - [ ] **AC6.** Every catalogue item has an icon and its English and French
   names (R11); a test fails when an item has none.
+- [ ] **AC8.** Every operation and the roadworthiness test show their drawn
+  icon wherever they had a Material one, in light and dark; a test fails
+  when an operation has no drawing (R12).
 - [ ] **AC7.** No new dependency for the icon or the launch screen.
 
 ## Open questions
@@ -171,6 +182,10 @@ None.
 - 2026-12-17: the plate badge shows only the "F" band of French plates,
   without the regional band on the right, which Revizo does not know.
 - 2026-12-18: implemented in #27. The catalogue icons are Material icons chosen in `catalogue_visuals.dart`, close to but not always those listed here.
+- 2026-12-22 (maintainer, #21): R12. The style and 12 drawings approved
+  as first shown; Cooling, Ignition and Wipers redrawn, the roadworthiness
+  test added, all approved in version 2 of the board. No icons for the
+  jobs.
 
 ## Implementation notes
 

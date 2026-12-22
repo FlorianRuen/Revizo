@@ -5,6 +5,20 @@ with the roadmap's "Now" section when resuming. One entry per session; the
 state of the project itself is in the roadmap, the issues and the pull
 requests.
 
+## 2026-12-22: v0.9.0 prepared, no code
+
+- Testing v0.8.0, the maintainer tapped **Done** instead of **Add** and
+  lost references. Options drawn on a
+  [canvas](https://claude.ai/artifact/UeFvH2wQ4Da8xxZp5Rq4YN); A + 1
+  chosen: spec 0029 (#121, #123).
+- Mileage chart with several readings on one day: two rules decided
+  (#122).
+- Icons (#21): version 2 of the board approved, sources in
+  `docs/design/icons`, spec 0003 R12.
+- Signing: the maintainer's global Git config has `gpg.format = openpgp`,
+  while this repository signs with an SSH key. Commits need
+  `git -c gpg.format=ssh`, or `gpg.format ssh` in the local config.
+
 ## 2026-12-21: v0.8.0, one sheet, licence-free cars, icon board
 
 - The maintainer found v0.7.0's stacked sheets awkward. Three proposals,

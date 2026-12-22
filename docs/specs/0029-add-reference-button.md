@@ -1,7 +1,7 @@
 # 0029. Adding a reference without the wrong button
 
 - Status: Accepted
-- Roadmap: Next release, "Add a reference without the wrong button"
+- Roadmap: v0.9.0, "Add a reference without the wrong button"
 - ADRs: [0003](../adr/0003-data-model.md) (part references)
 - Specs: amends [0027](0027-one-sheet-editor.md) (R2, R3, R9, R12); keeps [0010](0010-part-brands.md) (R3, R4, R6) and [0025](0025-part-details.md) (R1 to R3)
 - Date: 2026-12-22
