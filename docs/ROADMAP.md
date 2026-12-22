@@ -5,22 +5,29 @@
 _Last updated: 2026-12-22._ Update this section in every pull request that
 changes it, as it will be once the pull request is merged.
 
-- **State**: v0.8.0 is released
-  ([GitHub release](https://github.com/FlorianRuen/Revizo/releases/tag/v0.8.0)),
-  signed with the same key as every version since v0.1.0: one sheet to
-  log an operation, the parts picked as chips under each job (#110, spec
-  0027, #112); the roadworthiness test of licence-free cars (#91, spec
-  0028, #115); **Buy** searches brand + reference, and the answers to the
-  questions of #100 and #107 (#114, #117). Schema 8, backups version 8.
-  v0.7.0 brought parts fitted, part details and the compact editor
-  (#107).
+- **State**: v0.9.0 is released
+  ([GitHub release](https://github.com/FlorianRuen/Revizo/releases/tag/v0.9.0)),
+  signed with the same key as every version since v0.1.0: adding a
+  reference without the wrong button (#121, spec 0029, #128); icons drawn
+  for the operations and the roadworthiness test (#21, #126); the mileage
+  chart with one point per day (#122, #125). Nothing stored changes:
+  schema 8, backups version 8, as in v0.8.0.
 - **To test on a phone** (maintainer):
+  - update from 0.8.0 to 0.9.0 with the app's own update;
+  - add a reference while logging a maintenance (v0.9.0): **Add the
+    reference** in view above the real keyboard; **Brand** opens the list
+    without the keyboard; a swipe down with a finger, and Android's back
+    gesture, ask "Drop this reference?" once something is typed;
+  - the drawn icons (v0.9.0), the smallest ones in the history, in light
+    and in dark;
+  - the mileage chart of the car with 202,325, 202,500 and 245,000 km on
+    one day (v0.9.0): a message, no square;
   - update from 0.6.0: a part fitted during a maintenance still shows
     under it and lists it under **Fitted during**;
   - log a maintenance (v0.8.0): **Add an operation**, the grid, the
     jobs in the same sheet and its back arrow; the last part fitted
-    checked under its job; **+** and a new reference in place, the tyre
-    size prefilled; a card opens its jobs without back arrow (spec 0027,
+    checked under its job; the tyre size prefilled in a new reference; a
+    card opens its jobs without back arrow (spec 0027,
     Q5); Save greyed out until an operation is added; the reminder line;
   - add tyres (size `205/55r16` becomes `205/55 R16`), an engine oil, a
     bulb, wiper blades, a battery; **Buy** searches for them; the car's
@@ -34,10 +41,9 @@ changes it, as it will be once the pull request is merged.
 - **Waiting for the maintainer**:
   - #76 (a repository setting, `Later`), #22 (IzzyOnDroid rejects apps
     written with generative AI tools; no request made);
-- **Next**: v0.9.0. Merged: the mileage chart with one point per day
-  (#122), the drawn icons (#21, spec 0003, R12) and adding a reference
-  without the wrong button (#121, spec 0029). Then its release notes. The
-  maintainer keeps testing v0.8.0 on a phone.
+- **Next**: nothing is `ready`. The maintainer tests v0.9.0 on a phone
+  and chooses what comes next; #127 (names cut in the operation grid with
+  text at 200 %) is open.
 
 ## Statuses
 
@@ -159,12 +165,15 @@ v0.8.0 released on 2026-12-21 ([v0.8.0](https://github.com/FlorianRuen/Revizo/re
 
 ## v0.9.0: a clearer sheet, drawn icons
 
+v0.9.0 released on 2026-12-22 ([v0.9.0](https://github.com/FlorianRuen/Revizo/releases/tag/v0.9.0), #130).
+
 | Item | Status | Spec | Issue | PR |
 | --- | --- | --- | --- | --- |
-| Add a reference without the wrong button | `done` | [0029](specs/0029-add-reference-button.md) | #121 | #128 |
-| Mileage chart: one point per day, no line for a single date | `done` | [0012](specs/0012-car-screen.md), Decisions | #122 | #125 |
-| Drawn icons for the operations and the roadworthiness test | `done` | [0003](specs/0003-identity.md), R12 | #21 | #126 |
-| French store description under 3,500 characters | `done` | – | #119 | #129 |
+| Add a reference without the wrong button | `done`, released in v0.9.0 | [0029](specs/0029-add-reference-button.md) | #121 | #128 |
+| Mileage chart: one point per day, no line for a single date | `done`, released in v0.9.0 | [0012](specs/0012-car-screen.md), Decisions | #122 | #125 |
+| Drawn icons for the operations and the roadworthiness test | `done`, released in v0.9.0 | [0003](specs/0003-identity.md), R12 | #21 | #126 |
+| French store description under 3,500 characters | `done`, released in v0.9.0 | – | #119 | #129 |
+| Release v0.9.0 | `done`, released 2026-12-22 | 0002 | – | #130 |
 
 ## Later
 
