@@ -2,7 +2,7 @@
 
 ## Now
 
-_Last updated: 2026-12-21._ Update this section in every pull request that
+_Last updated: 2026-12-22._ Update this section in every pull request that
 changes it, as it will be once the pull request is merged.
 
 - **State**: v0.8.0 is released
@@ -37,8 +37,10 @@ changes it, as it will be once the pull request is merged.
     with its questions in the issue (not in v0.8.0);
   - #76 (a repository setting, `Later`), #22 (IzzyOnDroid rejects apps
     written with generative AI tools; no request made);
-- **Next**: the maintainer tests v0.8.0 on a phone and reviews the icon
-  board of #21; nothing else is planned (milestone `Later`).
+- **Next**: implement spec 0029 (#121), adding a reference without the
+  wrong button, and #122, the mileage chart with one point per day: both
+  `ready`. The maintainer keeps testing v0.8.0 on a phone
+  and reviews the icon board of #21.
 
 ## Statuses
 
@@ -157,6 +159,15 @@ v0.8.0 released on 2026-12-21 ([v0.8.0](https://github.com/FlorianRuen/Revizo/re
 | Roadworthiness test of licence-free cars: 5 years, then every 3 years | `done`, released in v0.8.0 | [0028](specs/0028-licence-free-cars.md) | #91 | #115 |
 | Answers to the questions of #100 and #107: Buy searches brand + reference | `done`, released in v0.8.0 | [0023](specs/0023-operations-and-tasks.md), [0025](specs/0025-part-details.md) | #114 | #117 |
 | Release v0.8.0 | `done`, released 2026-12-21 | 0002 | – | #118 |
+
+## Next release
+
+Not numbered yet.
+
+| Item | Status | Spec | Issue | PR |
+| --- | --- | --- | --- | --- |
+| Add a reference without the wrong button | `ready` | [0029](specs/0029-add-reference-button.md) | #121 | – |
+| Mileage chart: one point per day, no line for a single date | `ready` | [0012](specs/0012-car-screen.md), amended as #122 says | #122 | – |
 
 ## Later
 

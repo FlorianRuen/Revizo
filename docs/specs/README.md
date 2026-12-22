@@ -116,3 +116,4 @@ Don't:
 | 0026 | [A compact maintenance editor](0026-compact-maintenance-editor.md) | Implemented | v0.7.0, Compact maintenance editor (#105) |
 | 0027 | [One sheet for an operation, parts picked under each job](0027-one-sheet-editor.md) | Implemented | v0.8.0, One sheet for an operation (#110) |
 | 0028 | [The roadworthiness test of licence-free cars](0028-licence-free-cars.md) | Implemented | v0.8.0, Roadworthiness test of licence-free cars (#91) |
+| 0029 | [Adding a reference without the wrong button](0029-add-reference-button.md) | Accepted | Next release, Add a reference without the wrong button (#121) |
