@@ -4,6 +4,7 @@ import 'package:revizo_core/revizo_core.dart';
 
 import '../../../l10n/app_localizations.dart';
 import '../../catalogue/catalogue_visuals.dart';
+import '../../catalogue/drawn_icons.dart';
 import '../../notifications/reminder_scheduler.dart';
 import '../../widgets/common.dart';
 import '../maintenance/entry_tile.dart';
@@ -53,7 +54,7 @@ class NextMaintenance extends ConsumerWidget {
             key: Key('due-${due.id}'),
             leading: switch (due.operation) {
               final operation? => CatalogueIcon(operation),
-              null => const Icon(Icons.build_outlined),
+              null => const OperationIcon(Operation.other),
             },
             title: Text(dueTitle(due, l10n)),
             subtitle: Text(

@@ -26,8 +26,8 @@ garage, phone in one hand.
 
 ## Non-goals
 
-- Icons drawn for Revizo for each catalogue item: later (#21). v0.1.0
-  uses Flutter's Material icons.
+- Icons drawn for Revizo for each catalogue item: later (#21, now R12).
+  v0.1.0 uses Flutter's Material icons.
 - Icons for iOS, desktop and the web: with those builds (#16, #17).
 - Plates of other countries with their own badge (bands, colours): other
   plates show plain (R8).
@@ -163,7 +163,7 @@ and names are in the app.
   reader reads "Plate …" (R8).
 - [ ] **AC6.** Every catalogue item has an icon and its English and French
   names (R11); a test fails when an item has none.
-- [ ] **AC8.** Every operation and the roadworthiness test show their drawn
+- [x] **AC8.** Every operation and the roadworthiness test show their drawn
   icon wherever they had a Material one, in light and dark; a test fails
   when an operation has no drawing (R12).
 - [ ] **AC7.** No new dependency for the icon or the launch screen.
@@ -185,7 +185,9 @@ None.
 - 2026-12-22 (maintainer, #21): R12. The style and 12 drawings approved
   as first shown; Cooling, Ignition and Wipers redrawn, the roadworthiness
   test added, all approved in version 2 of the board. No icons for the
-  jobs.
+  jobs. Drawn in code from the paths of the SVG files
+  (`app/lib/src/catalogue/drawn_icons.dart`); a test checks that both are
+  the same.
 
 ## Implementation notes
 

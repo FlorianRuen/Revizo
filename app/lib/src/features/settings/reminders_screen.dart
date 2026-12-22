@@ -4,6 +4,7 @@ import 'package:revizo_core/revizo_core.dart';
 
 import '../../../l10n/app_localizations.dart';
 import '../../catalogue/catalogue_visuals.dart';
+import '../../catalogue/drawn_icons.dart';
 import '../../data/providers.dart';
 import '../../formatting/formats.dart';
 import '../../notifications/local_notifications.dart';
@@ -173,7 +174,7 @@ class _RemindersSet extends ConsumerWidget {
         for (final vehicle in tests)
           SwitchListTile(
             key: Key('reminderTest-${vehicle.id}'),
-            secondary: const Icon(roadworthinessIcon),
+            secondary: const RoadworthinessIcon(),
             title: Text(
               l10n.notificationTitle(
                 vehicle.displayName,
@@ -200,7 +201,7 @@ class _RemindersSet extends ConsumerWidget {
             key: Key('reminder-${due.id}'),
             leading: switch (due.operation) {
               final operation? => CatalogueIcon(operation),
-              null => const Icon(Icons.build_outlined),
+              null => const OperationIcon(Operation.other),
             },
             title: Text(
               l10n.notificationTitle(vehicle.displayName, dueTitle(due, l10n)),

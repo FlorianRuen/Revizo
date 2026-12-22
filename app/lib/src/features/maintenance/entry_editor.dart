@@ -7,6 +7,7 @@ import 'package:revizo_data/revizo_data.dart';
 
 import '../../../l10n/app_localizations.dart';
 import '../../catalogue/catalogue_visuals.dart';
+import '../../catalogue/drawn_icons.dart';
 import '../../data/providers.dart';
 import '../../formatting/formats.dart';
 import '../../theme/tokens.dart';
@@ -559,7 +560,10 @@ class _EntryEditorState extends ConsumerState<EntryEditor> {
             children: [
               Padding(
                 padding: const EdgeInsets.only(top: 2),
-                child: Icon(operation.icon, color: theme.colorScheme.primary),
+                child: OperationIcon(
+                  operation,
+                  color: theme.colorScheme.primary,
+                ),
               ),
               const SizedBox(width: Space.l),
               Expanded(

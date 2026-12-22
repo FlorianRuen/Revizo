@@ -5,6 +5,7 @@ import 'package:revizo_core/revizo_core.dart';
 
 import '../../../l10n/app_localizations.dart';
 import '../../catalogue/catalogue_visuals.dart';
+import '../../catalogue/drawn_icons.dart';
 import '../../data/providers.dart';
 import '../../formatting/formats.dart';
 import '../../theme/tokens.dart';
@@ -324,7 +325,7 @@ class _OperationSheetState extends ConsumerState<_OperationSheet> {
                   icon: const Icon(Icons.arrow_back),
                   onPressed: _back,
                 ),
-              Icon(operation.icon, color: theme.colorScheme.primary),
+              OperationIcon(operation, color: theme.colorScheme.primary),
               const SizedBox(width: Space.m),
               Expanded(
                 child: Text(

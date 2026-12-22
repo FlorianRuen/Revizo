@@ -8,6 +8,7 @@ construites depuis ce fichier
 ## Pas encore publié
 
 - Le graphique du kilométrage montre un point par jour, le kilométrage le plus élevé, et pas de courbe quand tout est à la même date : 202 325, 202 500 et 245 000 km notés le même jour ne dessinent plus un carré
+- Des icônes dessinées pour Revizo : chaque opération montre sa pièce, un disque de frein et son étrier, une courroie sur ses poulies, un thermomètre dans le liquide de refroidissement, et le contrôle technique une voiture avec une coche
 
 ## 0.8.0 (2026-12-21)
 
