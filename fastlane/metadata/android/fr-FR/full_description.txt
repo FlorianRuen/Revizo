@@ -1,22 +1,22 @@
-Revizo est un carnet d'entretien et de références de pièces pour vos voitures. Notez ce qui a été fait, quand et à quel kilométrage, gardez les références des pièces de chaque voiture, et ouvrez la recherche d'une boutique pour une pièce en un geste.
+Revizo est un carnet d'entretien et de références de pièces pour vos voitures. Notez ce qui a été fait, quand et à quel kilométrage, gardez les références des pièces de chaque voiture, et cherchez une pièce dans une boutique en un geste.
 
 Tout reste sur votre téléphone. Pas de compte, pas de pub, pas de statistiques, aucun pistage, et l'app fonctionne hors ligne.
 
 Ce qu'elle fait :
 
-- Plusieurs voitures, chacune reconnue par sa plaque. Les plaques françaises (AB-123-CD) sont vérifiées et toujours écrites de la même façon ; les autres plaques sont libres.
-- Les détails de chaque voiture : marque et modèle dans une liste de 71 marques, voitures sans permis comprises, avec la génération et ses années pour les modèles les plus courants (Corsa D, 2006–2014), la motorisation dans une liste pour les générations vendues depuis 2012 (elle remplit l'énergie), énergie, première immatriculation, VIN et kilométrage. Mettez une étoile à votre favorite : Revizo s'ouvre sur elle.
-- Une page par voiture : kilométrage, dernier entretien, distance par an, les contrôles techniques et leurs contre-visites, avec la date limite du prochain (règle française, tous les 5 ans pour un véhicule de collection, ou 5 ans puis tous les 3 pour une voiture sans permis), un graphique du kilométrage sur 1 an, 3 ans ou tout, l'historique par année, et les coûts saisis, par année.
-- Voir en ligne : ouvre HistoVec, ou la fiche technique ou la cote L'argus de la marque et du modèle de la voiture (jusqu'à 15 ans), dans votre navigateur. Seules la marque et le modèle sont dans le lien, jamais la plaque.
-- Un historique d'entretien par voiture : date, kilométrage, opérations choisies dans un catalogue avec icônes (vidange, freins, distribution, pneus, éclairage…), puis ce qui a été fait parmi leurs travaux courants (filtre à huile, plaquettes avant, feu de croisement gauche…), avec des rappels par travail, coût, garage ou fait vous-même (les garages déjà utilisés d'abord, puis les enseignes), notes.
-- Les rappels que vous demandez : en notant un entretien, « Me rappeler le prochain » tous les tant de mois ou de km ; la voiture montre quand il est dû (avant le 2 mars 2027 ou 99 200 km) et une notification arrive 1 semaine avant. Le contrôle technique peut vous prévenir 3 mois, 1 mois et 1 semaine avant, voiture par voiture. Votre téléphone les prévoit : rien n'est envoyé.
+- Plusieurs voitures, chacune reconnue par sa plaque. Les plaques françaises (AB-123-CD) sont vérifiées et mises en forme ; les autres sont libres.
+- Les détails de chaque voiture : marque et modèle parmi 71 marques, voitures sans permis comprises, avec la génération et ses années pour les modèles courants (Corsa D, 2006–2014), la motorisation pour les générations vendues depuis 2012 (elle remplit l'énergie), énergie, première immatriculation, VIN et kilométrage. Une étoile sur votre favorite : Revizo s'ouvre sur elle.
+- Une page par voiture : kilométrage, dernier entretien, distance par an, contrôles techniques et contre-visites, avec la date limite du prochain (règle française, véhicule de collection : 5 ans, voiture sans permis : 5 ans puis tous les 3), graphique du kilométrage sur 1 an, 3 ans ou tout, historique et coûts saisis, par année.
+- Voir en ligne : ouvre HistoVec, ou la fiche technique ou la cote L'argus du modèle (jusqu'à 15 ans), dans votre navigateur. Le lien contient la marque et le modèle, jamais la plaque.
+- Un historique d'entretien par voiture : date, kilométrage, opérations d'un catalogue avec icônes (vidange, freins, distribution, pneus, éclairage…), ce qui a été fait parmi leurs travaux courants (filtre à huile, plaquettes avant, feu de croisement gauche…), coût, garage ou fait vous-même (vos garages d'abord, puis les enseignes), notes.
+- Les rappels que vous demandez : « Me rappeler le prochain » tous les tant de mois ou de km, travail par travail ; la voiture montre quand il est dû (avant le 2 mars 2027 ou 99 200 km) et une notification arrive 1 semaine avant. Pour le contrôle technique : 3 mois, 1 mois et 1 semaine avant, voiture par voiture. Tout se passe sur votre téléphone.
 - Le kilométrage de la voiture suit : un entretien à 84 200 km l'augmente, une vieille facture ne le baisse jamais.
-- Les références de pièces de chaque voiture : type, marque parmi ses fabricants ou pièce d'origine, référence, notes comme « à partir de 03/2019 », et chaque entretien où la pièce a été posée, choisie en notant l'entretien. Les pneus par leur dimension, indice, modèle et saison (205/55 R16 91V) ; l'huile par sa viscosité ; les ampoules par leur type ; les balais d'essuie-glace par leur longueur ; les batteries par leur capacité.
-- Acheter : ouvre la recherche d'Oscaro, Autodoc, Mister Auto, Piecesauto24 ou Carter-Cash pour la pièce (marque et référence, ou dimension d'un pneu) dans votre navigateur. Aucune affiliation, rien d'autre que la pièce dans le lien. Ou copiez la référence.
+- Les références de pièces de chaque voiture : type, marque parmi ses fabricants ou pièce d'origine, référence, notes comme « à partir de 03/2019 », et les entretiens où la pièce a été posée, choisie en les notant. Les pneus par dimension, indice, modèle et saison (205/55 R16 91V), l'huile par viscosité, les ampoules par type, les balais d'essuie-glace par longueur, les batteries par capacité.
+- Acheter : ouvre la recherche d'Oscaro, Autodoc, Mister Auto, Piecesauto24 ou Carter-Cash pour la pièce (marque et référence, ou dimension d'un pneu) dans votre navigateur. Aucune affiliation, seule la pièce est dans le lien. Ou copiez la référence.
 - L'historique d'une voiture en PDF, à donner à un acheteur ou à imprimer, avec ou sans les coûts.
-- Des sauvegardes dans un fichier que vous gardez, et la restauration sur un autre téléphone.
+- Des sauvegardes dans un fichier que vous gardez, à restaurer sur un autre téléphone.
 - Thèmes clair et sombre, français et anglais.
 
-Mises à jour : si vous êtes d'accord, Revizo recherche une nouvelle version une fois par jour sur GitHub, où il est publié, et l'installe avec votre confirmation. Rien d'autre n'est envoyé. C'est le seul appel réseau de Revizo.
+Mises à jour : si vous êtes d'accord, Revizo cherche une nouvelle version une fois par jour sur GitHub, où il est publié, et l'installe avec votre confirmation. C'est son seul appel réseau : rien d'autre n'est envoyé.
 
-Revizo est un logiciel libre, sous licence GNU General Public License v3.0 (GPL-3.0-only). Code source, guide d'utilisation et signalement de bugs : https://github.com/FlorianRuen/Revizo
+Revizo est un logiciel libre, sous licence GNU GPL v3.0 (GPL-3.0-only). Code source, guide et signalement de bugs : https://github.com/FlorianRuen/Revizo
