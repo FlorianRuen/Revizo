@@ -32,7 +32,6 @@ changes it, as it will be once the pull request is merged.
   - restore a 0.6.0 and a 0.7.0 backup;
   - v0.6.0's and v0.5.0's checks, not done yet.
 - **Waiting for the maintainer**:
-  - #119: the French fastlane description is over 3,500 characters;
   - #76 (a repository setting, `Later`), #22 (IzzyOnDroid rejects apps
     written with generative AI tools; no request made);
 - **Next**: v0.9.0. Merged: the mileage chart with one point per day
@@ -165,6 +164,7 @@ v0.8.0 released on 2026-12-21 ([v0.8.0](https://github.com/FlorianRuen/Revizo/re
 | Add a reference without the wrong button | `done` | [0029](specs/0029-add-reference-button.md) | #121 | #128 |
 | Mileage chart: one point per day, no line for a single date | `done` | [0012](specs/0012-car-screen.md), Decisions | #122 | #125 |
 | Drawn icons for the operations and the roadworthiness test | `done` | [0003](specs/0003-identity.md), R12 | #21 | #126 |
+| French store description under 3,500 characters | `done` | – | #119 | #129 |
 
 ## Later
 
