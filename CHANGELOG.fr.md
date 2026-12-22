@@ -7,6 +7,8 @@ construites depuis ce fichier
 
 ## Pas encore publié
 
+- Le graphique du kilométrage montre un point par jour, le kilométrage le plus élevé, et pas de courbe quand tout est à la même date : 202 325, 202 500 et 245 000 km notés le même jour ne dessinent plus un carré
+
 ## 0.8.0 (2026-12-21)
 
 une seule feuille pour noter un entretien, avec les pièces choisies sous chaque travail, et le contrôle des voitures sans permis

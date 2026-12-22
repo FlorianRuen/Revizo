@@ -84,6 +84,23 @@ abstract final class History {
     ];
   }
 
+  /// The points of the mileage chart (spec 0012, R4, amended by #122): one
+  /// per day, the highest mileage of that day. With a single day there is
+  /// no line to draw.
+  static List<MileagePoint> chartPoints(
+    Iterable<MaintenanceEntry> entries, {
+    Iterable<RoadworthinessTest> tests = const [],
+    CalendarDate? since,
+  }) {
+    final points = mileagePoints(entries, tests: tests, since: since);
+    return [
+      // Sorted by date then mileage: the last of a day is its highest.
+      for (final (index, point) in points.indexed)
+        if (index == points.length - 1 || points[index + 1].date != point.date)
+          point,
+    ];
+  }
+
   /// The latest reading of [entries] and [tests]: date and mileage, or
   /// `null` with none.
   static MileagePoint? latestReading(

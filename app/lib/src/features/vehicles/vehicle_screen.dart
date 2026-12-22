@@ -110,7 +110,7 @@ class _VehicleScreenState extends ConsumerState<VehicleScreen> {
     final parts = garage.partsOf(vehicle.id);
     final today = ref.watch(clockProvider)();
     // Spec 0019, R4: the tests are mileage readings too.
-    final points = History.mileagePoints(
+    final points = History.chartPoints(
       entries,
       tests: tests,
       since: _period.since(today),

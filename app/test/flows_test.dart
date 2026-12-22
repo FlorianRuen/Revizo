@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:revizo/src/features/garage/garage_screen.dart';
 import 'package:revizo/src/features/vehicles/vehicle_screen.dart';
 import 'package:revizo/src/updates/updates.dart';
+import 'package:revizo/src/features/vehicles/mileage_chart.dart';
 import 'package:revizo_core/revizo_core.dart';
 import 'package:revizo_data/revizo_data.dart';
 
@@ -221,6 +222,48 @@ void main() {
     await tapIn(tester, find.byKey(const Key('partsRow')));
     expect(find.text('Mahle · OC 90'), findsOneWidget);
     expect(find.byKey(const Key('partsAdd')), findsOneWidget);
+  });
+
+  testWidgets('#122: three entries on one day show a message, not a line', (
+    tester,
+  ) async {
+    MaintenanceEntry on(String id, CalendarDate date, int mileage) =>
+        MaintenanceEntry(
+          id: id,
+          vehicleId: 'v1',
+          date: date,
+          mileage: mileage,
+          legacyOperations: const [CatalogueItem.tyres],
+        );
+    final day = CalendarDate(2026, 12, 1);
+    late GarageRepository repository;
+    await pumpRevizo(
+      tester,
+      seed: (r) async {
+        repository = r;
+        await r.saveVehicle(clio());
+        await r.saveEntry(on('e1', day, 202325));
+        await r.saveEntry(on('e2', day, 202500));
+        await r.saveEntry(on('e3', day, 245000));
+      },
+    );
+    await tapIn(tester, find.text('Clio'));
+    await tester.scrollUntilVisible(
+      find.byKey(const Key('chartEmpty')),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(
+      find.text('The chart appears after maintenance on two different dates.'),
+      findsOneWidget,
+    );
+    expect(find.byKey(const Key('mileageChart')), findsNothing);
+
+    // A reading on another day: the line, with one point per day.
+    await repository.saveEntry(on('e0', CalendarDate(2025, 3, 10), 198000));
+    await settle(tester);
+    final chart = tester.widget<MileageChart>(find.byType(MileageChart));
+    expect(chart.points.map((p) => p.mileage), [198000, 245000]);
   });
 
   testWidgets('spec 0012: a new car shows its empty states', (tester) async {

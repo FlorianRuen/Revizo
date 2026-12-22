@@ -64,5 +64,71 @@ void main() {
       );
       expect(MileagePeriod.all.since(today), isNull);
     });
+
+    group('#122: the chart has one point per day', () {
+      final sameDay = [
+        at('a', '2026-12-22', 202500),
+        at('b', '2026-12-22', 245000),
+        at('c', '2026-12-22', 202325),
+      ];
+
+      test('several readings on a day: the highest', () {
+        expect(History.chartPoints(sameDay), [
+          (date: CalendarDate(2026, 12, 22), mileage: 245000),
+        ]);
+        expect(
+          History.chartPoints([...sameDay, at('d', '2025-03-10', 198000)]),
+          [
+            (date: CalendarDate(2025, 3, 10), mileage: 198000),
+            (date: CalendarDate(2026, 12, 22), mileage: 245000),
+          ],
+        );
+      });
+
+      test('a roadworthiness test counts as a reading of its day', () {
+        final test = RoadworthinessTest(
+          id: 't',
+          vehicleId: 'clio',
+          date: CalendarDate(2026, 12, 22),
+          mileage: 246000,
+          result: RoadworthinessResult.passed,
+        );
+        expect(History.chartPoints(sameDay, tests: [test]), [
+          (date: CalendarDate(2026, 12, 22), mileage: 246000),
+        ]);
+      });
+
+      test('different days are kept, a lower mileage too', () {
+        expect(History.chartPoints(clio), History.mileagePoints(clio));
+        expect(
+          History.chartPoints([
+            at('a', '2026-01-01', 90000),
+            at('b', '2026-02-01', 80000),
+          ]).map((p) => p.mileage),
+          [90000, 80000],
+        );
+        expect(History.chartPoints(const []), isEmpty);
+      });
+
+      test('the period applies first', () {
+        expect(
+          History.chartPoints([
+            ...sameDay,
+            at('d', '2025-03-10', 198000),
+          ], since: CalendarDate(2025, 12, 22)).length,
+          1,
+        );
+      });
+
+      test('per year and the latest reading keep every reading', () {
+        final entries = [
+          at('a', '2025-01-01', 100000),
+          at('b', '2025-01-01', 101000),
+          at('c', '2026-01-01', 111000),
+        ];
+        expect(History.kmPerYear(entries), 11010);
+        expect(History.latestReading(sameDay)?.mileage, 245000);
+      });
+    });
   });
 }

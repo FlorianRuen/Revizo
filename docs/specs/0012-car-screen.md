@@ -239,6 +239,12 @@ None.
   and **+ Part** (**+ Entretien**, **+ Pièce**), since the + icon already
   says "add"; they fit on one line. Screen readers and the tooltip keep
   "Add a maintenance" and "Add a part".
+- 2026-12-22 (maintainer, #122): the chart shows one point per day, the
+  highest mileage of that day (maintenance or roadworthiness test). With
+  fewer than two different dates in the period, it shows "The chart
+  appears after maintenance on two different dates." This replaces the
+  "fewer than two entries" of R4 and the edge case "Two entries on the
+  same day". The history, the car's mileage and "per year" do not change.
 
 ## Implementation notes
 

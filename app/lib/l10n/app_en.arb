@@ -1415,9 +1415,9 @@
   "@periodAll": {
     "description": "Period of the mileage chart: the whole history."
   },
-  "mileageChartEmpty": "The chart appears after two maintenance entries.",
+  "mileageChartEmpty": "The chart appears after maintenance on two different dates.",
   "@mileageChartEmpty": {
-    "description": "Shown instead of the mileage chart when the period has fewer than two entries."
+    "description": "Shown instead of the mileage chart when the period has fewer than two different dates."
   },
   "vinCopied": "VIN copied",
   "@vinCopied": {
