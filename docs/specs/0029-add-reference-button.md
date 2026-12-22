@@ -1,6 +1,6 @@
 # 0029. Adding a reference without the wrong button
 
-- Status: Accepted
+- Status: Implemented
 - Roadmap: v0.9.0, "Add a reference without the wrong button"
 - ADRs: [0003](../adr/0003-data-model.md) (part references)
 - Specs: amends [0027](0027-one-sheet-editor.md) (R2, R3, R9, R12); keeps [0010](0010-part-brands.md) (R3, R4, R6) and [0025](0025-part-details.md) (R1 to R3)
@@ -129,22 +129,22 @@ Kept: `cancel`, `jobsDone`, `fieldBrand`, `chooseValue`, `clearValue`,
 
 ## Acceptance criteria
 
-- [ ] **AC1.** Form open: **Cancel** and **Add the reference** show,
+- [x] **AC1.** Form open: **Cancel** and **Add the reference** show,
   **Done** does not; after adding or cancelling, **Done** is back (R1, R4).
-- [ ] **AC2.** With the keyboard open, **Add the reference** is in view
+- [x] **AC2.** With the keyboard open, **Add the reference** is in view
   and can be tapped (R2).
-- [ ] **AC3.** **Add the reference** without a reference shows the error
+- [x] **AC3.** **Add the reference** without a reference shows the error
   and saves nothing (R3).
-- [ ] **AC4.** Thermostat, **Brand**: the original part and all the
+- [x] **AC4.** Thermostat, **Brand**: the original part and all the
   brands show in the same sheet, without the keyboard (R6, R7).
-- [ ] **AC5.** Choosing Mahle keeps the reference already typed (R9).
-- [ ] **AC6.** `mann filter` with **Other** gives "Mann-Filter" (R8).
-- [ ] **AC7.** Back from the list, then the form, then the jobs, one step
+- [x] **AC5.** Choosing Mahle keeps the reference already typed (R9).
+- [x] **AC6.** `mann filter` with **Other** gives "Mann-Filter" (R8).
+- [x] **AC7.** Back from the list, then the form, then the jobs, one step
   each, with the arrow and with Android's back (R10).
-- [ ] **AC8.** With `TH 48` typed, back, a swipe down, a tap outside,
+- [x] **AC8.** With `TH 48` typed, back, a swipe down, a tap outside,
   unchecking Thermostat and another job's **New reference** ask first;
   **Keep typing** keeps `TH 48` (R11).
-- [ ] **AC9.** **Cancel**, and a tyre form with only the size filled in
+- [x] **AC9.** **Cancel**, and a tyre form with only the size filled in
   by the app, close without asking (R12).
 
 ## Open questions

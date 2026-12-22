@@ -9,6 +9,7 @@ import '../../catalogue/drawn_icons.dart';
 import '../../data/providers.dart';
 import '../../formatting/formats.dart';
 import '../../theme/tokens.dart';
+import '../../widgets/name_picker.dart';
 
 /// What was done in one operation of a maintenance being edited (spec
 /// 0023, R3), and the part fitted under each job (spec 0024; spec 0027,
@@ -109,8 +110,13 @@ class _OperationSheetState extends ConsumerState<_OperationSheet> {
   late final _otherText = TextEditingController(text: widget.initial.otherText);
   bool _showMissing = false;
 
-  /// The job whose **New reference** form is open (R9), one at a time.
-  Job? _formJob;
+  /// The **New reference** form when open (R9), one at a time.
+  _NewPart? _newPart;
+
+  /// Whether the list of brands shows in place of the jobs (spec 0029,
+  /// R6).
+  bool _choosingBrand = false;
+  bool _saving = false;
 
   /// The jobs that got a new reference here: they show the line of R10.
   final _added = <Job>{};
@@ -121,6 +127,7 @@ class _OperationSheetState extends ConsumerState<_OperationSheet> {
   @override
   void dispose() {
     _otherText.dispose();
+    _newPart?.dispose();
     super.dispose();
   }
 
@@ -144,21 +151,162 @@ class _OperationSheetState extends ConsumerState<_OperationSheet> {
     _otherText.clear();
   });
 
-  /// R2: back to the grid; the operation not validated is dropped, and
-  /// an open form with it (R12).
-  void _back() => setState(() {
+  /// R2: back to the grid; the operation not validated is dropped.
+  void _backToGrid() => setState(() {
     _operation = null;
     _choice = const JobsChoice();
     _otherText.clear();
     _showMissing = false;
-    _formJob = null;
     _added.clear();
   });
 
+  /// Spec 0029, R10: one step back, from the brands to the form, from the
+  /// form to the jobs, from the jobs to the grid. `false` when the sheet
+  /// is on its first step: back closes it.
+  bool _back() {
+    if (_choosingBrand) {
+      setState(() => _choosingBrand = false);
+    } else if (_newPart != null) {
+      _dropThen(_closeForm);
+    } else if (_operation != null && !_fixed) {
+      _backToGrid();
+    } else {
+      return false;
+    }
+    return true;
+  }
+
+  /// Spec 0029, R11: does [action], which drops the form, after asking
+  /// when something was typed in it.
+  Future<void> _dropThen(VoidCallback action) async {
+    if (_newPart?.typed ?? false) {
+      final l10n = AppLocalizations.of(context);
+      final drop = await showDialog<bool>(
+        context: context,
+        builder: (context) => AlertDialog(
+          title: Text(l10n.partDropTitle),
+          content: Text(l10n.partDropBody),
+          actions: [
+            TextButton(
+              key: const Key('partDropKeep'),
+              onPressed: () => Navigator.of(context).pop(false),
+              child: Text(l10n.partDropKeep),
+            ),
+            TextButton(
+              key: const Key('partDropConfirm'),
+              onPressed: () => Navigator.of(context).pop(true),
+              child: Text(l10n.partDropConfirm),
+            ),
+          ],
+        ),
+      );
+      if (drop != true || !mounted) return;
+    }
+    action();
+  }
+
+  /// R9: opens the form of [job], in view above the bar.
+  void _openForm(Job job) {
+    final previous = _newPart;
+    final form = _NewPart(
+      job,
+      // R11: a tyre starts with the car's size for that axle.
+      size: PartKind.of(job) == PartKind.tyre
+          ? CarTyres.sizeFor(job, _carParts, _carEntries)
+          : null,
+      // What is typed decides whether closing asks first.
+      onChanged: () => setState(() {}),
+    );
+    setState(() => _newPart = form);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      previous?.dispose();
+      final card = form.card.currentContext;
+      if (card != null) {
+        Scrollable.ensureVisible(
+          card,
+          alignmentPolicy: ScrollPositionAlignmentPolicy.keepVisibleAtEnd,
+        );
+      }
+    });
+  }
+
+  /// Spec 0029, R4: the form and the keyboard close.
+  void _closeForm() {
+    final form = _newPart;
+    FocusManager.instance.primaryFocus?.unfocus();
+    setState(() {
+      _newPart = null;
+      _choosingBrand = false;
+    });
+    // Its fields are still on screen until the next frame.
+    WidgetsBinding.instance.addPostFrameCallback((_) => form?.dispose());
+  }
+
+  /// Spec 0029, R6.
+  void _openBrands() {
+    FocusManager.instance.primaryFocus?.unfocus();
+    setState(() => _choosingBrand = true);
+  }
+
+  /// Spec 0029, R9.
+  void _chooseBrand(String brand) {
+    FocusManager.instance.primaryFocus?.unfocus();
+    setState(() {
+      _newPart!.brand = brand;
+      _choosingBrand = false;
+    });
+  }
+
+  /// R10; spec 0029, R3: saves the reference, or scrolls to the first
+  /// field to correct.
+  Future<void> _addReference() async {
+    final form = _newPart!;
+    if (_saving) return;
+    final invalid = form.form.currentState!.validateGranularly();
+    if (invalid.isNotEmpty) {
+      await Scrollable.ensureVisible(
+        invalid.first.context,
+        alignmentPolicy: ScrollPositionAlignmentPolicy.keepVisibleAtEnd,
+      );
+      return;
+    }
+    final part = form.part(widget.vehicleId);
+    setState(() => _saving = true);
+    try {
+      await ref.read(repositoryProvider).savePart(part);
+    } finally {
+      if (mounted) setState(() => _saving = false);
+    }
+    if (!mounted) return;
+    setState(() {
+      _added.add(form.job);
+      // Checked in place of the one before.
+      _choice = _choice.copyWith(
+        parts: {
+          ..._choice.parts,
+          form.job: [part.id],
+        },
+      );
+    });
+    _closeForm();
+  }
+
+  /// Checks or unchecks [job]; unchecking the one with the form open
+  /// drops the form.
+  void _toggle(Job job, bool on) {
+    if (!on && _newPart?.job == job) {
+      _dropThen(() {
+        _closeForm();
+        _check(job, on);
+      });
+    } else {
+      _check(job, on);
+    }
+  }
+
   /// R6: a job checked starts with its last fitted reference.
-  void _toggle(Job job, bool on) => setState(() {
+  void _check(Job job, bool on) => setState(() {
     _showMissing = false;
-    if (!on && _formJob == job) _formJob = null;
     var parts = _choice.parts;
     if (on && job.isPart && (parts[job] ?? const []).isEmpty) {
       final last = PartsFitted.lastFitted(job, _carParts, _carEntries);
@@ -187,18 +335,6 @@ class _OperationSheetState extends ConsumerState<_OperationSheet> {
     ),
   );
 
-  /// R10: the new reference, checked in place of the one before.
-  void _newReference(Job job, String id) => setState(() {
-    _formJob = null;
-    _added.add(job);
-    _choice = _choice.copyWith(
-      parts: {
-        ..._choice.parts,
-        job: [id],
-      },
-    );
-  });
-
   void _done() {
     final operation = _operation!;
     final choice = _choice.copyWith(otherText: _otherText.text.trim());
@@ -223,13 +359,153 @@ class _OperationSheetState extends ConsumerState<_OperationSheet> {
     // Watched, so that a reference added here shows at once.
     ref.watch(garageProvider);
     final media = MediaQuery.of(context);
-    return Padding(
-      padding: EdgeInsets.only(bottom: media.viewInsets.bottom),
-      child: SizedBox(
-        // R1: nearly the screen's height, the same for both steps.
-        height: (media.size.height - media.viewInsets.bottom) * 0.9,
-        child: _operation == null ? _grid(context) : _jobs(context),
+    // Spec 0029, R10: Android's back goes one step back. A tap outside and
+    // a swipe down close the sheet: they go through the PopScope only.
+    return BackButtonListener(
+      onBackButtonPressed: () async =>
+          (ModalRoute.isCurrentOf(context) ?? false) && _back(),
+      child: PopScope(
+        // Spec 0029, R11: closing asks first when it would lose something.
+        canPop: !(_newPart?.typed ?? false),
+        onPopInvokedWithResult: (didPop, _) {
+          if (!didPop) _dropThen(() => Navigator.of(context).pop());
+        },
+        child: Padding(
+          padding: EdgeInsets.only(bottom: media.viewInsets.bottom),
+          child: SizedBox(
+            // R1: nearly the screen's height, the same for every step.
+            height: (media.size.height - media.viewInsets.bottom) * 0.9,
+            child: _operation == null
+                ? _grid(context)
+                // The jobs stay behind the brands, where they were scrolled.
+                : IndexedStack(
+                    index: _choosingBrand ? 1 : 0,
+                    sizing: StackFit.expand,
+                    children: [
+                      _jobs(context),
+                      if (_choosingBrand) _brands(context),
+                    ],
+                  ),
+          ),
+        ),
       ),
+    );
+  }
+
+  /// Spec 0029, R6 to R8: the brands for the job of the form.
+  Widget _brands(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final job = _newPart!.job;
+    final make =
+        ref.read(garageProvider).value?.vehicle(widget.vehicleId)?.make ?? '';
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _header(
+          title: l10n.fieldBrand,
+          path: l10n.brandPath(_operation!.label(l10n), job.label(l10n)),
+          back: true,
+        ),
+        const SizedBox(height: Space.s),
+        Expanded(
+          child: NameList(
+            searchHint: l10n.searchBrand,
+            groups: (query) {
+              // Not the brands already used: no parts given.
+              final groups = PartBrands.groups(
+                job: job,
+                parts: const [],
+                query: query,
+              );
+              return [
+                (title: l10n.brandsForPart, names: groups.forPart),
+                (title: l10n.brandsAll, names: groups.others),
+              ];
+            },
+            // Spec 0010, R6: the car maker's own part.
+            header: (context, query, choose) =>
+                make.isEmpty || !NameSearch.matches(make, query)
+                ? null
+                : ListTile(
+                    key: const Key('brandOriginal'),
+                    leading: const Icon(Icons.verified_outlined),
+                    title: Text(l10n.brandOriginal(make)),
+                    onTap: () => choose(make),
+                  ),
+            footer: (context, query, choose) {
+              // 40 characters at most, as in the part editor.
+              final typed = query.trim().characters.take(40).string.trim();
+              return ListTile(
+                key: const Key('brandOther'),
+                leading: const Icon(Icons.edit_outlined),
+                title: Text(
+                  typed.isEmpty
+                      ? l10n.brandOtherHint
+                      : l10n.brandOtherTyped(typed),
+                  style: typed.isEmpty
+                      ? TextStyle(color: theme.colorScheme.onSurfaceVariant)
+                      : null,
+                ),
+                onTap: typed.isEmpty
+                    ? null
+                    : () => choose(PartBrands.normalize(typed)),
+              );
+            },
+            onChosen: _chooseBrand,
+          ),
+        ),
+      ],
+    );
+  }
+
+  /// The top of a step: the back arrow, the title, and the path under it.
+  Widget _header({
+    required String title,
+    required bool back,
+    Widget? icon,
+    String? path,
+  }) {
+    final theme = Theme.of(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Padding(
+          padding: EdgeInsetsDirectional.only(
+            start: back ? Space.s : Space.screen,
+            end: Space.screen,
+          ),
+          child: Row(
+            children: [
+              if (back)
+                IconButton(
+                  key: const Key('operationBack'),
+                  tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+                  icon: const Icon(Icons.arrow_back),
+                  onPressed: _back,
+                ),
+              if (icon != null) ...[icon, const SizedBox(width: Space.m)],
+              Expanded(child: Text(title, style: theme.textTheme.titleLarge)),
+            ],
+          ),
+        ),
+        if (path != null)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(
+              Space.screen,
+              Space.xs,
+              Space.screen,
+              0,
+            ),
+            child: Text(
+              path,
+              key: const Key('operationPath'),
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
+            ),
+          ),
+      ],
     );
   }
 
@@ -311,47 +587,12 @@ class _OperationSheetState extends ConsumerState<_OperationSheet> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Padding(
-          padding: EdgeInsetsDirectional.only(
-            start: _fixed ? Space.screen : Space.s,
-            end: Space.screen,
-          ),
-          child: Row(
-            children: [
-              if (!_fixed)
-                IconButton(
-                  key: const Key('operationBack'),
-                  tooltip: MaterialLocalizations.of(context).backButtonTooltip,
-                  icon: const Icon(Icons.arrow_back),
-                  onPressed: _back,
-                ),
-              OperationIcon(operation, color: theme.colorScheme.primary),
-              const SizedBox(width: Space.m),
-              Expanded(
-                child: Text(
-                  operation.label(l10n),
-                  style: theme.textTheme.titleLarge,
-                ),
-              ),
-            ],
-          ),
+        _header(
+          title: operation.label(l10n),
+          icon: OperationIcon(operation, color: theme.colorScheme.primary),
+          path: _fixed ? null : l10n.operationPath(operation.label(l10n)),
+          back: !_fixed,
         ),
-        if (!_fixed)
-          Padding(
-            padding: const EdgeInsets.fromLTRB(
-              Space.screen,
-              Space.xs,
-              Space.screen,
-              0,
-            ),
-            child: Text(
-              l10n.operationPath(operation.label(l10n)),
-              key: const Key('operationPath'),
-              style: theme.textTheme.bodySmall?.copyWith(
-                color: theme.colorScheme.onSurfaceVariant,
-              ),
-            ),
-          ),
         const SizedBox(height: Space.s),
         Expanded(
           child: SingleChildScrollView(
@@ -423,13 +664,32 @@ class _OperationSheetState extends ConsumerState<_OperationSheet> {
           ),
         Padding(
           padding: const EdgeInsets.all(Space.screen),
-          child: Align(
-            alignment: AlignmentDirectional.centerEnd,
-            child: FilledButton(
-              key: const Key('jobsDone'),
-              onPressed: _done,
-              child: Text(l10n.jobsDone),
-            ),
+          // Spec 0029, R1: one filled button, the one of what is open.
+          child: Wrap(
+            alignment: WrapAlignment.end,
+            spacing: Space.s,
+            runSpacing: Space.s,
+            children: _newPart == null
+                ? [
+                    FilledButton(
+                      key: const Key('jobsDone'),
+                      onPressed: _done,
+                      child: Text(l10n.jobsDone),
+                    ),
+                  ]
+                : [
+                    TextButton(
+                      key: const Key('newPartCancel'),
+                      // Spec 0029, R12: without asking.
+                      onPressed: _closeForm,
+                      child: Text(l10n.cancel),
+                    ),
+                    FilledButton(
+                      key: const Key('newPartAdd'),
+                      onPressed: _saving ? null : _addReference,
+                      child: Text(l10n.partFittedAdd),
+                    ),
+                  ],
           ),
         ),
       ],
@@ -482,13 +742,13 @@ class _OperationSheetState extends ConsumerState<_OperationSheet> {
                   showCheckmark: true,
                   onSelected: (_) => _tapPart(job, part.id),
                 ),
-              if (_formJob != job)
+              if (_newPart?.job != job)
                 offered.isEmpty
                     ? ActionChip(
                         key: Key('partNew-${job.key}'),
                         avatar: const Icon(Icons.add, size: 18),
                         label: Text(l10n.partFittedNew),
-                        onPressed: () => setState(() => _formJob = job),
+                        onPressed: () => _dropThen(() => _openForm(job)),
                       )
                     // R7: "New reference" for screen readers.
                     : Tooltip(
@@ -500,20 +760,20 @@ class _OperationSheetState extends ConsumerState<_OperationSheet> {
                           padding: const EdgeInsets.symmetric(
                             horizontal: Space.s,
                           ),
-                          onPressed: () => setState(() => _formJob = job),
+                          onPressed: () => _dropThen(() => _openForm(job)),
                         ),
                       ),
             ],
           ),
-          if (_formJob == job)
+          if (_newPart case final form? when form.job == job)
             Padding(
+              key: form.card,
               padding: const EdgeInsets.only(top: Space.s),
               child: _NewPartForm(
                 key: Key('newPart-${job.key}'),
-                vehicleId: widget.vehicleId,
-                job: job,
-                onCancel: () => setState(() => _formJob = null),
-                onAdded: (id) => _newReference(job, id),
+                part: form,
+                onBrand: _openBrands,
+                onClearBrand: () => setState(() => form.brand = ''),
               ),
             ),
           if (_added.contains(job))
@@ -533,97 +793,90 @@ class _OperationSheetState extends ConsumerState<_OperationSheet> {
   }
 }
 
-/// R9 to R12: the short form of a new reference of [job], in place.
-class _NewPartForm extends ConsumerStatefulWidget {
-  const _NewPartForm({
-    super.key,
-    required this.vehicleId,
-    required this.job,
-    required this.onCancel,
-    required this.onAdded,
-  });
+/// The **New reference** form being filled (R9): kept by the sheet, so
+/// that choosing a brand loses nothing (spec 0029, R9).
+class _NewPart {
+  _NewPart(this.job, {required this.onChanged, String? size})
+    : _prefilled = size ?? '',
+      first = TextEditingController(text: size) {
+    first.addListener(onChanged);
+    second.addListener(onChanged);
+  }
 
-  final String vehicleId;
   final Job job;
-  final VoidCallback onCancel;
-  final ValueChanged<String> onAdded;
+  final VoidCallback onChanged;
 
-  @override
-  ConsumerState<_NewPartForm> createState() => _NewPartFormState();
-}
+  /// The size filled in by the app (R11).
+  final String _prefilled;
 
-class _NewPartFormState extends ConsumerState<_NewPartForm> {
-  final _form = GlobalKey<FormState>();
-  final _brand = TextEditingController();
-  final _first = TextEditingController();
-  final _second = TextEditingController();
-  final _third = TextEditingController();
-  bool _saving = false;
+  final form = GlobalKey<FormState>();
 
-  PartKind get _kind => PartKind.of(widget.job);
+  /// The form on screen, to scroll to it.
+  final card = GlobalKey();
 
-  @override
-  void initState() {
-    super.initState();
-    _brand.addListener(() => setState(() {}));
-    // R11: a tyre starts with the car's size for that axle.
-    if (_kind == PartKind.tyre) {
-      final garage = ref.read(garageProvider).value;
-      final size = CarTyres.sizeFor(
-        widget.job,
-        [
-          for (final part in garage?.parts ?? const <PartReference>[])
-            if (part.vehicleId == widget.vehicleId) part,
-        ],
-        [
-          for (final entry in garage?.entries ?? const <MaintenanceEntry>[])
-            if (entry.vehicleId == widget.vehicleId) entry,
-        ],
-      );
-      if (size != null) _first.text = size;
-    }
-  }
+  /// Empty when none is chosen.
+  String brand = '';
 
-  @override
-  void dispose() {
-    for (final controller in [_brand, _first, _second, _third]) {
-      controller.dispose();
-    }
-    super.dispose();
-  }
+  /// The fields of [kind], in order.
+  final TextEditingController first;
+  final second = TextEditingController();
 
-  Future<void> _add() async {
-    if (_saving || !_form.currentState!.validate()) return;
-    final kind = _kind;
+  PartKind get kind => PartKind.of(job);
+
+  /// Spec 0029, R11, R12: whether something was typed or chosen; the size
+  /// filled in by the app does not count.
+  bool get typed =>
+      brand.isNotEmpty ||
+      first.text.trim() != _prefilled ||
+      second.text.trim().isNotEmpty;
+
+  /// The reference as filled, once the form is valid.
+  PartReference part(String vehicleId) {
     String text(TextEditingController controller) => controller.text.trim();
     int? number(TextEditingController controller) =>
         int.tryParse(text(controller));
-    final brand = text(_brand);
-    final part = PartReference(
+    return PartReference(
       id: RevizoIds.newId(),
-      vehicleId: widget.vehicleId,
-      type: PartType.job(widget.job),
-      brand: brand.isEmpty ? '' : PartBrands.normalize(brand),
-      reference: kind == PartKind.other ? text(_first) : '',
+      vehicleId: vehicleId,
+      type: PartType.job(job),
+      brand: brand,
+      reference: kind == PartKind.other ? text(first) : '',
       tyreSize: kind == PartKind.tyre
-          ? TyreSize.normalize(_first.text) ?? ''
+          ? TyreSize.normalize(first.text) ?? ''
           : '',
-      model: kind == PartKind.tyre ? text(_second) : '',
-      product: kind == PartKind.engineOil ? text(_first) : '',
+      model: kind == PartKind.tyre ? text(second) : '',
+      product: kind == PartKind.engineOil ? text(first) : '',
       viscosity: kind == PartKind.engineOil
-          ? PartValues.listedOr(_second.text, PartValues.viscosities)
+          ? PartValues.listedOr(second.text, PartValues.viscosities)
           : '',
       bulbType: kind == PartKind.bulb
-          ? PartValues.listedOr(_first.text, PartValues.bulbTypes)
+          ? PartValues.listedOr(first.text, PartValues.bulbTypes)
           : '',
-      length: kind == PartKind.wiperBlade ? number(_first) : null,
-      secondLength: widget.job == Job.frontWiperBlades ? number(_second) : null,
-      capacity: kind == PartKind.battery ? number(_first) : null,
+      length: kind == PartKind.wiperBlade ? number(first) : null,
+      secondLength: job == Job.frontWiperBlades ? number(second) : null,
+      capacity: kind == PartKind.battery ? number(first) : null,
     );
-    setState(() => _saving = true);
-    await ref.read(repositoryProvider).savePart(part);
-    if (mounted) widget.onAdded(part.id);
   }
+
+  void dispose() {
+    first.dispose();
+    second.dispose();
+  }
+}
+
+/// R9 to R12: the short form of a new reference, in place. Its buttons are
+/// in the sheet's bar (spec 0029, R1).
+class _NewPartForm extends StatelessWidget {
+  const _NewPartForm({
+    super.key,
+    required this.part,
+    required this.onBrand,
+    required this.onClearBrand,
+  });
+
+  final _NewPart part;
+  final VoidCallback onBrand;
+  final VoidCallback onClearBrand;
 
   /// A field of the form.
   Widget _field(
@@ -659,7 +912,12 @@ class _NewPartFormState extends ConsumerState<_NewPartForm> {
       (text) => text.isEmpty ? l10n.errorRequired : null;
 
   /// A whole number between [min] and [max] (spec 0025, R3).
-  String? Function(String) _whole(int min, int max, {bool required = false}) {
+  String? Function(String) _whole(
+    BuildContext context,
+    int min,
+    int max, {
+    bool required = false,
+  }) {
     final l10n = AppLocalizations.of(context);
     return (text) {
       if (text.isEmpty) return required ? l10n.errorRequired : null;
@@ -673,119 +931,113 @@ class _NewPartFormState extends ConsumerState<_NewPartForm> {
   }
 
   /// Decisions, Q2: the fields that tell the reference apart.
-  List<Widget> _kindFields(AppLocalizations l10n) => switch (_kind) {
-    PartKind.tyre => [
-      _field(
-        'partTyreSize',
-        _first,
-        l10n.fieldTyreSize,
-        hint: l10n.tyreSizeHint,
-        capitalization: TextCapitalization.characters,
-        validator: (text) => text.isEmpty
-            ? l10n.errorRequired
-            : TyreSize.normalize(text) == null
-            ? l10n.errorTyreSize
-            : null,
-      ),
-      _field('partModel', _second, l10n.fieldModel, hint: 'CrossClimate 2'),
-    ],
-    PartKind.engineOil => [
-      _field('partProduct', _first, l10n.fieldProduct, hint: 'Quartz Ineo ECS'),
-      _field(
-        'partViscosity',
-        _second,
-        l10n.fieldViscosity,
-        hint: '5W-30',
-        capitalization: TextCapitalization.characters,
-        validator: _required(l10n),
-      ),
-    ],
-    PartKind.bulb => [
-      _field(
-        'partBulbType',
-        _first,
-        l10n.fieldBulbType,
-        hint: 'H7',
-        capitalization: TextCapitalization.characters,
-        validator: _required(l10n),
-      ),
-    ],
-    PartKind.wiperBlade => [
-      _field(
-        'partLength',
-        _first,
-        l10n.fieldLength,
-        suffix: 'mm',
-        number: true,
-        validator: _whole(
-          PartValues.lengthMin,
-          PartValues.lengthMax,
-          required: true,
-        ),
-      ),
-      if (widget.job == Job.frontWiperBlades)
-        _field(
-          'partSecondLength',
-          _second,
-          l10n.fieldPassengerLength,
-          suffix: 'mm',
-          number: true,
-          validator: _whole(PartValues.lengthMin, PartValues.lengthMax),
-        ),
-    ],
-    PartKind.battery => [
-      _field(
-        'partCapacity',
-        _first,
-        l10n.fieldCapacity,
-        suffix: 'Ah',
-        number: true,
-        validator: _whole(
-          PartValues.capacityMin,
-          PartValues.capacityMax,
-          required: true,
-        ),
-      ),
-    ],
-    PartKind.other => [
-      _field(
-        'partReference',
-        _first,
-        l10n.fieldReference,
-        hint: l10n.referenceHint,
-        capitalization: TextCapitalization.characters,
-        validator: (text) => text.isEmpty ? l10n.errorReference : null,
-      ),
-    ],
-  };
-
-  /// Decisions, Q3: before typing, the original part and the brands for
-  /// this part; typing, the brands of the list that match.
-  List<({String name, String label})> _brands(AppLocalizations l10n) {
-    final garage = ref.watch(garageProvider).value;
-    final make = garage?.vehicle(widget.vehicleId)?.make ?? '';
-    final query = _brand.text.trim();
-    // Not the brands already used: no parts given.
-    final groups = PartBrands.groups(
-      job: widget.job,
-      parts: const [],
-      query: query,
-    );
-    // Before typing, only the brands for this part (Decisions, Q3).
-    final names = [...groups.forPart, if (query.isNotEmpty) ...groups.others];
-    if (query.isNotEmpty && names.any((name) => name == query)) return [];
-    return [
-      if (make.isNotEmpty && NameSearch.matches(make, query))
-        (name: make, label: l10n.brandOriginal(make)),
-      for (final name in names.take(8)) (name: name, label: name),
-    ];
-  }
+  List<Widget> _kindFields(BuildContext context, AppLocalizations l10n) =>
+      switch (part.kind) {
+        PartKind.tyre => [
+          _field(
+            'partTyreSize',
+            part.first,
+            l10n.fieldTyreSize,
+            hint: l10n.tyreSizeHint,
+            capitalization: TextCapitalization.characters,
+            validator: (text) => text.isEmpty
+                ? l10n.errorRequired
+                : TyreSize.normalize(text) == null
+                ? l10n.errorTyreSize
+                : null,
+          ),
+          _field(
+            'partModel',
+            part.second,
+            l10n.fieldModel,
+            hint: 'CrossClimate 2',
+          ),
+        ],
+        PartKind.engineOil => [
+          _field(
+            'partProduct',
+            part.first,
+            l10n.fieldProduct,
+            hint: 'Quartz Ineo ECS',
+          ),
+          _field(
+            'partViscosity',
+            part.second,
+            l10n.fieldViscosity,
+            hint: '5W-30',
+            capitalization: TextCapitalization.characters,
+            validator: _required(l10n),
+          ),
+        ],
+        PartKind.bulb => [
+          _field(
+            'partBulbType',
+            part.first,
+            l10n.fieldBulbType,
+            hint: 'H7',
+            capitalization: TextCapitalization.characters,
+            validator: _required(l10n),
+          ),
+        ],
+        PartKind.wiperBlade => [
+          _field(
+            'partLength',
+            part.first,
+            l10n.fieldLength,
+            suffix: 'mm',
+            number: true,
+            validator: _whole(
+              context,
+              PartValues.lengthMin,
+              PartValues.lengthMax,
+              required: true,
+            ),
+          ),
+          if (part.job == Job.frontWiperBlades)
+            _field(
+              'partSecondLength',
+              part.second,
+              l10n.fieldPassengerLength,
+              suffix: 'mm',
+              number: true,
+              validator: _whole(
+                context,
+                PartValues.lengthMin,
+                PartValues.lengthMax,
+              ),
+            ),
+        ],
+        PartKind.battery => [
+          _field(
+            'partCapacity',
+            part.first,
+            l10n.fieldCapacity,
+            suffix: 'Ah',
+            number: true,
+            validator: _whole(
+              context,
+              PartValues.capacityMin,
+              PartValues.capacityMax,
+              required: true,
+            ),
+          ),
+        ],
+        PartKind.other => [
+          _field(
+            'partReference',
+            part.first,
+            l10n.fieldReference,
+            hint: l10n.referenceHint,
+            capitalization: TextCapitalization.characters,
+            validator: (text) => text.isEmpty ? l10n.errorReference : null,
+          ),
+        ],
+      };
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
-    final brands = _brands(l10n);
     return DecoratedBox(
       decoration: BoxDecoration(
         color: theme.colorScheme.surfaceContainer,
@@ -794,56 +1046,21 @@ class _NewPartFormState extends ConsumerState<_NewPartForm> {
       child: Padding(
         padding: const EdgeInsets.all(Space.m),
         child: Form(
-          key: _form,
+          key: part.form,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text(l10n.partFittedNew, style: theme.textTheme.titleSmall),
-              _field(
-                'newPartBrand',
-                _brand,
-                l10n.fieldBrand,
-                capitalization: TextCapitalization.words,
+              const SizedBox(height: Space.l),
+              // Spec 0029, R5: a list, not a text field.
+              PickerField(
+                key: const Key('newPartBrand'),
+                label: l10n.fieldBrand,
+                value: part.brand,
+                onTap: onBrand,
+                onClear: onClearBrand,
               ),
-              if (brands.isNotEmpty)
-                Padding(
-                  padding: const EdgeInsets.only(top: Space.s),
-                  child: Wrap(
-                    spacing: Space.s,
-                    runSpacing: Space.s,
-                    children: [
-                      for (final brand in brands)
-                        ActionChip(
-                          key: Key('brand-${brand.name}'),
-                          label: Text(brand.label),
-                          onPressed: () {
-                            _brand.text = brand.name;
-                            _brand.selection = TextSelection.collapsed(
-                              offset: brand.name.length,
-                            );
-                          },
-                        ),
-                    ],
-                  ),
-                ),
-              ..._kindFields(l10n),
-              const SizedBox(height: Space.s),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.end,
-                children: [
-                  TextButton(
-                    key: const Key('newPartCancel'),
-                    onPressed: widget.onCancel,
-                    child: Text(l10n.cancel),
-                  ),
-                  const SizedBox(width: Space.s),
-                  FilledButton(
-                    key: const Key('newPartAdd'),
-                    onPressed: _saving ? null : _add,
-                    child: Text(l10n.partFittedAdd),
-                  ),
-                ],
-              ),
+              ..._kindFields(context, l10n),
             ],
           ),
         ),

@@ -46,7 +46,7 @@ typedef PickerExtra = Widget? Function(
   void Function(String name) choose,
 );
 
-class _NamePicker extends StatefulWidget {
+class _NamePicker extends StatelessWidget {
   const _NamePicker({
     required this.searchHint,
     required this.noMatch,
@@ -64,81 +64,116 @@ class _NamePicker extends StatefulWidget {
   final String Function(String name)? label;
 
   @override
-  State<_NamePicker> createState() => _NamePickerState();
+  Widget build(BuildContext context) => FractionallySizedBox(
+    heightFactor: 0.85,
+    child: Padding(
+      padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
+      child: NameList(
+        searchHint: searchHint,
+        noMatch: noMatch,
+        groups: groups,
+        header: header,
+        footer: footer,
+        label: label,
+        onChosen: (name) => Navigator.of(context).pop(name),
+      ),
+    ),
+  );
 }
 
-class _NamePickerState extends State<_NamePicker> {
+/// The content of [showNamePicker], a search field and the names, to show
+/// inside a sheet that is already open (spec 0029, R6).
+class NameList extends StatefulWidget {
+  const NameList({
+    super.key,
+    required this.searchHint,
+    required this.groups,
+    required this.onChosen,
+    this.noMatch,
+    this.header,
+    this.footer,
+    this.label,
+  });
+
+  final String searchHint;
+
+  /// Shown when nothing matches; `null` for nothing.
+  final String? noMatch;
+  final List<NameGroup> Function(String query) groups;
+  final ValueChanged<String> onChosen;
+  final PickerExtra? header;
+  final PickerExtra? footer;
+  final String Function(String name)? label;
+
+  @override
+  State<NameList> createState() => _NameListState();
+}
+
+class _NameListState extends State<NameList> {
   String _query = '';
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    void choose(String name) => Navigator.of(context).pop(name);
+    final choose = widget.onChosen;
     final groups = [
       for (final group in widget.groups(_query))
         if (group.names.isNotEmpty) group,
     ];
     final header = widget.header?.call(context, _query, choose);
     final footer = widget.footer?.call(context, _query, choose);
-    return FractionallySizedBox(
-      heightFactor: 0.85,
-      child: Padding(
-        padding: EdgeInsets.only(
-          bottom: MediaQuery.viewInsetsOf(context).bottom,
-        ),
-        child: Column(
-          children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(
-                Space.screen,
-                0,
-                Space.screen,
-                Space.s,
-              ),
-              child: TextField(
-                key: const Key('pickerSearch'),
-                autofocus: false,
-                decoration: InputDecoration(
-                  hintText: widget.searchHint,
-                  prefixIcon: const Icon(Icons.search),
-                ),
-                onChanged: (text) => setState(() => _query = text),
-              ),
+    final noMatch = widget.noMatch;
+    return Column(
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(
+            Space.screen,
+            0,
+            Space.screen,
+            Space.s,
+          ),
+          child: TextField(
+            key: const Key('pickerSearch'),
+            autofocus: false,
+            decoration: InputDecoration(
+              hintText: widget.searchHint,
+              prefixIcon: const Icon(Icons.search),
             ),
-            Expanded(
-              child: ListView(
-                children: [
-                  ?header,
-                  if (groups.isEmpty && header == null)
-                    Padding(
-                      padding: const EdgeInsets.all(Space.screen),
-                      child: Text(
-                        widget.noMatch,
-                        style: theme.textTheme.bodyLarge?.copyWith(
-                          color: theme.colorScheme.onSurfaceVariant,
-                        ),
-                      ),
+            onChanged: (text) => setState(() => _query = text),
+          ),
+        ),
+        Expanded(
+          child: ListView(
+            children: [
+              ?header,
+              if (groups.isEmpty && header == null && noMatch != null)
+                Padding(
+                  padding: const EdgeInsets.all(Space.screen),
+                  child: Text(
+                    noMatch,
+                    style: theme.textTheme.bodyLarge?.copyWith(
+                      color: theme.colorScheme.onSurfaceVariant,
                     ),
-                  for (final group in groups) ...[
-                    if (group.title != null) SectionLabel(group.title!),
-                    for (final name in group.names)
-                      ListTile(
-                        key: Key('pick-$name'),
-                        contentPadding: const EdgeInsets.symmetric(
-                          horizontal: Space.screen,
-                        ),
-                        title: Text(widget.label?.call(name) ?? name),
-                        onTap: () => choose(name),
-                      ),
-                  ],
-                  ?footer,
-                  const SizedBox(height: Space.l),
-                ],
-              ),
-            ),
-          ],
+                  ),
+                ),
+              for (final group in groups) ...[
+                if (group.title != null) SectionLabel(group.title!),
+                for (final name in group.names)
+                  ListTile(
+                    key: Key('pick-$name'),
+                    contentPadding: const EdgeInsets.symmetric(
+                      horizontal: Space.screen,
+                    ),
+                    title: Text(widget.label?.call(name) ?? name),
+                    onTap: () => choose(name),
+                  ),
+              ],
+              ?footer,
+              const SizedBox(height: Space.l),
+            ],
+          ),
         ),
-      ),
+      ],
     );
   }
 }

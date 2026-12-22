@@ -234,12 +234,16 @@ operation**. **Save** stays greyed out until an operation is added.
   each time. Tap another chip to fit that one instead; one reference per
   job. Tap the checked chip to fit none.
 - **+** at the end of the chips adds a new reference, in place: the
-  **Brand** (type a few letters, or tap the car maker's original part or
-  a brand made for this part), and what tells it apart: the size and
+  **Brand**, from a list with a search (the car maker's original part,
+  the brands made for this part, and **Other** for the one you typed),
+  and what tells it apart: the size and
   model of a tyre (the size starts with the car's), the product and
   viscosity of an oil, the bulb type, the length of a wiper blade, the
-  capacity of a battery, the reference of any other part. **Add** saves
-  it and checks it. Its other details (index, season, notes…) are added
+  capacity of a battery, the reference of any other part. While you fill
+  it in, **Cancel** and **Add the reference** replace **Done** at the
+  bottom: **Add the reference** saves it and checks it. The back arrow
+  goes back one step at a time; going back or closing the sheet asks
+  "Drop this reference?" when you typed something. Its other details (index, season, notes…) are added
   later from the part's screen.
 - Each operation then shows as a card: its icon, its name, what was done
   ("Front pads, front discs"), and each part fitted on its own line

@@ -2034,9 +2034,50 @@
       }
     }
   },
-  "partFittedAdd": "Add",
+  "partFittedAdd": "Add the reference",
   "@partFittedAdd": {
-    "description": "Spec 0027, R9: button of the short form that adds a new reference"
+    "description": "Spec 0029, R1: button of the sheet while a new reference is filled in"
+  },
+  "brandPath": "{operation} › {job} › New reference",
+  "@brandPath": {
+    "description": "Spec 0029, R6: above the list of brands of a new reference, where it is",
+    "placeholders": {
+      "operation": {
+        "type": "String"
+      },
+      "job": {
+        "type": "String"
+      }
+    }
+  },
+  "brandOtherTyped": "Other: “{brand}”",
+  "@brandOtherTyped": {
+    "description": "Spec 0029, R8: last line of the list of brands, chooses the brand typed in the search",
+    "placeholders": {
+      "brand": {
+        "type": "String"
+      }
+    }
+  },
+  "brandOtherHint": "Other: type the brand in the search.",
+  "@brandOtherHint": {
+    "description": "Spec 0029, R8: last line of the list of brands while nothing is typed"
+  },
+  "partDropTitle": "Drop this reference?",
+  "@partDropTitle": {
+    "description": "Spec 0029, R11: question before losing a reference being filled in"
+  },
+  "partDropBody": "What you typed will not be saved.",
+  "@partDropBody": {
+    "description": "Spec 0029, R11: under the question"
+  },
+  "partDropKeep": "Keep typing",
+  "@partDropKeep": {
+    "description": "Spec 0029, R11: button that goes back to the reference"
+  },
+  "partDropConfirm": "Drop",
+  "@partDropConfirm": {
+    "description": "Spec 0029, R11: button that loses the reference"
   },
   "partFittedLater": "The other details can be added from the part's screen.",
   "@partFittedLater": {

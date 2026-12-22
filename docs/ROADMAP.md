@@ -36,9 +36,9 @@ changes it, as it will be once the pull request is merged.
   - #76 (a repository setting, `Later`), #22 (IzzyOnDroid rejects apps
     written with generative AI tools; no request made);
 - **Next**: v0.9.0. Merged: the mileage chart with one point per day
-  (#122) and the drawn icons (#21, spec 0003, R12). `ready`: adding a
-  reference without the wrong button (#121, spec 0029). The maintainer keeps
-  testing v0.8.0 on a phone.
+  (#122), the drawn icons (#21, spec 0003, R12) and adding a reference
+  without the wrong button (#121, spec 0029). Then its release notes. The
+  maintainer keeps testing v0.8.0 on a phone.
 
 ## Statuses
 
@@ -162,7 +162,7 @@ v0.8.0 released on 2026-12-21 ([v0.8.0](https://github.com/FlorianRuen/Revizo/re
 
 | Item | Status | Spec | Issue | PR |
 | --- | --- | --- | --- | --- |
-| Add a reference without the wrong button | `ready` | [0029](specs/0029-add-reference-button.md) | #121 | – |
+| Add a reference without the wrong button | `done` | [0029](specs/0029-add-reference-button.md) | #121 | #128 |
 | Mileage chart: one point per day, no line for a single date | `done` | [0012](specs/0012-car-screen.md), Decisions | #122 | #125 |
 | Drawn icons for the operations and the roadworthiness test | `done` | [0003](specs/0003-identity.md), R12 | #21 | #126 |
 
