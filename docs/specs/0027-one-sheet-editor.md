@@ -212,6 +212,10 @@ None.
   type is changed from its screen.
 - 2026-12-21, Q6: one reference per job: a car has one oil filter; other
   references of the job are the ones fitted before.
+- 2026-12-22: R9, R10 and R12, for the form's buttons and its brand, and
+  Q3, for the brand searched as one types, replaced by spec 0029: the
+  buttons are in the sheet's bar, and the brand comes from a list. R2: the
+  back arrow first closes the list of brands, then the form.
 
 ## Implementation notes
 

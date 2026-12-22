@@ -267,14 +267,18 @@ opération n'est ajoutée.
   autre puce pour poser celle-là ; une référence par travail. Touchez la
   puce cochée pour n'en poser aucune.
 - **+** au bout des puces ajoute une nouvelle référence, sur place : la
-  **Marque** (tapez quelques lettres, ou touchez la pièce d'origine du
-  constructeur ou une marque qui fait cette pièce), et ce qui la
-  distingue : la dimension et le modèle d'un pneu (la dimension part de
-  celle de la voiture), le produit et la viscosité d'une huile, le type
-  d'ampoule, la longueur d'un balai, la capacité d'une batterie, la
-  référence de toute autre pièce. **Ajouter** l'enregistre et la coche.
-  Ses autres détails (indice, saison, notes…) se complètent ensuite
-  depuis la fiche de la pièce.
+  **Marque**, dans une liste avec une recherche (la pièce d'origine du
+  constructeur, les marques qui font cette pièce, et **Autre** pour celle
+  que vous avez écrite), et ce qui la distingue : la dimension et le
+  modèle d'un pneu (la dimension part de celle de la voiture), le produit
+  et la viscosité d'une huile, le type d'ampoule, la longueur d'un balai,
+  la capacité d'une batterie, la référence de toute autre pièce. Pendant
+  la saisie, **Annuler** et **Ajouter la référence** remplacent
+  **Valider** en bas : **Ajouter la référence** l'enregistre et la coche.
+  La flèche revient en arrière une étape à la fois ; revenir en arrière ou
+  fermer la feuille demande « Abandonner cette référence ? » si vous avez
+  saisi quelque chose. Ses autres détails (indice, saison, notes…) se
+  complètent ensuite depuis la fiche de la pièce.
 - Chaque opération s'affiche ensuite en carte : son icône, son nom, ce
   qui a été fait (« Plaquettes avant, disques avant »), et chaque pièce
   posée sur sa ligne (« Plaquettes avant · Bosch · 0 986 494 096 »).

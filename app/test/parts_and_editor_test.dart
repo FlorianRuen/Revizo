@@ -327,11 +327,10 @@ void main() {
       // AC3: nothing opens over the sheet.
       expect(find.byType(BottomSheet), findsOneWidget);
       expect(find.byKey(const Key('savePart')), findsNothing);
-      // Decisions, Q3: the original part and the brands for this part.
-      expect(find.text('Renault (original part)'), findsOneWidget);
-      await tester.enterText(find.byKey(const Key('newPartBrand')), 'brem');
+      await tapIn(tester, find.byKey(const Key('newPartBrand')));
+      await tester.enterText(find.byKey(const Key('pickerSearch')), 'brem');
       await settle(tester);
-      await tapIn(tester, find.byKey(const Key('brand-Brembo')));
+      await tapIn(tester, find.byKey(const Key('pick-Brembo')));
       // Reference required for this kind.
       await tapIn(tester, find.byKey(const Key('newPartAdd')));
       expect(find.text('Enter the reference.'), findsOneWidget);
@@ -403,7 +402,8 @@ void main() {
       expect(garage!.parts, hasLength(4));
 
       await tapIn(tester, find.byKey(const Key('partNew-front_tyres')));
-      await tapIn(tester, find.byKey(const Key('brand-Continental')));
+      await tapIn(tester, find.byKey(const Key('newPartBrand')));
+      await tapIn(tester, find.byKey(const Key('pick-Continental')));
       await tester.enterText(
         find.byKey(const Key('partModel')),
         'PremiumContact 7',
