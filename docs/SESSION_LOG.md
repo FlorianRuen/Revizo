@@ -5,6 +5,23 @@ with the roadmap's "Now" section when resuming. One entry per session; the
 state of the project itself is in the roadmap, the issues and the pull
 requests.
 
+## 2026-12-22: v0.9.0 built and released
+
+- With go-aheads to merge, tag and release v0.9.0: #125 (chart, #122),
+  #126 (drawn icons, #21), #128 (adding a reference, spec 0029, #121),
+  #129 (French store description, 3,848 to 3,490 characters, #119), #130
+  (notes).
+- CI on `main` failed once on the commit to tag: Maven Central answered
+  429 (too many requests) to the Android build. The failed job was run
+  again on the same commit and passed before the tag was pushed.
+- v0.9.0: signed tag on b94edea. 4 APKs and SHA256SUMS all OK;
+  certificate unchanged (a77c84d9…); notes match the preview.
+- Opened #127: names cut in the operation grid with text at 200 %, there
+  since v0.8.0.
+- Signing works with plain `git commit` and `git tag -a` again (SSH): the
+  maintainer's global Git config was corrected.
+- Not verified: anything on a phone.
+
 ## 2026-12-22: v0.9.0 prepared, no code
 
 - Testing v0.8.0, the maintainer tapped **Done** instead of **Add** and
