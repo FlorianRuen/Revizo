@@ -111,7 +111,8 @@ garage, phone in one hand.
   the 16 SVG files of [docs/design/icons](../design/icons/README.md): 2 px
   stroke on a 24 px grid, no fill, one colour, the one the Material icon
   had in that place. They scale with the size asked for and add no
-  dependency. Jobs, parts and the old catalogue items keep Material icons.
+  dependency. A part shows its operation's icon, as today, so the drawn
+  one. Jobs have no icon of their own (spec 0023): none is drawn.
 
 ### Examples
 
@@ -183,8 +184,8 @@ None.
 - 2026-12-18: implemented in #27. The catalogue icons are Material icons chosen in `catalogue_visuals.dart`, close to but not always those listed here.
 - 2026-12-22 (maintainer, #21): R12. The style and 12 drawings approved
   as first shown; Cooling, Ignition and Wipers redrawn, the roadworthiness
-  test added, all approved in version 2 of the board. The jobs' icons
-  stay Material for now.
+  test added, all approved in version 2 of the board. No icons for the
+  jobs.
 
 ## Implementation notes
 
