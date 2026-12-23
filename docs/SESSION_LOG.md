@@ -5,6 +5,17 @@ with the roadmap's "Now" section when resuming. One entry per session; the
 state of the project itself is in the roadmap, the issues and the pull
 requests.
 
+## 2026-12-23: v0.9.1 released, READMEs
+
+- v0.9.1: signed tag on 3587a85 (#135). 4 APKs and SHA256SUMS all OK;
+  certificate unchanged (a77c84d9…); notes match the preview. It ships
+  #134 alone, before any try on a phone, as the maintainer chose.
+- READMEs rewritten with GymMane's as a model, banners and a social
+  preview composed from the screenshots (#136, #137). No star or download
+  count while they are low.
+- #127 labelled `good first issue`, the first one.
+- Left to the maintainer: test on the S26, upload the social preview.
+
 ## 2026-12-23: empty space after the keyboard closes (#132)
 
 - Reported on v0.9.0 with a Galaxy S26. Likely cause: Flutter 3.50 sends

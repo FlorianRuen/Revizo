@@ -5,21 +5,19 @@
 _Last updated: 2026-12-23._ Update this section in every pull request that
 changes it, as it will be once the pull request is merged.
 
-- **State**: v0.9.0 is released
-  ([GitHub release](https://github.com/FlorianRuen/Revizo/releases/tag/v0.9.0)),
-  signed with the same key as every version since v0.1.0: adding a
-  reference without the wrong button (#121, spec 0029, #128); icons drawn
-  for the operations and the roadworthiness test (#21, #126); the mileage
-  chart with one point per day (#122, #125). Nothing stored changes:
-  schema 8, backups version 8, as in v0.8.0.
-- **Since v0.9.0**, not released: the bottom of the pages no longer stays
-  empty once the keyboard is closed (#132), with a workaround for a Flutter
-  bug, to remove with Flutter 3.52 stable (#133).
+- **State**: v0.9.1 is released
+  ([GitHub release](https://github.com/FlorianRuen/Revizo/releases/tag/v0.9.1)),
+  signed with the same key as every version since v0.1.0: the bottom of the
+  pages no longer stays empty once the keyboard is closed (#132, #134),
+  with a workaround for a Flutter bug, to remove with Flutter 3.52 stable
+  (#133). Nothing stored changes: schema 8, backups version 8, as in
+  v0.8.0. Not confirmed on a phone yet.
+- The READMEs have a banner and a shorter text (#136, #137).
 - **To test on a phone** (maintainer):
-  - the keyboard (#132, next release): open it in a field and close it,
+  - the keyboard (#132, v0.9.1), on the Galaxy S26: open it in a field and close it,
     then open the car's page, which takes the whole screen; the same after
     switching to another app with the keyboard open and coming back;
-  - update from 0.8.0 to 0.9.0 with the app's own update;
+  - update from 0.9.0 to 0.9.1 with the app's own update;
   - add a reference while logging a maintenance (v0.9.0): **Add the
     reference** in view above the real keyboard; **Brand** opens the list
     without the keyboard; a swipe down with a finger, and Android's back
@@ -49,7 +47,7 @@ changes it, as it will be once the pull request is merged.
     Social preview** (#136);
   - #76 (a repository setting, `Later`), #22 (IzzyOnDroid rejects apps
     written with generative AI tools; no request made);
-- **Next**: nothing is `ready`. The maintainer tests v0.9.0 on a phone
+- **Next**: nothing is `ready`. The maintainer tests v0.9.1 on a phone
   and chooses what comes next; #127 (names cut in the operation grid with
   text at 200 %) is open.
 
@@ -182,6 +180,16 @@ v0.9.0 released on 2026-12-22 ([v0.9.0](https://github.com/FlorianRuen/Revizo/re
 | Drawn icons for the operations and the roadworthiness test | `done`, released in v0.9.0 | [0003](specs/0003-identity.md), R12 | #21 | #126 |
 | French store description under 3,500 characters | `done`, released in v0.9.0 | – | #119 | #129 |
 | Release v0.9.0 | `done`, released 2026-12-22 | 0002 | – | #130 |
+
+## v0.9.1: the space left by the keyboard
+
+v0.9.1 released on 2026-12-23 ([v0.9.1](https://github.com/FlorianRuen/Revizo/releases/tag/v0.9.1), #135).
+
+| Item | Status | Spec | Issue | PR |
+| --- | --- | --- | --- | --- |
+| No empty space once the keyboard is closed | `done`, released in v0.9.1 | – | #132 | #134 |
+| Clearer READMEs, banners and a social preview | `in progress`: the image is to upload | – | #136 | #137 |
+| Release v0.9.1 | `done`, released 2026-12-23 | 0002 | – | #135 |
 
 ## Later
 
