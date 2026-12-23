@@ -2,7 +2,7 @@
 
 ## Now
 
-_Last updated: 2026-12-22._ Update this section in every pull request that
+_Last updated: 2026-12-23._ Update this section in every pull request that
 changes it, as it will be once the pull request is merged.
 
 - **State**: v0.9.0 is released
@@ -12,6 +12,9 @@ changes it, as it will be once the pull request is merged.
   for the operations and the roadworthiness test (#21, #126); the mileage
   chart with one point per day (#122, #125). Nothing stored changes:
   schema 8, backups version 8, as in v0.8.0.
+- **Since v0.9.0**, not released: the bottom of the pages no longer stays
+  empty once the keyboard is closed (#132), with a workaround for a Flutter
+  bug, to remove with Flutter 3.52 stable (#133).
 - **To test on a phone** (maintainer):
   - update from 0.8.0 to 0.9.0 with the app's own update;
   - add a reference while logging a maintenance (v0.9.0): **Add the

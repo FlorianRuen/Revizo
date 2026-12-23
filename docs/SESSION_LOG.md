@@ -5,6 +5,16 @@ with the roadmap's "Now" section when resuming. One entry per session; the
 state of the project itself is in the roadmap, the issues and the pull
 requests.
 
+## 2026-12-23: empty space after the keyboard closes (#132)
+
+- Reported on v0.9.0 with a Galaxy S26. Likely cause: Flutter 3.50 sends
+  the keyboard's old height when it closes (flutter#191156), fixed only in
+  the 3.52 pre-release.
+- Decided: a workaround in the Android code, staying on Flutter 3.50.3,
+  rather than shipping a pre-release. #133 removes it with 3.52 stable.
+- Not reproduced here: no phone. To merge only once the maintainer has
+  tried it on the S26. If it is not enough: try a build with 3.52.
+
 ## 2026-12-22: v0.9.0 built and released
 
 - With go-aheads to merge, tag and release v0.9.0: #125 (chart, #122),
