@@ -45,6 +45,22 @@ git status ../docs ../fastlane android
 | Folder | What |
 | --- | --- |
 | `en/light`, `en/dark`, `fr/light`, `fr/dark` | intro-1 to intro-4, onboarding-vehicle, vehicle-model-picker, engine-picker, garage, vehicle, next-maintenance, costs, vehicle-parts, part-brand-picker, garage-picker, car-lookup, maintenance-editor, maintenance-jobs, maintenance, part, settings, reminders, data-backup, about |
-| [`../brand/`](../brand/) | the mark and the wordmark |
+| [`../brand/`](../brand/) | the mark and the wordmark; the banners and the social preview, below |
 | `app/android/app/src/main/res/` | launcher icons and launch screen mark |
 | `fastlane/metadata/android/*/images/icon.png` | the 512 px store icon |
+
+## The banners and the social preview
+
+`docs/brand/banner-*.png` (top of the READMEs) and
+`docs/brand/social-preview.png` (1280 × 640, shown when a link to the
+repository is shared) are composed from these screenshots by
+`app/test_screenshots/social_preview.dart`. CI does not check them: render
+them again when the garage, a car's page or a part's page changes a lot.
+
+```sh
+cd app
+flutter test test_screenshots/social_preview.dart --update-goldens
+```
+
+GitHub does not read the social preview from the repository: upload it in
+**Settings → General → Social preview**.
