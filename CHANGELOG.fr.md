@@ -7,6 +7,14 @@ construites depuis ce fichier
 
 ## Pas encore publié
 
+## 0.9.1 (2026-12-23)
+
+plus de vide en bas de l'écran une fois le clavier fermé
+
+- Correction : les pages reprennent tout l'écran une fois le clavier fermé ; le bas pouvait rester vide, sur la hauteur du clavier
+
+Vos voitures, leur historique et vos sauvegardes ne changent pas.
+
 ## 0.9.0 (2026-12-22)
 
 une nouvelle pièce ajoutée sans se tromper de bouton, des icônes dessinées pour Revizo, et un graphique du kilométrage avec un point par jour
