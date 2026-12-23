@@ -6,6 +6,8 @@ release notes and the app's "What's new" are built from this file
 
 ## Unreleased
 
+- Fix: pages take the whole screen again once the keyboard is closed; the bottom could stay empty, at the keyboard's height
+
 ## 0.9.0 (2026-12-22)
 
 a new part added without the wrong button, icons drawn for Revizo, and a mileage chart with one point per day
