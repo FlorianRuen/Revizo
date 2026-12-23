@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -530,46 +532,69 @@ class _OperationSheetState extends ConsumerState<_OperationSheet> {
           child: Text(l10n.addOperation, style: theme.textTheme.titleLarge),
         ),
         Expanded(
-          child: GridView.count(
-            crossAxisCount: 3,
-            mainAxisSpacing: Space.s,
-            crossAxisSpacing: Space.s,
-            childAspectRatio: 1.05,
-            padding: const EdgeInsets.fromLTRB(
-              Space.screen,
-              0,
-              Space.screen,
-              Space.l,
-            ),
-            children: [
-              for (final operation in operations)
-                Material(
-                  color: theme.colorScheme.surfaceContainer,
-                  borderRadius: BorderRadius.circular(Space.m),
-                  clipBehavior: Clip.antiAlias,
-                  child: InkWell(
-                    key: Key('addOp-${operation.key}'),
-                    onTap: () => _pick(operation),
-                    child: Padding(
-                      padding: const EdgeInsets.all(Space.s),
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          CatalogueIcon(operation, size: 36),
-                          const SizedBox(height: Space.s),
-                          Text(
-                            operation.label(l10n),
-                            textAlign: TextAlign.center,
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
-                            style: theme.textTheme.bodySmall,
-                          ),
-                        ],
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              final textScaler = MediaQuery.textScalerOf(context);
+              final scale = textScaler.scale(1.0);
+              final crossAxisCount = scale >= 1.5 ? 2 : 3;
+              final fontSize = theme.textTheme.bodySmall?.fontSize ?? 12;
+              final lineHeight = theme.textTheme.bodySmall?.height ?? 1.33;
+              final scaledLabelHeight =
+                  textScaler.scale(fontSize) * lineHeight * 2;
+              final minTileHeight =
+                  Space.s * 2 + 36 + Space.s + scaledLabelHeight;
+              final tileWidth =
+                  (constraints.maxWidth -
+                      Space.screen * 2 -
+                      Space.s * (crossAxisCount - 1)) /
+                  crossAxisCount;
+              final tileHeight = math.max(tileWidth / 1.05, minTileHeight);
+
+              return GridView.builder(
+                padding: const EdgeInsets.fromLTRB(
+                  Space.screen,
+                  0,
+                  Space.screen,
+                  Space.l,
+                ),
+                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: crossAxisCount,
+                  mainAxisSpacing: Space.s,
+                  crossAxisSpacing: Space.s,
+                  mainAxisExtent: tileHeight,
+                ),
+                itemCount: operations.length,
+                itemBuilder: (context, index) {
+                  final operation = operations[index];
+                  return Material(
+                    color: theme.colorScheme.surfaceContainer,
+                    borderRadius: BorderRadius.circular(Space.m),
+                    clipBehavior: Clip.antiAlias,
+                    child: InkWell(
+                      key: Key('addOp-${operation.key}'),
+                      onTap: () => _pick(operation),
+                      child: Padding(
+                        padding: const EdgeInsets.all(Space.s),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            CatalogueIcon(operation, size: 36),
+                            const SizedBox(height: Space.s),
+                            Text(
+                              operation.label(l10n),
+                              textAlign: TextAlign.center,
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                              style: theme.textTheme.bodySmall,
+                            ),
+                          ],
+                        ),
                       ),
                     ),
-                  ),
-                ),
-            ],
+                  );
+                },
+              );
+            },
           ),
         ),
       ],
