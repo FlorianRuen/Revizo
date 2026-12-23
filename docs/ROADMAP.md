@@ -16,6 +16,9 @@ changes it, as it will be once the pull request is merged.
   empty once the keyboard is closed (#132), with a workaround for a Flutter
   bug, to remove with Flutter 3.52 stable (#133).
 - **To test on a phone** (maintainer):
+  - the keyboard (#132, next release): open it in a field and close it,
+    then open the car's page, which takes the whole screen; the same after
+    switching to another app with the keyboard open and coming back;
   - update from 0.8.0 to 0.9.0 with the app's own update;
   - add a reference while logging a maintenance (v0.9.0): **Add the
     reference** in view above the real keyboard; **Brand** opens the list

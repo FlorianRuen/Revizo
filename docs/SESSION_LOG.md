@@ -12,8 +12,9 @@ requests.
   the 3.52 pre-release.
 - Decided: a workaround in the Android code, staying on Flutter 3.50.3,
   rather than shipping a pre-release. #133 removes it with 3.52 stable.
-- Not reproduced here: no phone. To merge only once the maintainer has
-  tried it on the S26. If it is not enough: try a build with 3.52.
+- Not reproduced here: no phone. Merged before a try, as the maintainer
+  chose: they test it on the S26 with the next release. If it is not
+  enough: reopen #132 and try a build with 3.52.
 
 ## 2026-12-22: v0.9.0 built and released
 
