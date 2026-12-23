@@ -39,6 +39,8 @@ changes it, as it will be once the pull request is merged.
   - restore a 0.6.0 and a 0.7.0 backup;
   - v0.6.0's and v0.5.0's checks, not done yet.
 - **Waiting for the maintainer**:
+  - upload `docs/brand/social-preview.png` in **Settings → General →
+    Social preview** (#136);
   - #76 (a repository setting, `Later`), #22 (IzzyOnDroid rejects apps
     written with generative AI tools; no request made);
 - **Next**: nothing is `ready`. The maintainer tests v0.9.0 on a phone

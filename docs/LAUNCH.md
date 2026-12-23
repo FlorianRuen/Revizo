@@ -68,8 +68,9 @@ confirm ([Before posting](#before-posting), step 5):
 
 3. A social preview image: **Settings → General → Social preview** on
    GitHub. It is what Reddit, Mastodon and Discord show for a link to the
-   repository. Not made yet: the wordmark of `docs/brand/` on the app's
-   background, with the garage screenshot, 1280 × 640.
+   repository. The image is `docs/brand/social-preview.png`
+   ([how it is made](screenshots/README.md#the-banners-and-the-social-preview));
+   the maintainer uploads it.
 4. A release out with the car screen, the lists and the favourite car:
    `v0.2.0`. Testers install the newest version; the first impression is
    the one that counts.
