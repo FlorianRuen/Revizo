@@ -6,7 +6,13 @@ release notes and the app's "What's new" are built from this file
 
 ## Unreleased
 
+## 0.9.1 (2026-12-23)
+
+no more empty space at the bottom once the keyboard is closed
+
 - Fix: pages take the whole screen again once the keyboard is closed; the bottom could stay empty, at the keyboard's height
+
+Your cars, their history and your backups do not change.
 
 ## 0.9.0 (2026-12-22)
 
