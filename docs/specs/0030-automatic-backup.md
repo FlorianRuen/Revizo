@@ -21,6 +21,7 @@ uses it.
 - Once a folder is chosen, backups are made with nothing to do.
 - The person sees when the last one was made, and learns when they stop.
 - No account, no network call from Revizo.
+- The person knows that a folder that stays on the phone is lost with it.
 
 ## Non-goals
 
@@ -36,7 +37,9 @@ uses it.
 
 - **R1.** **Data and backup** has an **Automatic backup** section between
   **Back up** and **Restore**. It is off until a folder is chosen, and
-  shows a text and **Choose a folder**.
+  shows a text and **Choose a folder**. The text says that a folder that
+  stays on the phone does not protect from losing it: it helps after a
+  mistake or an uninstall only.
 - **R2.** **Choose a folder** opens Android's folder picker. Revizo gets
   access to that folder and nothing else. Cancelled: nothing changes.
 - **R3.** A backup is written at once. If it works, automatic backup is on
@@ -67,7 +70,8 @@ uses it.
   of 4 characters drawn for this phone. The content is a backup file (ADR
   0007), which **Restore** reads.
 - **R9.** Revizo reads the new file back. The backup counts as made only
-  if it is complete.
+  if it is complete. Some apps create the file and leave it empty (see
+  Implementation notes).
 - **R10.** Only then, Revizo keeps the latest file of each of the **last 5 days
   that have one**, and deletes its older files. It deletes only files with
   its own name and this phone's code: never those of another phone,
@@ -122,7 +126,7 @@ and failing (R11). **Garage**: the line of R12. **About**: R15.
 | Key | English | French |
 | --- | --- | --- |
 | `autoBackupTitle` | Automatic backup | Sauvegarde automatique |
-| `autoBackupBody` | Saves your cars to a folder you choose, each time something changed. If the folder belongs to an app such as Nextcloud, that app sends the files online. They hold your plates and VINs in clear text. | Enregistre vos voitures dans un dossier de votre choix, à chaque changement. Si le dossier appartient à une app comme Nextcloud, c’est elle qui envoie les fichiers en ligne. Ils contiennent vos plaques et vos VIN en clair. |
+| `autoBackupBody` | Saves your cars to a folder you choose, each time something changed. If the folder belongs to an app such as Nextcloud, that app sends the files online. A folder that stays on this phone does not protect you if you lose it. The files hold your plates and VINs in clear text. | Enregistre vos voitures dans un dossier de votre choix, à chaque changement. Si le dossier appartient à une app comme Nextcloud, c’est elle qui envoie les fichiers en ligne. Un dossier qui reste sur ce téléphone ne protège pas si vous le perdez. Les fichiers contiennent vos plaques et vos VIN en clair. |
 | `autoBackupChoose` | Choose a folder | Choisir un dossier |
 | `autoBackupOn` | Automatic backup is on | La sauvegarde automatique est activée |
 | `autoBackupFolderRefused` | Revizo cannot write to this folder. Choose another one. | Revizo ne peut pas écrire dans ce dossier. Choisissez-en un autre. |
@@ -169,9 +173,11 @@ and failing (R11). **Garage**: the line of R12. **About**: R15.
   7 days, and goes once a backup works (R11, R12).
 - [ ] **AC7.** Turn off and Reset everything give the access back and
   leave the files (R4, R14).
-- [ ] **AC8.** On a phone: a folder of the phone, and one of Nextcloud,
-  still written to after a restart. Whether Google Drive can be chosen is
-  noted here.
+- [ ] **AC8.** On a phone: a folder of the phone, one of Nextcloud and one
+  of Google Drive, still written to after a restart and after two weeks.
+  What works is noted here, with the versions of the apps. At least one of
+  Nextcloud and Google Drive works, or the feature is not released
+  (Decisions).
 - [ ] **AC9.** Every string exists in English and French; the user guides
   explain how to choose a folder and restore from it.
 
@@ -184,10 +190,9 @@ and failing (R11). **Garage**: the line of R12. **About**: R15.
   (recommended: room to notice a mistake, and a few files only); (b) 10;
   (c) one, the latest: simpler to find, but a mistake replaces the good
   one.
-- **Q3. If Google Drive's folders cannot be chosen?** (a) Ship with the
-  phone's folders and Nextcloud, Drive by hand (recommended); (b) add a
-  mode that rewrites one file, which Drive may accept: more to build, one
-  backup only; (c) wait until Drive works.
+- **Q3. If only one of Nextcloud and Google Drive works?** (a) Release
+  with the one that works, and say so in the user guide (recommended); (b)
+  wait for both. If neither works: see Decisions.
 - **Q4. Files in clear text?** (a) Yes, as the backup by hand, and the
   screen says it (recommended for now); (b) a password: safer online, but
   a forgotten password loses the backup, and it needs an ADR.
@@ -200,13 +205,31 @@ and failing (R11). **Garage**: the line of R12. **About**: R15.
 
 ## Decisions
 
-None yet.
+- 2026-12-30 (maintainer): the text of R1 says that a folder that stays on
+  the phone does not protect from losing it.
+- 2026-12-30 (maintainer): if neither Nextcloud nor Google Drive works, the
+  feature is not released as it is; we discuss it again, starting with a
+  direct connection (WebDAV).
 
 ## Implementation notes
 
-- First step: a test build with the folder picker only, tried by the
-  maintainer with Nextcloud and Google Drive. Its result may change Q3 and
-  R8.
+- What other apps show, read on 2026-12-30, not tried here:
+  - [Aegis](https://github.com/beemdevelopment/Aegis/blob/master/FAQ.md)
+    does the same thing (automatic backups in a chosen folder, no network
+    access) and lists Nextcloud as supported.
+  - Google Drive: one person says
+    [Aegis backs up to it](https://github.com/beemdevelopment/Aegis/issues/1426)
+    (June 2026); another app's developer could choose a Drive folder on
+    Android 16, but
+    [the first write often failed and the second worked](https://github.com/hherb/secretary/issues/330).
+  - Nextcloud: the same Aegis issue reports backups that stop after some
+    weeks, and files created empty in 2026, fixed in Nextcloud 34.1.0. One
+    person had to remove the Nextcloud app's passcode.
+  - So R5 (try again), R9 (read back) and R11 (say so) are needed, and a
+    test that works once is not enough.
+- First step: the maintainer tries Aegis with Google Drive and Nextcloud on
+  a phone, with a made-up entry. Then a test build of Revizo with the
+  folder picker only.
 - Choosing the files to delete and naming them: pure functions with dates
   passed in, tested without Android. `BackupCodec` already writes the
   content.

@@ -25,7 +25,11 @@ to keep the access to a folder and write to it later.
 2. **Revizo talks to each service**: WebDAV for Nextcloud, Google's API for
    Drive. Works the same on every phone, but adds network calls, passwords
    or sign-ins to keep, and a Google Cloud project in the maintainer's
-   name.
+   name. [Joplin](https://github.com/laurent22/joplin/issues/402#issuecomment-506737256)
+   does this for Nextcloud, WebDAV, Dropbox and OneDrive, and gave up
+   Google Drive in 2019: access to a whole Drive needs a paid audit. The
+   access limited to the app's own files (`drive.file`) is
+   [not in that category](https://developers.google.com/workspace/drive/api/guides/api-specific-auth).
 3. **Google's Auto Backup**, built into Android. Nothing to build, but the
    person sees neither the file nor its date, and it only goes to Google
    Drive (#142).
@@ -45,9 +49,11 @@ to keep the access to a folder and write to it later.
 
 ## Consequences
 
-- Google Drive works only if its app offers folders to the picker, which
-  is to be checked on a phone. If it does not, Drive stays possible by
-  hand, with **Save a backup**.
+- What works depends on the other apps, and can change with their updates:
+  people report Google Drive and Nextcloud working with other apps that do
+  the same, with failures (spec 0030, Implementation notes). Both are to
+  be checked on a phone. If neither works, this decision is reviewed.
+  **Save a backup** stays possible by hand.
 - Android 11 and later refuse the root of the storage and the Download
   folder: the person picks or creates another one.
 - The access is lost when the folder is moved or deleted: the app must
