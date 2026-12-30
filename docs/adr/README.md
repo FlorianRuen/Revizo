@@ -22,6 +22,7 @@ after testing**. Each says so in its status.
 | [0010](0010-car-lookup-links.md) | A car's page links to HistoVec and L'argus in the browser, with no plate | Accepted |
 | [0011](0011-local-notifications.md) | Reminders are local notifications, with flutter_local_notifications, off until turned on | Accepted |
 | [0012](0012-folder-chosen-by-the-person.md) | Automatic backups go to a folder the person chooses, with Android's folder picker | Accepted |
+| [0013](0013-sync-through-the-folder.md) | Phones sync through the chosen folder: one file per phone, merged record by record | Proposed |
 
 To add one, copy [TEMPLATE.md](TEMPLATE.md) and take the next number. What
 a single feature does goes in a [spec](../specs/README.md) instead.

@@ -232,7 +232,8 @@ Ideas, not planned (milestone `Later`). The maintainer chooses.
 - Check the L'argus links on a phone (#57)
 - Photos of invoices (#14)
 - Backups encrypted with a password, optional (#148)
-- Sync between devices, optional, without a server (#144)
+- Sync between devices, optional, without a server (#144): [ADR 0013](adr/0013-sync-through-the-folder.md)
+  proposed, with questions; then a spec
 - Defects of a roadworthiness test, as things to do (#145)
 - Fill in a roadworthiness test from the report's PDF (#146)
 - iOS (#16), desktop and web (#17)
