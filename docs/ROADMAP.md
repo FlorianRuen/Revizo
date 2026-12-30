@@ -203,7 +203,7 @@ Its number and its content are not decided yet.
 
 | Item | Status | Spec | Issue | PR |
 | --- | --- | --- | --- | --- |
-| Automatic backup to a folder | `spec draft` | [0030](specs/0030-automatic-backup.md) ([ADR 0012](adr/0012-folder-chosen-by-the-person.md)) | #143 | PR_HERE |
+| Automatic backup to a folder | `spec draft` | [0030](specs/0030-automatic-backup.md) ([ADR 0012](adr/0012-folder-chosen-by-the-person.md)) | #143 | #147 |
 
 ## Later
 
