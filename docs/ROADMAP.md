@@ -231,9 +231,9 @@ Ideas, not planned (milestone `Later`). The maintainer chooses.
 - Look up a car by its plate (#12): first the VIN read offline, a HistoVec link
 - Check the L'argus links on a phone (#57)
 - Photos of invoices (#14)
-- Backups encrypted with a password, optional (#148)
+- Backups encrypted with a password, optional (#148): before the sync (#144)
 - Sync between devices, optional, without a server (#144): [ADR 0013](adr/0013-sync-through-the-folder.md)
-  proposed, with questions; then a spec
+  accepted; needs a try on two devices, then a spec
 - Defects of a roadworthiness test, as things to do (#145)
 - Fill in a roadworthiness test from the report's PDF (#146)
 - iOS (#16), desktop and web (#17)

@@ -1,6 +1,7 @@
 # 0013. Phones sync through the chosen folder: one file per phone, merged record by record
 
-- Status: Proposed (the questions at the end are the maintainer's)
+- Status: Accepted, to build later; a try on two devices comes first (see
+  the end)
 - Date: 2026-12-30
 
 ## Context
@@ -43,10 +44,14 @@ What makes a sync hard here:
 6. **A server**, for changes in seconds. Against "no account, no server",
    with a cost and other people's data to look after.
 
-## Decision (proposed)
+## Decision
 
-**Option 3**, off by default, in the folder of ADR 0012. No network call and
-no dependency added.
+**Option 3**, off by default, in the folder of ADR 0012, for two people who
+both log on their own phone; one person with two devices is covered too. No
+network call added.
+
+- **Encryption comes first** (#148): the files are encrypted with a password
+  from the first version of the sync. How is for the ADR of #148.
 
 - **Files.** `revizo-sync-<phone>-<number>.json`, the phone being a UUID
   drawn when the sync is turned on: the 4 characters of the backups' code are
@@ -61,11 +66,19 @@ no dependency added.
   a few minutes slow does not lose a change (a hybrid logical clock). It is
   storage, not a maintenance date: ADR 0002 stands.
 - **The latest stamp wins**, record by record. The result is the same on
-  every phone, whatever the order the files arrive in.
+  every phone, whatever the order the files arrive in. Nobody is asked.
 - **The car's mileage has its own stamp.** Otherwise renaming the car on
   phone 2 would bring back 82,000 km after phone 1 logged 84,200 km.
 - **Deletions are kept**: the record's UUID and stamp, without its content,
   for good. A phone found in a drawer a year later does not bring them back.
+- **A deleted car comes back, with its history**, when the other phone logged
+  something in it without knowing of the deletion: nothing logged is lost
+  without a person deciding it.
+- **The same plate added on both phones**: Revizo asks the person whether to
+  make one car of the two, and which details to keep.
+- **The first sync asks** which phone is right when records with the same
+  UUID differ and have no stamp yet, such as a backup restored on phone 2
+  and then changed on both.
 - **Restore a backup and Reset everything turn the sync off on that phone**,
   after saying so, and delete nothing on the others.
 - **A backup is confirmed before the first merge**, and merging is one
@@ -85,39 +98,22 @@ no dependency added.
   Revizo is opened: minutes, sometimes hours. It is not live, and the
   screen must say when each phone was last seen.
 - If two people change the same maintenance before a sync, one version is
-  lost, unless question 2 says otherwise.
-- The files hold plates and VINs in clear text, now for longer and perhaps
-  in a folder shared by two people (#148).
+  lost.
+- Both people need the same password. Lost, it makes the files unreadable;
+  the cars stay on the phones.
 - Invoice photos (#14) would be too big to rewrite each time: they would be
   separate files, named once and never changed.
 - Every later feature that stores something must say how it merges.
 
-## To check before accepting
+## To check before building
 
-With a test build, on two phones; if it fails, this decision is reviewed:
+With a test build; if one of these fails, this decision is reviewed. The
+maintainer has a single Android phone on 2026-12-30, so none is done:
 
-- a phone sees, in a Google Drive folder, a file written by the other one,
-  and how long it takes. ADR 0012 only needs a phone to see its own files;
+- a phone sees, in a Google Drive folder, a file written by another device,
+  and how long it takes. ADR 0012 only needs a phone to see its own files. A
+  first answer is possible with one phone: put the file there from
+  drive.google.com on a computer;
 - a folder shared between two Google accounts is offered by Android's
-  folder picker, for two people with a car in common;
-- the same with Nextcloud.
-
-## Questions for the maintainer
-
-1. **Who is it for?** (a) one person with two devices, or (b) two people who
-   both log. Recommended: build the rules for (b), which cover (a).
-2. **The same record changed on both phones:** (a) the latest wins, silently;
-   (b) the latest wins and the other version is shown, to choose again.
-   Recommended: (a) first, with a line saying what was replaced.
-3. **A car deleted on one phone while the other logs a maintenance in it:**
-   (a) it stays deleted; (b) it comes back with its history. Recommended:
-   (b), nothing logged is lost without a person deciding it.
-4. **The same plate added on both phones:** (a) made one car, with both
-   histories; (b) the person is asked. Recommended: (b), because the details
-   can differ.
-5. **First sync with records that differ and have no stamp**, such as a
-   backup restored on phone 2, then changed on both: ask which phone is
-   right for all of them (recommended), or record by record.
-6. **Encryption (#148):** before the sync, or after. Recommended: before if
-   the answer to question 1 is (b), since adding it later changes the format
-   of files that several phones read.
+  folder picker;
+- two phones that write and read in turn, then the same with Nextcloud.
