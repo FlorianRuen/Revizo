@@ -72,8 +72,8 @@ le dossier.
   qu'il reste de la place. Si le dossier a été déplacé ou supprimé, touchez
   **Changer de dossier**.
 - **Revizo ne peut pas écrire dans ce dossier** : l'app a refusé le fichier.
-  Réessayez, ou choisissez un autre dossier. Android refuse la racine du
-  stockage et le dossier Téléchargements.
+  Réessayez, ou choisissez un autre dossier. À partir d'Android 11, Android
+  refuse la racine du stockage et le dossier Téléchargements.
 
 Vous pouvez toujours enregistrer une sauvegarde à la main, avec
 **Enregistrer une sauvegarde**.
@@ -92,6 +92,10 @@ Vous pouvez toujours enregistrer une sauvegarde à la main, avec
 5. Réactivez la sauvegarde automatique : le nouveau téléphone a besoin de
    son propre accès au dossier. Les fichiers de l'ancien y restent ;
    supprimez-les vous-même quand vous n'en avez plus besoin.
+
+Si vos voitures sont venues par un transfert direct depuis l'ancien
+téléphone, il n'y a rien à restaurer, mais le dossier demande de nouveau
+votre accord : touchez **Changer de dossier** et choisissez-le encore.
 
 Une voiture supprimée par erreur hier ? Restaurez le fichier de la veille.
 Restaurer remplace tout : ce que vous avez noté depuis est perdu.

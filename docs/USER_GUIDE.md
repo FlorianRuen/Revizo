@@ -390,8 +390,8 @@ Back it up before you change phones or reset it.
 - **Automatic backup** does it for you, in a folder you choose, each time
   something changed: in Google Drive, for example. Off until you choose a
   folder. A folder that stays on the phone does not protect you if you lose
-  it. The section shows the last backup; if none worked for 7 days, your
-  garage says so. [How to turn it on](AUTOMATIC_BACKUP.md), check it and
+  it. The section shows the last backup; when changes have waited 7 days for
+  one, your garage says so. [How to turn it on](AUTOMATIC_BACKUP.md), check it and
   restore on a new phone.
 - **Restore** reads such a file. Revizo first checks it, then shows what
   it holds ("2 cars, 14 maintenance entries, 9 part references") and asks

@@ -125,7 +125,7 @@ uses it.
 - **Stored, device settings** (`shared_preferences`), not in backups: the
   folder's address, name and app, the backups kept (the last 5 days by
   default), the date and time of the last backup, a fingerprint of what it
-  held (without its date), the names of the files not confirmed yet, and the
+  held (without its date), the names of the files read back in full, and the
   day since which changes have waited.
 - **Stored, this phone's code**, in the files that Android never copies to
   another phone. With the settings, a transfer to a new phone would give
@@ -272,12 +272,13 @@ None.
 - In that try, a folder of the phone was chosen first and was thought to be
   online; the online folder was then hard to find in Android's picker
   (R2, R4).
-- As built: a file that could not be read back is read again at the next
-  attempt. Complete, it is a backup like the others; incomplete, it is
-  deleted; still unreadable, it stays, and never counts as the latest of its
-  day, so that no good file is deleted for it. When a folder is chosen, a
-  first write that fails is tried once more. An app that does not answer
-  within 2 minutes has failed.
+- As built: only a file that Revizo read back in full counts as the latest
+  of its day, and only such a file is deleted for being old. After each
+  backup that worked, Revizo reads its other files again: a complete one
+  counts from then on, an incomplete one is deleted, one that cannot be read
+  stays without counting. When a folder is chosen, a first write that fails
+  is tried once more. A call that the folder's app does not answer within a
+  minute has failed.
 - First step: a test build of Revizo with the folder picker only.
 - Choosing the files to delete and naming them: pure functions with dates
   passed in, tested without Android. `BackupCodec` already writes the

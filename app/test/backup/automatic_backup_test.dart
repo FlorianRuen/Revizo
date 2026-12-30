@@ -441,7 +441,6 @@ void main() {
         await phone.drive(86000);
         await phone.leave(DateTime(2027, 1, 3, 9));
         expect(phone.folder.names(), hasLength(3));
-        expect(phone.prefs.getStringList(Keys.unconfirmedKey), isEmpty);
       },
     );
 
@@ -459,7 +458,7 @@ void main() {
         expect(phone.state.on, isFalse);
         expect(phone.state.waitingSince, isNull);
         expect(phone.state.last, isNull);
-        expect(phone.prefs.getString(Keys.lastKey), isNull);
+        expect(phone.prefs.getString(Keys.folderKey), isNull);
       },
     );
   });
@@ -566,4 +565,130 @@ void main() {
       );
     },
   );
+
+  // Found by a review before the release: each one lost a backup, a file or
+  // the folder.
+  group('no good backup and nobody else’s file is lost', () {
+    test('a damaged code is drawn again, and other files stay', () async {
+      phone = await Phone.start();
+      phone.folder
+        ..code = ''
+        ..put('holidays.jpg', [1])
+        ..put('notes.txt', [2]);
+      await phone.choose();
+      expect(phone.folder.code, matches(RegExp(r'^[0-9a-f]{4}$')));
+      phone.folder
+        ..code = ''
+        ..refuses = 1;
+      await phone.drive(85000);
+      await phone.leave(DateTime(2027, 1, 2, 9));
+      await phone.leave(DateTime(2027, 1, 3, 9));
+      expect(phone.state.waitingSince, isNull);
+      expect(phone.folder.names(), containsAll(['holidays.jpg', 'notes.txt']));
+    });
+
+    test('many failures in a row leave every good file', () async {
+      phone = await Phone.start();
+      await phone.choose();
+      var mileage = 85000;
+      for (final day in [2, 3, 4, 5]) {
+        await phone.drive(mileage += 100);
+        await phone.leave(DateTime(2027, 1, day, 9));
+      }
+      final good = phone.folder.names();
+      expect(good, hasLength(5));
+      await phone.drive(mileage += 100);
+      for (var day = 6; day < 16; day++) {
+        for (final hour in [8, 12, 16, 20]) {
+          phone.folder.leavesEmpty = 1;
+          await phone.leave(DateTime(2027, 1, day, hour));
+        }
+      }
+      expect(phone.folder.names(), containsAll(good));
+      await phone.leave(DateTime(2027, 1, 16, 9));
+      // One day more: only the oldest good file goes, and the empty ones.
+      expect(phone.folder.names(), [
+        ...good.skip(1),
+        'revizo-auto-2027-01-16-0900-${phone.folder.code}.json',
+      ]);
+    });
+
+    test('back to the first folder at once: its access stays', () async {
+      phone = await Phone.start();
+      await phone.choose();
+      // Asked again before the first change ends: it waits its turn.
+      FolderChoice? tooSoon;
+      phone.folder.beforeWrite = () async {
+        phone.folder.beforeWrite = null;
+        tooSoon = await phone.controller.choose();
+      };
+      expect(await phone.choose(FakeBackupFolder.phone), FolderChoice.on);
+      expect(tooSoon, FolderChoice.cancelled);
+      expect(await phone.choose(), FolderChoice.on);
+      expect(phone.state.folder, FakeBackupFolder.drive);
+      expect(phone.folder.access, {FakeBackupFolder.drive.uri});
+    });
+
+    test('Reset everything during the first backup: off it stays', () async {
+      phone = await Phone.start();
+      phone.folder.beforeWrite = () async {
+        phone.folder.beforeWrite = null;
+        await phone.controller.reset();
+      };
+      expect(await phone.choose(), FolderChoice.cancelled);
+      expect(phone.state.on, isFalse);
+      expect(phone.state.busy, isFalse);
+      expect(phone.folder.access, isEmpty);
+      expect(phone.folder.code, isNull);
+      expect(phone.prefs.getString(Keys.folderKey), isNull);
+    });
+
+    test('an old file that cannot be read does not hold the new one', () async {
+      phone = await Phone.start();
+      await phone.choose();
+      final stuck = 'revizo-auto-2026-12-29-1000-${phone.folder.code}.json';
+      phone.folder
+        ..put(stuck)
+        ..unreadable.add(stuck);
+      await phone.drive(85000);
+      await phone.leave(DateTime(2027, 1, 2, 9));
+      expect(phone.state.last, DateTime(2027, 1, 2, 9));
+      expect(phone.folder.names(), hasLength(3));
+    });
+
+    test('the folder is kept as a whole, never half of it', () async {
+      phone = await Phone.start();
+      await phone.choose();
+      final keys = phone.prefs.getKeys().where(
+        (key) => key.startsWith('autoBackup'),
+      );
+      expect(keys, {Keys.folderKey, Keys.confirmedKey});
+      await phone.prefs.setString(Keys.folderKey, '{"uri":');
+      phone.open();
+      expect(phone.state.on, isFalse);
+    });
+
+    test('an empty file of the same minute goes, the good one stays', () async {
+      phone = await Phone.start();
+      phone.folder.leavesEmpty = 1;
+      await phone.choose();
+      final name = phone.folder.names().single;
+      expect(phone.folder.content(name), isNotEmpty);
+    });
+
+    test('a test file and an access left behind are cleaned up', () async {
+      phone = await Phone.start();
+      await phone.choose();
+      phone.folder
+        ..put('revizo-auto-test-${phone.folder.code}.json')
+        ..access.add(FakeBackupFolder.phone.uri);
+      phone.open();
+      await phone.controller.opened();
+      expect(phone.folder.access, {FakeBackupFolder.drive.uri});
+      await phone.drive(85000);
+      await phone.leave(DateTime(2027, 1, 2, 9));
+      expect(phone.folder.names(), hasLength(2));
+      expect(phone.folder.names(), everyElement(startsWith('revizo-auto-202')));
+    });
+  });
 }

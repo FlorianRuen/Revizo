@@ -67,8 +67,8 @@ The files hold your plates and VINs in clear text: do not share the folder.
   to and check that you are signed in and that there is room left. If the
   folder was moved or deleted, tap **Change the folder**.
 - **Revizo cannot write to this folder**: the app refused the file. Try
-  again, or choose another folder. Android refuses the root of the storage
-  and the Download folder.
+  again, or choose another folder. From Android 11, Android refuses the root
+  of the storage and the Download folder.
 
 You can always save a backup by hand, with **Save a backup**.
 
@@ -84,6 +84,10 @@ You can always save a backup by hand, with **Save a backup**.
 5. Turn the automatic backup on again: the new phone needs its own access
    to the folder. The files of the old phone stay there; delete them
    yourself once you no longer need them.
+
+If your cars came with a direct transfer from the old phone, there is nothing
+to restore, but the folder still needs your permission: tap **Change the
+folder** and choose it again.
 
 A car deleted by mistake yesterday? Restore the file of the day before.
 Restoring replaces everything: what you logged since is lost.

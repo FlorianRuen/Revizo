@@ -147,6 +147,10 @@ class FakeBackupFolder implements BackupFolder {
   }
 
   @override
+  Future<void> keepOnly(String? folder) async =>
+      access.removeWhere((uri) => uri != folder);
+
+  @override
   Future<String?> phoneCode() async => code;
 
   @override

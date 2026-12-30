@@ -1,5 +1,6 @@
 // Spec 0030 on the screens: Data and backup, the garage, About.
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -208,7 +209,7 @@ void main() {
     expect(find.byKey(const Key('backupLate')), findsNothing);
   });
 
-  testWidgets('R11: an app that never answers: not confirmed after 2 minutes', (
+  testWidgets('R11: an app that never answers: not confirmed after a while', (
     tester,
   ) async {
     final app = await pumpRevizo(tester, seed: addClio);
@@ -230,7 +231,7 @@ void main() {
     });
     // Coming back asked for another one: it runs next, and works.
     folder.beforeWrite = null;
-    await tester.pump(const Duration(minutes: 3));
+    await tester.pump(const Duration(minutes: 2));
     await settle(tester);
     expect(waiting, isTrue);
     expect(find.textContaining('not confirmed'), findsNothing);
@@ -243,8 +244,10 @@ void main() {
       tester,
       seed: addClio,
       prefs: {
-        AutomaticBackupController.folderKey: FakeBackupFolder.drive.uri,
-        AutomaticBackupController.waitingKey: '2026-12-16',
+        AutomaticBackupController.folderKey: jsonEncode({
+          'uri': FakeBackupFolder.drive.uri,
+          'waitingSince': '2026-12-16',
+        }),
       },
       phone: (outside) => outside.folder
         ..code = '7f3a'

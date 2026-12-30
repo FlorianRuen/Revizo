@@ -444,8 +444,8 @@ le réinitialiser.
   choix, à chaque changement : dans Google Drive, par exemple. Elle est
   désactivée tant que vous n'avez pas choisi de dossier. Un dossier qui
   reste sur le téléphone ne protège pas si vous le perdez. La section montre
-  la dernière sauvegarde ; si aucune n'a marché depuis 7 jours, votre garage
-  le dit. [Comment l'activer](AUTOMATIC_BACKUP.fr.md), la vérifier et
+  la dernière sauvegarde ; quand des changements en attendent une depuis
+  7 jours, votre garage le dit. [Comment l'activer](AUTOMATIC_BACKUP.fr.md), la vérifier et
   restaurer sur un nouveau téléphone.
 - **Restaurer** lit un tel fichier. Revizo le vérifie d'abord, puis montre
   ce qu'il contient (« 2 voitures, 14 entretiens, 9 références de
