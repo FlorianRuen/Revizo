@@ -50,11 +50,6 @@ changes it, as it will be once the pull request is merged.
   - restore a 0.6.0 and a 0.7.0 backup;
   - v0.6.0's and v0.5.0's checks, not done yet.
 - **Waiting for the maintainer**:
-  - Renovate merges its green pull requests by itself (#149): look only at
-    the red ones, and check that the first one that changes a `pubspec.yaml`
-    goes through without an approval, now that a GitHub App commits its
-    `pubspec.lock` (#162, see
-    [CONTRIBUTING.md](../CONTRIBUTING.md#dependencies));
   - #145: whether the defects of a roadworthiness test are logged;
   - upload `docs/brand/social-preview.png` in **Settings → General →
     Social preview** (#136);
@@ -226,8 +221,9 @@ Ideas, not planned (milestone `Later`). The maintainer chooses.
 - Look up a car by its plate (#12): first the VIN read offline, a HistoVec link
 - Check the L'argus links on a phone (#57)
 - Photos of invoices (#14)
-- Backups encrypted with a password, optional (#148)
-- Sync between devices, optional, without a server (#144)
+- Backups encrypted with a password, optional (#148): before the sync (#144)
+- Sync between devices, optional, without a server (#144): [ADR 0013](adr/0013-sync-through-the-folder.md)
+  accepted; needs a try on two devices, then a spec
 - Defects of a roadworthiness test, as things to do (#145)
 - Fill in a roadworthiness test from the report's PDF (#146)
 - iOS (#16), desktop and web (#17)
