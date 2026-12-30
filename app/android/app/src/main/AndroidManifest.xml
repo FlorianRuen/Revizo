@@ -10,8 +10,13 @@
          restart. Inexact alarms only: no exact-alarm permission. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+    <!-- allowBackup: a direct transfer to a new phone keeps the cars; the two
+         rule files keep them out of the phone's Google backup (#142). -->
     <application
         android:label="Revizo"
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity

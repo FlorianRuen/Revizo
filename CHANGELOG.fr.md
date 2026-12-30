@@ -8,6 +8,7 @@ construites depuis ce fichier
 ## Pas encore publié
 
 - **Sauvegarde automatique**, dans Réglages, Données et sauvegarde : choisissez un dossier, par exemple dans Google Drive, et Revizo y enregistre vos voitures à chaque changement. Il garde les 5 derniers jours, ou seulement la dernière sauvegarde. Désactivée tant que vous n'avez pas choisi de dossier. Un dossier qui reste sur le téléphone ne protège pas si vous le perdez ; Nextcloud n'a pas encore été essayé
+- Vos voitures ne sont plus copiées dans **la sauvegarde Google du téléphone**, qui pouvait les contenir sans que Revizo le dise. Si vous comptiez dessus pour les retrouver, activez plutôt la sauvegarde automatique. Le transfert direct de votre ancien téléphone vers un nouveau apporte toujours vos voitures, à partir d'Android 9
 - Correction : Revizo s'ouvre de nouveau sur Android 8, 9 et 10 ; la version 0.9.1 se fermait dès le démarrage. Installez cette version par-dessus, sans désinstaller : vos voitures sont toujours là
 
 ## 0.9.1 (2026-12-23)
