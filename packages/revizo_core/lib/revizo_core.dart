@@ -2,6 +2,7 @@
 /// references and shops, independent of Flutter and of storage.
 library;
 
+export 'src/automatic_backups.dart';
 export 'src/calendar_date.dart';
 export 'src/car_lookup.dart';
 export 'src/car_engines.dart';
