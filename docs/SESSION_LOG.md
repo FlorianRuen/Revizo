@@ -5,6 +5,26 @@ with the roadmap's "Now" section when resuming. One entry per session; the
 state of the project itself is in the roadmap, the issues and the pull
 requests.
 
+## 2026-12-30: v0.10.0 built and released
+
+- Automatic backup (#143, spec 0030): #153, #154, #157. A review before the
+  merge found four ways to lose a backup, someone else's file or the
+  folder; each is fixed and has a test.
+- Google backup (#142): #158. Android 8 cannot tell the cloud from a direct
+  transfer: both are blocked there. The maintainer was told and has not
+  answered.
+- Found: v0.9.1 crashes at launch on Android 8 to 10 (#155, #156), from the
+  bytecode of its APK. CI now runs Android's lint; it first failed on a 429
+  from Maven (#159, #160).
+- v0.10.0: signed tag on d86091c (#161). 4 APKs and SHA256SUMS all OK;
+  certificate unchanged (a77c84d9…); notes match the preview. The
+  maintainer chose to release before trying Google Drive on the S26.
+- Renovate: on #152, the lock file and CI pass but the pull request stays
+  blocked (#162, #163). `download-artifact` v8 was tried with the inputs of
+  `release.yml` and works.
+- #139 (#127): nothing pushed since the review of 2026-12-30. #133 waits.
+- Not verified: anything on a phone.
+
 ## 2026-12-23: v0.9.1 released, READMEs
 
 - v0.9.1: signed tag on 3587a85 (#135). 4 APKs and SHA256SUMS all OK;

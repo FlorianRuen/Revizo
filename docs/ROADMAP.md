@@ -5,19 +5,31 @@
 _Last updated: 2026-12-30._ Update this section in every pull request that
 changes it, as it will be once the pull request is merged.
 
-- **State**: v0.9.1 is released
-  ([GitHub release](https://github.com/FlorianRuen/Revizo/releases/tag/v0.9.1)),
-  signed with the same key as every version since v0.1.0: the bottom of the
-  pages no longer stays empty once the keyboard is closed (#132, #134),
-  with a workaround for a Flutter bug, to remove with Flutter 3.52 stable
-  (#133). Nothing stored changes: schema 8, backups version 8, as in
-  v0.8.0. Not confirmed on a phone yet.
+- **State**: v0.10.0 is released
+  ([GitHub release](https://github.com/FlorianRuen/Revizo/releases/tag/v0.10.0)),
+  signed with the same key as every version since v0.1.0: automatic backup
+  to a folder (#143), no copy of the cars in the phone's Google backup
+  (#142), and Revizo opens again on Android 8 to 10 (#155). Nothing stored
+  changes: schema 8, backups version 8, as in v0.8.0. Nothing of it was
+  tried on a phone before the release, as the maintainer chose. The
+  keyboard workaround (#132) goes with Flutter 3.52 stable (#133): the
+  latest stable is 3.50.4.
 - The READMEs have a banner and a shorter text (#136, #137).
-- **To test on a phone** (maintainer):
+- **To test on a phone** (maintainer), v0.10.0 first:
+  - update from 0.9.1 to 0.10.0 with the app's own update, after a backup by
+    hand: the cars are still there;
+  - a Google Drive folder: "Last backup" shows, the file is on
+    drive.google.com and is not empty; with **Only the latest**, a change
+    then leaving the app replaces the file; after a restart, a backup
+    without choosing the folder again; without network, then with it;
+  - a folder of the phone; restore a `revizo-auto-…` file;
+  - AC8 of spec 0030, to check: still written to after two weeks, and
+    Nextcloud;
+  - Android 8 to 10, if a phone is at hand: Revizo opens (#155);
+  - a direct transfer to a new phone brings the cars (#142);
   - the keyboard (#132, v0.9.1), on the Galaxy S26: open it in a field and close it,
     then open the car's page, which takes the whole screen; the same after
     switching to another app with the keyboard open and coming back;
-  - update from 0.9.0 to 0.9.1 with the app's own update;
   - add a reference while logging a maintenance (v0.9.0): **Add the
     reference** in view above the real keyboard; **Brand** opens the list
     without the keyboard; a swipe down with a finger, and Android's back
@@ -56,15 +68,10 @@ changes it, as it will be once the pull request is merged.
 - **In flight**: #139, an outside contribution for #127 (names cut in the
   operation grid with text at 200 %); changes asked on 2026-12-30.
 - **Known problem of v0.9.1**: it crashes at launch on Android 8, 9 and 10
-  (#155), found in the bytecode, not on a phone. Fixed on `main`, released
-  with v0.10.0. To install over 0.9.1, without uninstalling.
-- **In progress**: v0.10.0. The automatic backup is merged (#143,
-  [spec 0030](specs/0030-automatic-backup.md)), and the phone's Google backup
-  no longer holds the cars (#142). Left: the release.
-- **Next**: the maintainer tries v0.10.0 on the Galaxy S26, with a Google
-  Drive folder: writing, reading back, deleting. On 2026-12-30 they chose
-  to release first and try the release itself. To check later (AC8): still
-  written to after two weeks; Nextcloud.
+  (#155), found in the bytecode, not on a phone. The app cannot update
+  itself there: install v0.10.0 over it by hand, without uninstalling.
+- **Next**: the tests above. If Google Drive does not work, open a `bug`
+  issue: it comes before anything else.
 
 ## Statuses
 
@@ -208,11 +215,14 @@ v0.9.1 released on 2026-12-23 ([v0.9.1](https://github.com/FlorianRuen/Revizo/re
 
 ## v0.10.0: the automatic backup
 
+v0.10.0 released on 2026-12-30 ([v0.10.0](https://github.com/FlorianRuen/Revizo/releases/tag/v0.10.0), #161).
+
 | Item | Status | Spec | Issue | PR |
 | --- | --- | --- | --- | --- |
-| Automatic backup to a folder | `done`, AC8 to check on a phone | [0030](specs/0030-automatic-backup.md) ([ADR 0012](adr/0012-folder-chosen-by-the-person.md)) | #143 | #147, #153, #154, #157 |
-| Fix: 0.9.1 crashes at launch on Android 8 to 10 | `done` | – | #155 | #156 |
-| No copy of the cars in the phone's Google backup; direct transfer to a new phone kept, from Android 9 | `done`, to check on a phone | – | #142 | #158 |
+| Automatic backup to a folder | `done`, released in v0.10.0; AC8 to check on a phone | [0030](specs/0030-automatic-backup.md) ([ADR 0012](adr/0012-folder-chosen-by-the-person.md)) | #143 | #147, #153, #154, #157 |
+| Fix: 0.9.1 crashes at launch on Android 8 to 10 | `done`, released in v0.10.0 | – | #155 | #156 |
+| No copy of the cars in the phone's Google backup; direct transfer to a new phone kept, from Android 9 | `done`, released in v0.10.0; to check on a phone | – | #142 | #158 |
+| Release v0.10.0 | `done`, released 2026-12-30 | 0002 | – | #161 |
 
 ## Later
 
