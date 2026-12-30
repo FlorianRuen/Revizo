@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:revizo_data/revizo_data.dart';
 
 import '../../../l10n/app_localizations.dart';
+import '../../backup/automatic_backup.dart';
 import '../../data/providers.dart';
 import '../../notifications/reminder_scheduler.dart';
 import '../../notifications/reminder_settings.dart';
@@ -16,6 +17,7 @@ import '../../settings/app_settings.dart';
 import '../../theme/tokens.dart';
 import '../../updates/updates.dart';
 import '../../widgets/common.dart';
+import 'automatic_backup_section.dart';
 
 /// How a file is saved: the system's save screen. A backup by default,
 /// or another [mimeType] (the PDF history, spec 0022). False when the
@@ -129,6 +131,8 @@ class DataScreen extends ConsumerWidget {
     await ref.read(reminderSettingsProvider.notifier).reset();
     await ref.read(reminderSchedulerProvider).cancelAll();
     await ref.read(automaticUpdateChecksProvider.notifier).reset();
+    // Spec 0030, R14: the files stay in the folder.
+    await ref.read(automaticBackupProvider.notifier).reset();
     // Last: the intro comes back and the router leaves this screen.
     await ref.read(appSettingsProvider.notifier).reset();
   }
@@ -177,6 +181,8 @@ class DataScreen extends ConsumerWidget {
                   label: Text(l10n.backupAction),
                 ),
               ),
+              const Divider(indent: Space.l, endIndent: Space.l),
+              const AutomaticBackupSection(),
               const Divider(indent: Space.l, endIndent: Space.l),
               section(
                 title: l10n.restoreTitle,

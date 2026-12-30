@@ -188,7 +188,10 @@ Issues are public: never post your real plate or VIN.
 Everything you type stays on your phone, in the app's own storage. Revizo
 makes one network call, the update check on GitHub, and only once you
 agreed. **Buy** opens a shop's page in your browser; from there, it is the
-shop's site, not Revizo. A backup is a file you choose where to put.
+shop's site, not Revizo. A backup is a file you choose where to put. The
+[automatic backup](docs/AUTOMATIC_BACKUP.md), off by default, writes in a
+folder you choose; the app that folder belongs to, such as Google Drive, may
+send it online.
 
 ## Contribute
 

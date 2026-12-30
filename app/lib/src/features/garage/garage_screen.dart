@@ -5,6 +5,7 @@ import 'package:revizo_core/revizo_core.dart';
 import 'package:revizo_data/revizo_data.dart';
 
 import '../../../l10n/app_localizations.dart';
+import '../../backup/automatic_backup.dart';
 import '../../brand/revizo_mark.dart';
 import '../../data/providers.dart';
 import '../../formatting/formats.dart';
@@ -55,6 +56,12 @@ class GarageScreen extends ConsumerWidget {
     final garage = ref.watch(garageProvider).value;
     final favourite = ref.watch(favouriteVehicleProvider);
     if (garage != null) _openFavouriteAtLaunch(context, ref, garage);
+    final backup = ref.watch(automaticBackupProvider);
+    // Spec 0030, R12: an error above the cars.
+    final missingSince = backup.isLate(ref.read(clockProvider)())
+        ? backup.missingSince
+        : null;
+    final lines = missingSince == null ? 0 : 1;
     final vehicles = [
       ...?garage?.vehicles.where((vehicle) => vehicle.id == favourite),
       ...?garage?.vehicles.where((vehicle) => vehicle.id != favourite),
@@ -102,10 +109,11 @@ class GarageScreen extends ConsumerWidget {
             context,
             const EdgeInsets.fromLTRB(Space.screen, Space.s, Space.screen, 96),
           ),
-          itemCount: vehicles.length,
+          itemCount: vehicles.length + lines,
           separatorBuilder: (context, index) => const SizedBox(height: Space.m),
           itemBuilder: (context, index) {
-            final vehicle = vehicles[index];
+            if (index < lines) return BackupLateCard(since: missingSince!);
+            final vehicle = vehicles[index - lines];
             final isFavourite = vehicle.id == favourite;
             return VehicleCard(
               vehicle: vehicle,
@@ -119,6 +127,32 @@ class GarageScreen extends ConsumerWidget {
           },
         ),
       },
+    );
+  }
+}
+
+/// "No backup since 30 December 2026": the automatic backup stopped working
+/// (spec 0030, R12). Opens **Data and backup**.
+class BackupLateCard extends StatelessWidget {
+  const BackupLateCard({super.key, required this.since});
+
+  final CalendarDate since;
+
+  @override
+  Widget build(BuildContext context) {
+    final error = Theme.of(context).colorScheme.error;
+    return Card(
+      child: ListTile(
+        key: const Key('backupLate'),
+        leading: Icon(Icons.sync_problem, color: error),
+        title: Text(
+          AppLocalizations.of(context)
+              .autoBackupLate(formatLongDate(context, since)),
+          style: TextStyle(color: error),
+        ),
+        trailing: const Icon(Icons.chevron_right),
+        onTap: () => context.push(Routes.data),
+      ),
     );
   }
 }

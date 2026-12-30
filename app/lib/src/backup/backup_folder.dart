@@ -53,6 +53,9 @@ abstract interface class BackupFolder {
   /// Gives the access to the folder back.
   Future<void> release(String folder);
 
+  /// Gives back the access to every folder but [folder].
+  Future<void> keepOnly(String? folder);
+
   /// This phone's code (R8), or `null` before the first folder. Android
   /// never copies it to another phone.
   Future<String?> phoneCode();
@@ -123,6 +126,10 @@ class AndroidBackupFolder implements BackupFolder {
   @override
   Future<void> release(String folder) =>
       channel.invokeMethod<void>('release', {'folder': folder});
+
+  @override
+  Future<void> keepOnly(String? folder) =>
+      channel.invokeMethod<void>('keepOnly', {'folder': folder});
 
   @override
   Future<String?> phoneCode() => channel.invokeMethod<String>('phoneCode');

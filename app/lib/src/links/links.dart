@@ -24,6 +24,13 @@ abstract final class RevizoLinks {
       Uri.parse('https://github.com/FlorianRuen/Revizo/issues/new').replace(
         queryParameters: {'template': 'bug_report.yml', 'version': version},
       );
+
+  /// The guide of the automatic backup (spec 0030, R2), in French or, for
+  /// any other language, in English.
+  static Uri automaticBackupGuide(String languageCode) => Uri.parse(
+    'https://github.com/FlorianRuen/Revizo/blob/main/docs/'
+    'AUTOMATIC_BACKUP${languageCode == 'fr' ? '.fr' : ''}.md',
+  );
   static final featureRequest = Uri.parse(
     'https://github.com/FlorianRuen/Revizo/issues/new?template=feature_request.yml',
   );

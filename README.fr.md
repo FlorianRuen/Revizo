@@ -201,7 +201,9 @@ propre à l'appli. Revizo fait un seul appel réseau, la recherche de mise à
 jour sur GitHub, et seulement après votre accord. **Acheter** ouvre la page
 d'une boutique dans votre navigateur : à partir de là, c'est le site de la
 boutique, plus Revizo. Une sauvegarde est un fichier que vous rangez où vous
-voulez.
+voulez. La [sauvegarde automatique](docs/AUTOMATIC_BACKUP.fr.md), désactivée
+par défaut, écrit dans un dossier de votre choix ; l'appli à qui appartient ce
+dossier, comme Google Drive, peut l'envoyer en ligne.
 
 ## Contribuer
 

@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:revizo/src/app.dart';
+import 'package:revizo/src/backup/backup_folder.dart';
 import 'package:revizo/src/data/providers.dart';
 import 'package:revizo/src/features/settings/data_screen.dart';
 import 'package:revizo/src/notifications/local_notifications.dart';
@@ -16,10 +17,18 @@ import 'package:revizo_core/revizo_core.dart';
 import 'package:revizo_data/revizo_data.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'backup/fake_folder.dart';
+
 /// What a test app did with the outside world.
 class Outside {
   final opened = <Uri>[];
   final notifications = FakeNotifications();
+
+  /// The folder of the automatic backups (spec 0030).
+  final folder = FakeBackupFolder();
+
+  /// The time on the phone.
+  DateTime now = DateTime(2026, 12, 17, 18, 42);
 
   /// False: no app can open a link.
   bool canOpen = true;
@@ -91,6 +100,9 @@ pumpRevizo(
   /// A `null` value leaves the key out.
   Map<String, Object?> prefs = const {},
   Future<void> Function(GarageRepository repository)? seed,
+
+  /// Prepares the phone, before the app starts.
+  void Function(Outside outside)? phone,
   List<Override> overrides = const [],
 }) async {
   SharedPreferences.setMockInitialValues({
@@ -113,6 +125,7 @@ pumpRevizo(
   final repository = GarageRepository(db);
   if (seed != null) await tester.runAsync(() => seed(repository));
   final outside = Outside();
+  phone?.call(outside);
   final preferences = await SharedPreferences.getInstance();
   tester.view.physicalSize = const Size(1080, 2400);
   tester.view.devicePixelRatio = 2.75;
@@ -122,7 +135,11 @@ pumpRevizo(
       overrides: [
         sharedPreferencesProvider.overrideWithValue(preferences),
         databaseProvider.overrideWithValue(db),
-        clockProvider.overrideWithValue(() => CalendarDate(2026, 12, 17)),
+        clockProvider.overrideWithValue(
+          () => CalendarDate.fromDateTime(outside.now),
+        ),
+        nowProvider.overrideWithValue(() => outside.now),
+        backupFolderProvider.overrideWithValue(outside.folder),
         openLinkProvider.overrideWithValue((uri) async {
           if (!outside.canOpen) return false;
           outside.opened.add(uri);

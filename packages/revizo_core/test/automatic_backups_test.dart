@@ -10,12 +10,12 @@ Set<String> toDelete(
   List<String> files, {
   required String written,
   BackupsKept kept = BackupsKept.lastDays,
-  List<String> unconfirmed = const [],
+  List<String> unread = const [],
 }) => AutomaticBackups.toDelete(
   files: files,
   written: AutomaticBackupName.parse(written)!,
   kept: kept,
-  unconfirmed: unconfirmed,
+  confirmed: files.where((file) => !unread.contains(file)),
 );
 
 void main() {
@@ -66,6 +66,10 @@ void main() {
       expect(AutomaticBackups.codeFrom(0x7f3a), '7f3a');
       expect(AutomaticBackups.codeFrom(0xc), '000c');
       expect(AutomaticBackups.codeFrom(0x1c20e), 'c20e');
+      expect(AutomaticBackups.isCode('c20e'), isTrue);
+      for (final code in [null, '', 'c20', 'C20E', 'c20e1']) {
+        expect(AutomaticBackups.isCode(code), isFalse, reason: '$code');
+      }
     });
   });
 
@@ -181,7 +185,7 @@ void main() {
       );
     });
 
-    test('an unconfirmed file never takes the place of a good one', () {
+    test('a file not read back neither replaces a good one nor goes', () {
       final good = file('2026-12-30', '1842');
       final doubtful = file('2026-12-30', '2110');
       final written = file('2026-12-31', '0900');
@@ -189,7 +193,7 @@ void main() {
         toDelete(
           [good, doubtful, written],
           written: written,
-          unconfirmed: [doubtful],
+          unread: [doubtful],
         ),
         isEmpty,
       );

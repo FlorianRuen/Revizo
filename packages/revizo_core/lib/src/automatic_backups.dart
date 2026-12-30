@@ -95,31 +95,37 @@ abstract final class AutomaticBackups {
   /// How long changes wait before the missing backup is an error (R12).
   static const lateAfterDays = 7;
 
+  static final _code = RegExp(r'^[0-9a-f]{4}$');
+
+  /// Whether [code] can be a phone's code: one read from a damaged file is
+  /// not.
+  static bool isCode(String? code) => code != null && _code.hasMatch(code);
+
   /// The code of a phone from a number drawn at random (R8).
   static String codeFrom(int random) =>
       (random & 0xffff).toRadixString(16).padLeft(4, '0');
 
   /// The names of [files] to delete once [written] is confirmed (R9, R10).
   ///
-  /// Only files of the same phone as [written] are ever named. [written] is
-  /// never deleted, even when the phone's date went back. [unconfirmed]
-  /// names, of files Revizo could not read back, neither count as the latest
-  /// of their day nor are deleted: they may be empty, or still on their way.
+  /// Only files of the same phone as [written], and only those of
+  /// [confirmed], which Revizo read back in full, count as the latest of a
+  /// day or are ever deleted: any other may be empty, and must not take the
+  /// place of a good one. [written] is never deleted, even when the phone's
+  /// date went back.
   static Set<String> toDelete({
     required Iterable<String> files,
     required AutomaticBackupName written,
     required BackupsKept kept,
-    Iterable<String> unconfirmed = const [],
+    required Iterable<String> confirmed,
   }) {
-    final doubtful = {
-      for (final name in unconfirmed) ?AutomaticBackupName.parse(name),
-    }..remove(written);
+    final good = {
+      for (final name in confirmed) ?AutomaticBackupName.parse(name),
+    };
     final mine = <String, AutomaticBackupName>{};
     for (final file in files) {
       final name = AutomaticBackupName.parse(file);
       if (name == null || name.code != written.code) continue;
-      if (doubtful.contains(name)) continue;
-      mine[file] = name;
+      if (good.contains(name)) mine[file] = name;
     }
     final keep = {written};
     if (kept == BackupsKept.lastDays) {

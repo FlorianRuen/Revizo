@@ -55,6 +55,7 @@ class BackupFolderChannel(
             "list" -> answer(result) { list(uri("folder")) }
             "delete" -> answer(result) { delete(uri("file")) }
             "release" -> answer(result) { release(uri("folder")) }
+            "keepOnly" -> answer(result) { keepOnly(call.argument<String>("folder")) }
             "phoneCode" ->
                 answer(result) { codeFile.takeIf { it.isFile }?.readText() }
             "setPhoneCode" -> answer(result) { setPhoneCode(call.argument<String>("code")) }
@@ -209,8 +210,27 @@ class BackupFolderChannel(
         }
     }
 
+    /**
+     * Gives back every access but the one to [folder]: Revizo may have been
+     * stopped between choosing a folder and using it.
+     */
+    private fun keepOnly(folder: String?) {
+        val kept = folder?.let(Uri::parse)
+        val folders = resolver.persistedUriPermissions.map { it.uri }
+        // Not found: better one access too many than the wrong one given back.
+        if (kept != null && kept !in folders) return
+        folders.filter { it != kept }.forEach(::release)
+    }
+
     private fun setPhoneCode(code: String?) {
-        if (code == null) codeFile.delete() else codeFile.writeText(code)
+        if (code == null) {
+            codeFile.delete()
+            return
+        }
+        // Whole or not at all: Android may stop Revizo while it writes.
+        val whole = File(codeFile.path + ".new")
+        whole.writeText(code)
+        if (!whole.renameTo(codeFile)) throw FileNotFoundException("No code kept")
     }
 
     companion object {
