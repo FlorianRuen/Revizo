@@ -58,14 +58,13 @@ changes it, as it will be once the pull request is merged.
 - **Known problem of v0.9.1**: it crashes at launch on Android 8, 9 and 10
   (#155), found in the bytecode, not on a phone. Fixed on `main`, released
   with v0.10.0. To install over 0.9.1, without uninstalling.
-- **In progress**: v0.10.0, the automatic backup (#143,
-  [spec 0030](specs/0030-automatic-backup.md)), then no copy of the cars in
-  the phone's Google backup (#142). The Android code of the folder is
-  merged; a test build is with the maintainer. The rules and the screens
-  come next.
+- **In progress**: v0.10.0. The automatic backup is merged (#143,
+  [spec 0030](specs/0030-automatic-backup.md)); then no copy of the cars in
+  the phone's Google backup (#142), then the release.
 - **Next**: the maintainer tries the test build on the Galaxy S26, with a
   Google Drive folder: v0.10.0 is released only once writing, reading back
-  and deleting work there.
+  and deleting work there. To check later (AC8): still written to after two
+  weeks; Nextcloud.
 
 ## Statuses
 
@@ -211,7 +210,7 @@ v0.9.1 released on 2026-12-23 ([v0.9.1](https://github.com/FlorianRuen/Revizo/re
 
 | Item | Status | Spec | Issue | PR |
 | --- | --- | --- | --- | --- |
-| Automatic backup to a folder | `in progress` | [0030](specs/0030-automatic-backup.md) ([ADR 0012](adr/0012-folder-chosen-by-the-person.md)) | #143 | #147, #153 |
+| Automatic backup to a folder | `done`, AC8 to check on a phone | [0030](specs/0030-automatic-backup.md) ([ADR 0012](adr/0012-folder-chosen-by-the-person.md)) | #143 | #147, #153, #154, #157 |
 | Fix: 0.9.1 crashes at launch on Android 8 to 10 | `done` | – | #155 | #156 |
 | No copy of the cars in the phone's Google backup; direct transfer to a new phone kept | `ready`, no spec needed; released with the automatic backup, not before | – | #142 | – |
 
