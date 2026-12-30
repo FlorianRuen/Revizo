@@ -76,6 +76,11 @@ jobs:
       - name: Build APK
         working-directory: app
         run: flutter build apk --debug --dart-define=REVIZO_VERSION=${{ github.sha }}
+      # Finds calls that do not exist on the oldest Android versions Revizo
+      # supports: one crashed 0.9.1 at launch on Android 8 to 10 (#155).
+      - name: Android lint
+        working-directory: app/android
+        run: ./gradlew -q :app:lintDebug
       - uses: actions/upload-artifact@v7
         with:
           name: revizo-debug-apk
