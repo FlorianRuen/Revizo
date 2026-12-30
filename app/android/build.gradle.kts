@@ -15,6 +15,16 @@ subprojects {
     val newSubprojectBuildDir: Directory = newBuildDir.dir(project.name)
     project.layout.buildDirectory.value(newSubprojectBuildDir)
 }
+
+// Android lint leaves the tests of the plugins out: it would download their
+// test libraries, and CI fails when Maven refuses one (#159).
+subprojects {
+    plugins.withId("com.android.library") {
+        extensions.configure<com.android.build.api.dsl.LibraryExtension> {
+            lint { ignoreTestSources = true }
+        }
+    }
+}
 subprojects {
     project.evaluationDependsOn(":app")
 }
