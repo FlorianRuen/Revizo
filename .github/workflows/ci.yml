@@ -80,11 +80,7 @@ jobs:
       # supports: one crashed 0.9.1 at launch on Android 8 to 10 (#155).
       - name: Android lint
         working-directory: app/android
-        # Without the tests of the plugins, whose libraries it would download.
-        run: >-
-          ./gradlew -q :app:lintDebug
-          -x generateDebugUnitTestLintModel -x lintAnalyzeDebugUnitTest
-          -x generateDebugAndroidTestLintModel -x lintAnalyzeDebugAndroidTest
+        run: ./gradlew -q :app:lintDebug
       - uses: actions/upload-artifact@v7
         with:
           name: revizo-debug-apk
