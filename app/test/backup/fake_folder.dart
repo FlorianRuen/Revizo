@@ -123,8 +123,9 @@ class FakeBackupFolder implements BackupFolder {
 
   @override
   Future<Uint8List> read(String file) async {
-    if (readFails || unreadable.contains(_name(file)))
+    if (readFails || unreadable.contains(_name(file))) {
       throw StateError('IOException');
+    }
     return _open(file)[file]!;
   }
 
