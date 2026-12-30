@@ -17,7 +17,12 @@ class MainActivity : FlutterActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        KeyboardInsetsWorkaround.install(window.decorView)
+        // Checked here, before the class is touched: its parent does not exist
+        // before Android 11, and loading it would crash the app. Flutter
+        // follows no keyboard animation there: nothing to work around.
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            KeyboardInsetsWorkaround.install(window.decorView)
+        }
     }
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {

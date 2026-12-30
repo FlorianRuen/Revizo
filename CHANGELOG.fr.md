@@ -7,6 +7,8 @@ construites depuis ce fichier
 
 ## Pas encore publié
 
+- Correction : Revizo s'ouvre de nouveau sur Android 8, 9 et 10 ; la version 0.9.1 se fermait dès le démarrage. Installez cette version par-dessus, sans désinstaller : vos voitures sont toujours là
+
 ## 0.9.1 (2026-12-23)
 
 plus de vide en bas de l'écran une fois le clavier fermé

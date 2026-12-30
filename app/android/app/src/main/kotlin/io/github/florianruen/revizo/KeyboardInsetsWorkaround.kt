@@ -35,11 +35,9 @@ class KeyboardInsetsWorkaround private constructor(
     }
 
     companion object {
-        /** On Android 11 and later: Flutter follows no animation before. */
+        /** Only on Android 11 and later: the caller checks. */
         fun install(decorView: View) {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-                decorView.setWindowInsetsAnimationCallback(KeyboardInsetsWorkaround(decorView))
-            }
+            decorView.setWindowInsetsAnimationCallback(KeyboardInsetsWorkaround(decorView))
         }
     }
 }

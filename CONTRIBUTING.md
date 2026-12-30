@@ -62,6 +62,10 @@ flutter analyze app packages/revizo_core packages/revizo_data tool
 (cd tool && dart test)
 ```
 
+CI also runs Android's lint, which finds calls that the oldest supported
+Android versions do not have: `(cd app/android && ./gradlew :app:lintDebug)`,
+after a first `flutter build apk --debug`.
+
 CI also renders the screenshots of the main screens and fails when a screen
 changed without its images: commit the images CI provides, as
 [docs/screenshots/README.md](docs/screenshots/README.md) explains.

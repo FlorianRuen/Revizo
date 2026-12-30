@@ -6,6 +6,8 @@ release notes and the app's "What's new" are built from this file
 
 ## Unreleased
 
+- Fix: Revizo opens again on Android 8, 9 and 10; version 0.9.1 closed as soon as it started. Install this version over it, without uninstalling: your cars are still there
+
 ## 0.9.1 (2026-12-23)
 
 no more empty space at the bottom once the keyboard is closed
