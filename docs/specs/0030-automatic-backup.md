@@ -227,9 +227,14 @@ and failing (R11). **Garage**: the line of R12. **About**: R15.
     person had to remove the Nextcloud app's passcode.
   - So R5 (try again), R9 (read back) and R11 (say so) are needed, and a
     test that works once is not enough.
-- First step: the maintainer tries Aegis with Google Drive and Nextcloud on
-  a phone, with a made-up entry. Then a test build of Revizo with the
-  folder picker only.
+- Tried by the maintainer on 2026-12-30, on a Galaxy S26, with Aegis: a
+  Google Drive folder can be chosen, and the backup arrives on Drive. Left
+  to try: after a restart, offline, after two weeks, and Nextcloud.
+- In that try, a folder of the phone was chosen first and was thought to be
+  online; the online folder was then hard to find in Android's picker. To
+  settle before `Accepted`: say how to find it, and show where the files
+  go once the folder is chosen.
+- First step: a test build of Revizo with the folder picker only.
 - Choosing the files to delete and naming them: pure functions with dates
   passed in, tested without Android. `BackupCodec` already writes the
   content.
