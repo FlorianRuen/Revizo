@@ -1,6 +1,6 @@
 Revizo is a maintenance log and part-reference book for your cars. Note what was done, when and at what mileage, keep the part numbers that fit each car, and open a shop's search for a part in one tap.
 
-Everything stays on your phone. There is no account, no ads, no analytics and no tracking, and the app works offline.
+Your cars stay on your phone, and in the backups you ask for. There is no account, no ads, no analytics and no tracking, and the app works offline.
 
 What it does:
 
@@ -14,7 +14,7 @@ What it does:
 - Part references per car: type, brand from a list of its makers or the original part, reference, notes such as "from 03/2019", and every maintenance where the part was fitted, picked when you log one. Tyres by their size, index, model and season (205/55 R16 91V); engine oil by its viscosity; bulbs by their type; wiper blades by their length; batteries by their capacity.
 - Buy: opens the search of Oscaro, Autodoc, Mister Auto, Piecesauto24 or Carter-Cash for the part (brand and reference, or a tyre's size) in your browser. No affiliation, nothing but the part in the link. Or copy the reference.
 - A car's history as a PDF, to hand to a buyer or print, with or without the costs.
-- Backups to one file you keep, and restore from it on another phone.
+- Backups to one file you keep, or automatic ones to a folder you choose, such as one in Google Drive. Restore them on another phone.
 - Light and dark themes, French and English.
 
 Updates: if you agree, Revizo looks for a new version once a day on GitHub, where it is published, and installs it with your confirmation. Nothing else is sent. This is the only network call Revizo makes.

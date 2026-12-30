@@ -6,9 +6,15 @@ release notes and the app's "What's new" are built from this file
 
 ## Unreleased
 
-- **Automatic backup**, in Settings, Data and backup: choose a folder, for example in Google Drive, and Revizo saves your cars there each time something changed. It keeps the last 5 days, or only the latest. Off until you choose a folder. A folder that stays on the phone does not protect you if you lose it; Nextcloud was not tried yet
+## 0.10.0 (2026-12-30)
+
+an automatic backup to a folder you choose, and Revizo opens again on Android 8 to 10
+
+- **Automatic backup**, in Settings, Data and backup: choose a folder, for example in Google Drive, and Revizo saves your cars there each time something changed. It keeps the last 5 days, or only the latest. Off until you choose a folder. A folder that stays on the phone does not protect you if you lose it. Neither Google Drive nor Nextcloud was tried on a phone yet: check that the files arrive
 - Your cars are no longer copied in **the phone's Google backup**, which could hold them without Revizo saying so. If you counted on it to get them back, turn on the automatic backup instead. A direct transfer from your old phone to a new one still brings your cars, on Android 9 and later
 - Fix: Revizo opens again on Android 8, 9 and 10; version 0.9.1 closed as soon as it started. Install this version over it, without uninstalling: your cars are still there
+
+Your cars, their history and your backups do not change. The automatic backup is off until you choose a folder.
 
 ## 0.9.1 (2026-12-23)
 

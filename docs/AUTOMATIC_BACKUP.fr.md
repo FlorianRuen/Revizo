@@ -107,6 +107,9 @@ dossier. Les fichiers restent.
 
 ## Autres apps
 
+- **Google Drive** : pas encore essayé sur un téléphone (30 décembre 2026).
+  Après la première sauvegarde, vérifiez sur drive.google.com que le fichier
+  est là et n'est pas vide.
 - **Nextcloud** : son app propose ses dossiers dans le même écran, sous
   **☰**. **Elle n'a pas été essayée avec Revizo.** Si vous l'utilisez,
   vérifiez que les fichiers arrivent et ne sont pas vides, et

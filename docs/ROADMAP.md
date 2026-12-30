@@ -61,10 +61,10 @@ changes it, as it will be once the pull request is merged.
 - **In progress**: v0.10.0. The automatic backup is merged (#143,
   [spec 0030](specs/0030-automatic-backup.md)), and the phone's Google backup
   no longer holds the cars (#142). Left: the release.
-- **Next**: the maintainer tries the test build on the Galaxy S26, with a
-  Google Drive folder: v0.10.0 is released only once writing, reading back
-  and deleting work there. To check later (AC8): still written to after two
-  weeks; Nextcloud.
+- **Next**: the maintainer tries v0.10.0 on the Galaxy S26, with a Google
+  Drive folder: writing, reading back, deleting. On 2026-12-30 they chose
+  to release first and try the release itself. To check later (AC8): still
+  written to after two weeks; Nextcloud.
 
 ## Statuses
 
