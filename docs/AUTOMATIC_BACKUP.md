@@ -99,6 +99,9 @@ folder back. The files stay.
 
 ## Other apps
 
+- **Google Drive**: not tried on a phone yet (30 December 2026). After the
+  first backup, check on drive.google.com that the file is there and is not
+  empty.
 - **Nextcloud**: its app offers its folders in the same screen, under **☰**.
   **It was not tried with Revizo.** If you use it, check that the files
   arrive and are not empty, and
