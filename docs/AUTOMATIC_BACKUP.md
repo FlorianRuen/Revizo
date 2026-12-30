@@ -99,7 +99,8 @@ folder back. The files stay.
 
 ## Other apps
 
-- **Google Drive**: not tried on a phone yet (30 December 2026). After the
+- **Google Drive**: works, tried on a Samsung Galaxy S26 with Revizo 0.10.0
+  (30 December 2026), after a restart and without network too. After your
   first backup, check on drive.google.com that the file is there and is not
   empty.
 - **Nextcloud**: its app offers its folders in the same screen, under **☰**.

@@ -1,6 +1,6 @@
 # 0030. Automatic backup to a folder
 
-- Status: Implemented (AC8 left to check on a phone)
+- Status: Implemented (AC8 checked with Google Drive; two weeks, a phone folder and Nextcloud left)
 - Roadmap: next version, "Automatic backup to a folder"
 - ADRs: [0007](../adr/0007-json-backups.md) (backups), [0012](../adr/0012-folder-chosen-by-the-person.md) (folder), [0004](../adr/0004-distribution-and-updates.md) (network calls)
 - Specs: adds to [0008](0008-settings.md) (R2 to R6, R9, R11), whose non-goals left automatic backups out
@@ -209,6 +209,12 @@ confirmed (R11), failing (R12). **Garage**: the line of R12. **About**: R15.
   noted here, with the versions of the apps. At least one of
   Nextcloud and Google Drive works, or the feature is not released
   (Decisions).
+  - Google Drive, on the maintainer's Galaxy S26, 2026-12-30: writing,
+    reading back, deleting the older file, after a restart, without network
+    then with it, and restoring a file all work. The version of the Drive
+    app was not noted.
+  - To check: two weeks later (from 2027-01-13), a folder of the phone,
+    Nextcloud.
 - [x] **AC9.** The text before the picker shows, its link opens the guide,
   and the section names the app of the folder or warns that it is on the
   phone only (R2, R4).

@@ -23,7 +23,13 @@ requests.
   blocked (#162, #163). `download-artifact` v8 was tried with the inputs of
   `release.yml` and works.
 - #139 (#127): nothing pushed since the review of 2026-12-30. #133 waits.
-- Not verified: anything on a phone.
+- After the release, the maintainer tried Google Drive on the S26: writing,
+  reading back, deleting, a restart, no network and restoring all work. The
+  update from 0.9.1 keeps the cars. The published notes still say that
+  Google Drive was not tried: left as they are, as the maintainer chose.
+- Sync between devices (#144): ADR 0013, to build later, after the
+  encryption (#148) and a try on two devices.
+- Not verified: the rest of AC8, Android 8 to 10 and a direct transfer.
 
 ## 2026-12-23: v0.9.1 released, READMEs
 
