@@ -43,7 +43,7 @@ changes it, as it will be once the pull request is merged.
   - restore a 0.6.0 and a 0.7.0 backup;
   - v0.6.0's and v0.5.0's checks, not done yet.
 - **Waiting for the maintainer**:
-  - the six questions of [spec 0030](specs/0030-automatic-backup.md), the
+  - the open questions of [spec 0030](specs/0030-automatic-backup.md), the
     automatic backup (#143), and its ADR 0012;
   - #142: the phone's Google backup may hold the cars, while About says
     they stay on the phone; three options in the issue;

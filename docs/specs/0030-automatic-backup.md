@@ -175,7 +175,8 @@ and failing (R11). **Garage**: the line of R12. **About**: R15.
   leave the files (R4, R14).
 - [ ] **AC8.** On a phone: a folder of the phone, one of Nextcloud and one
   of Google Drive, still written to after a restart and after two weeks.
-  What works is noted here, with the versions of the apps. At least one of
+  Nextcloud may come after the release (Decisions, Q3). What works is
+  noted here, with the versions of the apps. At least one of
   Nextcloud and Google Drive works, or the feature is not released
   (Decisions).
 - [ ] **AC9.** Every string exists in English and French; the user guides
@@ -190,9 +191,6 @@ and failing (R11). **Garage**: the line of R12. **About**: R15.
   (recommended: room to notice a mistake, and a few files only); (b) 10;
   (c) one, the latest: simpler to find, but a mistake replaces the good
   one.
-- **Q3. If only one of Nextcloud and Google Drive works?** (a) Release
-  with the one that works, and say so in the user guide (recommended); (b)
-  wait for both. If neither works: see Decisions.
 - **Q4. Files in clear text?** (a) Yes, as the backup by hand, and the
   screen says it (recommended for now); (b) a password: safer online, but
   a forgotten password loses the backup, and it needs an ADR.
@@ -210,6 +208,9 @@ and failing (R11). **Garage**: the line of R12. **About**: R15.
 - 2026-12-30 (maintainer): if neither Nextcloud nor Google Drive works, the
   feature is not released as it is; we discuss it again, starting with a
   direct connection (WebDAV).
+- 2026-12-30 (maintainer), Q3: Google Drive is enough to go on. Nextcloud,
+  which the maintainer does not use, is checked later and does not block
+  the release; until then, the user guide says that it was not tried.
 
 ## Implementation notes
 
@@ -228,8 +229,13 @@ and failing (R11). **Garage**: the line of R12. **About**: R15.
   - So R5 (try again), R9 (read back) and R11 (say so) are needed, and a
     test that works once is not enough.
 - Tried by the maintainer on 2026-12-30, on a Galaxy S26, with Aegis: a
-  Google Drive folder can be chosen, and the backup arrives on Drive. Left
-  to try: after a restart, offline, after two weeks, and Nextcloud.
+  Google Drive folder can be chosen, and the backup arrives on Drive;
+  after a restart, a new file arrives without choosing the folder again;
+  the file on Drive, imported after erasing Aegis's data, brings the entry
+  back. Offline, Aegis says that the backup was not saved, and yet Drive
+  sends it by itself once online: an error offline does not mean that the
+  file is lost. Left to try: after two weeks, deleting old files, and
+  Nextcloud.
 - In that try, a folder of the phone was chosen first and was thought to be
   online; the online folder was then hard to find in Android's picker. To
   settle before `Accepted`: say how to find it, and show where the files
