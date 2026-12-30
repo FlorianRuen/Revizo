@@ -157,7 +157,8 @@ signing key, the secrets and how to cut a release.
 - Costs are always `Money` (integer cents), dates are always
   `CalendarDate`, mileage is whole kilometres. Never `double` for amounts.
   See [ADR 0002](docs/adr/0002-units-money-dates-mileage.md).
-- The maintainer is the only author: no `Co-Authored-By` lines.
+- Outside contributors stay the authors of their commits. No `Co-Authored-By`
+  lines.
 
 ## License
 
