@@ -494,6 +494,10 @@ Revizo redémarre ensuite comme au premier jour, avec les diapositives.
 - Vos données restent sur votre téléphone, dans le stockage privé de
   l'app, et dans le dossier de sauvegarde si vous en choisissez un : l'app à
   qui appartient ce dossier peut envoyer les fichiers en ligne.
+- La sauvegarde Google du téléphone ne contient pas vos voitures. Quand vous
+  configurez un nouveau téléphone, le transfert direct depuis l'ancien les
+  apporte (à partir d'Android 9) ; vérifiez qu'elles y sont avant d'effacer
+  l'ancien.
 - Le seul appel réseau de Revizo est la recherche de mises à jour, si vous
   l'avez activée, ou quand vous touchez **Vérifier**. Il n'envoie rien
   d'autre.
