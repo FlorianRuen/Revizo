@@ -147,6 +147,12 @@ signing key, the secrets and how to cut a release.
 
 - Use [Conventional Commits](https://www.conventionalcommits.org/):
   `feat: …`, `fix: …`, `docs: …`, `refactor: …`, `test: …`, `chore: …`.
+- **Sign your commits**: `main` only accepts signed commits, and an unsigned
+  commit in a pull request can block its merge.
+  [GitHub's guide](https://docs.github.com/en/authentication/managing-commit-signature-verification/signing-commits)
+  explains how to set it up, with an SSH or a GPG key. To sign the last
+  commit of your branch: `git commit --amend -S --no-edit`, then
+  `git push --force-with-lease`.
 - Keep pull requests focused on one change, with tests for new behaviour.
 - Costs are always `Money` (integer cents), dates are always
   `CalendarDate`, mileage is whole kilometres. Never `double` for amounts.
