@@ -13,6 +13,8 @@ import io.flutter.plugin.common.MethodChannel
 import java.io.File
 
 class MainActivity : FlutterActivity() {
+    private val backupFolder by lazy { BackupFolderChannel(this) }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         KeyboardInsetsWorkaround.install(window.decorView)
@@ -47,6 +49,21 @@ class MainActivity : FlutterActivity() {
                     else -> result.notImplemented()
                 }
             }
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, BackupFolderChannel.NAME)
+            .setMethodCallHandler(backupFolder)
+    }
+
+    // The folder picker's answer; the others are the plugins'.
+    @Deprecated("FlutterActivity has no newer way")
+    override fun onActivityResult(
+        requestCode: Int,
+        resultCode: Int,
+        data: Intent?,
+    ) {
+        if (!backupFolder.onActivityResult(requestCode, resultCode, data)) {
+            @Suppress("DEPRECATION")
+            super.onActivityResult(requestCode, resultCode, data)
+        }
     }
 
     /**

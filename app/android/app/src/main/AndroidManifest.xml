@@ -82,5 +82,9 @@
             <action android:name="android.intent.action.PROCESS_TEXT"/>
             <data android:mimeType="text/plain"/>
         </intent>
+        <!-- The name of the app the backup folder belongs to (spec 0030, R4). -->
+        <intent>
+            <action android:name="android.content.action.DOCUMENTS_PROVIDER"/>
+        </intent>
     </queries>
 </manifest>
