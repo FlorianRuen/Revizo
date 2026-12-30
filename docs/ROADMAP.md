@@ -43,6 +43,11 @@ changes it, as it will be once the pull request is merged.
   - restore a 0.6.0 and a 0.7.0 backup;
   - v0.6.0's and v0.5.0's checks, not done yet.
 - **Waiting for the maintainer**:
+  - install the [Renovate app](https://github.com/apps/renovate) on this
+    repository (#149). It then merges its green pull requests by itself: look
+    only at the red ones, and check that the first one that changes a
+    `pubspec.yaml` goes through (see
+    [CONTRIBUTING.md](../CONTRIBUTING.md#dependencies));
   - #145: whether the defects of a roadworthiness test are logged;
   - upload `docs/brand/social-preview.png` in **Settings → General →
     Social preview** (#136);
