@@ -8,7 +8,7 @@
   "automerge": true,
   "platformAutomerge": false,
   "minimumReleaseAge": "3 days",
-  "gitIgnoredAuthors": ["41898282+github-actions[bot]@users.noreply.github.com"],
+  "gitIgnoredAuthors": ["/^\\d+\\+revizo-lock-file\\[bot\\]@users\\.noreply\\.github\\.com$/"],
   "packageRules": [
     {
       "description": "Renovate has no release dates for the JDK: without this, minimumReleaseAge would hold its updates forever.",
