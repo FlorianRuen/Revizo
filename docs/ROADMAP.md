@@ -43,7 +43,7 @@ changes it, as it will be once the pull request is merged.
   - restore a 0.6.0 and a 0.7.0 backup;
   - v0.6.0's and v0.5.0's checks, not done yet.
 - **Waiting for the maintainer**:
-  - the open questions of [spec 0030](specs/0030-automatic-backup.md), the
+  - the last question (Q7) of [spec 0030](specs/0030-automatic-backup.md), the
     automatic backup (#143), and its ADR 0012;
   - #142: the phone's Google backup may hold the cars, while About says
     they stay on the phone; three options in the issue;
@@ -212,6 +212,7 @@ Ideas, not planned (milestone `Later`). The maintainer chooses.
 - Look up a car by its plate (#12): first the VIN read offline, a HistoVec link
 - Check the L'argus links on a phone (#57)
 - Photos of invoices (#14)
+- Backups encrypted with a password, optional (#148)
 - Sync between devices, optional, without a server (#144)
 - Defects of a roadworthiness test, as things to do (#145)
 - Fill in a roadworthiness test from the report's PDF (#146)
