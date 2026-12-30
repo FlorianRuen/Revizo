@@ -89,11 +89,18 @@ The workspace has a single `pubspec.lock`, at the root, and Renovate does
 not update it when it changes a `pubspec.yaml` in `app/` or `packages/`. The
 [Renovate lock file](.github/workflows/renovate-lock.yml) workflow does: it
 runs [`tool/update_lock.sh`](tool/update_lock.sh) on Renovate's branch,
-commits `pubspec.lock` and starts CI again. The script takes the version
+commits `pubspec.lock`, which starts CI again. The script takes the version
 Renovate chose, not a newer one; packages that only come with another one get
 the version pub chooses, whatever its age. The CI run of Renovate's own commit
 fails at "Get dependencies, as locked": only the run of the last commit
 counts.
+
+That commit is made by a GitHub App of the maintainer, `revizo-lock-file`,
+installed on this repository only, with write access to its contents. With
+the workflow's own token, GitHub would hold the checks until someone approves
+them. The app's client ID is the Actions variable `LOCK_APP_CLIENT_ID`, its
+private key the secret `LOCK_APP_PRIVATE_KEY`. `gitIgnoredAuthors` in
+`renovate.json` names the app: change it there too if the app is renamed.
 
 If you push your own commit to a Renovate branch, Renovate no longer updates
 or rebases it: tick its rebase box on the Dependency Dashboard to start over,
