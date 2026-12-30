@@ -643,6 +643,27 @@ void main() {
       expect(phone.prefs.getString(Keys.folderKey), isNull);
     });
 
+    test(
+      'one that stays unreadable never replaces the good file of its day',
+      () async {
+        phone = await Phone.start();
+        await phone.choose();
+        final code = phone.folder.code!;
+        final good = 'revizo-auto-2026-12-30-1842-$code.json';
+        final doubtful = 'revizo-auto-2026-12-30-2110-$code.json';
+        phone.folder.unreadable.add(doubtful);
+        await phone.drive(85000);
+        await phone.leave(DateTime(2026, 12, 30, 21, 10));
+        await phone.leave(DateTime(2026, 12, 31, 8));
+        expect(phone.state.last, DateTime(2026, 12, 31, 8));
+        expect(phone.folder.names(), [
+          good,
+          doubtful,
+          'revizo-auto-2026-12-31-0800-$code.json',
+        ]);
+      },
+    );
+
     test('an old file that cannot be read does not hold the new one', () async {
       phone = await Phone.start();
       await phone.choose();
