@@ -13,12 +13,11 @@ changes it, as it will be once the pull request is merged.
   changes: schema 8, backups version 8, as in v0.8.0. The
   automatic backup works with Google Drive on the maintainer's Galaxy S26
   (2026-12-30): writing, reading back, deleting, after a restart, without
-  network, restoring. The keyboard workaround (#132) goes with Flutter 3.52 stable (#133): the
+  network, restoring. So does the update from 0.9.1, which keeps the cars.
+  The keyboard workaround (#132) goes with Flutter 3.52 stable (#133): the
   latest stable is 3.50.4.
 - The READMEs have a banner and a shorter text (#136, #137).
 - **To test on a phone** (maintainer), v0.10.0 first:
-  - update from 0.9.1 to 0.10.0 with the app's own update, after a backup by
-    hand: the cars are still there;
   - AC8 of spec 0030, to check: Google Drive still written to after two
     weeks (from 2027-01-13), a folder of the phone, and Nextcloud;
   - Android 8 to 10, if a phone is at hand: Revizo opens (#155);
