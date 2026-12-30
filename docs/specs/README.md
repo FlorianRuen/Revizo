@@ -117,4 +117,4 @@ Don't:
 | 0027 | [One sheet for an operation, parts picked under each job](0027-one-sheet-editor.md) | Implemented | v0.8.0, One sheet for an operation (#110) |
 | 0028 | [The roadworthiness test of licence-free cars](0028-licence-free-cars.md) | Implemented | v0.8.0, Roadworthiness test of licence-free cars (#91) |
 | 0029 | [Adding a reference without the wrong button](0029-add-reference-button.md) | Implemented | v0.9.0, Add a reference without the wrong button (#121) |
-| 0030 | [Automatic backup to a folder](0030-automatic-backup.md) | Draft | Next version, Automatic backup to a folder (#143) |
+| 0030 | [Automatic backup to a folder](0030-automatic-backup.md) | Accepted | Next version, Automatic backup to a folder (#143) |

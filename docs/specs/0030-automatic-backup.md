@@ -1,8 +1,8 @@
 # 0030. Automatic backup to a folder
 
-- Status: Draft
+- Status: Accepted
 - Roadmap: next version, "Automatic backup to a folder"
-- ADRs: [0007](../adr/0007-json-backups.md) (backups), [0012](../adr/0012-folder-chosen-by-the-person.md) (folder, proposed with this spec), [0004](../adr/0004-distribution-and-updates.md) (network calls)
+- ADRs: [0007](../adr/0007-json-backups.md) (backups), [0012](../adr/0012-folder-chosen-by-the-person.md) (folder), [0004](../adr/0004-distribution-and-updates.md) (network calls)
 - Specs: adds to [0008](0008-settings.md) (R2 to R6, R9, R11), whose non-goals left automatic backups out
 - Date: 2026-12-30
 
@@ -37,13 +37,20 @@ uses it.
   shows a text and **Choose a folder**. The text says that a folder that
   stays on the phone does not protect from losing it: it helps after a
   mistake or an uninstall only.
-- **R2.** **Choose a folder** opens Android's folder picker. Revizo gets
-  access to that folder and nothing else. Cancelled: nothing changes.
+- **R2.** **Choose a folder** first shows how to find an online folder: "In
+  the next screen, open the ☰ menu to find Google Drive or Nextcloud." It
+  has **How it works**, which opens the guide in the browser, in the app's
+  language, and **Continue**, which opens Android's folder picker. Revizo
+  gets access to the folder chosen and nothing else. Cancelled: nothing
+  changes.
 - **R3.** A backup is written at once. If it works, automatic backup is on
   and "Automatic backup is on" shows. If not, it stays off, the access is
   given back, and "Revizo cannot write to this folder. Choose another one."
   shows. With no car yet, R3 writes and deletes an empty test file instead.
-- **R4.** Once on, the section shows the folder's name, the last backup
+- **R4.** Once on, the section shows the folder's name and where it is: "In
+  Google Drive", with the name of the app it belongs to, or "On this phone
+  only: you lose the files if you lose the phone.", as a warning, for the
+  phone's storage or its SD card. Then the last backup
   ("Last backup: 30 December 2026, 18:42", or "No backup yet"), **Backups
   kept** (R10), **Change the folder** and **Turn off**.
   - **Change the folder** does R2 and R3 with the new one. The old folder
@@ -137,6 +144,12 @@ confirmed (R11), failing (R12). **Garage**: the line of R12. **About**: R15.
 | `autoBackupOn` | Automatic backup is on | La sauvegarde automatique est activée |
 | `autoBackupFolderRefused` | Revizo cannot write to this folder. Choose another one. | Revizo ne peut pas écrire dans ce dossier. Choisissez-en un autre. |
 | `autoBackupFolder` | Folder: {name} | Dossier : {name} |
+| `autoBackupHowTitle` | Where to save? | Où enregistrer ? |
+| `autoBackupHowBody` | In the next screen, open the ☰ menu to find Google Drive or Nextcloud. Their app must be installed and signed in. | Sur l’écran suivant, ouvrez le menu ☰ pour trouver Google Drive ou Nextcloud. Leur app doit être installée et connectée. |
+| `autoBackupHowLink` | How it works | Comment ça marche |
+| `autoBackupContinue` | Continue | Continuer |
+| `autoBackupInApp` | In {app} | Dans {app} |
+| `autoBackupPhoneOnly` | On this phone only: you lose the files if you lose the phone. | Sur ce téléphone seulement : si vous le perdez, vous perdez les fichiers. |
 | `autoBackupLast` | Last backup: {date}, {time} | Dernière sauvegarde : {date} à {time} |
 | `autoBackupNone` | No backup yet | Aucune sauvegarde pour l’instant |
 | `autoBackupChange` | Change the folder | Changer de dossier |
@@ -162,6 +175,8 @@ confirmed (R11), failing (R12). **Garage**: the line of R12. **About**: R15.
 - The phone's date goes back: "last days" follows the names of the files,
   but the file just written is never deleted.
 - The storage's root or Download: Android refuses them in its own picker.
+- The app a folder belongs to has no name Revizo can read: only the
+  folder's name shows.
 - A very long folder name: cut on one line, with an ellipsis.
 - Text at 200 %: the buttons go under one another, nothing is cut.
 - No app can show a folder picker: the message of R3.
@@ -177,7 +192,8 @@ confirmed (R11), failing (R12). **Garage**: the line of R12. **About**: R15.
 - [ ] **AC3.** Leaving the app writes a file after a change, and none
   without a change or without a car (R5, R7).
 - [ ] **AC4.** Which files are deleted: 5 days kept, the latest of each,
-  or only the latest;  another code, a backup by hand and other files are never touched (R10).
+  or only the latest; another code, a backup by hand and other files are
+  never touched (R10).
 - [ ] **AC5.** An incomplete file does not count and deletes nothing (R9).
 - [ ] **AC6.** A failure shows as not confirmed in Settings at once, as an
   error in Settings and in the garage after 7 days, and goes once a backup
@@ -190,7 +206,10 @@ confirmed (R11), failing (R12). **Garage**: the line of R12. **About**: R15.
   noted here, with the versions of the apps. At least one of
   Nextcloud and Google Drive works, or the feature is not released
   (Decisions).
-- [ ] **AC9.** Every string exists in English and French; a guide in
+- [ ] **AC9.** The text before the picker shows, its link opens the guide,
+  and the section names the app of the folder or warns that it is on the
+  phone only (R2, R4).
+- [ ] **AC10.** Every string exists in English and French; a guide in
   English and French, `docs/AUTOMATIC_BACKUP.md` and
   `docs/AUTOMATIC_BACKUP.fr.md`, linked from the user guides, explains step
   by step how to turn it on with Google Drive, check that files arrive, and
@@ -198,12 +217,7 @@ confirmed (R11), failing (R12). **Garage**: the line of R12. **About**: R15.
 
 ## Open questions
 
-- **Q7. How does one know where the files go?** (a) Before the picker, a
-  short text says to open its ☰ menu to find Google Drive or Nextcloud,
-  with a link to the guide; once chosen, the section says "In Google
-  Drive", or "On this phone only" as a warning (recommended: in the
-  maintainer's own try, a folder of the phone was thought to be online);
-  (b) the text of R1 and the guide are enough.
+None.
 
 ## Decisions
 
@@ -225,6 +239,8 @@ confirmed (R11), failing (R12). **Garage**: the line of R12. **About**: R15.
   error in Settings and in the garage after 7 days.
 - 2026-12-30 (maintainer), Q6: offered in Settings only; a guide in the
   repository explains how to turn it on.
+- 2026-12-30 (maintainer), Q7: a text before the picker, with a link to the
+  guide; then the section says where the files go.
 
 ## Implementation notes
 
@@ -252,10 +268,12 @@ confirmed (R11), failing (R12). **Garage**: the line of R12. **About**: R15.
   Nextcloud.
 - In that try, a folder of the phone was chosen first and was thought to be
   online; the online folder was then hard to find in Android's picker
-  (Q7).
+  (R2, R4).
 - First step: a test build of Revizo with the folder picker only.
 - Choosing the files to delete and naming them: pure functions with dates
   passed in, tested without Android. `BackupCodec` already writes the
   content.
+- The name of the app a folder belongs to comes from Android; the manifest
+  may need a `<queries>` entry to read it.
 - Android code in the app's own channel (ADR 0012); tests replace it, as
   `saveFileProvider` today.

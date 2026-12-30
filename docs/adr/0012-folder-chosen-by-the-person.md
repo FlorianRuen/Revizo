@@ -1,6 +1,6 @@
 # 0012. Automatic backups go to a folder the person chooses, with Android's folder picker
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-30
 
 ## Context
