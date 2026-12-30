@@ -43,8 +43,6 @@ changes it, as it will be once the pull request is merged.
   - restore a 0.6.0 and a 0.7.0 backup;
   - v0.6.0's and v0.5.0's checks, not done yet.
 - **Waiting for the maintainer**:
-  - #142: the phone's Google backup may hold the cars, while About says
-    they stay on the phone; three options in the issue;
   - #145: whether the defects of a roadworthiness test are logged;
   - upload `docs/brand/social-preview.png` in **Settings → General →
     Social preview** (#136);
@@ -204,6 +202,7 @@ Its number and its content are not decided yet.
 | Item | Status | Spec | Issue | PR |
 | --- | --- | --- | --- | --- |
 | Automatic backup to a folder | `ready` | [0030](specs/0030-automatic-backup.md) ([ADR 0012](adr/0012-folder-chosen-by-the-person.md)) | #143 | #147 |
+| No copy of the cars in the phone's Google backup; direct transfer to a new phone kept | `ready`, no spec needed; released with the automatic backup, not before | – | #142 | – |
 
 ## Later
 
