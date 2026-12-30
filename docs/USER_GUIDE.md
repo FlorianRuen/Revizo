@@ -433,6 +433,9 @@ of the automatic backup included. Revizo then starts as on the first day, with t
 - Your data stays on your phone, in the app's private storage, and in the
   backup folder if you choose one: the app that folder belongs to may send
   the files online.
+- The phone's Google backup does not hold your cars. When you set up a new
+  phone, a direct transfer from the old one brings them (Android 9 and
+  later); check that they are there before you erase the old phone.
 - The only network call Revizo makes is the update check, if you turned
   it on, or when you tap **Check**. It sends nothing else.
 - Reminders are planned and shown by your phone: nothing goes through a
