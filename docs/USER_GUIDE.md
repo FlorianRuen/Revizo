@@ -380,13 +380,19 @@ The gear on the garage opens Settings:
 
 ## Backup and restore
 
-Your data is only on your phone. Back it up before you change phones or
-reset it.
+Your data is only on your phone, unless you turn on the automatic backup.
+Back it up before you change phones or reset it.
 
 - **Settings → Data and backup → Back up** saves one file, for example
   `revizo-backup-2026-12-17.json`, where you choose: your phone, a cloud
   drive, a USB key. The file holds your plates and VINs in clear text:
   keep it somewhere safe.
+- **Automatic backup** does it for you, in a folder you choose, each time
+  something changed: in Google Drive, for example. Off until you choose a
+  folder. A folder that stays on the phone does not protect you if you lose
+  it. The section shows the last backup; if none worked for 7 days, your
+  garage says so. [How to turn it on](AUTOMATIC_BACKUP.md), check it and
+  restore on a new phone.
 - **Restore** reads such a file. Revizo first checks it, then shows what
   it holds ("2 cars, 14 maintenance entries, 9 part references") and asks
   to **replace all the cars on this phone**. Restoring does not merge:
@@ -417,14 +423,16 @@ it over the old one.
 **Settings → Data and backup → Reset everything** erases, on this phone:
 every car, its maintenance and its parts, and the settings (theme,
 language, shop, your answer about updates, reminders), and cancels the
-reminders. Back up first if you may
-want your data back: there is no undo. Backup files you saved are not
-touched. Revizo then starts as on the first day, with the slides.
+reminders. It also turns the automatic backup off. Back up first if you may
+want your data back: there is no undo. Backup files are not touched, those
+of the automatic backup included. Revizo then starts as on the first day, with the slides.
 
 ## Privacy
 
 - No account, no ads, no analytics, no crash reports.
-- Your data stays on your phone, in the app's private storage.
+- Your data stays on your phone, in the app's private storage, and in the
+  backup folder if you choose one: the app that folder belongs to may send
+  the files online.
 - The only network call Revizo makes is the update check, if you turned
   it on, or when you tap **Check**. It sends nothing else.
 - Reminders are planned and shown by your phone: nothing goes through a

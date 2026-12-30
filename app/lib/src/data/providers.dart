@@ -21,3 +21,6 @@ final garageProvider = StreamProvider<Garage>(
 final clockProvider = Provider<CalendarDate Function()>(
   (ref) => CalendarDate.today,
 );
+
+/// The date and time now, for the automatic backups; tests replace it.
+final nowProvider = Provider<DateTime Function()>((ref) => DateTime.now);

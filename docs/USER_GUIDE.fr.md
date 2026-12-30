@@ -432,13 +432,21 @@ La roue dentée du garage ouvre les Réglages :
 
 ## Sauvegarder et restaurer
 
-Vos données ne sont que sur votre téléphone. Sauvegardez-les avant de
-changer de téléphone ou de le réinitialiser.
+Vos données ne sont que sur votre téléphone, sauf si vous activez la
+sauvegarde automatique. Sauvegardez-les avant de changer de téléphone ou de
+le réinitialiser.
 
 - **Réglages → Données et sauvegarde → Sauvegarder** enregistre un
   fichier, par exemple `revizo-backup-2026-12-17.json`, où vous voulez :
   le téléphone, un espace en ligne, une clé USB. Le fichier contient vos
   plaques et VIN en clair : gardez-le en lieu sûr.
+- **Sauvegarde automatique** le fait pour vous, dans un dossier de votre
+  choix, à chaque changement : dans Google Drive, par exemple. Elle est
+  désactivée tant que vous n'avez pas choisi de dossier. Un dossier qui
+  reste sur le téléphone ne protège pas si vous le perdez. La section montre
+  la dernière sauvegarde ; si aucune n'a marché depuis 7 jours, votre garage
+  le dit. [Comment l'activer](AUTOMATIC_BACKUP.fr.md), la vérifier et
+  restaurer sur un nouveau téléphone.
 - **Restaurer** lit un tel fichier. Revizo le vérifie d'abord, puis montre
   ce qu'il contient (« 2 voitures, 14 entretiens, 9 références de
   pièces ») et demande de **remplacer toutes les voitures de ce
@@ -473,9 +481,10 @@ et l'installer par-dessus l'ancien.
 **Réglages → Données et sauvegarde → Tout effacer** efface, sur ce
 téléphone : toutes les voitures, leurs entretiens et leurs pièces, et les
 réglages (thème, langue, boutique, votre réponse sur les mises à jour,
-rappels), et annule les rappels.
+rappels), et annule les rappels. La sauvegarde automatique est désactivée.
 Sauvegardez d'abord si vous pourriez vouloir retrouver vos données : c'est
-définitif. Les fichiers de sauvegarde enregistrés ne sont pas touchés.
+définitif. Les fichiers de sauvegarde ne sont pas touchés, ceux de la
+sauvegarde automatique compris.
 Revizo redémarre ensuite comme au premier jour, avec les diapositives.
 
 ## Vie privée
@@ -483,7 +492,8 @@ Revizo redémarre ensuite comme au premier jour, avec les diapositives.
 - Pas de compte, pas de pub, pas de statistiques, pas de rapports de
   plantage.
 - Vos données restent sur votre téléphone, dans le stockage privé de
-  l'app.
+  l'app, et dans le dossier de sauvegarde si vous en choisissez un : l'app à
+  qui appartient ce dossier peut envoyer les fichiers en ligne.
 - Le seul appel réseau de Revizo est la recherche de mises à jour, si vous
   l'avez activée, ou quand vous touchez **Vérifier**. Il n'envoie rien
   d'autre.

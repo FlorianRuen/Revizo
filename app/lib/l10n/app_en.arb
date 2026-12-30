@@ -1036,6 +1036,126 @@
   "@backupSaved": {
     "description": "Message."
   },
+  "autoBackupTitle": "Automatic backup",
+  "@autoBackupTitle": {
+    "description": "Section title."
+  },
+  "autoBackupBody": "Saves your cars to a folder you choose, each time something changed. If the folder belongs to an app such as Nextcloud, that app sends the files online. A folder that stays on this phone does not protect you if you lose it. The files hold your plates and VINs in clear text.",
+  "@autoBackupBody": {
+    "description": "Section text, before a folder is chosen."
+  },
+  "autoBackupChoose": "Choose a folder",
+  "@autoBackupChoose": {
+    "description": "Button."
+  },
+  "autoBackupOn": "Automatic backup is on",
+  "@autoBackupOn": {
+    "description": "Message, once the first backup worked."
+  },
+  "autoBackupFolderRefused": "Revizo cannot write to this folder. Choose another one.",
+  "@autoBackupFolderRefused": {
+    "description": "Message."
+  },
+  "autoBackupFolder": "Folder: {name}",
+  "@autoBackupFolder": {
+    "description": "The folder chosen.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Revizo"
+      }
+    }
+  },
+  "autoBackupHowTitle": "Where to save?",
+  "@autoBackupHowTitle": {
+    "description": "Dialog title, before the folder picker."
+  },
+  "autoBackupHowBody": "In the next screen, open the ☰ menu to find Google Drive or Nextcloud. Their app must be installed and signed in.",
+  "@autoBackupHowBody": {
+    "description": "Dialog text."
+  },
+  "autoBackupHowLink": "How it works",
+  "@autoBackupHowLink": {
+    "description": "Dialog button: opens the guide."
+  },
+  "autoBackupContinue": "Continue",
+  "@autoBackupContinue": {
+    "description": "Dialog button: opens the folder picker."
+  },
+  "autoBackupInApp": "In {app}",
+  "@autoBackupInApp": {
+    "description": "Where the folder is: the app it belongs to.",
+    "placeholders": {
+      "app": {
+        "type": "String",
+        "example": "Google Drive"
+      }
+    }
+  },
+  "autoBackupPhoneOnly": "On this phone only: you lose the files if you lose the phone.",
+  "@autoBackupPhoneOnly": {
+    "description": "Warning, for a folder of the phone."
+  },
+  "autoBackupLast": "Last backup: {date}, {time}",
+  "@autoBackupLast": {
+    "description": "When the last backup was made: a date and a time.",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "example": "December 30, 2026"
+      },
+      "time": {
+        "type": "String",
+        "example": "18:42"
+      }
+    }
+  },
+  "autoBackupNone": "No backup yet",
+  "@autoBackupNone": {
+    "description": "Instead of the last backup."
+  },
+  "autoBackupChange": "Change the folder",
+  "@autoBackupChange": {
+    "description": "Button."
+  },
+  "autoBackupTurnOff": "Turn off",
+  "@autoBackupTurnOff": {
+    "description": "Button."
+  },
+  "autoBackupOff": "Automatic backup is off. The files stay in the folder.",
+  "@autoBackupOff": {
+    "description": "Message."
+  },
+  "autoBackupKept": "Backups kept",
+  "@autoBackupKept": {
+    "description": "Setting: which files stay in the folder."
+  },
+  "autoBackupKeptDays": "The last 5 days",
+  "@autoBackupKeptDays": {
+    "description": "Value of the setting."
+  },
+  "autoBackupKeptLatest": "Only the latest",
+  "@autoBackupKeptLatest": {
+    "description": "Value of the setting."
+  },
+  "autoBackupPending": "Last backup not confirmed yet. Revizo will try again.",
+  "@autoBackupPending": {
+    "description": "Under the last backup, when one did not work."
+  },
+  "autoBackupLate": "No backup since {date}",
+  "@autoBackupLate": {
+    "description": "Error, after 7 days: the date of the last backup.",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "example": "December 30, 2026"
+      }
+    }
+  },
+  "autoBackupFailing": "Revizo cannot write to the folder.",
+  "@autoBackupFailing": {
+    "description": "Error, after 7 days."
+  },
   "restoreTitle": "Restore",
   "@restoreTitle": {
     "description": "Section title."
@@ -1121,7 +1241,7 @@
   "@aboutPrivacyTitle": {
     "description": "About section."
   },
-  "aboutPrivacyBody": "No account, no ads, no tracking, no statistics. Your cars stay on this phone. Revizo connects to the internet only to look for a new version on GitHub, and only if you allowed it.",
+  "aboutPrivacyBody": "No account, no ads, no tracking, no statistics. Your cars stay on this phone, and in the backup folder if you choose one: the app that folder belongs to may send them online. Revizo connects to the internet only to look for a new version on GitHub, and only if you allowed it.",
   "@aboutPrivacyBody": {
     "description": "About section text."
   },

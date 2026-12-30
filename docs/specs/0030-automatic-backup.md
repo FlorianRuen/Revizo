@@ -1,6 +1,6 @@
 # 0030. Automatic backup to a folder
 
-- Status: Accepted
+- Status: Implemented (AC8 left to check on a phone)
 - Roadmap: next version, "Automatic backup to a folder"
 - ADRs: [0007](../adr/0007-json-backups.md) (backups), [0012](../adr/0012-folder-chosen-by-the-person.md) (folder), [0004](../adr/0004-distribution-and-updates.md) (network calls)
 - Specs: adds to [0008](0008-settings.md) (R2 to R6, R9, R11), whose non-goals left automatic backups out
@@ -123,10 +123,13 @@ uses it.
 ## Data
 
 - **Stored, device settings** (`shared_preferences`), not in backups: the
-  folder's address and name, the backups kept (the last 5 days by
-  default), this phone's code, the date and time of the
-  last backup, a fingerprint of what it held (without its date), the name
-  of the file being written, and the day since which changes have waited.
+  folder's address, name and app, the backups kept (the last 5 days by
+  default), the date and time of the last backup, a fingerprint of what it
+  held (without its date), the names of the files not confirmed yet, and the
+  day since which changes have waited.
+- **Stored, this phone's code**, in the files that Android never copies to
+  another phone. With the settings, a transfer to a new phone would give
+  both phones the same code, and each would delete the other's files (R10).
 - **Computed**: whether something changed (the fingerprints differ), which
   files to delete (from the names in the folder).
 - No schema change. The backup format does not change (version 8).
@@ -185,20 +188,20 @@ confirmed (R11), failing (R12). **Garage**: the line of R12. **About**: R15.
 
 ## Acceptance criteria
 
-- [ ] **AC1.** Off by default; choosing a folder writes a file that
+- [x] **AC1.** Off by default; choosing a folder writes a file that
   **Restore** reads back identically (R1 to R3, R8).
-- [ ] **AC2.** A folder that cannot be written to leaves it off, or keeps
+- [x] **AC2.** A folder that cannot be written to leaves it off, or keeps
   the previous folder (R3, R4).
-- [ ] **AC3.** Leaving the app writes a file after a change, and none
+- [x] **AC3.** Leaving the app writes a file after a change, and none
   without a change or without a car (R5, R7).
-- [ ] **AC4.** Which files are deleted: 5 days kept, the latest of each,
+- [x] **AC4.** Which files are deleted: 5 days kept, the latest of each,
   or only the latest; another code, a backup by hand and other files are
   never touched (R10).
-- [ ] **AC5.** An incomplete file does not count and deletes nothing (R9).
-- [ ] **AC6.** A failure shows as not confirmed in Settings at once, as an
+- [x] **AC5.** An incomplete file does not count and deletes nothing (R9).
+- [x] **AC6.** A failure shows as not confirmed in Settings at once, as an
   error in Settings and in the garage after 7 days, and goes once a backup
   works (R11, R12).
-- [ ] **AC7.** Turn off and Reset everything give the access back and
+- [x] **AC7.** Turn off and Reset everything give the access back and
   leave the files (R4, R14).
 - [ ] **AC8.** On a phone: a folder of the phone, one of Nextcloud and one
   of Google Drive, still written to after a restart and after two weeks.
@@ -206,10 +209,10 @@ confirmed (R11), failing (R12). **Garage**: the line of R12. **About**: R15.
   noted here, with the versions of the apps. At least one of
   Nextcloud and Google Drive works, or the feature is not released
   (Decisions).
-- [ ] **AC9.** The text before the picker shows, its link opens the guide,
+- [x] **AC9.** The text before the picker shows, its link opens the guide,
   and the section names the app of the folder or warns that it is on the
   phone only (R2, R4).
-- [ ] **AC10.** Every string exists in English and French; a guide in
+- [x] **AC10.** Every string exists in English and French; a guide in
   English and French, `docs/AUTOMATIC_BACKUP.md` and
   `docs/AUTOMATIC_BACKUP.fr.md`, linked from the user guides, explains step
   by step how to turn it on with Google Drive, check that files arrive, and
@@ -269,6 +272,12 @@ None.
 - In that try, a folder of the phone was chosen first and was thought to be
   online; the online folder was then hard to find in Android's picker
   (R2, R4).
+- As built: a file that could not be read back is read again at the next
+  attempt. Complete, it is a backup like the others; incomplete, it is
+  deleted; still unreadable, it stays, and never counts as the latest of its
+  day, so that no good file is deleted for it. When a folder is chosen, a
+  first write that fails is tried once more. An app that does not answer
+  within 2 minutes has failed.
 - First step: a test build of Revizo with the folder picker only.
 - Choosing the files to delete and naming them: pure functions with dates
   passed in, tested without Android. `BackupCodec` already writes the
